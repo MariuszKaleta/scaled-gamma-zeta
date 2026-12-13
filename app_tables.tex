@@ -1,0 +1,70 @@
+% =============================================================================
+%  Appendix A: Compact Transform Dictionary and Exact Tables
+% =============================================================================
+\section{Compact Transform Dictionary and Exact Coefficient Tables}
+\label{app:tables}
+
+\subsection{Transform dictionary}
+
+Table~\ref{tab:dict} collects the principal Laplace, Mellin, and integral identities established in Chapters~1--3.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Object & Transform / Identity & Reference \\
+\midrule
+$\rhoeven(x) = 2\X'(x)$ & $\Lap[\rhoeven](s) = e^s s^{-s-1}\Gamma(s+1) = \sqrt{\tfrac{2\pi}{s}}\,\gstar(s)$ & Thm.~\ref{thm:bernstein} \\
+$\rhoadd(x) = 2(G_{\mathrm{o}}^{-1})'(x)$ & $\Lap[\rhoadd](s) = \sqrt{\tfrac{2\pi}{s}}\,\gstar(s)\bigl(2Q(1+s,s)-1\bigr) = \sqrt{\tfrac{2\pi}{s}}\,\Yo(1/s)$ & Thm.~\ref{thm:bernstein} \\
+$\ell(x) = \frac{W_0(e^{x-1})}{1+W_0(e^{x-1})}$ & $\int_{-\infty}^\infty \ell(x)e^{-sx}\dd x = e^{-s}s^{s-1}\Gamma(1-s)$ ($0<\ReE s<1$) & Lem.~\ref{lem:ell-laplace} \\
+$-\rho_{-1}(x) = \frac{W_{-1}(-e^{-1-x})}{1+W_{-1}(-e^{-1-x})}$ & $\int_0^\infty (-\rho_{-1}(x))e^{-sx}\dd x = e^s s^{-s-1}\Gamma(1+s,s) = \sqrt{\tfrac{\pi}{2s}}\,Y(1/s)$ & Rem.~\ref{rem:W-1-obstruction} \\
+$D[F]$ ($F(w)=\sum c_k e^{-kw}$) & $\ReE\bigl[\tfrac{e^{-i\pi/4}}{4\pi^{3/2}}D[F]\bigr] = \tfrac{1}{\sqrt{2\pi}}\sum c_k\bigl(\tfrac{1}{\gstar(k)}-1\bigr)$ & Thm.~\ref{thm:master-DF} \\
+$\rho(t) = \sum n a_n e^{-nt}$ & $\Mellin[\rho](s-\tfrac12) = \tfrac{\Gamma(s-1/2)}{\sqrt{2\pi}}\,\zst(s)$ ($\ReE s>1$) & Prop.~\ref{prop:zst-G} \\
+$g(x) = -6(G_{\mathrm{o}}^{-1})''(x)$ & $\Lap[g](s) = 6\bigl(\theta_s - \tfrac13\bigr)$, \quad $g^{(j)}(0) = 3(-1)^{j+1}E(j+2)$ & Thm.~\ref{thm:median-density} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the core Laplace, Mellin, and double-integral identities.}
+\label{tab:dict}
+\end{table}
+
+\subsection{Exact rational tables}
+
+Table~\ref{tab:coeffs} lists the first exact rational values of the Nemes coefficients $C[n]$, inverse Stirling coefficients $d_j = (-1)^j(2j-1)!!\,C[2j]$, upper-branch tree moments $M_m = \zst(\tfrac32+m)/\sqrt{2\pi}$, and lower-branch spectral moments $E(m) = \tfrac{2}{\sqrt{2\pi}}\zst(\tfrac32-m)$ ($m\ge2$; $E(1)=-\tfrac13$).
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$m$ & $C[2m]$ & $d_m = [n^{-m}]\gstar(n)^{-1}$ & $M_m = \sum a_n n^{-m}$ & $E(m)$ \\
+\midrule
+$0$ & $1$ & $1$ & $1$ & --- \\
+$1$ & $\tfrac{1}{12}$ & $-\tfrac{1}{12}$ & $\tfrac{1}{2}$ & $-\tfrac{1}{3}$ \\
+$2$ & $\tfrac{1}{864}$ & $\tfrac{1}{288}$ & $\tfrac{5}{12}$ & $-\tfrac{8}{135}$ \\
+$3$ & $-\tfrac{139}{777600}$ & $\tfrac{139}{51840}$ & $\tfrac{7}{18}$ & $-\tfrac{16}{2835}$ \\
+$4$ & $-\tfrac{571}{261273600}$ & $-\tfrac{571}{2488320}$ & $\tfrac{1631}{4320}$ & $\tfrac{32}{8505}$ \\
+$5$ & $\tfrac{163879}{197522841600}$ & $-\tfrac{163879}{209018880}$ & $\tfrac{96547}{259200}$ & $\tfrac{17984}{12629925}$ \\
+\bottomrule
+\end{tabular}
+\caption{First exact rational values across the even and odd sectors.}
+\label{tab:coeffs}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$m$ & $C[2m-1]$ & $O_m = |\num E(m)|/2^{m+1}$ & $D_m = \den E(m)$ & $v_3(D_m)$ & Sporadic $\den P_m$ \\
+\midrule
+$2$ & $-\tfrac{2}{135}$ & $1$ & $135 = 3^3\cdot 5$ & $3$ & $1$ \\
+$3$ & $\tfrac{1}{2835}$ & $1$ & $2835 = 3^4\cdot 5\cdot 7$ & $4$ & $1$ \\
+$4$ & $\tfrac{1}{25515}$ & $1$ & $8505 = 3^5\cdot 5\cdot 7$ & $5$ & $1$ \\
+$5$ & $-\tfrac{281}{151559100}$ & $281$ & $12629925 = 3^8\cdot 5^2\cdot 7\cdot 11$ & $8$ & $1$ \\
+$6$ & $-\tfrac{5221}{29554024500}$ & $5221 = 23\cdot 227$ & $492567075 = 3^9\cdot 5^2\cdot 7\cdot 11\cdot 13$ & $9$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{First odd Nemes coefficients, odd numerators $O_m$, and $3$-adic denominator valuations ($E(6) = -\tfrac{668288}{492567075}$; all entries verified in \texttt{verify/run\_core\_checks.py}).}
+\label{tab:odd}
+\end{table}

@@ -1,0 +1,122 @@
+% =============================================================================
+%  Chapter 3: The Probabilistic Bridge
+% =============================================================================
+\section{The Probabilistic Bridge: Critical Trees, the Gamma Median, and $\mathrm{PF}_3$}
+\label{ch:prob}
+
+\subsection{The lower-incomplete-gamma closure and the zeros of $\Yo$}
+\label{sec:Yo-zeros}
+
+From Definition~\ref{def:Yfamily} and Theorem~\ref{thm:C0-tetra}, dividing $\Ye(1/s) - \Yo(1/s) = 2\gstar(s)P(1+s,s)$ by $\Ye(1/s) = \gstar(s)$ yields the exact probabilistic closure
+\begin{equation}\label{eq:closure-P}
+  1 - \frac{\Yo(1/s)}{\Ye(1/s)} = 2 P(1+s, s) = 2\,\Prob\bigl(\mathrm{Gamma}(1+s, 1) \le s\bigr),
+  \qquad s > 0,
+\end{equation}
+and equivalently $\Yo(1/s)/\Ye(1/s) = 2Q(1+s,s) - 1 = 2\,\Prob(\mathrm{Pois}(s) \le s) - 1$ for $s \in \N$ (since $Q(1+n,n) = e^{-n}\sum_{k=0}^n n^k/k!$).
+
+\begin{theorem}[Zeros of $\Yo$ as Gamma-median fixed points and Hadamard obstruction]\label{thm:yo-zeros}
+Let $\varphi(s) := \Yo(1/s)/\Ye(1/s) = 2Q(1+s,s) - 1$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item The zeros of $\varphi(s)$ are precisely the roots of $Q(1+s,s) = \tfrac12$, i.e.\ the fixed points $s = \lambda(s)$ of the Gamma median $\lambda(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$. On the negative real axis there is exactly one simple zero $s_n \in (-n-1, -n)$ in each unit interval ($n \ge 1$), approaching $-n$ as $n \to \infty$.
+\item $\varphi(s)$ is \emph{not} entire: near $s = 0$, the factor $s^{1+s} = e^{(1+s)\log s}$ in $\gamma(1+s,s) = s^{1+s}A(s)$ ($A$ entire) produces a logarithmic branch point with local expansion
+\begin{equation}\label{eq:phi-jet}
+  \varphi(s) = 1 - 2s - 2s^2\log s + (3 - 2\gamma)s^2 + O(s^3\log s).
+\end{equation}
+Consequently, although the canonical Weierstrass product $\Phi_0(s) := e^{-2s}\prod_n (1-s/s_n)e^{s/s_n}$ converges to an entire function of order~$1$ with the same zeros and $1$-jet ($\varphi(0)=1$, $\varphi'(0)=-2$), $\Phi_0(s) \neq \varphi(s)$: the logarithmic defect $-2s^2\log s$ prevents any classical Hadamard product representation of $\Yo$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows from \eqref{eq:closure-P} and the sign alternation of $Q(1+s,s)-\tfrac12$ across the poles of $\Gamma(1+s)$ at $s = -n$. For (ii), expanding $\gamma(1+s,s) = s^{1+s}\sum_{k\ge0}\frac{(-s)^k}{k!(1+s+k)}$ and dividing by $\Gamma(1+s) = 1 - \gamma s + O(s^2)$ gives $P(1+s,s) = s + s^2\log s + (\gamma - \tfrac32)s^2 + O(s^3\log s)$; substituting into $\varphi = 1 - 2P$ yields \eqref{eq:phi-jet}. Since $\Phi_0$ is entire whereas $\varphi''(s) = -4\log s + O(1)$ diverges at $s=0$, $\varphi \neq \Phi_0$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{Borel$(1)$ total progeny, Riccati dynamics, and the median-defect density}
+\label{sec:borel-gw}
+
+Let $N$ be the total progeny of a critical Galton--Watson branching process with $\mathrm{Poisson}(1)$ offspring distribution. By the Dwass--Borel theorem \cite{Borel1942,Dwass1969,Tanner1961}, $N$ follows the $\mathrm{Borel}(1)$ law:
+\begin{equation}\label{eq:borel-law}
+  \Prob(N = n) = \frac{n^{n-1}e^{-n}}{n!} = a_n = \frac{1}{\sqrt{2\pi}\,n^{3/2}\gstar(n)} \qquad (n \ge 1),
+\end{equation}
+so the upper-branch rational moments of Theorem~\ref{thm:triple}(i) are $M_m = \E[N^{-m}]$ and $\zst(s) = \sqrt{2\pi}\,\E[N^{3/2-s}]$.
+
+\begin{theorem}[Riccati equation and the Borel--Tanner hierarchy]\label{thm:riccati}
+Let $L(t) := \E[e^{-tN}] = -W_0(-e^{-1-t})$ ($t > 0$) be the Laplace transform of $N$, and let $\rho(t) := -L'(t) = \E[N e^{-tN}] = L(t)/(1-L(t))$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item The Galton--Watson fixed-point equation $\log L(t) = L(t) - 1 - t$, differentiated twice, yields the autonomous cubic Riccati ODE
+\begin{equation}\label{eq:riccati}
+  \rho'(t) = -\rho(t)\bigl(1 + \rho(t)\bigr)^2, \qquad \rho(t) = \sum_{n=1}^{\infty} n a_n e^{-nt}.
+\end{equation}
+\item For every integer $k \ge 1$, the $k$-founder Borel--Tanner total progeny $N_k$ ($\Prob(N_k = n) = \frac{k}{n}\frac{n^{n-k}e^{-n}}{(n-k)!}$, $n\ge k$) has rational negative integer moments $\E[N_k^{-m}] \in \Q$ obtained by applying the iterated integral $I[f](x) = \int_0^x f(t)\dd t/t$ to $T(x)^k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $\log L = L - 1 - t$ gives $L'/L = L' - 1$, hence $-L' = L/(1-L) = \rho$. Differentiating $\rho = L/(1-L)$ once more gives $\rho' = L'/(1-L)^2 = -\rho/(1-L)^2 = -\rho(1+\rho)^2$, since $1/(1-L) = 1+\rho$. Part (ii) follows from the tree substitution $\dd x/x = \tfrac{1-T}{T}\dd T$, which preserves $\Q[T]$ on $T^k$.
+\end{proof}
+
+Now let $\theta_s$ ($s > 0$) be the continuous Ramanujan parameter defined by
+\begin{equation}\label{eq:theta-s}
+  1 - \theta_s := e^s s^{-s}\Gamma(1+s)\left(\frac12 - P(1+s,s)\right)
+  = \sqrt{\frac{\pi s}{2}}\,\Yo(1/s)
+  = s\int_0^{\infty} e^{-sx}\bigl(G_{\mathrm{o}}^{-1}\bigr)'(x)\dd x,
+\end{equation}
+Here the equalities are exact algebra, not interpolations: the second uses $\gstar(s) = \Gamma(1+s)e^s/(\sqrt{2\pi}\,s^{s+1/2})$ together with $\Yo(1/s) = \gstar(s)\bigl(2Q(1+s,s)-1\bigr)$, so that $\sqrt{\pi s/2}\,\Yo(1/s) = e^s s^{-s}\Gamma(1+s)\bigl(Q(1+s,s)-\tfrac12\bigr) = e^s s^{-s}\Gamma(1+s)\bigl(\tfrac12 - P(1+s,s)\bigr)$; the third uses $\mathcal{L}[\rho_{\mathrm{odd}}](s) = \tfrac2s(1-\theta_s)$ with $\rho_{\mathrm{odd}} = 2\bigl(G_{\mathrm{o}}^{-1}\bigr)'$. At integers $s = n \in \N$ this agrees with Ramanujan's $\theta_n$ in $e^n/2 = \sum_{k=0}^{n-1} n^k/k! + \frac{n^n}{n!}\theta_n$, namely $1 - \theta_n = \frac{n!}{n^n}e^n\bigl(Q(n+1,n) - \tfrac12\bigr)$, with $\theta_0 = \tfrac12$ and $\theta_s \to \tfrac13$ as $s\to\infty$ \cite{Ramanujan1911,FGKP1995,AdellJodra2008,Volkmer2008,Koumandos2013,Bakan2016}.
+
+\begin{theorem}[Continuous median-defect density $g = -6H''$]\label{thm:median-density}
+Put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so $H(0) = 0$, $H'(0) = \tfrac23$, and $H'(\infty) = \tfrac12$. Define $g(x) := -6 H''(x)$. Then $g(x) > 0$ on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Laplace transform:} $6\bigl(\theta_s - \tfrac13\bigr) = \int_0^\infty e^{-sx} g(x)\dd x$ for all $s > 0$ (so $\theta_s - \tfrac13$ is completely monotone).
+\item \emph{Exact derivatives at $0$:} for every $j \ge 0$,
+\begin{equation}\label{eq:g-derivs}
+  g^{(j)}(0) = 3(-1)^{j+1} E(j+2) = \frac{6(-1)^{j+1}}{\sqrt{2\pi}}\,\zst\!\left(-\tfrac12 - j\right),
+  \qquad g(0) = \frac{8}{45}.
+\end{equation}
+\item \emph{Heavy tail and non-CM density:} let $X$ have density $g$. Its survival function satisfies $\Prob(X > x) = 6\bigl(H'(x) - \tfrac12\bigr) \sim 3/x$ as $x \to \infty$ (hence $g(x) \sim 3/x^2$ and $\E[X] = \infty$). Moreover, $g$ is \emph{not} completely monotone ($g''(0) = -\tfrac{32}{2835} < 0$), even though its Laplace transform $6(\theta_s - \tfrac13)$ is completely monotone.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Integrating $1 - \theta_s = s\int_0^\infty e^{-sx} H'(x)\dd x$ by parts gives $1 - \theta_s = H'(0) + \int_0^\infty e^{-sx} H''(x)\dd x = \tfrac23 - \tfrac16\int_0^\infty e^{-sx} g(x)\dd x$, which rearranges to (i). Since $H(x) = \sum_{m\ge1} \frac{2^{m-1}C[2m-1]}{m} x^m = \sum_{m\ge1} \frac{(-1)^m E(m)}{2\,m!} x^m$ (for $m\ge2$, by Theorem~\ref{thm:triple}(ii)), differentiating $j+2$ times at $x=0$ yields $g^{(j)}(0) = -6 H^{(j+2)}(0) = 3(-1)^{j+1} E(j+2)$, giving (ii). For (iii), $H'(x) = \tfrac12\rhoadd(x) = \tfrac12(\rho_0(x) + 1 + 1/\tau(x)) = \tfrac12 + \tfrac{1}{2\tau(x)} + O(e^{-x})$ with $\tau(x) \sim x + \log x$, so $\Prob(X > x) = 6(H'(x) - \tfrac12) \sim 3/x$ and $\E[X] = \int_0^\infty \Prob(X>x)\dd x = \infty$. Finally, setting $j=2$ in \eqref{eq:g-derivs} gives $g''(0) = -3 E(4) = -3\cdot\tfrac{32}{8505} = -\tfrac{32}{2835} < 0$, violating $(-1)^2 g'' \ge 0$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{Choi's median expansion and unconditional strict $\mathrm{PF}_3$ positivity}
+\label{sec:choi-pf3}
+
+Let $\lambda(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$ be the continuous Gamma median ($Q(1+s,\lambda(s)) = \tfrac12$). Choi \cite{Choi1994} proved $\lambda_n = n + \tfrac23 + O(n^{-1})$ and initiated its asymptotic series; the audited expansion through $n^{-4}$ is
+\begin{equation}\label{eq:choi-asym}
+  \lambda_n = n + \frac{2}{3} + \frac{8}{405\,n} - \frac{64}{5103\,n^2} + \frac{2944}{492075\,n^3} - \frac{20182528}{15345358875\,n^4} + O(n^{-5})
+\end{equation}
+(erratum: the denominator of $n^{-3}$ is $492075 = 3^9\cdot 5^2$, not $15309$; the numerator is $2944 = 2^7\cdot 23$). Substituting $t = s + (\lambda(s)-s)y$ isolates the displacement cleanly as
+\[
+  1 - \theta_s = \bigl(\lambda(s) - s\bigr)\int_0^1 \bigl[(1 + \alpha y)e^{-\alpha y}\bigr]^s \dd y,
+  \qquad \alpha := \frac{\lambda(s) - s}{s},
+\]
+so $\lambda(s) - s \to \tfrac23$ and the integral tends to $1$.
+
+Finally, under the logarithmic change of variable $p = \log t$, Proposition~\ref{prop:zst-G} turns the Mellin transform of $\rho(t)$ into the two-sided Laplace transform $G(s) = \int_{-\infty}^\infty \phi(p) e^{sp}\dd p$ ($s > 1$) of the positive density
+\begin{equation}\label{eq:phi-pf3}
+  \phi(p) := e^{-p/2}\,\rho(e^p) \qquad (p \in \R).
+\end{equation}
+
+\begin{theorem}[Unconditional strict $\mathrm{PF}_3$ positivity of $\phi$]\label{thm:pf3}
+The density $\phi(p) = e^{-p/2}\rho(e^p)$ is strictly log-concave ($\mathrm{PF}_2$) and strictly P\'olya frequency of order~$3$ ($\mathrm{PF}_3$, in the sense of Karlin \cite{Karlin1968}) on $\R$: writing $L(p) := \log\phi(p)$, both $L''(p) < 0$ and the Hankel curvature invariant
+\begin{equation}\label{eq:pf3-Q}
+  Q(p) := 2 L''(p)^3 + L''(p)L''''(p) - L'''(p)^2 < 0
+\end{equation}
+hold unconditionally for all $p \in \R$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+By the Riccati ODE \eqref{eq:riccati}, $L'(p) = -\tfrac12 - t(1+\rho)^2$ ($t = e^p$). Repeated differentiation expresses $L''(p) = -t(1+\rho)^2[1 - 2t\rho(1+\rho)] < 0$ (bracket strictly positive on $(0,\infty)$) and $Q(p) = -2 t^3(1+\rho)^5 C(w)$, where $w := 1 + W_0(-e^{-1-t}) \in (0,1)$ and $C(w)$ is an explicit power series $C(w) = \sum_{n\ge9} c_n w^n$ with $c_9 = \tfrac{1}{72}$. A two-region certified lower bound establishes $C(w) > 0$ on $(0,1)$:
+\begin{itemize}
+\item On $(0, 0.999]$, $c_n > 0$ for all $9 \le n \le 825$, and summing the exact signed tail on $[826, 10^5]$ plus a triangle bound for $n > 10^5$ gives $C(w) \ge w^9(\tfrac{1}{72} - 2.09\times 10^{-4}) > 0$ (margin $66\times$).
+\item On $[0.999, 1)$, expanding $C(1-x) = 1 + \sum A_{kj} x^k (\log x)^j$ yields $|C(1-x) - 1| \le 0.1387 < 1$, hence $C(w) \ge 0.861 > 0$.
+\end{itemize}
+Thus $Q(p) < 0$ everywhere on $\R$, and by Karlin's criterion \cite{Karlin1968} $\phi$ is strictly $\mathrm{PF}_3$.
+\end{proof}
+
+\begin{remark}[Delimitation: $\mathrm{PF}_3$ does not imply the zero-spacing law]
+Although $\phi$ is strictly $\mathrm{PF}_3$, $\mathrm{PF}_3$ is neither necessary nor sufficient for the real-zero spacing law of Theorem~\ref{thm:zst-realzeros} (explicit Fuss--Catalan densities are $\mathrm{PF}_3$ yet break even-gap monotonicity, while generalized Lambert densities fail $\mathrm{PF}_2$ yet obey the zero law). The spacing law of $\zst$ is governed by the global Borel singularity pair $\pm 2\pi i$ of $h(w)$, not by local sign-regularity of $\phi$.
+\end{remark}
