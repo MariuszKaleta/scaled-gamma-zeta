@@ -1,4 +1,4 @@
-# Extended Gamma Functions from Lambert W (`V4_arXiv`)
+# Extended Gamma Functions from Lambert W
 
 Clean, self-contained arXiv/GitHub edition of the monograph:
 **Extended Gamma Functions from Lambert W: Master Action, Parity Split, the Gamma-Star Zeta Function, and p-Adic Arithmetic** (Mariusz Kaleta).
