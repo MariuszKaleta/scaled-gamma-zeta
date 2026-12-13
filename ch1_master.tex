@@ -112,7 +112,7 @@ Differentiating $W(-e^{-1-z})$ with respect to $z$ gives $(1+W)W' = -W$. Substit
 \begin{equation}\label{eq:XO-ode}
   \X(z)\,O'(z) + O(z)\,\X'(z) = \X(z), \qquad\text{i.e.}\qquad \frac{d}{dz}\bigl(\X(z)\,G_{\mathrm{o}}^{-1}(z)\bigr) = \X(z).
 \end{equation}
-Substituting the Puiseux series \eqref{eq:W-puiseux} into \eqref{eq:XO-ode} and equating coefficients of $(2z)^{k+1/2}$: on the right-hand side we have $\frac{C[2k]}{2k+1}$, while on the left-hand side the derivative of $\sum_{k\ge0}\Bigl(\sum_{i=0}^k \frac{C[2i+1]}{2(i+1)}\frac{C[2(k-i)]}{2(k-i)+1}\Bigr)(2z)^{k+3/2}$ has coefficient $2(k+\tfrac32)\cdot\frac12 \sum_{i=0}^k \frac{C[2i+1]C[2(k-i)]}{(i+1)(2(k-i)+1)}$. Solving for $C[2k]$ yields \eqref{eq:cauchy-even}.
+Substituting the Puiseux series \eqref{eq:W-puiseux} into \eqref{eq:XO-ode} and equating coefficients of $(2z)^{k+1/2}$: on the right-hand side the term is $\frac{C[2k]}{2k+1}$, while on the left-hand side the derivative of $\sum_{k\ge0}\Bigl(\sum_{i=0}^k \frac{C[2i+1]}{2(i+1)}\frac{C[2(k-i)]}{2(k-i)+1}\Bigr)(2z)^{k+3/2}$ has coefficient $2(k+\tfrac32)\cdot\frac12 \sum_{i=0}^k \frac{C[2i+1]C[2(k-i)]}{(i+1)(2(k-i)+1)}$. Solving for $C[2k]$ yields \eqref{eq:cauchy-even}.
 \end{proof}
 
 % ---------------------------------------------------------------------------
@@ -686,7 +686,7 @@ Then:
 \end{theorem}
 
 \begin{proof}
-Using $W'(-e^{-1-x}) = -\frac{W}{1+W}$ and the Lagrange substitutions \eqref{eq:eps-tau} ($x = -\varepsilon-\log(1-\varepsilon)$ on $W_0$ gives $\frac{-W_0}{1+W_0}\dd x = \dd\varepsilon$; $x = \tau-\log(1+\tau)$ on $W_{-1}$ gives $\frac{W_{-1}}{1+W_{-1}}\dd x = \dd\tau$), we obtain
+Using $W'(-e^{-1-x}) = -\frac{W}{1+W}$ and the Lagrange substitutions \eqref{eq:eps-tau} ($x = -\varepsilon-\log(1-\varepsilon)$ on $W_0$ gives $\frac{-W_0}{1+W_0}\dd x = \dd\varepsilon$; $x = \tau-\log(1+\tau)$ on $W_{-1}$ gives $\frac{W_{-1}}{1+W_{-1}}\dd x = \dd\tau$), one obtains
 \begin{align*}
   \Lap\!\left[\frac{-W_0}{1+W_0}\right]\!(s) &= \int_0^1 (1-\varepsilon)^s e^{s\varepsilon}\dd\varepsilon = e^s s^{-s-1}\gamma(s+1,s),\\
   \Lap\!\left[\frac{W_{-1}}{1+W_{-1}}\right]\!(s) &= \int_0^\infty (1+\tau)^s e^{-s\tau}\dd\tau = e^s s^{-s-1}\Gamma(s+1,s).
@@ -696,7 +696,7 @@ Adding and subtracting yields \eqref{eq:L-rhos}. Since $-W_0(-e^{-1-x})/(1+W_0(-
 
 \begin{remark}[ProductLog branch densities and the full-sector kernel]\label{rem:prodlog-branch}
 Theorem~\ref{thm:bernstein} assembles the two real branch densities from their one-sided
-Laplace transforms \eqref{eq:L-rhos}; we record the pointwise $x$-variable form of the
+Laplace transforms \eqref{eq:L-rhos}; this remark records the pointwise $x$-variable form of the
 combination and the resulting full-sector kernel.  With $R(W) := W/(1+W)$ as in
 \eqref{eq:rho-def} and the abbreviations $R_\pm(x) := R\bigl(W_\pm(-e^{-1-x})\bigr)$, the
 chain rule gives $\dd_x W_\pm(-e^{-1-x}) = -R_\pm(x)$ (the derivative $W' = W/(z(1+W))$
@@ -732,7 +732,7 @@ $\rhoeven, \rhoadd \to 1$, $\rho_{\mathrm{full}} \to 2$ as $x \to \infty$, with
 $R_{-1}(x) - 1 = 1/\tau(x) \sim 1/(x + \log x)$ approaching its limit logarithmically.
 Two conventions must not be conflated: the composites $R_\pm(x)$ are pointwise branch
 combinations, not the extended Gamma functions \eqref{eq:Y-exact} (in earlier notes they were
-denoted $Y_e(x) = 1 - 1/\varepsilon$, $Y(x) = 1 + 1/\tau$, a notation we avoid here); and the
+denoted $Y_e(x) = 1 - 1/\varepsilon$, $Y(x) = 1 + 1/\tau$, a notation avoided here); and the
 kernel $R_0(x) = W_0(-e^{-1-x})/(1 + W_0(-e^{-1-x}))$ lives on the \emph{negative} argument
 $-e^{-1-x}$, unlike the positive-argument kernel $\ell(x) = W_0(e^{x-1})/(1 + W_0(e^{x-1}))$
 of \eqref{eq:ell-def} consumed by the master double-integral operator of
@@ -746,7 +746,7 @@ in this remark were verified to worst relative error $2.7\times10^{-28}$
 \subsection{The master double-integral operator $D[F]$ and the $W_{-1}$ obstruction}
 \label{sec:double-integral}
 
-We now show that combining the left-half-plane Bose integral \eqref{eq:bose-inv} with the full-line Laplace transform of the positive-argument Lambert kernel
+I now show that combining the left-half-plane Bose integral \eqref{eq:bose-inv} with the full-line Laplace transform of the positive-argument Lambert kernel
 \begin{equation}\label{eq:ell-def}
   \ell(x) := \frac{W_0(e^{x-1})}{1 + W_0(e^{x-1})} \qquad (x \in \R)
 \end{equation}
@@ -813,7 +813,7 @@ Since $|M_k| \le C/k$ uniformly for $k \ge 1$ and $\sum |c_k|/k < \infty$, summi
 \end{proof}
 
 \begin{corollary}[ProductLog--$\Li_{1/2}$ identities and $\zst - \zeta$]\label{cor:DF-apps}
-In item (iii) below we anticipate the Gamma-star zeta function
+Item (iii) below anticipates the Gamma-star zeta function
 $\zst(s) := \sum_{n\ge1} n^{-s}/\gstar(n)$, defined and studied in Ch.~\ref{ch:zst}.
 For $z > 0$, let $\rho_0(z) := -W_0(-e^{-1-z})/(1+W_0(-e^{-1-z})) = \sum_{k\ge1}k a_k e^{-kz}$.
 \begin{enumerate}[label=(\roman*)]
