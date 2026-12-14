@@ -191,7 +191,7 @@ with equality exactly for the \emph{greedy} multiset $\mathcal{M}_g := \{1^1, 2^
 Since $w$ is odd, the reduced denominator $D_m$ divides $w$ and is odd, and $v_2(\num_m) = v_2(E(m)) \ge v+2$.
 \end{proof}
 \begin{remark}
-For the greedy multiset itself $r = m$ and $s_2(2m-1) = s_2(m-1)+1$, so by \eqref{eq:T2-val} its summand has valuation exactly $(2-m) + s_2(m-1) = 1 - v_2((m-1)!)$; the greedy summand is the unique minimizer of $c(\mathcal{M})$, but not necessarily of $c+\kappa$, so the exact value of $v_2(K_m)$ requires a no-cancellation statement that is only verified numerically (Observation~\ref{obs:Om-bridge}).
+For the greedy multiset itself $r = m$ and $s_2(2m-1) = s_2(m-1)+1$, so by \eqref{eq:T2-val} its summand has valuation exactly $(2-m) + s_2(m-1) = 1 - v_2((m-1)!)$; the greedy summand is the unique minimizer of $c(\mathcal{M})$, but not necessarily of $c+\kappa$, so the exact value of $v_2(K_m)$ requires a no-cancellation statement that is only verified numerically (Observation~\ref{obs:Om-bridge}; Example~\ref{ex:m2} displays all three summands explicitly at $m=2$).
 \end{remark}
 
 \begin{numericalobservation}[Numerator structure and OEIS bridge]\label{obs:Om-bridge}
@@ -238,7 +238,11 @@ To separate universal algebraic phenomena from $\gstar$-specific phenomena, defo
   t_d(w) = \sum_{k\ge2} \frac{1-\,d^{\,1-k}}{k}\,w^k,
 \]
 a power series with coefficients in $\Q[d]$ and a double zero at $w=0$; hence $t_d^{-m}$ is meromorphic at $0$ with Laurent expansion $w^{-2m}\sum_{j\ge0} a_j(d)\,w^j$, $a_j \in \Q(d)$, and $[w^{-1}]t_d^{-m} = a_{2m-1} \in \Q(d)$, rational for integer $d$. As $d \to \infty$ the coefficients converge to those of the master action $h(w) = -w - \log(1-w)$.
-\item \emph{Transcendence of the upper branch.} The upper-branch moment $M_1^{(d)} = (d-1)\bigl(d\log\tfrac{d}{d-1} - 1\bigr)$ is transcendental for every finite integer $d \ge 2$: $\log\frac{d}{d-1}$ is the logarithm of an algebraic number different from $0$ and $1$, hence transcendental (Hermite--Lindemann), and multiplication by the nonzero algebraic $(d-1)d$ cannot cancel it. In the tree limit $d \to \infty$, where the outer pole $w=d$ escapes to infinity and the Riccati ODE \eqref{eq:riccati} becomes autonomous, $M_1^{(d)} \to \tfrac12$.
+\item \emph{Transcendence of the upper branch.} Let $\varepsilon_d(x) \in (0,1)$ be the small solution of $t_d(\varepsilon_d(x)) = x$ (the analog of $\varepsilon(x)$, which solves $h(\varepsilon) = x$); it is real-analytic on $(0,\infty)$ with $\varepsilon_d(0) = 0$ and $\varepsilon_d(\infty) = 1$, because $t_d'(w) = \frac{(d-1)\,w}{(1-w)(d-w)} > 0$ on $(0,1)$ and $t_d(1^-) = +\infty$. Define the upper-branch first moment $M_1^{(d)} := \int_0^\infty \bigl(1 - \varepsilon_d(x)\bigr)\dd x$; for $d = \infty$ this is $M_1 = \int_0^\infty L(x)\dd x = \sum_{n} a_n/n = \tfrac12$, since $L(x) = -W_0(-e^{-1-x}) = 1 - \varepsilon(x)$. Substituting $x = t_d(w)$,
+\[
+  M_1^{(d)} = \int_0^1 (1-w)\,t_d'(w)\dd w = (d-1)\int_0^1 \frac{w}{d-w}\dd w = (d-1)\Bigl(d\log\frac{d}{d-1} - 1\Bigr).
+\]
+This number is transcendental for every finite integer $d \ge 2$: $\log\frac{d}{d-1}$ is the logarithm of an algebraic number different from $0$ and $1$, hence transcendental (Hermite--Lindemann), and multiplication by the nonzero algebraic $(d-1)d$ cannot cancel it. In the tree limit $d \to \infty$, where the outer pole $w=d$ escapes to infinity and the Riccati ODE \eqref{eq:riccati} becomes autonomous, $M_1^{(d)} \to \tfrac12$.
 \end{enumerate}
 \end{proposition}
 

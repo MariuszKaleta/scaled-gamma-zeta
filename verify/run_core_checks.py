@@ -8,7 +8,7 @@ No nsimplify / identify / RH assertions.
 """
 
 from fractions import Fraction
-from math import factorial
+from math import factorial, prod
 import sys
 import mpmath as mp
 
@@ -301,6 +301,25 @@ def main():
 
     # 7c. Lone-arc exception: E(1) = 1 - 2C[1] = -1/3 (thm:triple(ii), m = 1 arc).
     ok("thm:triple E(1) = 1 - 2C[1] = -1/3", Fraction(1) - 2 * C[1] == Fraction(-1, 3))
+
+    # 7c'. Appendix Table tab:coeffs, column d_m (app_tables.tex): the reciprocal
+    #      Stirling coefficients d_m = [n^{-m}] gamma*(n)^{-1} (ch2, eq:zst-J) satisfy
+    #      d_m = (-1)^m (2m-1)!! C[2m]  (gamma_k = (2k-1)!! C[2k], def:Yfamily).
+    #      Exact: build 1/(1 + sum gamma_k x^k) by series inversion and compare.
+    print("\n--- Appendix tab:coeffs: d_m = (-1)^m (2m-1)!! C[2m] = [n^-m] gamma*^-1 ---")
+    _N = 10
+    _gam = [Fraction(1)] + [prod(range(1, 2 * k, 2)) * C[2 * k] for k in range(1, _N + 1)]
+    _inv = [Fraction(0)] * (_N + 1)
+    _inv[0] = Fraction(1)
+    for n in range(1, _N + 1):
+        _inv[n] = -sum(_gam[k] * _inv[n - k] for k in range(1, n + 1))
+    for m in range(1, _N + 1):
+        d_m = ((-1) ** m) * prod(range(1, 2 * m, 2)) * C[2 * m]
+        ok(f"tab:coeffs d_{m} = (-1)^m (2m-1)!! C[2m]", _inv[m] == d_m)
+    _tab_d = [Fraction(-1, 12), Fraction(1, 288), Fraction(139, 51840), Fraction(-571, 2488320),
+              Fraction(-163879, 209018880)]
+    ok("tab:coeffs printed d_1..d_5", _inv[1:6] == _tab_d)
+
 
     # 7d. Numerator structure (thm:Om-bridge(i)), m = 2..12: over the COMMON
     #     denominator (m-1)! D_m the numerator of C[2m-1] equals
