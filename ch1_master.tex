@@ -632,6 +632,15 @@ Writing out $\ReE$ and $\ImE$ in \eqref{eq:Cn-even-bose}--\eqref{eq:Cn-odd-bose}
 All integrals in Theorem~\ref{thm:Cnbose} and \eqref{eq:Cn-even-twoterm}--\eqref{eq:Cn-odd-twoterm} are exact and absolutely convergent (no asymptotic or Borel resummation is involved; as $y\downarrow0$, $\gstar(\pm iy)^{-1}\sim\sqrt{2\pi y}$ is integrable against $y^{k-1}$ and $y^{m-3/2}$). Exchanging $\gstar(-iy)$ and $\gstar(iy)$ (the crossed pairing) fails by the same Bose-reflection mismatch as in Remark~\ref{rem:uncrossed}.
 \end{remark}
 
+\begin{remark}[Verified chain: polylog step, LHS closed form, status of the ladder]\label{rem:chain-verdict}
+The corrected chain built from the $\Gamma(i)$-version of the formal identity (i.e.\ Theorem~\ref{thm:Cnbose} with target $C[2i-1]/(2i)$), the $Y_o$ series, and the polylog/Jonqui\`ere replacement was verified end-to-end (\texttt{numerics/ch\_pasted\_chain2.py}, mpmath dps $40$--$60$, exact rational coefficients). Findings: (i) the chain is \emph{algebraically exact and self-consistent end-to-end} — the $Y_o$ series cancels $\Gamma(i)$ and reproduces the middle form coefficient-for-coefficient, and the polylog step is \emph{exact} (inner $j$-ladder vs.\ polylog form agree to $\le3.4\cdot10^{-41}$ for $k=0..6$, $z=\tfrac12,1$); (ii) the LHS closed form
+\[
+\sum_{i\ge1}\frac{C[2i-1]}{2}z^i=\frac z4\Bigl[1-B\!\Bigl(-\frac z2\Bigr)\Bigr],
+\qquad B(w)=\sum_{m\ge1}\frac{E(m)\,w^{m-1}}{(m-1)!},
+\]
+is exact (verified $\le1.15\cdot10^{-41}$ at $z=\tfrac12,1,2$) and \emph{convergent} with radius $4\pi$ in $z$, since $E(m)\sim(m-1)!/(2\pi)^m$ is non-factorial; (iii) the outer $k$-ladder of the first identity remains \emph{formal/Gevrey-$1$} (term ratios $|t_{k+1}/t_k|\to(k+\tfrac12)/(2\pi)$, optimal truncation $K^\ast=6\approx2\pi$, errors $3$--$4\times$ the smallest term, alternating) — the correction fixes the algebra, not convergence, consistently with Remark~\ref{rem:formal-halfzeta}. As an application, Corollary~\ref{cor:DF-apps}(iii) realizes $(\zst(s)-\zeta(s))/\sqrt{2\pi}$ as a convergent double integral with coefficients $c_k=k^{-s}$ satisfying $\sum|c_k|/k<\infty$; the Bose moments $2^kC[2k]\Gamma(\tfrac12+k)\sim k!/(2\pi)^k$ of the $k$-ladder fail that condition, so the convergent reading of the ladder requires the Borel completion (Remark~\ref{rem:formal-halfzeta}). A pointwise companion check verifies the two-sheet decomposition of Theorem~\ref{thm:branch-parity} on both branches, with the Puiseux halves separating to $\le7.6\cdot10^{-37}$ (\texttt{numerics/ch\_pasted\_branchpair.py}).
+\end{remark}
+
 \begin{proposition}[{Bose integral for $\Yo$ and its explicit lower-gamma inverse Laplace transform}]\label{prop:Yo-bose-ILT}
 For $\ReE z > 0$, the odd extension function admits the uncrossed Bose representation
 \begin{equation}\label{eq:Yo-bose}
