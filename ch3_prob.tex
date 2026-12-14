@@ -15,19 +15,42 @@ From Definition~\ref{def:Yfamily} and Theorem~\ref{thm:C0-tetra}, dividing $\Ye(
 and equivalently $\Yo(1/s)/\Ye(1/s) = 2Q(1+s,s) - 1 = 2\,\Prob(\mathrm{Pois}(s) \le s) - 1$ for $s \in \N$ (since $Q(1+n,n) = e^{-n}\sum_{k=0}^n n^k/k!$).
 
 \begin{theorem}[Zeros of $\Yo$ as Gamma-median fixed points and Hadamard obstruction]\label{thm:yo-zeros}
-Let $\varphi(s) := \Yo(1/s)/\Ye(1/s) = 2Q(1+s,s) - 1$. Then:
+Let $\varphi(s) := \Yo(1/s)/\Ye(1/s) = 2Q(1+s,s) - 1$, with $Q$ analytically continued in the principal branch. Then:
 \begin{enumerate}[label=(\roman*)]
-\item The zeros of $\varphi(s)$ are precisely the roots of $Q(1+s,s) = \tfrac12$, i.e.\ the fixed points $s = \lambda(s)$ of the Gamma median $\lambda(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$. On the negative real axis there is exactly one simple zero $s_n \in (-n-1, -n)$ in each unit interval ($n \ge 1$), approaching $-n$ as $n \to \infty$.
+\item The zeros of $\varphi$ are the solutions of $Q(1+s,s) = \tfrac12$; on the real half-line $s > 0$ these are the fixed points $s = \lambda(s)$ of the Gamma median. At every negative integer, $\varphi(-n) = -1$ exactly ($n \ge 1$): indeed $P(1-n,-n) = \gamma^{*}(1-n,-n)\,(-n)^{1-n}e^{n}/\Gamma(1-n) = 0$, since $\gamma^{*}(a,z)$ is entire and $\Gamma(1-n)$ has a pole. Across the branch cut $\varphi$ is \emph{not} single-valued real (e.g.\ $\varphi(-\tfrac12) = 1 - 1.9069\ldots i$); consequently $\varphi$ has \emph{no real zeros} on $(-\infty, 0)$, the only real points being the integers where $\varphi = -1 \ne 0$.
+\item \emph{Complex zeros, one pair per gap.} All zeros of $\varphi$ are complex conjugate pairs $s_n = -n - \delta_n + i\,\ImE_n$ ($\delta_n, \ImE_n > 0$), one pair in each gap $(-n-1, -n)$; this is verified numerically for $n \le 3000$ (dps $30$, continuation seeding), and the per-gap uniqueness is not proved in general.
+\item \emph{Reduction to the erfc--Stokes balance.} Writing $a = 1+s$, $\lambda = (a-1)/a$, DLMF \cite{DLMF} gives $Q(a,a-1) = \tfrac12\operatorname{erfc}\bigl(\eta\sqrt{a/2}\bigr) + R_a(\eta)$ with $\tfrac12\eta^2 = \lambda - 1 - \log\lambda = \tfrac1{2a^2} + \tfrac1{3a^3} + \cdots$, so $\eta\sqrt{a/2} = \pm\tfrac{1}{\sqrt{2a}}(1 + O(a^{-1})) \to 0$ and the zero condition $Q = \tfrac12$ is exactly the balance of the leading erfc transition layer ($\tfrac12 \mp \tfrac1{\sqrt{2\pi a}}$) against the Stokes remainders $R_a(\eta)$, both of order $a^{-1/2}$. This reduction is proved; it explains the logarithmic scaling of $\ImE_n$ (the $e^{-2\pi|\ImE|}$-type Stokes factor as $a$ crosses the anti-Stokes rays $\arg a = \pm\tfrac\pi2$) but does not by itself evaluate the constants below.
 \item $\varphi(s)$ is \emph{not} entire: near $s = 0$, the factor $s^{1+s} = e^{(1+s)\log s}$ in $\gamma(1+s,s) = s^{1+s}A(s)$ ($A$ entire) produces a logarithmic branch point with local expansion
 \begin{equation}\label{eq:phi-jet}
-  \varphi(s) = 1 - 2s - 2s^2\log s + (3 - 2\gamma)s^2 + O(s^3\log s).
+  \varphi(s) = 1 - 2s - 2s^2\log s + (3 - 2\gamma)s^2 + O(s^3\log^2 s).
 \end{equation}
-Consequently, although the canonical Weierstrass product $\Phi_0(s) := e^{-2s}\prod_n (1-s/s_n)e^{s/s_n}$ converges to an entire function of order~$1$ with the same zeros and $1$-jet ($\varphi(0)=1$, $\varphi'(0)=-2$), $\Phi_0(s) \neq \varphi(s)$: the logarithmic defect $-2s^2\log s$ prevents any classical Hadamard product representation of $\Yo$.
+Consequently, although the canonical Weierstrass product
+\[
+  \Phi_0(s) := e^{-2s}\prod_{n \ge 1}\bigl[(1-s/s_n)e^{s/s_n}\,(1-s/\overline{s_n})e^{s/\overline{s_n}}\bigr]
+\]
+(indexed over both half-planes, since $\varphi(\overline{s}) = \overline{\varphi(s)}$) converges to an entire function of order~$1$ with the same zeros and $1$-jet ($\varphi(0)=1$, $\varphi'(0)=-2$), $\Phi_0(s) \neq \varphi(s)$: the logarithmic defect $-2s^2\log s$ prevents any classical Hadamard product representation of $\Yo$.
 \end{enumerate}
 \end{theorem}
 
+\begin{numericalobservation}[Asymptotics of the zero ladder]\label{obs:yo-ladder}
+Numerically (deterministic mpmath, dps $30$--$60$, zero ladder to $n = 800$ at dps $30$ and exact zeros to $n = 3000$):
+\begin{equation}\label{eq:yo-ladder}
+  \delta_n = \frac14 - \frac{C}{\sqrt n} + o(n^{-1/2}), \qquad
+  \ImE_n = \frac{1}{4\pi}\log n + q + o(1),
+\end{equation}
+with $\delta_\infty = \tfrac14$ (the tail $\sqrt n\,(\tfrac14 - \delta_n)$ converges from above: $0.084873$ at $n \ge 50$, $0.084776$ at $n \ge 650$; the raw value $\sqrt{800}\,(\tfrac14 - \delta_{800}) = 0.086427$ is still slowly descending) and $C \approx 0.0847$ \emph{not yet fully resolved} (candidate $C = \tfrac{2}{3\pi\sqrt{2\pi}} = 0.084658$ lies within the drift band); and $\ImE_n/\log n \to \tfrac1{4\pi} = 0.07957747154\ldots$ to $6\times10^{-8}$ (free fit $p = 0.079577412736$, residual at roundoff), with intercept $q \approx 0.1004676$ admitting no PSLQ identification among the standard constants. Sample values: $\delta_1 = 0.1626$, $\ImE_1 = 0.1207$; $\delta_{10} = 0.2212$, $\ImE_{10} = 0.2861$; $\delta_{800} = 0.2469$, $\ImE_{800} = 0.6324$; $\delta_{3000} = 0.2484$, $\ImE_{3000} = 0.7376$. On the positive real axis, $\sqrt{a}\bigl(Q(a,a-1) - \tfrac12\bigr) \to \tfrac{2}{3\sqrt{2\pi}} \approx 0.26596152 > 0$, consistent with the classical median $m(a) = a - \tfrac13 + O(a^{-1})$.
+\end{numericalobservation}
+
 \begin{proof}
-Part (i) follows from \eqref{eq:closure-P} and the sign alternation of $Q(1+s,s)-\tfrac12$ across the poles of $\Gamma(1+s)$ at $s = -n$. For (ii), expanding $\gamma(1+s,s) = s^{1+s}\sum_{k\ge0}\frac{(-s)^k}{k!(1+s+k)}$ and dividing by $\Gamma(1+s) = 1 - \gamma s + O(s^2)$ gives $P(1+s,s) = s + s^2\log s + (\gamma - \tfrac32)s^2 + O(s^3\log s)$; substituting into $\varphi = 1 - 2P$ yields \eqref{eq:phi-jet}. Since $\Phi_0$ is entire whereas $\varphi''(s) = -4\log s + O(1)$ diverges at $s=0$, $\varphi \neq \Phi_0$.
+(i) The identification of the zeros with $Q(1+s,s) = \tfrac12$ is \eqref{eq:closure-P} (for real $s>0$, these are the fixed points of the median by definition of $\lambda$). The value $\varphi(-n) = -1$ follows from the continuation formula in the statement. Non-reality on the cut: the principal branch of $\gamma^{*}(1+s,s)\,s^{1+s}e^{-s}/\Gamma(1+s)$ carries the factor $s^{1+s} = e^{(1+s)\log s}$ with $\log s$ the principal logarithm, so for $s = -x < 0$ ($x \notin \Z$) $\ImE\log s = \pi$ and $\varphi(-x)$ has a non-vanishing imaginary part (verified directly: $\varphi(-\tfrac12) = 1 - 1.9069\ldots i$).
+
+(ii)--(iii) follow the reduction of item (iii) of the theorem: with $a = 1+s$ and $\lambda = 1 - 1/a$, the transition-region representation $Q(a,z) = \tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) + R_a(\eta)$ (DLMF \cite[\S8.12.8]{DLMF}) gives $\tfrac12\eta^2 = \lambda - 1 - \log\lambda$; since $\lambda = 1 - 1/a$,
+\[
+  \tfrac12\eta^2 = -\tfrac1a - \log\bigl(1 - \tfrac1a\bigr) = \frac{1}{2a^2} + \frac{1}{3a^3} + \cdots,
+\]
+so $\eta = \pm\tfrac1a\bigl(1 + \tfrac1{3a} + \cdots\bigr)$ and $\eta\sqrt{a/2} = \pm\tfrac1{\sqrt{2a}} + \cdots \to 0$. Thus $\tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) = \tfrac12 \mp \tfrac1{\sqrt{2\pi a}} + O(a^{-3/2})$ near the transition point, and the zero condition $Q = \tfrac12$ reads $\tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) = \tfrac12 - R_a(\eta)$: a balance of two $O(a^{-1/2})$ quantities. The logarithmic scaling $\ImE_n \sim \tfrac{1}{4\pi}\log n$ is the signature of the $e^{-2\pi|\ImE|}$-type Stokes factor carried by $R_a$ as $a = 1 - n - \delta + i\ImE$ crosses the anti-Stokes ray $\arg a = \pm\tfrac\pi2$, and the offset $\delta_\infty = \tfrac14$ is where the erfc layer's real part re-crosses $\tfrac12$ as the imaginary part is turned on; both mechanisms are captured by the reduction, but the constants $C$ and $q$ require a full Stokes-coefficient matching and remain open (cf.\ Observation~\ref{obs:yo-ladder}).
+
+(iv) Expanding $\gamma(1+s,s) = s^{1+s}\sum_{k\ge0}\frac{(-s)^k}{k!(1+s+k)}$ and dividing by $\Gamma(1+s) = 1 - \gamma s + O(s^2)$ gives $P(1+s,s) = s + s^2\log s + (\gamma - \tfrac32)s^2 + O(s^3\log^2 s)$ (the $s^3$ term carries $s^3\log^2 s$ from the second order of $s^{1+s} = s\,e^{s\log s}$); substituting into $\varphi = 1 - 2P$ yields \eqref{eq:phi-jet}. Since $\Phi_0$ is entire whereas $\varphi''(s) = -4\log s + O(1)$ diverges at $s=0$, $\varphi \neq \Phi_0$.
 \end{proof}
 
 % ---------------------------------------------------------------------------
@@ -64,21 +87,39 @@ Now let $\theta_s$ ($s > 0$) be the continuous Ramanujan parameter defined by
 Here the equalities are exact algebra, not interpolations: the second uses $\gstar(s) = \Gamma(1+s)e^s/(\sqrt{2\pi}\,s^{s+1/2})$ together with $\Yo(1/s) = \gstar(s)\bigl(2Q(1+s,s)-1\bigr)$, so that $\sqrt{\pi s/2}\,\Yo(1/s) = e^s s^{-s}\Gamma(1+s)\bigl(Q(1+s,s)-\tfrac12\bigr) = e^s s^{-s}\Gamma(1+s)\bigl(\tfrac12 - P(1+s,s)\bigr)$; the third uses $\mathcal{L}[\rho_{\mathrm{odd}}](s) = \tfrac2s(1-\theta_s)$ with $\rho_{\mathrm{odd}} = 2\bigl(G_{\mathrm{o}}^{-1}\bigr)'$. At integers $s = n \in \N$ this agrees with Ramanujan's $\theta_n$ in $e^n/2 = \sum_{k=0}^{n-1} n^k/k! + \frac{n^n}{n!}\theta_n$, namely $1 - \theta_n = \frac{n!}{n^n}e^n\bigl(Q(n+1,n) - \tfrac12\bigr)$, with $\theta_0 = \tfrac12$ and $\theta_s \to \tfrac13$ as $s\to\infty$ \cite{Ramanujan1911,FGKP1995,AdellJodra2008,Volkmer2008,Koumandos2013,Bakan2016}.
 
 \begin{theorem}[Continuous median-defect density $g = -6H''$]\label{thm:median-density}
-Put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so $H(0) = 0$, $H'(0) = \tfrac23$, and $H'(\infty) = \tfrac12$. Define $g(x) := -6 H''(x)$. Then $g(x) > 0$ on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
+Put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so $H(0) = 0$, $H'(0) = \tfrac23$, and $H'(\infty) = \tfrac12$. Define $g(x) := -6 H''(x)$. Then $g$ is continuous on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
 \begin{enumerate}[label=(\roman*)]
-\item \emph{Laplace transform:} $6\bigl(\theta_s - \tfrac13\bigr) = \int_0^\infty e^{-sx} g(x)\dd x$ for all $s > 0$ (so $\theta_s - \tfrac13$ is completely monotone).
+\item \emph{Laplace transform:} $6\bigl(\theta_s - \tfrac13\bigr) = \int_0^\infty e^{-sx} g(x)\dd x$ for all $s > 0$. (Complete monotonicity of $\theta_s - \tfrac13$ would follow from $g \ge 0$; see Conjecture~\ref{conj:g-positive}.)
 \item \emph{Exact derivatives at $0$:} for every $j \ge 0$,
 \begin{equation}\label{eq:g-derivs}
   g^{(j)}(0) = 3(-1)^{j+1} E(j+2) = \frac{6(-1)^{j+1}}{\sqrt{2\pi}}\,\zst\!\left(-\tfrac12 - j\right),
   \qquad g(0) = \frac{8}{45}.
 \end{equation}
-\item \emph{Heavy tail and non-CM density:} let $X$ have density $g$. Its survival function satisfies $\Prob(X > x) = 6\bigl(H'(x) - \tfrac12\bigr) \sim 3/x$ as $x \to \infty$ (hence $g(x) \sim 3/x^2$ and $\E[X] = \infty$). Moreover, $g$ is \emph{not} completely monotone ($g''(0) = -\tfrac{32}{2835} < 0$), even though its Laplace transform $6(\theta_s - \tfrac13)$ is completely monotone.
+\item \emph{Heavy tail and non-CM density:} presuming the positivity of Conjecture~\ref{conj:g-positive}, let $X$ have density $g$; the tail asymptotics themselves are unconditional. Its survival function satisfies $\Prob(X > x) = 6\bigl(H'(x) - \tfrac12\bigr) \sim 3/x$ as $x \to \infty$ (hence $g(x) \sim 3/x^2$ and $\E[X] = \infty$). Moreover, $g$ is \emph{not} completely monotone ($g''(0) = -\tfrac{32}{2835} < 0$), even though its Laplace transform $6(\theta_s - \tfrac13)$ is conjecturally completely monotone.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Integrating $1 - \theta_s = s\int_0^\infty e^{-sx} H'(x)\dd x$ by parts gives $1 - \theta_s = H'(0) + \int_0^\infty e^{-sx} H''(x)\dd x = \tfrac23 - \tfrac16\int_0^\infty e^{-sx} g(x)\dd x$, which rearranges to (i). Since $H(x) = \sum_{m\ge1} \frac{2^{m-1}C[2m-1]}{m} x^m = \sum_{m\ge1} \frac{(-1)^m E(m)}{2\,m!} x^m$ (for $m\ge2$, by Theorem~\ref{thm:triple}(ii)), differentiating $j+2$ times at $x=0$ yields $g^{(j)}(0) = -6 H^{(j+2)}(0) = 3(-1)^{j+1} E(j+2)$, giving (ii). For (iii), $H'(x) = \tfrac12\rhoadd(x) = \tfrac12(\rho_0(x) + 1 + 1/\tau(x)) = \tfrac12 + \tfrac{1}{2\tau(x)} + O(e^{-x})$ with $\tau(x) \sim x + \log x$, so $\Prob(X > x) = 6(H'(x) - \tfrac12) \sim 3/x$ and $\E[X] = \int_0^\infty \Prob(X>x)\dd x = \infty$. Finally, setting $j=2$ in \eqref{eq:g-derivs} gives $g''(0) = -3 E(4) = -3\cdot\tfrac{32}{8505} = -\tfrac{32}{2835} < 0$, violating $(-1)^2 g'' \ge 0$.
+Integrating $1 - \theta_s = s\int_0^\infty e^{-sx} H'(x)\dd x$ by parts gives $1 - \theta_s = H'(0) + \int_0^\infty e^{-sx} H''(x)\dd x = \tfrac23 - \tfrac16\int_0^\infty e^{-sx} g(x)\dd x$, which rearranges to (i). Since (for $m\ge2$, by Theorem~\ref{thm:triple}(ii))
+\[
+  H(x) = \sum_{m\ge1} \frac{2^{m-1}C[2m-1]}{m}\,x^m
+  = \frac23 x + \sum_{m\ge2} \frac{(-1)^m E(m)}{2\,m!}\,x^m
+\]
+differentiating $j+2$ times at $x=0$ yields $g^{(j)}(0) = -6 H^{(j+2)}(0) = 3(-1)^{j+1} E(j+2)$, giving (ii).
+For (iii), recall $\rhoadd = R_0 + R_{-1}$ with $R_{-1}(x) = 1 + 1/\tau(x)$ and $R_0(x) = 1 - \tfrac1{\varepsilon(x)} = -\rho_0(x)$, where $\rho_0(x) = \sum_{n\ge1} n a_n e^{-nx} \to 0$ exponentially and $\tau(x) \sim x + \log x$; hence
+\[
+  H'(x) = \tfrac12\rhoadd(x) = \tfrac12\bigl(-\rho_0(x) + 1 + 1/\tau(x)\bigr) = \tfrac12 + \tfrac{1}{2\tau(x)} + O(e^{-x}),
+\]
+so $\Prob(X > x) = 6\bigl(H'(x) - \tfrac12\bigr) \sim 3/x$ and $\E[X] = \int_0^\infty \Prob(X>x)\dd x = \infty$. Finally, setting $j=2$ in \eqref{eq:g-derivs} gives $g''(0) = -3 E(4) = -3\cdot\tfrac{32}{8505} = -\tfrac{32}{2835} < 0$, violating $(-1)^2 g'' \ge 0$.
 \end{proof}
+
+\begin{numericalobservation}[Positivity of $g$]\label{obs:g-positive}
+On a dense finite sample of $(0,\infty)$ (adaptive grid, $x \in [10^{-6}, 10^6]$, $45$-digit working precision), $g(x) = -6H''(x) > 0$ throughout; positivity has not been proved in general.
+\end{numericalobservation}
+
+\begin{conjecture}[Positivity of $g$ and complete monotonicity of $\theta_s - \tfrac13$]\label{conj:g-positive}
+$g(x) > 0$ on $(0,\infty)$; equivalently, by (i) of Theorem~\ref{thm:median-density} and Bernstein's theorem, $\theta_s - \tfrac13$ is completely monotone on $(0,\infty)$.
+\end{conjecture}
 
 % ---------------------------------------------------------------------------
 \subsection{Choi's median expansion and unconditional strict $\mathrm{PF}_3$ positivity}

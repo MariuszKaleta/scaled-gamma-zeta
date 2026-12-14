@@ -206,7 +206,7 @@ def main():
     for n in range(1, 24):
         s = C[n - 1] / n - sum(C[k] * C[n - k] / (k + 1) for k in range(1, n))
         C.append(Fraction(n + 1, n + 2) * s)
-    ok("Ch1 Def 1.1 C[0..6]",
+    ok("def:Cn C[0..6]",
        C[:7] == [Fraction(1), Fraction(2, 3), Fraction(1, 12), Fraction(-2, 135),
                  Fraction(1, 864), Fraction(1, 2835), Fraction(-139, 777600)])
 
@@ -219,7 +219,7 @@ def main():
         G_X = X * mp.coth(X) - 1 + log(mp.sinh(X) / X)
         q_X = X * mp.coth(X) - 1
         err = max(abs(G_X - z), abs(q_X - Go_inv))
-        ok(f"Ch1 Thm 1.4 branch parity z={z}", err < mp.mpf('1e-27'), f"err={mp.nstr(err, 3)}")
+        ok(f"thm:branch-parity z={z}", err < mp.mpf('1e-27'), f"err={mp.nstr(err, 3)}")
 
     # 3. Corollary 1.5: Master Cauchy product for C[2k]
     for k in range(10):
@@ -227,18 +227,18 @@ def main():
             C[2 * i + 1] * C[2 * (k - i)] / ((1 + i) * (1 + 2 * (k - i)))
             for i in range(k + 1)
         )
-        ok(f"Ch1 Cor 1.5 Cauchy C[{2*k}]", rhs == C[2 * k])
+        ok(f"cor:cauchy-even C[{2*k}]", rhs == C[2 * k])
 
     # 4. Theorem 1.6: Bilinear Bernoulli B_{2n} and quadratic C[2m]^2
     a = [Fraction(1)] + [C[2 * k] * dfact(2 * k - 1) for k in range(1, 12)]
     B = bernoulli_even(6)
     for n in range(1, 7):
         val = 2 * n * sum((2 * n - 1 - 2 * j) * ((-1) ** j) * a[j] * a[2 * n - 1 - j] for j in range(n))
-        ok(f"Ch1 Thm 1.6(i) B_{2*n}", val == B[2 * n], f"{val}")
+        ok(f"thm:bilinear-B(i) B_{2*n}", val == B[2 * n], f"{val}")
     for m in range(1, 6):
         lhs = a[m] ** 2
         rhs = 2 * sum(((-1) ** (m - 1 - j)) * a[j] * a[2 * m - j] for j in range(m))
-        ok(f"Ch1 Thm 1.6(iii) C[{2*m}]^2", lhs == rhs)
+        ok(f"thm:bilinear-B(iii) C[{2*m}]^2", lhs == rhs)
 
     # 5. Theorem 1.8: Uncrossed Bose integral for Gamma*(s) and 1/Gamma*(s)
     for s in [mp.mpf(1), mp.mpf(2)]:
@@ -246,7 +246,7 @@ def main():
         I_neg = mp.quad(lambda u: 2 * u * mp.re(exp(-2 * pi * u * u) * gstar(-1j * u * u) / (s - 1j * u * u)), [0, 0.5, 3])
         e1 = abs((1 + I_pos / pi) - gstar(s))
         e2 = abs((1 - I_neg / pi) - 1 / gstar(s))
-        ok(f"Ch1 Thm 1.8 Bose s={s}", max(e1, e2) < mp.mpf('1e-20'), f"e1={mp.nstr(e1,3)}, e2={mp.nstr(e2,3)}")
+        ok(f"thm:bose-uncrossed s={s}", max(e1, e2) < mp.mpf('1e-20'), f"e1={mp.nstr(e1,3)}, e2={mp.nstr(e2,3)}")
 
     # 6. Theorem 1.12: Termwise double-integral operator M_k -> (1/Gamma*(k)-1)/sqrt(2pi)
     for k in [1, 2, 3]:
@@ -254,9 +254,9 @@ def main():
         M_k = -2 * sqrt(2) * exp(mp.mpc(0, pi / 4)) * I_k
         lhs = mp.re(exp(mp.mpc(0, -pi / 4)) * M_k / (4 * pi**mp.mpf('1.5')))
         rhs = (1 / gstar(k) - 1) / SQ2PI
-        ok(f"Ch1 Thm 1.12 M_{k}", abs(lhs - rhs) < mp.mpf('1e-14'), f"err={mp.nstr(abs(lhs-rhs), 3)}")
+        ok(f"thm:master-DF M_{k}", abs(lhs - rhs) < mp.mpf('1e-14'), f"err={mp.nstr(abs(lhs-rhs), 3)}")
 
-    # 7. Chapter 2 & 4: Exact E(m), M_m, O_m, D_m, and v_3 theorem (m = 2..8)
+    # 7. thm:triple(ii) / thm:v3 / thm:Om-bridge: exact E(m), M_m, O_m, D_m, and v_3 (m = 2..8)
     print("\n--- Exact Table Values (E(m), C[2m-1], O_m, D_m, v_3) ---")
     for m in range(2, 9):
         Em = ((-1) ** m) * factorial(m - 1) * (2 ** m) * C[2 * m - 1]
@@ -267,7 +267,69 @@ def main():
         v3_act = v_p(den_m, 3)
         sgn_ok = ((1 if Em > 0 else -1) == ((-1) ** (m // 2)))
         print(f"  m={m}: C[{2*m-1}]={C[2*m-1]}, E({m})={Em}, O_{m}={Om}, D_{m}={den_m}, v3={v3_act}")
-        ok(f"Ch2/Ch4 m={m} (sign, v2, v3)", sgn_ok and v2_ok and v3_act == v3_pred)
+        ok(f"thm:triple(ii)+thm:v3 m={m} (sign, v2, v3)", sgn_ok and v2_ok and v3_act == v3_pred)
+
+    # 7b. Lagrange bridge / residue identity (eq:Cn-LB and eq:triple(iii)):
+    #     [u^{2m-1}] A(u)^{-m} = -C[2m-1] with A(u) = sum_{n>=0} 2 u^n/(n+2);
+    #     equivalently E(m) = -Gamma(m) Res_{u=0}(u + log(1-u))^{-m}, since
+    #     u + log(1-u) = -(u^2/2) A(u) gives Res = (-1)^m 2^m [u^{2m-1}] A^{-m}.
+    #     The A-route below is fully independent of the Nemes recurrence.
+    def _smul(N, d1, d2):
+        o = {}
+        for i, a in d1.items():
+            if i > N:
+                continue
+            for j, b in d2.items():
+                k = i + j
+                if k > N:
+                    continue
+                o[k] = o.get(k, Fraction(0)) + a * b
+        return o
+
+    print("\n--- eq:Cn-LB / eq:triple(iii) residue bridge (A-route vs Nemes) ---")
+    for m in range(2, 13):
+        DEG = 2 * m  # series precision: degrees 0..DEG-1
+        A = {n: Fraction(2, n + 2) for n in range(DEG)}
+        inv = {0: Fraction(1) / A[0]}
+        for n in range(1, DEG):
+            s = sum(A[k] * inv[n - k] for k in range(1, n + 1))
+            inv[n] = -s / A[0]
+        P = {0: Fraction(1)}
+        for _ in range(m):
+            P = _smul(DEG - 1, P, inv)
+        ok(f"eq:Cn-LB bridge m={m}", P[2 * m - 1] == -C[2 * m - 1])
+
+    # 7c. Lone-arc exception: E(1) = 1 - 2C[1] = -1/3 (thm:triple(ii), m = 1 arc).
+    ok("thm:triple E(1) = 1 - 2C[1] = -1/3", Fraction(1) - 2 * C[1] == Fraction(-1, 3))
+
+    # 7d. Numerator structure (thm:Om-bridge(i)), m = 2..12: over the COMMON
+    #     denominator (m-1)! D_m the numerator of C[2m-1] equals
+    #     (-1)^{m+floor(m/2)} 2 O_m  (checked exactly; the reduced numerator of
+    #     C[2m-1] itself may have smaller v_2, e.g. C[5] = 1/2835).
+    for m in range(2, 13):
+        Em = ((-1) ** m) * factorial(m - 1) * (2 ** m) * C[2 * m - 1]
+        Om = abs(Em.numerator) // (2 ** (m + 1))
+        Dm = Em.denominator
+        rhs = ((-1) ** (m + m // 2)) * Fraction(2 * Om, factorial(m - 1) * Dm)
+        ok(f"thm:Om-bridge(i) C[{2*m-1}] over (m-1)!D_m", C[2 * m - 1] == rhs)
+
+    # 7e. Abel--Plana lift (eq:E-def): E(m) = Gamma(m)/pi * Int_0^inf
+    #     Im[(1 + u + log u + i*pi)^{-m}] du (m = 2, 3; leading tail -pi*U^{-m}).
+    def E_lift(m, U=mp.mpf('1e6')):
+        f = lambda u: mp.im((1 + u + mp.log(u) + mp.mpc(0, mp.pi)) ** (-m))
+        u0 = mp.lambertw(mp.e ** (-1))          # zero of 1 + u + log u
+        splits = [mp.mpf(0), mp.mpf('1e-8'), mp.mpf('1e-4'), mp.mpf('0.01'),
+                  mp.mpf('0.05'), u0 - mp.mpf('0.02'), u0, u0 + mp.mpf('0.02'),
+                  mp.mpf('0.5'), mp.mpf(1), mp.mpf(10), mp.mpf(100),
+                  mp.mpf('1e4'), U]
+        val = mp.quad(f, splits)
+        return mp.gamma(m) / mp.pi * (val - mp.pi * mp.power(U, -m))
+
+    print("\n--- eq:E-def Abel-Plana lift vs exact E(m) ---")
+    for m in (2, 3):
+        Em = ((-1) ** m) * factorial(m - 1) * (2 ** m) * C[2 * m - 1]
+        err = abs(E_lift(m) - mp.mpf(Em.numerator) / mp.mpf(Em.denominator))
+        ok(f"eq:E-def lift m={m}", err < mp.mpf('1e-10'), f"err={mp.nstr(err, 3)}")
 
     # 8. Upper-branch rational tree moments M_0..M_5 via polynomial recursion
     P = [Fraction(0), Fraction(1)]  # P_0(T) = T
@@ -280,51 +342,52 @@ def main():
             Q[deg + 1] -= P[deg] / (deg + 1)
         P = Q
         M.append(sum(P))
-    ok("Ch2 Thm 2.3(i) M_0..M_5",
+    ok("eq:upper-branch (thm:triple(i)) M_0..M_5",
        M == [Fraction(1), Fraction(1, 2), Fraction(5, 12), Fraction(7, 18),
              Fraction(1631, 4320), Fraction(96547, 259200)],
        f"{M}")
 
-    # 9. Chapter 3: Riccati ODE rho' = -rho(1+rho)^2 and g''(0) = -32/2835
+    # 9. thm:riccati: rho' = -rho(1+rho)^2 and g''(0) = -32/2835
     for t in [mp.mpf('0.5'), mp.mpf(1), mp.mpf(2)]:
         L = lambda x: -lambertw(-exp(-1 - x), 0)
         rho = lambda x: L(x) / (1 - L(x))
         drho = mp.diff(rho, t)
         res = abs(drho + rho(t) * (1 + rho(t))**2)
-        ok(f"Ch3 Thm 3.2 Riccati t={t}", res < mp.mpf('1e-24'), f"res={mp.nstr(res, 3)}")
+        ok(f"thm:riccati t={t}", res < mp.mpf('1e-24'), f"res={mp.nstr(res, 3)}")
 
-    # 10. Theorem 2.15 (hyperU): Ye(z) = 1 + (sqrt2/(4 pi sqrt z)) Re J(z)
-    print("\n--- hyperU Y_e identity (Thm 2.15 / eq:hyperU-Ye) ---")
+    # 10. thm:hyperU-Ye (eq:hyperU-Ye): Ye(z) = 1 + (sqrt2/(4 pi sqrt z)) Re J(z)
+    print("\n--- thm:hyperU-Ye identity (eq:hyperU-Ye) ---")
     for z in [mp.mpf('0.5'), mp.mpf(1), mp.mpf(4)]:
         Ju = J_u(z)
         rhs = (gstar(1 / z) - 1) * (4 * pi * sqrt(z)) / sqrt(2)
         err = abs(mp.re(Ju) - rhs)
-        ok(f"Ch2 Thm 2.15 hyperU Ye z={z}", err < mp.mpf('1e-9'),
+        ok(f"thm:hyperU-Ye z={z}", err < mp.mpf('1e-9'),
            f"err={mp.nstr(err, 3)}")
 
-    # 11. Theorem 3.2 (Y-int): three closed forms of Y(z)
+    # 11. thm:Y-int (eq:Y-int): three closed forms of Y(z)
     print("\n--- Y-integral chain (eq:Y-int) ---")
     for z in [mp.mpf('0.5'), mp.mpf(1), mp.mpf(2)]:
         e1 = abs(Y_int(z) - Y_closed(z))
         e2 = abs(Y_int(z) - Y_gstarQ(z))
-        ok(f"Ch3 Thm 3.2 Y_int vs Gamma-route z={z}", e1 < mp.mpf('1e-9'),
+        ok(f"thm:Y-int Y_int vs Gamma-route z={z}", e1 < mp.mpf('1e-9'),
            f"err={mp.nstr(e1, 3)}")
-        ok(f"Ch3 Thm 3.2 Y_int vs Gamma*Q z={z}", e2 < mp.mpf('1e-9'),
+        ok(f"thm:Y-int Y_int vs Gamma*Q z={z}", e2 < mp.mpf('1e-9'),
            f"err={mp.nstr(e2, 3)}")
 
-    # 12. Yo two-integral (Thm 4.2, z>1), branch-sum (Thm 4.6), Re-form (Rem 4.6a)
+    # 12. Yo two-integral (rem:Y-int-Yo / eq:Yo-two-int), branch-sum (eq:Yo-branchsum),
+    #     Re-form (eq:Yo-refix)
     print("\n--- Y_o: two-integral / branch-sum / Re-form ---")
     for z in [mp.mpf(2), mp.mpf(4)]:
         err = abs(Yo_two_int(z) - Yo_of_z(z))
-        ok(f"Ch4 Thm 4.2 Yo two-int z={z}", err < mp.mpf('1e-8'),
+        ok(f"eq:Yo-two-int Yo two-int z={z}", err < mp.mpf('1e-8'),
            f"err={mp.nstr(err, 3)}")
     for z in [mp.mpf('0.5'), mp.mpf(1), mp.mpf(2)]:
         err = abs(Yo_branchsum(z) - Yo_of_z(z))
-        ok(f"Ch4 Thm 4.6 Yo branch-sum z={z}", err < mp.mpf('1e-8'),
+        ok(f"eq:Yo-branchsum Yo branch-sum z={z}", err < mp.mpf('1e-8'),
            f"err={mp.nstr(err, 3)}")
     for s in [mp.mpf('0.5'), mp.mpf(1), mp.mpf(2)]:
         err = abs(Yo_refix_LHS(s) - Yo_refix_RHS(s))
-        ok(f"Ch4 Rem 4.6a Yo Re-form s={s}", err < mp.mpf('1e-8'),
+        ok(f"eq:Yo-refix Yo Re-form s={s}", err < mp.mpf('1e-8'),
            f"err={mp.nstr(err, 3)}")
 
     # 13. Port (i): rho_even/rho_odd/rho_full branch identities + Laplace forms
@@ -336,13 +399,13 @@ def main():
         rho_o = R0(x) + Rm1(x)
         rho_f = 2 * Rm1(x)
         err = abs(rho_e - (1 / d_ + 1 / e_))
-        ok(f"Ch1 Rem prodlog-branch rho_e x={x}", err < mp.mpf('1e-25'),
+        ok(f"eq:rho-full rho_e x={x}", err < mp.mpf('1e-25'),
            f"err={mp.nstr(err, 3)}")
         err = abs(rho_o - (2 + 1 / d_ - 1 / e_))
-        ok(f"Ch1 Rem prodlog-branch rho_o x={x}", err < mp.mpf('1e-25'),
+        ok(f"eq:rho-full rho_o x={x}", err < mp.mpf('1e-25'),
            f"err={mp.nstr(err, 3)}")
         err = abs(rho_f - (rho_e + rho_o))
-        ok(f"Ch1 Rem prodlog-branch rho_full x={x}", err < mp.mpf('1e-25'),
+        ok(f"eq:rho-full rho_full x={x}", err < mp.mpf('1e-25'),
            f"err={mp.nstr(err, 3)}")
     for s in [mp.mpf('0.5'), mp.mpf(1)]:
         L_e = lap_int(lambda x: Rm1(x) - R0(x), s)

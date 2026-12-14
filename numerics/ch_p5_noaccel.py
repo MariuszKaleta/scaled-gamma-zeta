@@ -1,9 +1,19 @@
 """
-Direction 2: Focused p=5 attack on C[2m-1], E(m), and the max-G partition cohort.
-Proves unconditionally for all m >= 2:
-  1) Greedy partition M_g(m) is the STRICTLY UNIQUE maximizer of G(M) for p = 5 (#cohort = 1, delta = 0).
-  2) Exact closed form: v_5(den E(m)) = G_5(m) = (5t + s_5(t-1) - s_5(2t-1))/4, t = floor((m+1)/3).
-  3) Consequence: 5 does not divide num(C[2m-1]) or O_m for ANY m >= 2 (closes Problem 4.5 for p = 5).
+Census verification for the p=5 no-acceleration block (ch4_padic.tex: obs:p5-clean /
+conj:p5-clean; NOTE_p5_noaccel_2026-12-13).  What is verified HERE, and at which range:
+
+  1) Greedy partition M_g(m) is the STRICTLY UNIQUE maximizer of G(M) for p = 5,
+     verified by exhaustive cohort census for every m = 2..60 (#cohort = 1, #beat = 0,
+     delta = 0).  Beyond m = 60 this is the CONJECTURE conj:p5-clean, not a verified fact.
+  2) Exact closed form v_5(den E(m)) = G_5(m) = (5t + s_5(t-1) - s_5(2t-1))/4,
+     t = floor((m+1)/3):
+       (a) as an identity between the triplet/Legendre form, the B-form
+           q - v_5((m+q-1)!) + v_5(q!), and the direct greedy valuation: m = 2..5000;
+       (b) against the actual Nemes coefficient C[2m-1] (i.e. the identification
+           v_5(den E(m)) = G_5(m)): m = 2..60 here; m = 2..300 via ch_p_adic_ext Q2.
+  3) Consequence verified in the census range: 5 does not divide num(C[2m-1]) or O_m
+     for any m = 2..60 (m = 2..300 via ch_p_adic_ext Q2); all-m cleanliness is
+     conjectural (conj:p5-clean / prob:frob-cartier).
 
 Exact Python Fraction / int arithmetic only. No floats, no nsimplify/identify, no RH claims.
 """

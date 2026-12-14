@@ -8,7 +8,7 @@
 \subsection{The exact $3$-adic valuation theorem and the Kummer carry bound}
 \label{sec:v3-kummer}
 
-Let $D_m := \den(E(m))$ and $\num_m := \num(E(m))$ denote the reduced denominator and numerator of the rational spectral moment $E(m) = (-1)^m(m-1)!2^m C[2m-1]$ ($m \ge 2$). By Lagrange--B\"urmann extraction \eqref{eq:Cn-LB} and \eqref{eq:triple}, $E(m) = (-1)^{m+1}(m-1)!\,[u^{2m-1}]A(u)^{-m}$ with $A(u) = \sum_{n\ge0}\frac{2}{n+2}u^n$. Expanding $A(u)^{-m}$ as a sum over compositions $(n_1,\dots,n_r)$ of $2m-1$ gives the partition valuation
+Let $D_m := \den(E(m))$ and $\num_m := \num(E(m))$ denote the reduced denominator and numerator of the rational spectral moment $E(m) = (-1)^m(m-1)!2^m C[2m-1]$ ($m \ge 2$). By Lagrange--B\"urmann extraction \eqref{eq:Cn-LB} and \eqref{eq:triple}, $[u^{2m-1}]A(u)^{-m} = -C[2m-1]$, so $E(m) = (-1)^{m+1}(m-1)!\,2^m\,[u^{2m-1}]A(u)^{-m}$ with $A(u) = \sum_{n\ge0}\frac{2}{n+2}u^n$. Expanding $A(u)^{-m}$ as a sum over compositions $(n_1,\dots,n_r)$ of $2m-1$ gives the partition valuation
 \[
   V_p(n_1,\dots,n_r) = v_p\!\binom{m+r-1}{r} - \sum_{i=1}^{r} v_p(n_i+2).
 \]
@@ -21,78 +21,125 @@ For every integer $m \ge 2$, let $s_3(n)$ denote the sum of base-$3$ digits of $
 \end{equation}
 \end{theorem}
 
-\begin{proof}[Proof outline]
-For $p=3$, the greedy partition $(1,1,\dots,1)$ (with $r = 2m-1$ parts, each contributing $v_3(1+2)=1$) maximizes the denominator valuation: every non-greedy part $n_i = e_i + 1$ ($e_i \ge 1$) incurs a penalty $f(e_i) := e_i + 1 - v_3(e_i+3) \ge \tfrac56 e_i > 0$ (checked directly for $1\le e\le 5$ and via $\phi(e) = \tfrac{e}{6}+1-\log_3(e+3) > 0$ for $e\ge 6$). Combining this strict dominance with Legendre's formula $v_3((m-1)!) = \frac{m-1-s_3(m-1)}{2}$ and $v_3((2m-1)!) = \frac{2m-1-s_3(2m-1)}{2}$ yields \eqref{eq:v3-exact}, with no sign cancellation at the unique greedy maximizer.
+\begin{proof}[Proof (Kummer--Legendre reduction and the uniqueness lemma L1)]
+Write $N = 2m-1$ and let $V(n_1,\dots,n_r) := v_3\binom{m+r-1}{r} - \sum_{i=1}^r v_3(n_i+2)$ be the valuation of the composition term in the expansion of $A(u)^{-m}$ (the expansion runs over \emph{ordered} compositions, so each term carries only the binomial factor $\binom{m+r-1}{r}$, the sign $(-1)^r$, and the $3$-unit $2^r$; no factorial $r!$ or multinomial multiplicity enters — those appear only when the ordered terms are grouped into multisets, as below). The greedy monomial (all $n_i = 1$, $r = N$, each part contributing $v_3(1+2)=1$) has value $V_* = v_3\binom{3m-2}{2m-1} - (2m-1)$. For a non-greedy composition put $k = N - r = \sum_i (n_i - 1) \ge 1$, $e_i = n_i - 1$, and split the excess into two decoupled quantities,
+\begin{align*}
+  & V - V_* = D - \Delta, \qquad
+  D := \sum_i f(e_i), \qquad f(e) := e + 1 - v_3(e+3),\\
+  & \Delta := v_3\binom{3m-2}{2m-1} - v_3\binom{m+r-1}{r}.
+\end{align*}
+\emph{Lemma A (deficit floor).} $f(e) \ge \tfrac56 e$ for every $e \ge 1$: for $1 \le e \le 5$ this is a direct check, and for $e \ge 6$, $v_3(e+3) \le \log_3(e+3)$ while $\phi(e) = \tfrac e6 + 1 - \log_3(e+3)$ is increasing with $\phi(6) = 0$. Hence $D \ge \tfrac56 k$.
+
+\emph{Lemma B (uniform binomial bound).} First the exact identity $\Delta(m,k) = v_3\binom{3m-2}{k} - v_3\binom{2m-1}{k}$: since $r = 2m-1-k$, one has $\binom{m+r-1}{r} = \binom{3m-2-k}{m-1}$, and the quotient $\binom{3m-2}{m-1}\big/\binom{3m-2-k}{m-1} = \prod_{j=1}^{k}\frac{3m-1-j}{2m-j} = \binom{3m-2}{k}\big/\binom{2m-1}{k}$. Now with $N = 3m-2 \equiv 1 \pmod 3$, $M = 2m-1$, and the linear coupling $3M = 2N+1$, the indicator expansion $v_3(\cdot) = \sum_{a\ge1}\mathbf 1[3^a \mid \cdot]$ gives
+\[
+  \Delta(m,k) = \sum_{a\ge1} T_a, \qquad
+  T_a = \mathbf 1\bigl[N \bmod 3^a < k \bmod 3^a\bigr] - \mathbf 1\bigl[M \bmod 3^a < k \bmod 3^a\bigr] \in \{-1,0,1\}.
+\]
+With $A_0 = \lfloor\log_3 k\rfloor + 1$: the low part ($a \le A_0 - 1$) has at most $\lfloor\log_3 k\rfloor$ nonzero terms, each $\le 1$; the high part ($a \ge A_0$, where $k \bmod 3^a = k$) satisfies $\sum_{a \ge A_0} T_a \le 1$ (the window of the $A_0$ lowest digits can flip at most once). Hence $\Delta(m,k) \le \lfloor\log_3 k\rfloor + 1$ \emph{uniformly in $m$}.
+
+\emph{Assembly.} For $k \ge 2$: $D - \Delta \ge \tfrac56 k - \lfloor\log_3 k\rfloor - 1 > 0$ (at $k=2$: $\tfrac23 > 0$; for $k \ge 3$, $\log_3 k \le \tfrac k3$ gives $\ge \tfrac k2 - 1 > 0$). For $k = 1$: $\Delta(m,1) = v_3(3m-2) - v_3(2m-1) = -v_3(2m-1) \le 0$ (as $3m-2 \equiv 1 \pmod 3$) while $D \ge 2$. Thus $V - V_* > 0$ for every non-greedy composition: the greedy monomial is the \emph{unique} minimizer, so it dominates the coefficient sum with no cancellation and $v_3\bigl([u^{2m-1}]A(u)^{-m}\bigr) = V_*$. Finally, $v_3(\den E(m)) = -v_3(C[2m-1]) - v_3((m-1)!) = -V_* - v_3((m-1)!)$, and Legendre's formula $v_3((m-1)!) = \frac{m-1-s_3(m-1)}{2}$, $v_3((2m-1)!) = \frac{2m-1-s_3(2m-1)}{2}$, together with the digit identity $s_3(3m-2) = s_3(m-1) + 1$ (appending a unit digit to $3(m-1)$), yields \eqref{eq:v3-exact}.
 \end{proof}
 
-For odd primes $p \ge 5$, writing the carry count $C_p(\mathcal{M}) := \frac{s_p(m-1)+\sum_a s_p(m_a)-s_p(m+r-1)}{p-1}$ shows that $v_p((m-1)!)$ cancels identically in the difference between the greedy configuration and any competitor $\mathcal{M}$:
+For odd primes $p \ge 5$ the ordered compositions are grouped into multisets. Let $\mathcal{M} = \{n_a^{m_a}\}_a$ be a multiset of parts $n_a \ge 1$ with multiplicities $m_a$, put $r = r(\mathcal{M}) := \sum_a m_a$, suppose $\sum_a n_a m_a = 2m-1$, and let
+\[
+  T(\mathcal{M}) := (-1)^r\binom{m+r-1}{r}\,\frac{r!}{\prod_a m_a!}\,\prod_a\Bigl(\frac{2}{n_a+2}\Bigr)^{m_a}
+\]
+be the sum of the terms of $[u^{2m-1}]A(u)^{-m}$ indexed by the orderings of $\mathcal{M}$ (so $[u^{2m-1}]A(u)^{-m} = \sum_{\mathcal{M}} T(\mathcal{M})$, the sum running over all such multisets). Define
+\[
+  R_p(\mathcal{M}) := \sum_a m_a\,v_p(n_a+2), \qquad
+  P_p(\mathcal{M}) := v_p\bigl((m+r-1)!\bigr) - \sum_a v_p(m_a!),
+\]
+\[
+  G_p(\mathcal{M}) := R_p(\mathcal{M}) - P_p(\mathcal{M}),
+\]
+so that, by $v_p\binom{m+r-1}{r} = v_p((m+r-1)!) - v_p((m-1)!) - v_p(r!)$ and the fact that $2$ is a $p$-unit,
+\begin{equation}\label{eq:term-val}
+  v_p\bigl(T(\mathcal{M})\bigr) = -\,v_p\bigl((m-1)!\bigr) - G_p(\mathcal{M}).
+\end{equation}
+Writing $N = 2m-1 = q(p-2)+s$ with $0 \le s \le p-3$ ($q$ fillers $b = p-2$ plus a patch part $s+1$ when $s > 0$), the greedy multiset has $R_p(\text{greedy}) = q$ (its parts are $n = p-2$, with $v_p(n+2) = 1$, and possibly $n = s+1 \le p-2$, with $v_p(n+2) = 0$). The Kummer carry count
+\[
+  C_p(\mathcal{M}) := \frac{s_p(m-1)+\sum_a s_p(m_a)-s_p(m+r-1)}{p-1} = P_p(\mathcal{M}) - v_p\bigl((m-1)!\bigr) \ge 0
+\]
+($s_p$ the base-$p$ digit sum; by Legendre's formula $C_p(\mathcal{M})$ is the number of carries when $m-1, m_1, \dots, m_A$ are added in base $p$) gives the transfer identity, in which $v_p((m-1)!)$ has cancelled identically,
 \[
   P_p(\text{greedy}) - P_p(\mathcal{M}) = C_p(\text{greedy}) - C_p(\mathcal{M}).
 \]
-The first odd prime entering $D_m$ obeys a von Staudt--Clausen onset: every prime $p \ge 5$ enters $D_m$ at $m = (p-1)/2$. However, unlike $p=3$, for $p \ge 5$ multiple partitions can tie for the maximal denominator valuation $G_{\max}$, and sign cancellation in the max-$G$ cohort can lower $v_p(D_m)$ by a drop $\delta \ge 1$:
+With $k := q - R_p(\mathcal{M}) \ge 0$ (the number of greedy fillers minus the total part valuation of $\mathcal{M}$; $k = 0$ exactly for greedy, and $k \ge 0$ in general because a part with $v_p(n+2) = e \ge 1$ costs $n \ge p^e-2 \ge e\,(p-2)$, so $R_p(\mathcal{M}) \le N/(p-2) < q+1$) these two identities combine to
+\begin{equation}\label{eq:G-gap}
+  G_p(\text{greedy}) - G_p(\mathcal{M}) = k + C_p(\mathcal{M}) - C_p(\text{greedy}),
+\end{equation}
+so a competitor beats greedy ($G_p(\mathcal{M}) > G_p(\text{greedy})$) exactly when $k + C_p(\mathcal{M}) < C_p(\text{greedy})$, and ties with it exactly when $k + C_p(\mathcal{M}) = C_p(\text{greedy})$.
+
+The first odd prime entering $D_m$ obeys a von Staudt--Clausen onset: every prime $p \ge 5$ enters $D_m$ at $m = (p-1)/2$. However, unlike $p=3$, for $p \ge 5$ multiple multisets can tie for the maximal value $G_{\max} := \max_{\mathcal{M}} G_p(\mathcal{M})$, and sign cancellation inside this max-$G$ cohort can lower $v_p(D_m)$. Since $v_p(E(m)) = v_p((m-1)!) + v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr)$ and $v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr) \ge \min_{\mathcal{M}} v_p(T(\mathcal{M})) = -v_p((m-1)!) - G_{\max}$ by \eqref{eq:term-val}, one has $v_p(E(m)) = -G_{\max} + \delta$ with $\delta \ge 0$ the exact order of vanishing of the normalized cohort sum $\sum_{G_p(\mathcal{M}) = G_{\max}} T(\mathcal{M})\,p^{\,v_p((m-1)!) + G_{\max}}$; hence
 \[
-  v_p(D_m) = \max\bigl(0,\, G_{\max} - \delta\bigr).
+  v_p(D_m) = \max\bigl(0,\, G_{\max} - \delta\bigr), \qquad
+  v_p\bigl(\num(E(m))\bigr) = \max\bigl(0,\, \delta - G_{\max}\bigr),
 \]
-The first anomalous drops occur at $p=23$ ($m^*=6$, $G_{\max}=0$, cohort signs $27/29$), $p=29$ ($m^*=19$, $G_{\max}=1$), and $p=31$ ($m^*=22$, $G_{\max}=1$), each with $\delta = 1$; greedy is a maximizer with $C_g=0$ in each case, and the next nine $m$ after each drop carry $\delta = 0$.
+with $\delta = 0$ iff that normalized sum is a $p$-unit (no cancellation), and a drop $\delta \ge 1$ possible only when the max-$G$ cohort has several members of both signs. The first anomalous drops occur at $p=23$ ($m^*=6$, $G_{\max}=0$, cohort signs $27/29$), $p=29$ ($m^*=19$, $G_{\max}=1$), and $p=31$ ($m^*=22$, $G_{\max}=1$), each with $\delta = 1$; greedy attains $G_{\max}$ in each case (with $C_p(\text{greedy})=0$), and the next nine $m$ after each drop carry $\delta = 0$.
 
 At the other end of the odd-prime scale, the drop mechanism is \emph{structurally absent}:
 
-\begin{proposition}[$p=5$ is fully clean]\label{prop:p5-clean}
-For $p=5$ the max-$G$ cohort is a \emph{singleton} for every $m\ge2$: the greedy partition
-$\{3^q\}$, $\{1,3^q\}$, or $\{2,3^q\}$ ($N=2m-1=3q+s$, $0\le s\le2$) is the strictly unique
-maximizer of $G(\mathcal M)$. Consequently $\delta=0$ at every $m$ and the denominator valuation
-admits the exact closed form
+\begin{numericalobservation}[$p=5$: greedy closed form and clean cohort]\label{obs:p5-clean}
+For $p=5$, exact integer computation yields the closed form
 \begin{equation}\label{eq:G5}
-  v_5\bigl(\den E(m)\bigr) = G_5(m) = t + v_5\bigl((2t-1)!\bigr) - v_5\bigl((t-1)!\bigr)
-  = \frac{5t + s_5(t-1) - s_5(2t-1)}{4}, \qquad t = \Bigl\lfloor\frac{m+1}{3}\Bigr\rfloor,
+\begin{aligned}
+  v_5\bigl(\den E(m)\bigr) &= G_5(m) = t + v_5\bigl((2t-1)!\bigr) - v_5\bigl((t-1)!\bigr)\\
+  &= \frac{5t + s_5(t-1) - s_5(2t-1)}{4}, \qquad t = \Bigl\lfloor\frac{m+1}{3}\Bigr\rfloor,
+\end{aligned}
 \end{equation}
-with $s_5(\cdot)$ the base-$5$ digit sum (Legendre). Moreover $5 \nmid \num(C[2m-1])$ and
-$5 \nmid O_m$ for every $m\ge2$: no numerator event at $p=5$, so no drop can ever be
-compensated. The supporting inequalities that certify greedy dominance from the Cartier/Dwork
-equation $A(u) = \tilde A_5(u) + \tfrac15\bigl(u^8 A(u^5) + 2u^3\bigr)$ are exact: the coupling
-bounds $2X\le q$, $2Y+2\ge r+1$ (with $X=\lfloor B/5\rfloor$, $Y=\lfloor (B-(q-r))/5\rfloor$)
-and the factorial embedding $v_5(X!)-v_5(Y!)\le v_5(q!)-v_5(r!)$ hold for all $m\le200$,
-$1\le r<q$.
-\end{proposition}
+with $s_5(\cdot)$ the base-$5$ digit sum (Legendre): the closed form is verified exactly for every $m \le 5000$ as an identity between the triplet (Legendre) form, the $B$-form $q - v_5(B!) + v_5(q!)$ with $B := m+q-1$ (equal to $q - P_5(\text{greedy})$ in the notation introduced above, i.e.\ to $G_5 = G_5(\text{greedy})$) and the direct greedy valuation, and the identification $v_5(\den E(m)) = G_5(m)$ is verified directly against the Nemes recurrence for every $m \le 300$ (census of \texttt{numerics/ch\_p\_adic\_ext.py}; direct cohort census $m \le 60$ in \texttt{numerics/ch\_p5\_noaccel.py}). Moreover $5 \nmid \num(C[2m-1])$ and $5 \nmid O_m$ for every $m \le 300$: no numerator event at $p=5$ in this range, so no drop can be compensated there. The greedy max-$G$ cohort is a \emph{singleton} for every $m \le 60$ (the greedy partition $\{3^q\}$, $\{1,3^q\}$, or $\{2,3^q\}$, $N=2m-1=3q+s$, $0\le s\le2$, is the strictly unique maximizer of $G(\mathcal M)$; patch enumeration with pruning $k \le C_g$). The supporting inequalities that certify greedy dominance from the Cartier/Dwork equation $A(u) = \tilde A_5(u) + \tfrac15\bigl(u^8 A(u^5) + 2u^3\bigr)$, where $\tilde A_5(u) := \sum_{5\,\nmid\,n+2}\frac{2}{n+2}u^n$ is the $5$-integral part of $A(u)$ (collecting the terms with $5 \nmid n+2$; the remaining terms $n = 5j-2$, $j \ge 1$, are exactly the displayed image of $A(u^5)$), are exact through the verified range: the coupling bounds $2X\le q$, $2Y+2\ge r+1$ (with $B = m+q-1$, $X=\lfloor B/5\rfloor$, $Y=\lfloor (B-(q-r))/5\rfloor$, and $r$ the number of parts of a competitor multiset $\mathcal{M}$, $1 \le r < q$) and the factorial embedding $v_5(X!)-v_5(Y!)\le v_5(q!)-v_5(r!)$ hold for all $m\le200$, $1\le r<q$. Full details: \texttt{numerics/ch\_p5\_noaccel.py}, \texttt{numerics/ch\_p\_adic\_ext.py}.
+\end{numericalobservation}
+
+\begin{conjecture}[$p=5$ is fully clean]\label{conj:p5-clean}
+For $p=5$ the max-$G$ cohort is a singleton for \emph{every} $m\ge2$; consequently $\delta=0$ at every $m$, the closed form \eqref{eq:G5} holds for all $m \ge 2$, and the coupling inequalities above hold for all $m \ge 2$, $1 \le r < q$.
+\end{conjecture}
 
 This is consistent with the independence census of Section~\ref{sec:four-families}: $5$ is
 Kummer-regular, Nemes-regular, and exclusively-Choi. By contrast, at $p\ge23$ the drop
 mechanism operates through sign cancellation inside a \emph{multi-element} max-$G$ cohort
 ($56$-term cohort at $p=23$ with $G_{\max}=0$ and signs $27/29$, $41$-term at $p=29$ with
 signs $20/21$, $116$-term at $p=31$ with signs $55/61$); for $p=5$ the cohort is a
-singleton at every $m$, so the cancellation mechanism cannot occur. At the intermediate prime
+singleton at every verified $m$, so the cancellation mechanism cannot occur there. At the intermediate prime
 $p=7$ the $k=0$ layer already exhibits ties (up to $3$ max-$G$ configurations, e.g.\
 $\{3,5^2\}, \{1,2,5^2\}, \{1^3,5^2\}$ at $m=7$), yet carries $G_{\max}$ with no drop — the tie
 mechanism is $p$-dependent and first fires with drops only at $p\ge23$.
 
 \begin{remark}[Greedy form is the general closed form; the $p=5$ singleton is accidental]\label{rem:greedy-general}
 For $p\ge7$ the $p=5$-style single-parameter formula \eqref{eq:G5} does \emph{not} survive, but the
-greedy form itself does: with $N=2m-1=q(p-2)+s$ ($0\le s\le p-3$) and $P_g(\mathcal M)$ the total
-greedy valuation $\sum_i v_p(n_i+2)$ over parts $n_i=e_i+1$, the identity
+greedy form itself does: with $N=2m-1=q(p-2)+s$ ($0\le s\le p-3$) and $r = q+[s>0]$ the number of
+greedy parts, the identity
 \[
-  v_p\bigl(\den E(m)\bigr) = G_g(m) = q - P_g(\text{greedy})
+  v_p\bigl(\den E(m)\bigr) = G_p(\text{greedy}) = q - P_p(\text{greedy}),
+  \qquad P_p(\text{greedy}) = v_p\bigl((m+r-1)!\bigr) - v_p(q!),
 \]
-holds \emph{exactly} — verified for all $m=2..300$ at $p\in\{7,11,13,17,19\}$ ($299/299$ each,
+holds in the exact census — verified for all $m=2..300$ at $p\in\{7,11,13,17,19\}$ ($299/299$ each,
 zero numerator events, greedy always a max-$G$ maximizer with $0/119$ violations). However the
 max-$G$ cohort is \emph{multi-element} from $m=2$ on (universal cohorts $\{3\},\{7\},\{15\}$,
 gaining $\{30\}$ at $p\ge11$ and $\{56\}$ at $p\ge13$; e.g.\ $48/119$ multi-cohort $m$ at $p=7$,
-$98/119$ at $p=19$), so the singleton-cohort structure that makes \eqref{eq:G5} provable for
+$98/119$ at $p=19$), so the singleton-cohort structure that makes \eqref{eq:G5} numerically accessible for
 $p=5$ is a $p=5$ accident, not a pattern: the tie mechanism is present already at $p=7$ and
-produces drops only when the cohort's sign cancellation is unfavourable. Exhaustive patch census
-also confirms the carries inequality (conjecture $(\dagger)$, $P_g-P_c\le k-1$) to $m=300$ at
-$p\in\{5,7,11,13\}$ with zero beaters — all apparent violations are magnitude-$1$ ties, and the
-$3$-adic linear coupling $3M=2N+1$ has no analogue at $p\ge5$. Full details:
-\texttt{numerics/ch\_p\_adic\_ext.py}.
+produces drops only when the cohort's sign cancellation is unfavourable. The carries
+inequality itself has the following status. By \eqref{eq:G-gap}, greedy is a maximizer of $G_p$
+(\emph{no beater}) iff $C_p(\text{greedy}) \le k + C_p(\mathcal{M})$ for every competitor
+$\mathcal{M}$, and the unique maximizer (\emph{no tie}) iff
+\begin{equation}\label{eq:carries-k}
+  C_p(\text{greedy}) - C_p(\mathcal{M}) \;=\; P_p(\text{greedy}) - P_p(\mathcal{M}) \;\le\; k-1
+\end{equation}
+for every competitor $\mathcal{M}$; the displayed equality is a \emph{proved identity} (both sides
+are carry-count differences in which $v_p((m-1)!)$ has cancelled identically). The no-beater
+inequality is verified exactly to $m=300$ for $p\in\{7,11,13,17,19\}$ with zero beaters; the strict
+form \eqref{eq:carries-k} is violated exactly at the magnitude-$1$ ties
+$k + C_p(\mathcal{M}) = C_p(\text{greedy})$, which occur from $p=7$ on (already in the $k=0$
+layer), and at $p=5$ it is equivalent to the singleton statement of Conjecture~\ref{conj:p5-clean}.
+No \emph{constant} bound $C_p(\text{greedy}) - C_p(\mathcal{M}) \le K_0$ can replace the
+$k$-dependent one: since $C_p(\mathcal{M}) \ge 0$ the difference is at most $C_p(\text{greedy})$,
+the number of carries of greedy, which is unbounded (it first reaches $2$ at $m=41$ for $p=7$
+and $3$ at $m=94$ for $p=5$; it grows at most like $\log_p m$, the number of base-$p$ digits).
+A proof of the no-beater inequality for all $m$ (for any $p\ge5$, $p\ne 3$) is open. The $3$-adic linear
+coupling $3M=2N+1$ has no analogue at $p\ge5$. Full details:
+\texttt{numerics/ch\_p\_adic\_ext.py} and the proof notes
+\texttt{NOTE\_vp\_p57\_proof\_2026-11-26}, \texttt{NOTE\_p\_adic\_ext\_2026-12-14}.
 \end{remark}
-
-\begin{proof}
-Exact integer arithmetic (no floats): the greedy valuation follows from the Cartier/Dwork
-functional equation and Legendre's formula; the uniqueness of the max-$G$ cohort is verified by
-exhaustive patch enumeration with the pruning $k\le C_g$ for all $m\le60$, and the closed form
-\eqref{eq:G5} is verified exactly for $m \le 5000$. Numerator events are read from
-$\num(C[2m-1]) \bmod 5$ directly (the modular shortcut $C[n]\bmod p$ is valid only for $n \le p-3$,
-which fails here — hence the direct reading). Full details: \texttt{numerics/ch\_p5\_noaccel.py}.
-\end{proof}
 
 % ---------------------------------------------------------------------------
 \subsection{Four independent irregularity families (Kummer, odd/even Nemes, Choi)}
@@ -106,59 +153,111 @@ The extended Gamma hierarchy generates four natural $p$-adic irregularity predic
 \item \textbf{Choi-irregular:} $p$ exhibits a valuation drop in the Choi Gamma-median coefficients $c_k$ of \eqref{eq:choi-asym} (onset $k_c = (p-3)/2$).
 \end{enumerate}
 
-\begin{proposition}[Independence of the four irregularity families]\label{prop:four-families}
-All four families are pairwise distinct and statistically independent across the audited census $p \le 523$ ($97$ odd primes):
+\begin{numericalobservation}[Independence census of the four irregularity families]\label{prop:four-families}
+Across the audited census $p \le 523$ ($97$ odd primes) the four families are pairwise distinct, and their incidence statistics are consistent with independence (this is a census statement, not a proof of independence):
 \begin{itemize}
 \item Kummer-irregular: $29$ primes; Nemes-irregular (odd $\cup$ even): $56$ primes; Choi-irregular: $35$ primes (computed via $O(K^3\log K)$ modular $(v,u)$-adic reversion through $K=360$).
 \item There are $10$ \emph{exclusively-Choi} primes (regular for Kummer and both Nemes sectors): $\{5, 7, 11, 13, 17, 19, 173, 179, 197, 419\}$.
 \item Pairwise intersections match the independence null (Choi $\cap$ Kummer $= 10$ vs.\ expected $10.46$; Choi $\cap$ Nemes $= 21$ vs.\ expected $20.2$); only $6$ primes $\le 523$ are triple Kummer $\cap$ Nemes $\cap$ Choi ($\{67, 101, 131, 421, 461, 463\}$).
 \item Through $p \le 10000$, the Nemes-irregular density approaches $1 - e^{-1} \approx 0.632$ from below ($0.621$), and the multiplicity distribution of drops follows $\mathrm{Poisson}(1)|_{\ge 1}$ (mean $1.6024$).
 \end{itemize}
-\end{proposition}
+\end{numericalobservation}
 
 % ---------------------------------------------------------------------------
 \subsection{The numerator sequence $O_m$, the Fuss--Catalan family $P_m(d)$, and sporadic primes}
 \label{sec:Om-FC}
 
-\begin{theorem}[Numerator structure and OEIS bridge]\label{thm:Om-bridge}
-For every integer $m \ge 2$, the reduced numerator $\num_m = \num(E(m))$ satisfies $v_2(\num_m) = m+1$ and $\sgn(\num_m) = (-1)^{\lfloor m/2\rfloor}$. Define the positive odd part $O_m := |\num_m|/2^{m+1}$ (so $O_m$ is odd and $\gcd(O_m, D_m)=1$). Then:
-\begin{enumerate}[label=(\roman*)]
-\item For all $m \ge 3$, $\num(C[2m-1]) = (-1)^m O_m$ and $C[2m-1] = (-1)^m \frac{2 O_m}{(m-1)!\,D_m}$; in OEIS notation, $O_m = (-1)^m\mathrm{A264150}(m-1)$ (up to sign; Luschny \cite{Luschny2015}, who also noted the $2^{m+1}$ divisibility) and $D_m = \mathrm{A065973}(m-1)$ (cf.\ \cite{ReshetnikovSkirrow2015}).
-\item Through $m \le 80$, $\gcd(O_m, (m-1)!) = 1$ (equivalently $\min\mathrm{pf}(O_m) > m-1$), with tightest ratio $\min\mathrm{pf}(O_m)/m = 101/64 = 1.578$ at $m=64$.
-\item $O_m$ is not D-finite (no finite-order holonomic recurrence, because the Borel transform of $A(u)$ has the infinite pole lattice $\pm 2\pi i m$).
-\end{enumerate}
+\begin{theorem}[Odd denominator and $2$-adic divisibility of the numerator]\label{thm:Om-bridge}
+For every integer $m \ge 2$ the reduced denominator $D_m$ of $E(m)$ is odd, and $2^{v_2((m-1)!)+2} \mid \num_m$; equivalently $v_2(E(m)) \ge v_2((m-1)!) + 2$.
 \end{theorem}
 
-To separate universal algebraic phenomena from $\gstar$-specific phenomena, deform the master-action phase $h(w) = -w-\log(1-w)$ to the one-parameter \emph{Fuss--Catalan family} ($d \in \Z_{\ge 2} \cup \{\infty\}$):
+\begin{proof}
+Write $K_m := [u^{2m-1}]A(u)^{-m}$, so that $E(m) = (-1)^{m+1}(m-1)!\,2^m K_m$ (Section~\ref{sec:v3-kummer}). By the negative-binomial expansion $A(u)^{-m} = \sum_{r\ge0}(-1)^r\binom{m+r-1}{r}\bigl(\sum_{n\ge1}\tfrac{2}{n+2}u^n\bigr)^r$, grouping the ordered compositions into multisets $\mathcal{M} = \{n_a^{m_a}\}_a$ with $\sum_a n_a m_a = 2m-1$ and $r = \sum_a m_a$ gives $K_m = \sum_{\mathcal{M}} T(\mathcal{M})$ with $T(\mathcal{M})$ as in Section~\ref{sec:v3-kummer} at $p=2$:
 \[
-  t_d(w) := d\log\!\left(1 - \frac{w}{d}\right) - \log(1-w) \xrightarrow{d\to\infty} -w - \log(1-w),
-  \qquad
-  E^{(d)}(m) := (-1)^{m+1}(m-1)!\,[w^{-1}]\,t_d(w)^{-m}.
+  T(\mathcal{M}) = (-1)^r\binom{m+r-1}{r}\,\frac{r!}{\prod_a m_a!}\,\prod_a\Bigl(\frac{2}{n_a+2}\Bigr)^{m_a}.
 \]
+Since $\binom{m+r-1}{r}\,\frac{r!}{\prod_a m_a!} = \frac{(m+r-1)!}{(m-1)!\,\prod_a m_a!}$ is a positive integer and $v_2(2/(n+2)) = 1-v_2(n+2)$, Legendre's formula $v_2(n!) = n - s_2(n)$ yields
+\begin{equation}\label{eq:T2-val}
+  v_2\bigl(T(\mathcal{M})\bigr) = c(\mathcal{M}) + \kappa(\mathcal{M}), \qquad
+  c(\mathcal{M}) := \sum_a m_a\bigl(1-v_2(n_a+2)\bigr),
+\end{equation}
+where $\kappa(\mathcal{M}) := s_2(m-1) + \sum_a s_2(m_a) - s_2(m+r-1) = \bigl[s_2(m-1)+s_2(r)-s_2(m+r-1)\bigr] + \bigl[\sum_a s_2(m_a)-s_2(r)\bigr] \ge 0$ is a sum of two carry counts of binary additions (subadditivity of the digit sum). For $n \ge 1$ one has $n+2 \le 2^{n/2+1}$, with equality only for $n=2$ (the function $x \mapsto \tfrac x2+1-\log_2(x+2)$ vanishes at $x=2$ and has positive derivative for $x\ge2$; $n=1$ is checked directly). Hence $1-v_2(n+2) \ge -\tfrac n2$ with equality only for $n=2$; an odd part $n$ contributes $1 = -\tfrac n2 + \tfrac{n+2}{2}$, and since $2m-1$ is odd the number of odd parts is odd, in particular at least one. Therefore
+\[
+  c(\mathcal{M}) \;\ge\; -\tfrac{2m-1}{2} + \tfrac32 \;=\; 2-m,
+\]
+with equality exactly for the \emph{greedy} multiset $\mathcal{M}_g := \{1^1, 2^{m-1}\}$, and $c(\mathcal{M}) \ge 3-m$ for every other $\mathcal{M}$. Consequently $v_2(K_m) \ge 2-m$, so $K_m = 2^{2-m}\,j/w$ with $j \in \Z$ and $w$ odd, and with $(m-1)! = 2^{v}f$, $v = v_2((m-1)!)$, $f$ odd,
+\[
+  E(m) = (-1)^{m+1}\,2^{m}f\,2^{v}\cdot 2^{2-m}\frac{j}{w} = (-1)^{m+1}\,2^{v+2}\,\frac{f j}{w}.
+\]
+Since $w$ is odd, the reduced denominator $D_m$ divides $w$ and is odd, and $v_2(\num_m) = v_2(E(m)) \ge v+2$.
+\end{proof}
+\begin{remark}
+For the greedy multiset itself $r = m$ and $s_2(2m-1) = s_2(m-1)+1$, so by \eqref{eq:T2-val} its summand has valuation exactly $(2-m) + s_2(m-1) = 1 - v_2((m-1)!)$; the greedy summand is the unique minimizer of $c(\mathcal{M})$, but not necessarily of $c+\kappa$, so the exact value of $v_2(K_m)$ requires a no-cancellation statement that is only verified numerically (Observation~\ref{obs:Om-bridge}).
+\end{remark}
 
-\begin{theorem}[Fuss--Catalan dichotomy and sporadic-prime denominator law]\label{thm:FC-dichotomy}
+\begin{numericalobservation}[Numerator structure and OEIS bridge]\label{obs:Om-bridge}
+The divisibility of Theorem~\ref{thm:Om-bridge} is sharp and the sign is regular: exact rational arithmetic gives
+\[
+  v_2(\num_m) = m+1 \quad\text{and}\quad \sgn(\num_m) = (-1)^{\lfloor m/2\rfloor}
+  \qquad (2 \le m \le 100),
+\]
+so that $O_m := |\num_m|/2^{m+1}$ is an odd integer with $\gcd(O_m, D_m) = 1$ throughout this range. Whenever these two laws hold (in particular for $2 \le m \le 100$), the definition of $E(m)$ gives the exact identity
+\begin{equation}\label{eq:Om-bridge}
+  C[2m-1] = (-1)^{m+\lfloor m/2\rfloor}\,\frac{2\,O_m}{(m-1)!\,D_m},
+\end{equation}
+i.e.\ read over the common denominator $(m-1)!\,D_m$, the numerator of $C[2m-1]$ is $(-1)^{m+\lfloor m/2\rfloor}\,2O_m$ (the exponent $m+\lfloor m/2 \rfloor$, not $m$: verified against $C[3] = -\tfrac2{135}$, $C[5] = \tfrac1{2835}$, $C[7] = \tfrac1{25515}$, $C[9] = -\tfrac{281}{151559100}$). In OEIS notation, $O_m = \mathrm{A264150}(m-1)$ (up to sign; Luschny \cite{Luschny2015}, who also noted the $2^{m+1}$ divisibility) and $D_m = \mathrm{A065973}(m-1)$ (cf.\ \cite{ReshetnikovSkirrow2015}).
+\end{numericalobservation}
+
+\begin{numericalobservation}[Coprimality and the least prime factor of $O_m$]\label{obs:Om-coprime}
+Through $m \le 80$ (exact integer arithmetic), $\gcd(O_m, (m-1)!) = 1$ (equivalently $\min\mathrm{pf}(O_m) > m-1$), with tightest ratio $\min\mathrm{pf}(O_m)/m = 101/64 = 1.578$ at $m=64$. This is a census, not a theorem: no proof of coprimality for all $m$ is known (cf.\ Problem~\ref{prob:frob-cartier}).
+\end{numericalobservation}
+
+\begin{conjecture}[Non-D-finiteness of $O_m$]\label{conj:Om-nonDfinite}
+The sequence $O_m$ is not D-finite (satisfies no finite-order holonomic recurrence). The heuristic support is that the Borel transform of $A(u)$ has the infinite pole lattice $\pm 2\pi i m$; a rigorous proof (e.g.\ via asymptotic expansion with infinitely many singularities of the generating function) is open.
+\end{conjecture}
+
+To separate universal algebraic phenomena from $\gstar$-specific phenomena, deform the master-action phase $h(w) = -w-\log(1-w)$ to the one-parameter \emph{Fuss--Catalan family} ($d \in \Z_{\ge 2} \cup \{\infty\}$):
+\begin{align*}
+  t_d(w) &:= d\log\!\left(1 - \frac{w}{d}\right) - \log(1-w) \xrightarrow{d\to\infty} -w - \log(1-w),\\
+  E^{(d)}(m) &:= (-1)^{m+1}(m-1)!\,[w^{-1}]\,t_d(w)^{-m}.
+\end{align*}
+
+\begin{proposition}[Rationality--transcendence dichotomy: proved core]\label{prop:FC-core}
 \begin{enumerate}[label=(\roman*)]
-\item \emph{Upper vs.\ lower branch dichotomy:} the lower branch $E^{(d)}(m)$ is rational for every integer $d \ge 2$ and collapses at the Catalan value $d=2$ to the constant $E^{(2)}(m) = (-1)^m 4$ ($m \ge 2$). By contrast, the upper-branch moment $M_1^{(d)} = (d-1)\bigl(d\log\tfrac{d}{d-1} - 1\bigr)$ is \emph{transcendental} for every finite integer $d \ge 2$ (by Lindemann--Weierstrass) and becomes rational ($M_1 = \tfrac12$) exclusively in the tree limit $d \to \infty$, where the outer pole $w=d$ escapes to infinity and the Riccati ODE \eqref{eq:riccati} becomes autonomous.
-\item \emph{Closed-form polynomial numerator and sporadic denominators:} writing
+\item \emph{Rationality of the lower branch.} For every integer $d \ge 2$ and $m \ge 2$, $E^{(d)}(m) = (-1)^{m+1}(m-1)![w^{-1}]\,t_d(w)^{-m}$ is rational. Indeed near $w = 0$,
+\[
+  t_d(w) = \sum_{k\ge2} \frac{1-\,d^{\,1-k}}{k}\,w^k,
+\]
+a power series with coefficients in $\Q[d]$ and a double zero at $w=0$; hence $t_d^{-m}$ is meromorphic at $0$ with Laurent expansion $w^{-2m}\sum_{j\ge0} a_j(d)\,w^j$, $a_j \in \Q(d)$, and $[w^{-1}]t_d^{-m} = a_{2m-1} \in \Q(d)$, rational for integer $d$. As $d \to \infty$ the coefficients converge to those of the master action $h(w) = -w - \log(1-w)$.
+\item \emph{Transcendence of the upper branch.} The upper-branch moment $M_1^{(d)} = (d-1)\bigl(d\log\tfrac{d}{d-1} - 1\bigr)$ is transcendental for every finite integer $d \ge 2$: $\log\frac{d}{d-1}$ is the logarithm of an algebraic number different from $0$ and $1$, hence transcendental (Hermite--Lindemann), and multiplication by the nonzero algebraic $(d-1)d$ cannot cancel it. In the tree limit $d \to \infty$, where the outer pole $w=d$ escapes to infinity and the Riccati ODE \eqref{eq:riccati} becomes autonomous, $M_1^{(d)} \to \tfrac12$.
+\end{enumerate}
+\end{proposition}
+
+\begin{numericalobservation}[Fuss--Catalan dichotomy: the $d=2$ collapse, polynomial numerator, and sporadic denominators]\label{obs:FC-census}
+The following refinements of Proposition~\ref{prop:FC-core} are verified numerically (exact integer arithmetic through the stated census ranges) but not proved:
+\begin{enumerate}[label=(\roman*)]
+\item The lower branch collapses at the Catalan value $d=2$ to the constant $E^{(2)}(m) = (-1)^m 4$ (verified $m \le 200$; a proof for all $m$ is open).
+\item Writing
 \[
   E^{(d)}(m) = \frac{(d+1)\,P_m(d)}{D_m\,d^{m-1}(d-1)^m},
 \]
-$P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$, with $2$-adic denominator valuation law
+$P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$ (verified $m \le 60$), with $2$-adic denominator valuation law
 \[
   v_2\bigl(\den E^{(d)}(m)\bigr) = \begin{cases}
     \max\bigl(0,\,(m-1)v_2(d)-(m+1)\bigr), & d \text{ even},\\
     \max\bigl(0,\,m\,v_2(d-1)-(m+2)\bigr), & d \equiv 1\pmod 4,\\
-    0, & d \equiv 3\pmod 4.
+    0, & d \equiv 3\pmod 4,
   \end{cases}
 \]
-Contrary to naive integrality, $P_m(d)$ is \emph{not} always in $\Z[d]$: its denominator divides $\operatorname{lcm}(2,\dots,2m+1)$ and is governed by two channels:
+(census; no proof known).
+\item Contrary to naive integrality, $P_m(d)$ is \emph{not} always in $\Z[d]$: its denominator divides $\operatorname{lcm}(2,\dots,2m+1)$ and is governed by two channels:
 \begin{itemize}
 \item \textbf{Channel A (missing primes, $p \nmid D_m$, $p \le 2m+1$):} every odd prime $p \le 2m+1$ dropped from $D_m$ enters $\den(P_m)$ with $v_p = 1$ (first occurrences: $m=19: 29$, $m=22: 31$, $m=27: 23$, $m=53: 43$, and double-sporadic levels $m=58: 41\cdot 53$, $m=60: 67\cdot 103$, $m=71: 59\cdot 101$, $m=72: 109\cdot 139$).
-\item \textbf{Channel B (surplus primes, $p \mid D_m$ with $v_p(\den[w^{2m-1}]H^{-m}) > v_p(D_m)+v_p((m-1)!)$):} through the authoritative exact census $m \le 800$ ($p \le 503$), $45$ channel-B primes occur (with $101$ and $109$ the first observed multi-residue $K \ge 2$ examples breaking single arithmetic progressions mod $p-2$). The exact-$c_1$ census of \texttt{numerics/ch\_p\_adic\_ext.py} (levels $m\le400$, anchors $23\colon\{48,69,90\}$, $29\colon\{46,73\}$, $31\colon\{51,80\}$ verified) classifies the structure as \emph{residue classes mod $(p-2)$}: a single arithmetic progression (spacing $p-2$) for $11$ primes (confirmed to $m=400$: $p=23\to m=384$, $29\to397$, $31\to399$); \emph{two interleaved classes} for $8$ primes ($101,103,109,131,137,139,151,193$) with spacings $d$ and $(p-2)-d$ (e.g.\ $101\colon \{163,262,361\}\cup\{170,269,368\}\bmod 99$); a single event for $167$ and $191$. The $12$ primes of the earlier census reproduce with identical onsets, plus $9$ new ones ($97,113,131,137,139,151,167,191,193$), all with first onset $>200$.
+\item \textbf{Channel B (surplus primes, $p \mid D_m$ with $v_p(\den[w^{2m-1}]H^{-m}) > v_p(D_m)+v_p((m-1)!)$, where $H(w) := \sum_{k\ge0}\frac{k+1}{k+2}w^k = \frac{1}{1-w} - \tfrac12 A(w)$ and $c_{1,m} := [w^{2m-1}]H(w)^{-m}$ is the level-$1$ coefficient of the two-level Cartier/Dwork recurrence):} through the authoritative exact census $m \le 800$ ($p \le 503$), $45$ channel-B primes occur (with $101$ and $109$ the first observed multi-residue $K \ge 2$ examples breaking single arithmetic progressions mod $p-2$). The exact-$c_1$ census of \texttt{numerics/ch\_p\_adic\_ext.py} (levels $m\le400$, anchors $23\colon\{48,69,90\}$, $29\colon\{46,73\}$, $31\colon\{51,80\}$ verified) classifies the structure as \emph{residue classes mod $(p-2)$}: a single arithmetic progression (spacing $p-2$) for $11$ primes (confirmed to $m=400$: $p=23\to m=384$, $29\to397$, $31\to399$); \emph{two interleaved classes} for $8$ primes ($101,103,109,131,137,139,151,193$) with spacings $d$ and $(p-2)-d$ (e.g.\ $101\colon \{163,262,361\}\cup\{170,269,368\}\bmod 99$); a single event for $167$ and $191$. The $12$ primes of the earlier census reproduce with identical onsets, plus $9$ new ones ($97,113,131,137,139,151,167,191,193$), all with first onset $>200$.
 \end{itemize}
 \end{enumerate}
-\end{theorem}
+\end{numericalobservation}
 
 \begin{problem}[Frobenius/Cartier no-acceleration]\label{prob:frob-cartier}
-Under the Cartier/Dwork decomposition $A(u) = \sum_{v\ge0} p^{-v}\tfrac{2}{u^2}M_{p^v}(u)$, write $[u^{2m-1}]A(u)^{-m} = S_0 + S_{\ge 1}$ into its level-$0$ ($p$-integral, though not always a $p$-unit) and higher-level parts. Does $S_{\ge 1}$ satisfy uniform no-cancellation for all odd primes $p$ and all $m \ge p$ (so that no odd numerator event $p \mid \num(C[2m-1])$ occurs with $2m-1 \ge 2p+1$, verified for all $p \le 500$)? A positive answer simultaneously proves $\min\mathrm{pf}(O_m) \to \infty$, the all-$m$ sporadic-prime law, and channel-B periodicity.
+Under the Cartier/Dwork decomposition $A(u) = \sum_{v\ge0} p^{-v}\tfrac{2}{u^2}M_{p^v}(u)$, where $M_{p^v}(u) := \sum_{j\ge1,\;p\,\nmid\,j}u^{p^v j}/j$, so that $p^{-v}\tfrac{2}{u^2}M_{p^v}(u) = \sum_{n\ge0,\;v_p(n+2)=v}\frac{2}{n+2}u^n$ collects exactly the terms of $A$ whose denominator has $p$-valuation $v$ (level $v$; level $0$ is $\tilde A_p$, cf.\ Observation~\ref{obs:p5-clean}, and for $p=5$ the level-$\ge1$ part is $\tfrac15(u^8A(u^5)+2u^3)$), write $[u^{2m-1}]A(u)^{-m} = S_0 + S_{\ge 1}$ into its level-$0$ ($p$-integral, though not always a $p$-unit) and higher-level parts. Does $S_{\ge 1}$ satisfy uniform no-cancellation for all odd primes $p$ and all $m \ge p$ (so that no odd numerator event $p \mid \num(C[2m-1])$ occurs with $2m-1 \ge 2p+1$, verified for all $p \le 500$)? A positive answer simultaneously proves $\min\mathrm{pf}(O_m) \to \infty$, the all-$m$ sporadic-prime law, and channel-B periodicity.
 \end{problem}

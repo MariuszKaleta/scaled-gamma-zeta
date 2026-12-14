@@ -28,7 +28,7 @@
 #   P = v_p((m+r-1)!) - sum_a v_p(m_a!).
 # Greedy for general p: N = 2m-1 = q*b + s, b = p-2;
 #   greedy parts {b x q} plus {n = s+1 if s>0};
-#   R_g = q*v_p(b+2) + v_p(s+3) = q + v_p(s+3)   (b+2 = p).
+#   R_g = q*v_p(b+2) + v_p(s+2) = q + v_p(s+2)   (b+2 = p).
 # ============================================================
 
 from fractions import Fraction
@@ -151,23 +151,7 @@ def A_coeffs(N):
     return {n: Fraction(2, n + 2) for n in range(N + 1)}
 
 
-# ---------- greedy filler for general p ----------
-
-def greedy_parts(m, p):
-    """Greedy patch decomposition of N = 2m-1 with filler b = p-2.
-    Returns (mults, R_g) where mults maps n -> multiplicity."""
-    b = p - 2
-    N = 2 * m - 1
-    q = N // b
-    s = N % b
-    mults = {}
-    if q > 0:
-        mults[b] = q
-    if s > 0:
-        # residual part has degree s (matches p5 reference greedy_G5)
-        mults[s] = mults.get(s, 0) + 1
-    R_g = q * vp(b + 2, p) + vp(s + 2, p)
-    return mults, R_g, q, s
+# ---------- (greedy filler for general p: defined once, in the Q1 section) ----------
 
 
 def G_of_mults(m, mults, p):
@@ -288,7 +272,9 @@ def C_of_mults(m, mults, p):
 # =========================== Q1: cohort census ===========================
 
 def greedy_parts(m, p):
-    """Greedy decomposition of N = 2m-1 into parts n with valuation -v_p(n+2)."""
+    """Greedy decomposition of N = 2m-1 into parts n with valuation -v_p(n+2).
+    Sole definition (the NOTE_p_adic_ext trap: keep only one).  Returns
+    (mults, q, s, N) with N = 2m-1 = q*(p-2) + s, 0 <= s < p-2."""
     b = p - 2
     N = 2 * m - 1
     q, s = divmod(N, b)
@@ -371,6 +357,7 @@ def q1_cohort_census(ps=(7, 11, 13, 17, 19), mmax=120):
             if Gg < Gm:
                 gnot.append((m, Gg, Gm))
         out[p] = (multi, gnot)
+        assert not gnot, (p, gnot[:3])   # paper rem:greedy-general: greedy is ALWAYS a max-G maximizer
         print("p=%d: multi-cohort %d/%d, greedy-not-max %d/%d"
               % (p, len(multi), mmax - 1, len(gnot), mmax - 1))
         for m, cs, comps in multi[:6]:
@@ -406,7 +393,7 @@ def G_closed(m, p):
     return R - P
 
 
-def q2_vdenE(ps=(7, 11, 13, 17, 19), mmax=300, tfit=(2, 3, 4, 5)):
+def q2_vdenE(ps=(5, 7, 11, 13, 17, 19), mmax=300, tfit=(2, 3, 4, 5)):
     set_NMAX(2 * mmax + 1)
     C = get_C()
     print("=== Q2: v_p(den E(m)) vs closed form G = q - P_g, m=2..%d ===" % mmax)
@@ -418,7 +405,7 @@ def q2_vdenE(ps=(7, 11, 13, 17, 19), mmax=300, tfit=(2, 3, 4, 5)):
             vC = vp_frac(c, p)
             if vp(c.numerator, p) > 0:
                 numhits += 1
-            mults, Rg, q, s = greedy_parts(m, p)
+            mults, _, _, _ = greedy_parts(m, p)
             Gg = G_of_mults(m, mults, p)
             if vC != -vp_fact(m - 1, p) - Gg:
                 mism.append(m)
@@ -560,6 +547,7 @@ def q4_carries_ineq(ps=(5, 7, 11, 13), mmax=300):
                             beater_ex = (m, tuple(sorted(mults.items())), k, Cc)
         print("p=%2d: ties(k+C==Cg)=%d  beaters(k+C<Cg)=%d  max violation depth=%d"
               % (p, ties, beaters, max_depth))
+        assert beaters == 0, (p, beater_ex)   # paper rem:greedy-general: zero beaters through m=300
         if tie_ex:
             print("   first tie: m=%d mults=%s k=%d C=%d" % tie_ex)
         if beater_ex:
