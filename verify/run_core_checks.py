@@ -453,6 +453,116 @@ def main():
     ok("Ch1 eq:L-rhos sanity L[rho_o](1)=4-e", err < mp.mpf('1e-12'),
        f"err={mp.nstr(err, 3)}")
 
+    # 14. thm:E-nonvanishing (ch2): the constants of the proof and the finite grid certificate on [0, T_0 = 2].
+    #     E(s) is evaluated through the Ramanujan-sum representation (eq:E-ramanujan)
+    #       E(s) = 1/(2e) + i Int_0^inf [phi_s(1+it) - phi_s(1-it)]/(e^{2 pi t} - 1) dt - Int_0^1 phi_s(x) dx,
+    #       phi_s(x) = x^{x-1+s} e^{-x}/Gamma(x+1) = x^{s-3/2}/(sqrt(2 pi) gamma*(x)).
+    print("\n--- thm:E-nonvanishing: constants and grid certificate on [0, 2] ---")
+    _dps0 = mp.mp.dps
+    mp.mp.dps = 20
+    phi = lambda s, x: x ** (x - 1 + s) * exp(-x) / mgamma(x + 1)
+
+    def E_ram(s):
+        f = lambda tt: (phi(s, 1 + 1j * tt) - phi(s, 1 - 1j * tt)) / (exp(2 * pi * tt) - 1)
+        return 1 / (2 * exp(1)) + 1j * mp.quad(f, [0, 1, 3]) - mp.quad(lambda x: phi(s, x), [0, 1])
+
+    s14 = mp.mpf(1) / 4
+    grid = [abs(E_ram(s14 + 1j * mp.mpf(k) / 100)) for k in range(0, 201)]
+    kmin = grid.index(min(grid))
+    ok("thm:E-nonvanishing grid: min_{t in [0,2], step 0.01} |E(1/4+it)| >= 0.2781",
+       min(grid) >= mp.mpf("0.2781"), f"min={mp.nstr(min(grid), 7)} at t={mp.nstr(mp.mpf(kmin) / 100, 5)}")
+    ok("thm:E-nonvanishing grid: minimum attained at the end point t = T_0 = 2", kmin == 200)
+    lip = max(abs(mp.diff(lambda tt: E_ram(s14 + 1j * tt), mp.mpf(k) / 25)) for k in range(0, 51))
+    ok("thm:E-nonvanishing Lipschitz: max_{[0,2]} |d/dt E(1/4+it)| <= 45", lip <= 45, f"max={mp.nstr(lip, 6)}")
+    # second form of eq:E-ramanujan: E(s) = zst(3/2 - s)/sqrt(2 pi) - Int_0^inf phi_s(x) dx
+    N14 = 2000
+    zst54 = mp.fsum([n ** (-mp.mpf(5) / 4) / gstar(n) for n in range(1, N14 + 1)]) \
+        + (N14 + mp.mpf("0.5")) ** (-mp.mpf(1) / 4) / (mp.mpf(1) / 4)
+    E_alt = zst54 / SQ2PI - mp.quad(lambda x: phi(s14, x), [0, 1, 3, 10, mp.inf])
+    E_ref = E_ram(s14)
+    ok("eq:E-ramanujan: E(1/4) = -2.8390... in both forms (|diff| < 1e-4)",
+       abs(E_alt - E_ref) < mp.mpf("1e-4") and abs(E_ref.real + mp.mpf("2.8390")) < mp.mpf("1e-3"),
+       f"Ramanujan={mp.nstr(E_ref.real, 9)}, zst-form={mp.nstr(E_alt.real, 9)}")
+    # constants of the proof: c_A, the rigorous zeta lower bound, delta, M, T_0
+    N14 = 200000
+    cA = mp.re(mp.fsum([n ** (-mp.mpf(5) / 4) * (1 - 1 / gstar(n)) for n in range(1, N14 + 1)]))
+    cA_tail = (mpmz(mp.mpf(9) / 4) - mp.fsum([n ** (-mp.mpf(9) / 4) for n in range(1, N14 + 1)])) / 12
+    ok("thm:E-nonvanishing c_A = zeta(5/4) - zst(5/4) in [0.110812, 0.117761]",
+       mp.mpf("0.110812") <= cA and cA + cA_tail <= mp.mpf("0.117761"),
+       f"c_A in [{mp.nstr(cA, 9)}, {mp.nstr(cA + cA_tail, 9)}]")
+    zlb = mpmz(mp.mpf(5) / 2) / mpmz(mp.mpf(5) / 4)
+    ok("thm:E-nonvanishing: Re zeta(5/4 - it) >= zeta(5/2)/zeta(5/4) = 0.291938... > c_A^hi",
+       abs(zlb - mp.mpf("0.291938")) < mp.mpf("1e-6") and zlb > mp.mpf("0.117761"), f"{mp.nstr(zlb, 10)}")
+    delta = zlb - mp.mpf("0.117761")
+    ok("thm:E-nonvanishing: delta = 0.174177...", abs(delta - mp.mpf("0.174177")) < mp.mpf("1e-6"))
+    M14 = mp.re(2 * (mp.fsum([mp.quad(lambda r: r ** (-mp.mpf(5) / 4) * gstar(r) * abs(sin(pi * r)), [k, k + mp.mpf("0.5"), k + 1])
+                         for k in range(0, 200)])
+               + (2 / pi) * 4 * mp.mpf(200) ** (-mp.mpf(1) / 4)))   # analytic tail (2/pi) Int_200^inf r^{-5/4}
+    ok("thm:E-nonvanishing: M = 2 Int r^{-5/4} gamma*(r) |sin(pi r)| dr = 16.4042...",
+       abs(M14 - mp.mpf("16.4042")) < mp.mpf("2e-3"), f"M={mp.nstr(M14, 8)}")
+    T0 = log(M14 / delta) / pi
+    ok("thm:E-nonvanishing: T_0 = 2 > log(M/delta)/pi = 1.4470...",
+       abs(T0 - mp.mpf("1.4470")) < mp.mpf("1e-3") and T0 < 2, f"{mp.nstr(T0, 7)}")
+    ok("thm:E-nonvanishing: delta - M e^{-pi T_0} > 0 at T_0 = 2", delta - M14 * exp(-2 * pi) > 0)
+
+    # 15. ch3 (PF_2 / obs:pf3-Q): with rho = (1-w)/w, w = 1 + W_0(-e^{-1-t}), t = e^p, L(p) = log rho:
+    #     (i)  L'' = -t(1+rho)^2 [1 - 2 t rho(1+rho)] and the bracket equals g(1-w)/w^2,
+    #          g(u) = 1 - u^2 + 2u log u > 0 on (0,1) (g(1) = 0, g' < 0)  ->  L'' < 0  (rigorous);
+    #     (ii) Q = 2L''^3 + L''L'''' - L'''^2 = -2 t^3 (1+rho)^5 C(w), where C(w) is the power series
+    #          C(w) = sum_{n>=2} c_n w^n with exact rational coefficients c_n (computed by exact series
+    #          expansion of the displayed expression; c_0 = c_1 = 0).  The c_n below are checked against a
+    #          direct high-precision evaluation of Q, and Q < 0 is verified numerically on a grid (NOT a proof
+    #          on all of R: the positivity of C(w) on (0,1) is an observation).
+    print("\n--- ch3: L'' < 0 (PF_2) and Q = -2 t^3 (1+rho)^5 C(w): series + numeric positivity ---")
+    mp.mp.dps = 30
+    c_pf3 = [Fraction(0), Fraction(0), Fraction(1, 72), Fraction(13, 360), Fraction(1, 20), Fraction(47, 840),
+             Fraction(191, 3360), Fraction(923, 16800), Fraction(5579, 108000), Fraction(56807, 1188000),
+             Fraction(10319, 235200), Fraction(60635737, 1513512000), Fraction(5022259, 137592000),
+             Fraction(16766653, 504504000), Fraction(148015103, 4889808000), Fraction(1192979819, 43225902720),
+             Fraction(9077191379, 360215856000), Fraction(22534372801, 977728752000),
+             Fraction(187051955491, 8857072224000), Fraction(19860115813, 1024287264000),
+             Fraction(2138045401, 119870150400), Fraction(512412192531103, 31168037156256000)]
+    ok("obs:pf3-Q: c_2 = 1/72, c_3 = 13/360, c_4 = 1/20 and c_n > 0 for n = 2..21",
+       c_pf3[2] == Fraction(1, 72) and c_pf3[3] == Fraction(13, 360) and c_pf3[4] == Fraction(1, 20)
+       and all(c > 0 for c in c_pf3[2:]))
+
+    def pf3_state(p):
+        t = exp(p)
+        epsr = lambda tt: mp.re(-lambertw(-exp(-1 - tt)))   # small root, well-conditioned for t -> inf
+        eps = epsr(t)
+        w = 1 - eps
+        rho = eps / w
+        L = lambda q: mp.log(epsr(exp(q)) / (1 - epsr(exp(q))))
+        L2, L3, L4 = mp.re(mp.diff(L, p, 2)), mp.re(mp.diff(L, p, 3)), mp.re(mp.diff(L, p, 4))
+        return t, w, eps, rho, L2, L3, L4
+
+    worst_Q, worst_L2 = mp.inf, mp.inf
+    for k in range(-24, 13):
+        p = mp.mpf(k) / 2
+        t, w, eps, rho, L2, L3, L4 = pf3_state(p)
+        Q = 2 * L2 ** 3 + L2 * L4 - L3 ** 2
+        bracket = 1 - 2 * t * rho * (1 + rho)
+        g = 1 - eps ** 2 + 2 * eps * log(eps)          # g(1-w) with eps = 1-w
+        err_b = abs(bracket - g / w ** 2)
+        err_L2 = abs(L2 + t * (1 + rho) ** 2 * bracket)
+        Cn = -Q * w ** 5 / (2 * t ** 3)
+        if p <= -3:   # series comparison only where the truncation at w^21 is accurate (small w)
+            Cs = mp.fsum([mp.mpf(c.numerator) / c.denominator * w ** n for n, c in enumerate(c_pf3)])
+            err_C = abs(Cn - Cs) / abs(Cn)
+        else:
+            err_C = mp.mpf(0)
+        worst_Q, worst_L2 = min(worst_Q, Q), min(worst_L2, L2)
+        ok(f"obs:pf3-Q p={mp.nstr(p, 4)}: L''<0, Q<0, bracket = g(1-w)/w^2, C(w) = -Q w^5/(2t^3) matches series",
+           L2 < 0 and Q < 0 and bracket > 0 and err_b < mp.mpf("1e-20") * (1 + abs(bracket))
+           and err_L2 < mp.mpf("1e-18") * (1 + abs(L2)) and err_C < mp.mpf("1e-6"),
+           f"L''={mp.nstr(L2, 6)}, Q={mp.nstr(Q, 6)}, C={mp.nstr(Cn, 8)}, rel.err(series)={mp.nstr(err_C, 2)}")
+    ok("obs:pf3-Q: Q(p) < 0 and L''(p) < 0 on the grid p in [-12, 6], step 0.5", worst_Q < 0 and worst_L2 < 0)
+    t, w, eps, rho, L2, L3, L4 = pf3_state(mp.mpf(6))
+    C6 = -(2 * L2 ** 3 + L2 * L4 - L3 ** 2) * w ** 5 / (2 * t ** 3)
+    ok("obs:pf3-Q: C(w) -> 1 as w -> 1 (C at p = 6 within 1e-3 of 1)", abs(C6 - 1) < mp.mpf("1e-3"),
+       f"C={mp.nstr(C6, 10)}")
+    mp.mp.dps = _dps0
+
     print("\n=== ALL CORE CHECKS PASSED ===")
 
 if __name__ == "__main__":

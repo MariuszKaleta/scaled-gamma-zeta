@@ -122,7 +122,7 @@ $g(x) > 0$ on $(0,\infty)$; equivalently, by (i) of Theorem~\ref{thm:median-dens
 \end{conjecture}
 
 % ---------------------------------------------------------------------------
-\subsection{Choi's median expansion and unconditional strict $\mathrm{PF}_3$ positivity}
+\subsection{Choi's median expansion, strict log-concavity, and the $\mathrm{PF}_3$ observation}
 \label{sec:choi-pf3}
 
 Let $\lambda(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$ be the continuous Gamma median ($Q(1+s,\lambda(s)) = \tfrac12$). Choi \cite{Choi1994} proved $\lambda_n = n + \tfrac23 + O(n^{-1})$ and initiated its asymptotic series; the audited expansion through $n^{-4}$ is
@@ -141,23 +141,22 @@ Finally, under the logarithmic change of variable $p = \log t$, Proposition~\ref
   \varrho(p) := e^{-p/2}\,\rho(e^p) \qquad (p \in \R).
 \end{equation}
 
-\begin{theorem}[Unconditional strict $\mathrm{PF}_3$ positivity of $\varrho$]\label{thm:pf3}
-The density $\varrho(p) = e^{-p/2}\rho(e^p)$ is strictly log-concave ($\mathrm{PF}_2$) and strictly P\'olya frequency of order~$3$ ($\mathrm{PF}_3$, in the sense of Karlin \cite{Karlin1968}) on $\R$: writing $L(p) := \log\varrho(p)$, both $L''(p) < 0$ and the Hankel curvature invariant
-\begin{equation}\label{eq:pf3-Q}
-  Q(p) := 2 L''(p)^3 + L''(p)L''''(p) - L'''(p)^2 < 0
-\end{equation}
-hold unconditionally for all $p \in \R$.
+\begin{theorem}[Strict log-concavity ($\mathrm{PF}_2$) of $\varrho$]\label{thm:pf3}
+The density $\varrho(p) = e^{-p/2}\rho(e^p)$ is strictly log-concave on $\R$: writing $L(p) := \log\varrho(p)$, one has $L''(p) < 0$ for all $p \in \R$.
 \end{theorem}
 
-\begin{proof}[Proof outline]
-By the Riccati ODE \eqref{eq:riccati}, $L'(p) = -\tfrac12 - t(1+\rho)^2$ ($t = e^p$). Repeated differentiation expresses $L''(p) = -t(1+\rho)^2[1 - 2t\rho(1+\rho)] < 0$ (bracket strictly positive on $(0,\infty)$) and $Q(p) = -2 t^3(1+\rho)^5 C(w)$, where $w := 1 + W_0(-e^{-1-t}) \in (0,1)$ and $C(w)$ is an explicit power series $C(w) = \sum_{n\ge9} c_n w^n$ with $c_9 = \tfrac{1}{72}$. A two-region certified lower bound establishes $C(w) > 0$ on $(0,1)$:
-\begin{itemize}
-\item On $(0, 0.999]$, $c_n > 0$ for all $9 \le n \le 825$, and summing the exact signed tail on $[826, 10^5]$ plus a triangle bound for $n > 10^5$ gives $C(w) \ge w^9(\tfrac{1}{72} - 2.09\times 10^{-4}) > 0$ (margin $66\times$).
-\item On $[0.999, 1)$, expanding $C(1-x) = 1 + \sum A_{kj} x^k (\log x)^j$ yields $|C(1-x) - 1| \le 0.1387 < 1$, hence $C(w) \ge 0.861 > 0$.
-\end{itemize}
-Thus $Q(p) < 0$ everywhere on $\R$, and by Karlin's criterion \cite{Karlin1968} $\varrho$ is strictly $\mathrm{PF}_3$.
+\begin{proof}
+By the Riccati ODE \eqref{eq:riccati}, $L'(p) = -\tfrac12 - t(1+\rho)^2$ ($t = e^p$). Differentiating once more gives $L''(p) = -t(1+\rho)^2\,[1 - 2t\rho(1+\rho)]$. To see that the bracket is positive, put $w := 1 + W_0(-e^{-1-t}) \in (0,1)$, so that $\rho = (1-w)/w$ and $t = -w-\log(1-w)$; then $w^2\,[1-2t\rho(1+\rho)] = g(1-w)$ for $g(u) := 1-u^2+2u\log u$, and $g(1) = 0$, $g'(u) = 2(1-u+\log u) < 0$ on $(0,1)$, so $g > 0$ on $(0,1)$. Hence $L''(p) < 0$ everywhere.
 \end{proof}
 
+\begin{numericalobservation}[Strict $\mathrm{PF}_3$ and the sign of the Hankel curvature invariant]\label{obs:pf3-Q}
+Numerically, $\varrho$ is strictly P\'olya frequency of order~$3$ ($\mathrm{PF}_3$, in the sense of Karlin \cite{Karlin1968}) on $\R$: the Hankel curvature invariant
+\begin{equation}\label{eq:pf3-Q}
+  Q(p) := 2 L''(p)^3 + L''(p)L''''(p) - L'''(p)^2 < 0 \qquad (p \in \R)
+\end{equation}
+is negative on every grid examined. Repeated differentiation of the expression for $L''$ gives the exact structure $Q(p) = -2t^3(1+\rho)^5\,C(w)$, where $C(w) = \sum_{n\ge2} c_n w^n$ is a power series with rational coefficients, $c_2 = \tfrac1{72}$, $c_3 = \tfrac{13}{360}$, $c_4 = \tfrac1{20}$, $c_5 = \tfrac{47}{840}$, and $C(1^-) = 1$. The coefficients $c_n$ are positive for $2 \le n \le 21$ (exact computation), and $C(w) > 0$, equivalently $Q(p) < 0$, on the grid $-12 \le p \le 6$ (step $\tfrac12$), as checked in \texttt{verify/run\_core\_checks.py}. A proof that $C(w) > 0$ on all of $(0,1)$ is not given; strict $\mathrm{PF}_3$ is therefore remains an observation, not a theorem.
+\end{numericalobservation}
+
 \begin{remark}[Delimitation: $\mathrm{PF}_3$ does not imply the zero-spacing law]
-Although $\varrho$ is strictly $\mathrm{PF}_3$, $\mathrm{PF}_3$ is neither necessary nor sufficient for the real-zero spacing law of Theorem~\ref{thm:zst-realzeros} (explicit Fuss--Catalan densities are $\mathrm{PF}_3$ yet break even-gap monotonicity, while generalized Lambert densities fail $\mathrm{PF}_2$ yet obey the zero law). The spacing law of $\zst$ is governed by the global Borel singularity pair $\pm 2\pi i$ of $h(w)$, not by local sign-regularity of $\varrho$.
+Even granting strict $\mathrm{PF}_3$ for $\varrho$ (Observation~\ref{obs:pf3-Q}), $\mathrm{PF}_3$ is neither necessary nor sufficient for the real-zero spacing law of Theorem~\ref{thm:zst-realzeros} (explicit Fuss--Catalan densities are $\mathrm{PF}_3$ yet break even-gap monotonicity, while generalized Lambert densities fail $\mathrm{PF}_2$ yet obey the zero law). The spacing law of $\zst$ is governed by the global Borel singularity pair $\pm 2\pi i$ of $h(w)$, not by local sign-regularity of $\varrho$.
 \end{remark}
