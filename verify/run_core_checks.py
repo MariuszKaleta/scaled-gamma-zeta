@@ -563,6 +563,86 @@ def main():
        f"C={mp.nstr(C6, 10)}")
     mp.mp.dps = _dps0
 
+
+    # ======================================================================
+    # 16. Solenoid witness (conj:solenoid, Step 2): interval-arithmetic certificate of
+    #     |W_head(x0,k0)| <= 1.1573e-9 over all 251-smooth n <= 3e5, hence
+    #     rho0' = B0 - |W_head| - smooth tail > 0 with B0 = (c1/2) sum_{257<=p<=1e5} p^{-3/2}.
+    #     Weights w_n = n^{-3/2}/gamma*(n) = sqrt(2 pi) n^{n-2} e^{-n}/(n-1)!:
+    #       exact (n-1)! for n <= 5000; for n > 5000 the Stirling series of log Gamma(n)
+    #       through three terms with the Binet remainder bound |theta| <= |B_8|/(8*7*n^7) = 1/(1680 n^7),
+    #       i.e. w_n = n^{-3/2} exp(-Sigma_3 - theta), Sigma_3 = 1/(12n) - 1/(360 n^3) + 1/(1260 n^5).
+    #     Smooth tail: w_n < n^{-3/2} (Robbins: 1/gamma*(n) < 1), so the tail is at most
+    #       prod_{p<=251}(1-p^{-3/2})^{-1} - sum_{n<=N, smooth} n^{-3/2}.
+    #     NOT certified here: the three arithmetic lemmas of Step 1 (directional gain, prime-tail
+    #       domination, induction trap) and Step 3; so this certifies the witness, not the conjecture.
+    print("\n--- ch2 conj:solenoid: interval certificate of the witness (x0, k0), Step 2 ---")
+    from fractions import Fraction as _Frac
+    import math as _math
+    iv = mp.iv
+    iv.dps = 30
+    K0_STR = ("1586890275975773779866315660143286741985730310239946411039855177090748274206130933"
+              "8891278086874138480273696344012104453797091330712147833383577908284336144563505158"
+              "1420816015298913588724447536438899837228150710754379168198154500274695567914038436")
+    k0 = int(K0_STR)
+    x0 = _Frac(881072985637164, 10 ** 15)
+    PMAX, NH = 251, 300000
+    isp = bytearray([1]) * (NH + 1)
+    isp[0] = isp[1] = 0
+    for i in range(2, int(NH ** 0.5) + 1):
+        if isp[i]:
+            isp[i * i::i] = bytearray(len(isp[i * i::i]))
+    lpf = [0] * (NH + 1)
+    for p in range(2, NH + 1):
+        if isp[p]:
+            for mm in range(p, NH + 1, p):
+                lpf[mm] = p
+    smooth = [n for n in range(1, NH + 1) if lpf[n] <= PMAX]
+    ok("conj:solenoid: k0 has 246 digits, x0 = 0.881072985637164, 70879 integers <= 3e5 are 251-smooth",
+       len(K0_STR) == 246 and float(x0) == 0.881072985637164 and len(smooth) == 70879)
+
+    c1 = iv.mpf("0.499")
+    S = iv.mpf(0)
+    for p in range(257, 100001):
+        if isp[p]:
+            S += iv.exp(-iv.mpf(3) / 2 * iv.log(p))
+    B0 = c1 / 2 * S
+    ok("conj:solenoid: B0 = (c1/2) sum_{257<=p<=1e5} p^{-3/2} = 0.00416716707... (text)",
+       float(B0.a) > 0.0041671670 and float(B0.b) < 0.0041671672, f"B0 in [{float(B0.a):.12g}, {float(B0.b):.12g}]")
+
+    euler = iv.mpf(1)
+    for q in range(2, PMAX + 1):
+        if isp[q]:
+            euler /= (1 - iv.exp(-iv.mpf(3) / 2 * iv.log(q)))
+    cum = iv.mpf(0)
+    for n in smooth:
+        cum += iv.exp(-iv.mpf(3) / 2 * iv.log(n))
+    tail = euler - cum
+    ok("conj:solenoid: smooth tail <= 0.00037090 (text)", float(tail.b) < 0.00037091, f"tail <= {float(tail.b):.10g}")
+
+    re_s, im_s = iv.mpf(0), iv.mpf(0)
+    twopi = 2 * iv.pi
+    threehalf = iv.mpf(3) / 2
+    for n in smooth:
+        km = k0 % n
+        q = (x0 + km) / n
+        q = q - (q.numerator // q.denominator)          # in [0,1)
+        ang = twopi * (iv.mpf(q.numerator) / q.denominator)
+        if n <= 5000:
+            wI = iv.sqrt(twopi) * iv.exp((n - 2) * iv.log(n) - n) / iv.mpf(_math.factorial(n - 1))
+        else:
+            L = -threehalf * iv.log(n) - (iv.mpf(1) / (12 * n) - iv.mpf(1) / (360 * n ** 3) + iv.mpf(1) / (1260 * n ** 5))
+            err = iv.mpf(1) / (1680 * n ** 7)
+            wI = iv.exp(iv.mpf([float((L - err).a), float((L + err).b)]))
+        re_s += wI * iv.cos(ang)
+        im_s -= wI * iv.sin(ang)
+    absW = iv.sqrt(re_s ** 2 + im_s ** 2)
+    rho = B0 - absW.b - tail.b
+    ok("conj:solenoid: |W_head(x0,k0)| <= 1.1573e-9 (interval arithmetic; text 1.1572e-9)",
+       float(absW.b) < 1.1573e-9 and float(re_s.b - re_s.a) < 1e-20, f"|W| <= {float(absW.b):.12g}")
+    ok("conj:solenoid: rho0' = B0 - |W_head| - tail >= 0.0037962 > 0, rho0'/B0 >= 0.910",
+       float(rho.a) > 0.0037962 and float((rho / B0).a) > 0.910, f"rho0' >= {float(rho.a):.12g}")
+    iv.dps = 15
     print("\n=== ALL CORE CHECKS PASSED ===")
 
 if __name__ == "__main__":
