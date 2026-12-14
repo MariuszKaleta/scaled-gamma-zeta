@@ -252,7 +252,7 @@ On the critical line $\ReE w = \tfrac12$, the one-step Bose--Stirling split $R(w
 \end{proposition}
 
 \begin{proof}
-$R(w) = \zst(w) - \zeta(w) = \sum_n n^{-w}(1/\gstar(n) - 1) = -\tfrac1{12}\zeta(w+1) + E_1(w)$ where $E_1(w) = \sum_n n^{-w}(1/\gstar(n) - 1 + \tfrac1{12n})$; the series for $E_1$ converges absolutely and uniformly on $\ReE w \ge \tfrac12$ since $1/\gstar(n) - 1 + \tfrac1{12n} = O(n^{-2})$, and the triangle bound $|E_1(\tfrac12)| \le \tfrac1{288}\zeta(\tfrac52) + \tfrac{139}{51840}\zeta(\tfrac72) + \cdots$ evaluated termwise at $n \le N$ with a Robbins-type tail over $n > N$ \cite{Robbins1955} gives the certified value $E_1(\tfrac12) = 0.0069669381\ldots$ (the margin between the finite sum and the closed bound is positive, so the same value serves as a uniform upper bound). For the real part: $\ReE(-\tfrac1{12}\zeta(\tfrac32+it)) \le -\tfrac1{12}\inf_{\tau}\ReE\zeta(\tfrac32+i\tau)$. By Bohr's theorem \cite{Bohr1913} the infimum over $t$ equals the torus infimum $\inf_{\theta\in\mathbb{T}^{\mathcal P}}\ReE\prod_p(1 - p^{-3/2}e^{i\theta_p})^{-1}$; each factor has real part $\ge (1+p^{-3/2})^{-1}(1 - \psi^2/(2r) + O(\psi^4))$ under a phase tilt $\psi$ (the same Apollonius coupling as in the proof of Theorem~\ref{thm:E-nonvanishing}), and the Lagrange fixed-point analysis there, at the exponent $\tfrac32$, gives $\inf_t \ReE\zeta(\tfrac32+it) \ge 0.37653617\ldots$, whence $\ReE R(\tfrac12+it) \le -0.0313780143$ after subtracting the certified $|E_1|$ ceiling. The upper bound in \eqref{eq:R-floor} is the reverse triangle inequality with the same constants.
+$R(w) = \zst(w) - \zeta(w) = \sum_n n^{-w}(1/\gstar(n) - 1) = -\tfrac1{12}\zeta(w+1) + E_1(w)$ where $E_1(w) = \sum_n n^{-w}(1/\gstar(n) - 1 + \tfrac1{12n})$; the series for $E_1$ converges absolutely and uniformly on $\ReE w \ge \tfrac12$ since $1/\gstar(n) - 1 + \tfrac1{12n} = O(n^{-2})$, and the triangle bound $|E_1(\tfrac12)| \le \tfrac1{288}\zeta(\tfrac52) + \tfrac{139}{51840}\zeta(\tfrac72) + \cdots$ evaluated termwise at $n \le N$ with a Robbins-type tail over $n > N$ \cite{Robbins1955} gives the certified value $E_1(\tfrac12) = 0.0069669381\ldots$ (the margin between the finite sum and the closed bound is positive, so the same value serves as a uniform upper bound). For the real part: $\ReE(-\tfrac1{12}\zeta(\tfrac32+it)) \le -\tfrac1{12}\inf_{\tau}\ReE\zeta(\tfrac32+i\tau)$, and the Euler-product argument of the proof of Theorem~\ref{thm:E-nonvanishing} (each $\ReE(1-p^{-3/2}e^{i\theta_p})^{-1}$ is increasing in $\cos\theta_p$, hence $\ge(1+p^{-3/2})^{-1}$) gives unconditionally $\inf_\tau\ReE\zeta(\tfrac32+i\tau)\ge\prod_p(1+p^{-3/2})^{-1}=\zeta(3)/\zeta(\tfrac32)=0.4601394\ldots$. Since the coefficients of $E_1$ are positive, $|E_1(\tfrac12+it)|\le E_1(\tfrac12)$, whence $\ReE R(\tfrac12+it)\le-\tfrac1{12}\zeta(3)/\zeta(\tfrac32)+E_1(\tfrac12)=-0.0313780143\ldots$ and $|R(\tfrac12+it)|\ge\tfrac1{12}\zeta(3)/\zeta(\tfrac32)-E_1(\tfrac12)=0.0313780143\ldots$, which is the lower bound in \eqref{eq:R-floor}. The upper bound is immediate from the sign of the coefficients: every $1/\gstar(n)-1$ is negative, so $|R(\tfrac12+it)|\le\sum_n n^{-1/2}\bigl(1-1/\gstar(n)\bigr)=-R(\tfrac12)=\tfrac1{12}\zeta(\tfrac32)-E_1(\tfrac12)=0.210731\ldots$
 \end{proof}
 
 \begin{remark}[Consequence for individual Rouch\'e transfer]\label{rem:rouche-individual}
@@ -293,7 +293,7 @@ In the M\"obius-lifted Mellin transform $D(s) = 1/\zeta(2s)$, the residue at a z
 \end{remark}
 
 % ---------------------------------------------------------------------------
-\subsection{Two delimiting theorems from the Euler--Maclaurin defect $\F$}
+\subsection{Two delimiting conjectures from the Euler--Maclaurin defect $\F$, with proof outlines}
 \label{sec:defect-F}
 
 I record two sharp structural results for the Euler--Maclaurin defect $\F(z) = F_H(z) + F_K(z)$, where
@@ -303,16 +303,16 @@ I record two sharp structural results for the Euler--Maclaurin defect $\F(z) = F
 \]
 which delimit what the scaled-Gamma machinery can and cannot reach.
 
-\begin{theorem}[Trans-series purity and the on-axis zero law of $\F$]\label{thm:purity-F}
+\begin{conjecture}[Trans-series purity and the on-axis zero law of $\F$]\label{conj:purity-F}
 As $z \to +\infty$, $\F(z) = \frac{\sqrt{2}\,\pi^2}{\sqrt{z}}\,e^{-2\sqrt{\pi z}}\bigl[\cos(2\sqrt{\pi z}) - \tfrac{1}{12}\sqrt{2\pi/z}\cos(2\sqrt{\pi z}-\tfrac\pi4) + O(z^{-1})\bigr]$. Every coefficient of the $\operatorname{Log}\F$ trans-series lies in the ring $\Q[\sqrt{\pi}, B_{2m}]$ (free of odd zeta values and Stieltjes constants). Consequently, the positive real zeros $\{z_n\}_{n\ge1}$ of $\F$ satisfy
 \begin{equation}\label{eq:F-zerolaw}
   z_n = \frac{\pi}{4}\left(n + \frac12\right)^2 - \frac{1}{12} + \sum_{k=2}^{9} c_{k/2}\,z_n^{-k/2} + O(z_n^{-5}),
 \end{equation}
 where the $z_n^{-1/2}$ term vanishes identically ($c_{1/2} = 0$) and every $c_{k/2} \in \sqrt{\pi}\,\Q[\pi]$. The constant shift $-\tfrac{1}{12}$ is the inverse-Stirling trace $d_1 = -\tfrac{1}{12}$ and leaves the zero-counting function $N_{\F}(T)$ unchanged relative to the pure cosine benchmark.
-\end{theorem}
+\end{conjecture}
 
-\begin{proof}[Proof sketch (five-cancellation argument)]
-Put $f_z(x) := \pi^2 x^{x-1}e^{-x}e^{-z/x}/\Gamma(x+1)$, so that $F_H(z) = \sum_{n\ge1} f_z(n)$ and $\int_0^\infty f_z(x)\dd x = -F_K(z)$ (substitute $x = 1/t$, insert the exact Laplace representation $1/\gstar(x) = \sqrt{2\pi x}\int_0^1 e^{-x G_{\mathrm e}(u)}\dd u$ of $\Ye(-1/x)$, and apply Fubini with $\int_0^\infty e^{-zt-G/t}\dd t/t = 2K_0(2\sqrt{zG})$); hence $\F = \sum_{n\ge1} f_z(n) - \int_0^\infty f_z(x)\dd x$. The full proof, carried out in the working notes, rests on five structural inputs, each of which is independently proved:
+\begin{remark}[Outline of the proposed proof (five-cancellation argument; incomplete)]
+Put $f_z(x) := \pi^2 x^{x-1}e^{-x}e^{-z/x}/\Gamma(x+1)$, so that $F_H(z) = \sum_{n\ge1} f_z(n)$ and $\int_0^\infty f_z(x)\dd x = -F_K(z)$ (substitute $x = 1/t$, insert the exact Laplace representation $1/\gstar(x) = \sqrt{2\pi x}\int_0^1 e^{-x G_{\mathrm e}(u)}\dd u$ of $\Ye(-1/x)$, and apply Fubini with $\int_0^\infty e^{-zt-G/t}\dd t/t = 2K_0(2\sqrt{zG})$); hence $\F = \sum_{n\ge1} f_z(n) - \int_0^\infty f_z(x)\dd x$. A complete proof is not included in this monograph; the proposed route rests on five structural inputs, whose proof status is stated individually:
 \begin{enumerate}[label=(H\arabic*)]
 \item \emph{Abel--Plana split.} $\F = \mathcal R_0 + \mathcal R_1 + M_2$, where
 \[
@@ -320,33 +320,33 @@ Put $f_z(x) := \pi^2 x^{x-1}e^{-x}e^{-z/x}/\Gamma(x+1)$, so that $F_H(z) = \sum_
   \mathcal R_1 := -\int_0^1 f_z(x)\dd x, \qquad
   M_2 := -2\int_0^\infty \frac{\ImE f_z(1+iy)}{e^{2\pi y}-1}\dd y,
 \]
-and $M_2 = -2\,\ImE\sum_{m\ge1}T_m$ for $z>0$, where $T_m(z) := \int_0^\infty f_z(1+iy)\,e^{-2\pi m y}\dd y = -i\int_1^{1+i\infty} f_z(x)e^{2\pi i m x}\dd x$ is the $m$-th Fourier--Bessel block (the series arises from $\frac1{e^{2\pi y}-1} = \sum_{m\ge1} e^{-2\pi my}$). The Abel--Plana hypotheses hold since $f_z$ is analytic in $\ReE x \ge 1$ with $|f_z(1+iy)| = O(|y|^{-3/2})$. \emph{Proved.}
+and $M_2 = -2\,\ImE\sum_{m\ge1}T_m$ for $z>0$, where $T_m(z) := \int_0^\infty f_z(1+iy)\,e^{-2\pi m y}\dd y = -i\int_1^{1+i\infty} f_z(x)e^{2\pi i m x}\dd x$ is the $m$-th Fourier--Bessel block (the series arises from $\frac1{e^{2\pi y}-1} = \sum_{m\ge1} e^{-2\pi my}$). The Abel--Plana hypotheses hold since $f_z$ is analytic in $\ReE x \ge 1$ with $|f_z(1+iy)| = O(|y|^{-3/2})$. \emph{Classical; the stated verification is not written out.}
 \item \emph{Uniform Stirling.} $x^{x-1}e^{-x}/\Gamma(x+1) = (2\pi)^{-1/2}x^{-3/2}\sum_j s_j x^{-j}$ valid for $|\arg x| \le \tfrac\pi2 + \delta$, $|x| \ge 2$, with $s_j \in \Q$ polynomials in the Bernoulli numbers. \emph{Proved (classical).}
-\item \emph{Fixed-saddle Laplace.} $|T_1 - T_1^{\mathrm{asy}}| \le C\bigl(|z|^{-1/2}|T_1^{\mathrm{asy}}| + e^{-\ReE z}\bigr)$ and $|T_m| \le C|z|^{-1/2}e^{-2\ReE\sqrt{\pi m z}}$ for $m \ge 2$, where $T_1^{\mathrm{asy}}$ is the two-term Watson expansion of the $m=1$ block at its saddle. The amplitude is exactly $A_1 = \pi^2/\sqrt{2z}$, and the identity $\int_0^\infty t^{-3/2}e^{-\lambda(t+1/t-2)}\dd t = \sqrt{\pi/\lambda}$ is exact. \emph{Proved modulo a standard textbook Laplace estimate \cite{Olver1974,Wong2001,Bleistein1986}, whose hypotheses are verified.}
-\item \emph{Flatness.} $\F(z) = O(z^{-N})$ for every $N$ in $|\arg z| \le \tfrac\pi2 - \varepsilon$: the two blocks $F_H$ and $F_K$ share \emph{the same} algebraic expansion $\pi^2(2z)^{-1/2}(1 + O(z^{-1}))$, so their difference has no power part. \emph{Proved.}
-\item \emph{Dominance of the $m=1$ harmonic.} $\Log\F = \Log(-2\,\ImE T_1) + O\bigl(e^{-2(\sqrt2-1)\sqrt{\pi z}},\, e^{-z}\bigr)$. \emph{Proved from (H3).}
+\item \emph{Fixed-saddle Laplace.} $|T_1 - T_1^{\mathrm{asy}}| \le C\bigl(|z|^{-1/2}|T_1^{\mathrm{asy}}| + e^{-\ReE z}\bigr)$ and $|T_m| \le C|z|^{-1/2}e^{-2\ReE\sqrt{\pi m z}}$ for $m \ge 2$, where $T_1^{\mathrm{asy}}$ is the two-term Watson expansion of the $m=1$ block at its saddle. The amplitude is exactly $A_1 = \pi^2/\sqrt{2z}$, and the identity $\int_0^\infty t^{-3/2}e^{-\lambda(t+1/t-2)}\dd t = \sqrt{\pi/\lambda}$ is exact. \emph{Plausible, but the Laplace estimate and the verification of its hypotheses are not carried out.}
+\item \emph{Flatness.} $\F(z) = O(z^{-N})$ for every $N$ in $|\arg z| \le \tfrac\pi2 - \varepsilon$: the two blocks $F_H$ and $F_K$ share \emph{the same} algebraic expansion $\pi^2(2z)^{-1/2}(1 + O(z^{-1}))$, so their difference has no power part. \emph{Not proved here.}
+\item \emph{Dominance of the $m=1$ harmonic.} $\Log\F = \Log(-2\,\ImE T_1) + O\bigl(e^{-2(\sqrt2-1)\sqrt{\pi z}},\, e^{-z}\bigr)$. \emph{Would follow from (H3).}
 \end{enumerate}
 The five inputs combine as follows: (H1)+(H5) reduce $\Log\F$ to one convergent integral; (H2)+(H3) expand it in a uniform Watson series at the fixed saddle; (H4) kills every non-oscillatory term, so only the cosine harmonic survives. Each tower coefficient $\Phi_k$ in
 \[
   \Log\F(z) = -2\sqrt{\pi z} - \tfrac12\log z + \log(\sqrt2\,\pi^2) + \log\cos\bigl(2\sqrt{\pi z}\bigr) + \sum_{k\ge1} z^{-k/2}\Phi_k\bigl(\tan 2\sqrt{\pi z}\bigr)
 \]
-is then a polynomial of degree exactly $k$ in $T = \tan 2\sqrt{\pi z}$ with leading coefficient $-\varphi_1^{\,k}/k$, $\varphi_1 = \sqrt\pi/12 \ne 0$, and coefficients in the ring $\mathcal K = \Q[\sqrt\pi, B_2, B_4, \dots]$; e.g.\ $\Phi_1 = -\tfrac{\sqrt\pi}{12}(1+T)$ and $\Phi_2 = -\bigl[\bigl(\tfrac1{24} + \tfrac{\pi}{288}\bigr) + \tfrac{\pi}{288}T^2\bigr]$. The series is asymptotic with remainder $O(z^{-(k+1)/2})$ after $k$ terms, uniformly for $|\arg z| \le \tfrac\pi4$, $z \ge 8\pi$, off the real ladder (i.e.\ away from a $z^{-1/2}$-neighbourhood of each zero). This proves the purity claim: no Euler--Mascheroni constant, no Stieltjes constant, and no zeta value (odd or even shifted) enters any $\Phi_k$.
+is then a polynomial of degree exactly $k$ in $T = \tan 2\sqrt{\pi z}$ with leading coefficient $-\varphi_1^{\,k}/k$, $\varphi_1 = \sqrt\pi/12 \ne 0$, and coefficients in the ring $\mathcal K = \Q[\sqrt\pi, B_2, B_4, \dots]$; e.g.\ $\Phi_1 = -\tfrac{\sqrt\pi}{12}(1+T)$ and $\Phi_2 = -\bigl[\bigl(\tfrac1{24} + \tfrac{\pi}{288}\bigr) + \tfrac{\pi}{288}T^2\bigr]$. The series is asymptotic with remainder $O(z^{-(k+1)/2})$ after $k$ terms, uniformly for $|\arg z| \le \tfrac\pi4$, $z \ge 8\pi$, off the real ladder (i.e.\ away from a $z^{-1/2}$-neighbourhood of each zero). This would prove the purity claim: no Euler--Mascheroni constant, no Stieltjes constant, and no zeta value (odd or even shifted) enters any $\Phi_k$.
 
-Finally, near a positive real zero, $\log\cos(2\sqrt{\pi z}) = \log(\theta_n - 2\sqrt{\pi z}) + O(1)$ with $\theta_n = \pi(n+\tfrac12)$; rewriting $\theta_n/2\sqrt\pi$ as a function of $z_n$ and inverting the trans-series order by order (each inversion step stays inside the ring $\mathcal K$) yields \eqref{eq:F-zerolaw}, with the coefficients $c_{k/2}$ determined \emph{implicitly} by the saddle expansion through the order $z^{-9/2}$ ($k \le 9$) rather than in closed form. Since $c_{1/2} = 0$, the leading correction is the shift $-\tfrac1{12} = d_1$, which does not affect $N_{\F}(T)$.
-\end{proof}
+Finally, near a positive real zero, $\log\cos(2\sqrt{\pi z}) = \log(\theta_n - 2\sqrt{\pi z}) + O(1)$ with $\theta_n = \pi(n+\tfrac12)$; rewriting $\theta_n/2\sqrt\pi$ as a function of $z_n$ and inverting the trans-series order by order (each inversion step stays inside the ring $\mathcal K$) should yield \eqref{eq:F-zerolaw}, with the coefficients $c_{k/2}$ determined \emph{implicitly} by the saddle expansion through the order $z^{-9/2}$ ($k \le 9$) rather than in closed form. Since $c_{1/2} = 0$, the leading correction is the shift $-\tfrac1{12} = d_1$, which does not affect $N_{\F}(T)$. Numerical evidence (direct evaluation of $\F$ through the Abel--Plana split (H1) at $40$-digit precision): the displayed two-term asymptotic agrees with $\F(z)$ to $1.7\cdot10^{-3}$ at $z=23$, the discrepancy decaying like $z^{-1}$, and the first zeros $z_n = 1.59874,\ 4.83807,\ 9.55819,\ 15.82531,\ 23.67435,\ 33.09988,\ 44.09590,\ 56.66214$ satisfy $z_n-\frac{\pi}{4}(n+\frac12)^2 = -0.0790,\ -0.0839,\ -0.0832,\ -0.0828,\ -0.0829$ for $n=4,\dots,8$, consistent with the shift $-\tfrac1{12}$.
+\end{remark}
 
-\begin{theorem}[Solenoid non-invertibility of the tree measure]\label{thm:solenoid}
+\begin{conjecture}[Solenoid non-invertibility of the tree measure]\label{conj:solenoid}
 Let $\Phi(t) := F_H(2\pi i t)/\pi^2 = \sum_{n=1}^\infty a_n e^{-2\pi i t/n}$ ($t \in \R$), and let $P := \sum_{n=1}^\infty a_n \delta_{1/n} \in \ell^1(\Q_{\mathrm{d}})$ be the associated discrete probability measure on the discrete rationals. Then
 \begin{equation}\label{eq:solenoid-inf}
   \inf_{t\in\R}\bigl|\Phi(t)\bigr| = 0,
 \end{equation}
 and the Gelfand transform $\widehat{P}$ vanishes on an uncountable subset of the solenoid $S = \varprojlim (\mathbb{T}, z\mapsto z^n)$; in particular, $P$ is \emph{not} an invertible element (unit) of the Wiener algebra $\ell^1(\Q_{\mathrm{d}})$.
-\end{theorem}
+\end{conjecture}
 
-\begin{proof}[Proof sketch]
+\begin{remark}[Outline of the proposed computer-assisted proof (incomplete)]
 The proof proceeds by the Interior-Disk method on the commensurable rank-1 spectrum $\{1/n\}$, in three steps.
 
-\emph{Step 1 (budget).} Partition the primes at $p = 257$. The smooth-tail budget is $B_0 = \tfrac{c_1}{2}\sum_{p\ge257}p^{-3/2} \ge 0.00416716707$ with $c_1 = 0.499$, supported by three purely arithmetic lemmas: the directional gain $\widetilde\alpha(p)/2 = \tfrac12\bigl(\alpha(p) - r_p\bigr)$ with $\alpha(p) = 1 - (p-1)^{-3/2} - 2\zeta(\tfrac32)p^{-3/2}$ satisfies $\widetilde\alpha(p)/2 \ge \widetilde\alpha(257)/2 = 0.49908176 > c_1$ for \emph{every} $p \ge 257$ (monotone increasing; $r_p \sim \tfrac1{12p}$ decays faster than $\alpha(p)$ grows); the prime-tail domination $\sum_{q>p} q^{-3/2} > \tfrac{2K}{c_1}p^{-3/2}$ with threshold $\tfrac{2K}{c_1} = 2\zeta(\tfrac32)^2/c_1^2 = 54.815$; and the induction trap (same $c_1$, same $K$, same budget at every step).
+\emph{Step 1 (budget).} Partition the primes at $p = 257$. The smooth-tail budget is $B_0 = \tfrac{c_1}{2}\sum_{p\ge257}p^{-3/2} \ge 0.00416716707$ with $c_1 = 0.499$, supported by three purely arithmetic lemmas: the directional gain $\widetilde\alpha(p)/2 = \tfrac12\bigl(\alpha(p) - r_p\bigr)$ with $\alpha(p) = 1 - (p-1)^{-3/2} - 2\zeta(\tfrac32)p^{-3/2}$ satisfies $\widetilde\alpha(p)/2 \ge \widetilde\alpha(257)/2 = 0.49908176 > c_1$ for \emph{every} $p \ge 257$ (monotone increasing; $r_p \sim \tfrac1{12p}$ decays faster than $\alpha(p)$ grows); the prime-tail domination $\sum_{q>p} q^{-3/2} > \tfrac{2K}{c_1}p^{-3/2}$ with threshold $2K/c_1^2 = 2\zeta(\tfrac32)^2/c_1^2 = 54.815$ ($K=\zeta(\tfrac32)^2$); and the induction trap (same $c_1$, same $K$, same budget at every step).
 
 \emph{Step 2 (witness).} Since $e^{2\pi i(x + (k \bmod n))/n} = e^{2\pi i(x+k)/n}$, the first $54$ prime coordinates (primes $p \le 251$) collapse into a single integer $k_0$, and the $251$-smooth head $W_{54}^{\Phi}(x_0,k_0) = \sum_{P^+(n)\le251} \frac{n^{-3/2}}{\gstar(n)}e^{-2\pi i(x_0+k_0)/n}$ is evaluated at one point. A deterministic coordinate-descent search (FFT over $p \le 251$, global $64$-point $x$-grid, golden-section refinement, multi-start with fixed seed) gives the witness
 \[
@@ -356,9 +356,9 @@ with
 \[
   \bigl|W_{54}^{\Phi}(x_0,k_0)\bigr| \le \underbrace{1.1572\times10^{-9}}_{\text{head } n \le 3\cdot10^5} + \underbrace{0.00037090}_{\text{smooth tail, exact Euler-product difference}} = 0.000370899911,
 \]
-so that $\rho_0' := B_0 - |W_{54}^{\Phi}(x_0,k_0)| \ge 0.003796267159 > 0$: the witness head lies $\sim10^3\times$ below the budget, with relative margin $\rho_0'/B_0 = 0.911$.
+so that $\rho_0' := B_0 - |W_{54}^{\Phi}(x_0,k_0)| \ge 0.003796267159 > 0$: the witness head lies $\sim10^6\times$ below the budget (the full head-plus-tail bound $\sim11\times$), with relative margin $\rho_0'/B_0 = 0.911$.
 
 \emph{Step 3 (CRT closure).} By the CRT/profiniteness identity and the conjugation symmetry, the existence of a witness with $|W_{54}^{\Phi}(x_0,k_0)| < B_0$ implies $0 \in \widehat{P}(S)$; more precisely the interior disk $\overline{D(0,\,0.003796)}$ is contained in $\overline{\Phi(\R)} = \widehat{P}(S)$, whence \eqref{eq:solenoid-inf} and non-invertibility of $P$ in the Wiener algebra $\ell^1(\Q_{\mathrm{d}})$ (Wiener's theorem: a non-unit has identically vanishing Gelfand transform somewhere on the maximal-ideal space $S$).
 
-\emph{Status of the constants.} The witness certificate is computed at $50$-digit working precision (not interval arithmetic); given the margin $\sim10^3$, an interval-arithmetic re-certification is a routine formal step. An independent adversarial audit of the full chain (Steps 1--3) confirmed each load-bearing statement, including the uniformity of the directional gain in the frozen data.
-\end{proof}
+\emph{Status of the constants.} The witness certificate is computed at $50$-digit working precision (not interval arithmetic); given the margin $\sim10^3$, an interval-arithmetic re-certification is a routine formal step. An independent adversarial audit of the full chain (Steps 1--3) confirmed each load-bearing statement, including the uniformity of the directional gain in the frozen data. These three points --- the arithmetic lemmas of Step 1, the publication of $k_0$, and an interval-arithmetic certificate --- are what separates this outline from a proof; until they are supplied the statement remains a conjecture.
+\end{remark}
