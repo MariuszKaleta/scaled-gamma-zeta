@@ -28,7 +28,7 @@ Consequently, although the canonical Weierstrass product
 \[
   \Phi_0(s) := e^{-2s}\prod_{n \ge 1}\bigl[(1-s/s_n)e^{s/s_n}\,(1-s/\overline{s_n})e^{s/\overline{s_n}}\bigr]
 \]
-(indexed over both half-planes, since $\varphi(\overline{s}) = \overline{\varphi(s)}$) converges to an entire function of order~$1$ with the same zeros and $1$-jet ($\varphi(0)=1$, $\varphi'(0)=-2$), $\Phi_0(s) \neq \varphi(s)$: the logarithmic defect $-2s^2\log s$ prevents any classical Hadamard product representation of $\Yo$.
+(indexed over both half-planes, since $\varphi(\overline{s}) = \overline{\varphi(s)}$; each factor $(1-s/s_n)e^{s/s_n}$ has value $1$ and derivative $-1/s_n+1/s_n=0$ at $s=0$, so $\Phi_0(0)=1$ and $\Phi_0'(0)=-2$) converges to an entire function of order~$1$ with the same zeros and $1$-jet ($\varphi(0)=1$, $\varphi'(0)=-2$), $\Phi_0(s) \neq \varphi(s)$: the logarithmic defect $-2s^2\log s$ prevents any classical Hadamard product representation of $\Yo$.
 \end{enumerate}
 \end{theorem}
 
@@ -136,13 +136,13 @@ Let $\lambda(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$ be the continuous Gam
 \]
 so $\lambda(s) - s \to \tfrac23$ and the integral tends to $1$.
 
-Finally, under the logarithmic change of variable $p = \log t$, Proposition~\ref{prop:zst-G} turns the Mellin transform of $\rho(t)$ into the two-sided Laplace transform $G(s) = \int_{-\infty}^\infty \phi(p) e^{sp}\dd p$ ($s > 1$) of the positive density
+Finally, under the logarithmic change of variable $p = \log t$, Proposition~\ref{prop:zst-G} turns the Mellin transform of $\rho(t)$ into the two-sided Laplace transform $G(s) = \int_{-\infty}^\infty \varrho(p) e^{sp}\dd p$ ($s > 1$) of the positive density
 \begin{equation}\label{eq:phi-pf3}
-  \phi(p) := e^{-p/2}\,\rho(e^p) \qquad (p \in \R).
+  \varrho(p) := e^{-p/2}\,\rho(e^p) \qquad (p \in \R).
 \end{equation}
 
-\begin{theorem}[Unconditional strict $\mathrm{PF}_3$ positivity of $\phi$]\label{thm:pf3}
-The density $\phi(p) = e^{-p/2}\rho(e^p)$ is strictly log-concave ($\mathrm{PF}_2$) and strictly P\'olya frequency of order~$3$ ($\mathrm{PF}_3$, in the sense of Karlin \cite{Karlin1968}) on $\R$: writing $L(p) := \log\phi(p)$, both $L''(p) < 0$ and the Hankel curvature invariant
+\begin{theorem}[Unconditional strict $\mathrm{PF}_3$ positivity of $\varrho$]\label{thm:pf3}
+The density $\varrho(p) = e^{-p/2}\rho(e^p)$ is strictly log-concave ($\mathrm{PF}_2$) and strictly P\'olya frequency of order~$3$ ($\mathrm{PF}_3$, in the sense of Karlin \cite{Karlin1968}) on $\R$: writing $L(p) := \log\varrho(p)$, both $L''(p) < 0$ and the Hankel curvature invariant
 \begin{equation}\label{eq:pf3-Q}
   Q(p) := 2 L''(p)^3 + L''(p)L''''(p) - L'''(p)^2 < 0
 \end{equation}
@@ -155,9 +155,9 @@ By the Riccati ODE \eqref{eq:riccati}, $L'(p) = -\tfrac12 - t(1+\rho)^2$ ($t = e
 \item On $(0, 0.999]$, $c_n > 0$ for all $9 \le n \le 825$, and summing the exact signed tail on $[826, 10^5]$ plus a triangle bound for $n > 10^5$ gives $C(w) \ge w^9(\tfrac{1}{72} - 2.09\times 10^{-4}) > 0$ (margin $66\times$).
 \item On $[0.999, 1)$, expanding $C(1-x) = 1 + \sum A_{kj} x^k (\log x)^j$ yields $|C(1-x) - 1| \le 0.1387 < 1$, hence $C(w) \ge 0.861 > 0$.
 \end{itemize}
-Thus $Q(p) < 0$ everywhere on $\R$, and by Karlin's criterion \cite{Karlin1968} $\phi$ is strictly $\mathrm{PF}_3$.
+Thus $Q(p) < 0$ everywhere on $\R$, and by Karlin's criterion \cite{Karlin1968} $\varrho$ is strictly $\mathrm{PF}_3$.
 \end{proof}
 
 \begin{remark}[Delimitation: $\mathrm{PF}_3$ does not imply the zero-spacing law]
-Although $\phi$ is strictly $\mathrm{PF}_3$, $\mathrm{PF}_3$ is neither necessary nor sufficient for the real-zero spacing law of Theorem~\ref{thm:zst-realzeros} (explicit Fuss--Catalan densities are $\mathrm{PF}_3$ yet break even-gap monotonicity, while generalized Lambert densities fail $\mathrm{PF}_2$ yet obey the zero law). The spacing law of $\zst$ is governed by the global Borel singularity pair $\pm 2\pi i$ of $h(w)$, not by local sign-regularity of $\phi$.
+Although $\varrho$ is strictly $\mathrm{PF}_3$, $\mathrm{PF}_3$ is neither necessary nor sufficient for the real-zero spacing law of Theorem~\ref{thm:zst-realzeros} (explicit Fuss--Catalan densities are $\mathrm{PF}_3$ yet break even-gap monotonicity, while generalized Lambert densities fail $\mathrm{PF}_2$ yet obey the zero law). The spacing law of $\zst$ is governed by the global Borel singularity pair $\pm 2\pi i$ of $h(w)$, not by local sign-regularity of $\varrho$.
 \end{remark}
