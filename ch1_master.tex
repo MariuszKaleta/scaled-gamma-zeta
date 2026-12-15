@@ -101,7 +101,7 @@ Since $w_+ > -1 > w_-$, the uniqueness of the two real branches of Lambert $W$ f
 \[
   \frac{w_+ - w_-}{2} = p = \X(z), \qquad -\frac{w_+ + w_- + 2}{2} = p\coth p - 1 = q(\X(z)) = G_{\mathrm{o}}^{-1}(z),
 \]
-proving (i). For (ii), $w = 1 + W_0(-e^{-1-z})$ solves $-w - \log(1-w) = z$, i.e.\ $\tfrac12 w^2 A(w) = z$. Expanding $w$ in $v = \sqrt{2z}$ via Lagrange--B\"urmann gives $[v^n]w = \tfrac{1}{n}[u^{n-1}]A(u)^{-n/2} = (-1)^{n-1}C[n-1]/n$ by \eqref{eq:Cn-LB}; separating odd powers ($n=2k+1$, antisymmetric in $v \mapsto -v$, which exchanges $W_0$ and $W_{-1}$) from even powers ($n=2k+2$, symmetric in $v \mapsto -v$) yields \eqref{eq:W-puiseux}, with convergence radius $2\pi$ determined by the nearest branch points $z = \pm 2\pi i$ (where $-e^{-1-z} = -e^{-1}$ on the adjacent sheets).
+proving (i). For (ii), $w = 1 + W_0(-e^{-1-z})$ solves $-w - \log(1-w) = z$, i.e.\ $\tfrac12 w^2 A(w) = z$, where $A(w) = \sum_{n\ge0}\frac{2}{n+2}w^n$ is the master series of Chapter~\ref{ch:padic}. Expanding $w$ in $v = \sqrt{2z}$ via Lagrange--B\"urmann gives $[v^n]w = \tfrac{1}{n}[u^{n-1}]A(u)^{-n/2} = (-1)^{n-1}C[n-1]/n$ by \eqref{eq:Cn-LB}; separating odd powers ($n=2k+1$, antisymmetric in $v \mapsto -v$, which exchanges $W_0$ and $W_{-1}$) from even powers ($n=2k+2$, symmetric in $v \mapsto -v$) yields \eqref{eq:W-puiseux}, with convergence radius $2\pi$ determined by the nearest branch points $z = \pm 2\pi i$ (where $-e^{-1-z} = -e^{-1}$ on the adjacent sheets).
 \end{proof}
 
 \begin{remark}[Credit for the coefficient split]\label{rem:branch-parity-credit}
@@ -206,7 +206,7 @@ The increasing bijection $G_{\mathrm{e}}\colon[0,1)\to[0,\infty)$ endows $[0,\in
   \int_0^{\infty} e^{-zx}\dd\mu(x) = \int_0^1 e^{-z\,G_{\mathrm{e}}(u)}\dd u
   = \frac{1}{\sqrt{2\pi z}\,\gstar(z)} = \frac{\Ye(-1/z)}{\sqrt{2\pi z}}.
 \end{equation}
-The moment $\int_0^{\infty}x^m\dd\mu(x)$ diverges for every $m \ge 1$ (the $x^{-2}$ fat tail), so $\dd\mu$ has no power moments beyond $m=0$; in particular the kernel $\mathcal A(z)$ of Remark~\ref{rem:saddle-go} below carries no moment expansion in $1/z$.
+The moment $\int_0^{\infty}x^m\dd\mu(x)$ diverges for every $m \ge 1$ (the $x^{-2}$ fat tail), so $\dd\mu$ has no power moments beyond $m=0$; in particular the kernel $\mathcal K_{\mathrm{o}}(z)$ of Remark~\ref{rem:saddle-go} below carries no moment expansion in $1/z$.
 \end{corollary}
 
 \begin{proof}
@@ -302,7 +302,7 @@ Since $\G$ is even in $p$, its functional inverse $p = \G^{-1}(z)$ is a series i
 \[
   \G^{-1}(z) = \sqrt{2z}\Bigl(1 + \tfrac{z}{18} + \tfrac{z^2}{1080} - \tfrac{139\,z^3}{680400} - \tfrac{571\,z^4}{146966400} + \tfrac{163879\,z^5}{67898476800} + \cdots\Bigr),
 \]
-and this master-inverse \emph{is} the even part of the branch decomposition: $\G^{-1}(z) \equiv \X(z) = \sum_k\frac{C[2k]}{1+2k}(2z)^{k+1/2}$, with $G_{\mathrm{e}}^{-1}(x) = -i\,\X(-x)/\pi$ (Corollary~\ref{cor:saddle-geinv}, with the branches $G_{\mathrm e}, G_{\mathrm o}$ of Theorem~\ref{thm:branch-parity}). Inverting $z = \G(p) = w f(w)$ with $w = p^2$, $f(w) = \sum_{n\ge0}b_{n+1}w^n$, $b_n = \frac{2^{2n}B_{2n}}{(2n)!}\bigl(1+\tfrac1{2n}\bigr)$, by Lagrange--B\"urmann gives the purely rational bridge
+and this master-inverse \emph{is} the even part of the branch decomposition: $\G^{-1}(z) \equiv \X(z) = \sum_k\frac{C[2k]}{1+2k}(2z)^{k+1/2}$, with $G_{\mathrm{e}}^{-1}(x) = -i\,\X(-x)/\pi$ (Corollary~\ref{cor:saddle-geinv}, with the branches $G_{\mathrm e}, G_{\mathrm o}$ of Theorem~\ref{thm:branch-parity}). Inverting $z = \G(p) = w f(w)$ with $w = p^2$, $f(w) = \sum_{n\ge0}b^{\mathrm{tree}}_{n+1}w^n$, $b^{\mathrm{tree}}_n = \frac{2^{2n}B_{2n}}{(2n)!}\bigl(1+\tfrac1{2n}\bigr)$, by Lagrange--B\"urmann gives the purely rational bridge
 \begin{equation}\label{eq:saddle-lb-bridge}
   \sum_{m=1}^{K} m\,a_m\,[u^{K-m}]\,F(u)^K = 2^{K-1}\,C[2K-1],
   \qquad a_m := \frac{2^{2m}B_{2m}}{(2m)!},\quad F := \frac1f,
@@ -323,14 +323,14 @@ Series reversion of $G_{\mathrm{o}}^{-1} = \frac23 z - \frac2{135}z^2 + \frac4{8
 \end{proof}
 
 \begin{remark}[Closed Lagrange--B\"urmann form for $G_{\mathrm{o}}$; Newton reversion]\label{rem:saddle-go}
-Write $G_{\mathrm{o}}^{-1}(z) = z\,\mathcal A(z)$ with
+Write $G_{\mathrm{o}}^{-1}(z) = z\,\mathcal K_{\mathrm{o}}(z)$ with
 \begin{equation}\label{eq:saddle-A}
-  \mathcal A(z) = \sum_{k\ge0}\frac{C[2k+1]\,2^k}{k+1}\,z^k,
-  \qquad \mathcal A(0) = \tfrac23,
+  \mathcal K_{\mathrm{o}}(z) = \sum_{k\ge0}\frac{C[2k+1]\,2^k}{k+1}\,z^k,
+  \qquad \mathcal K_{\mathrm{o}}(0) = \tfrac23,
 \end{equation}
 (the odd half of \eqref{eq:W-puiseux}: $[z^1]G_{\mathrm{o}}^{-1} = \frac{C[1]}{1} = \tfrac23$). Lagrange--B\"urmann gives the closed coefficient form
 \begin{equation}\label{eq:saddle-go-lb}
-  [z^m]\,G_{\mathrm{o}}(z) = \frac1m\,[u^{m-1}]\,\mathcal A(u)^{-m},
+  [z^m]\,G_{\mathrm{o}}(z) = \frac1m\,[u^{m-1}]\,\mathcal K_{\mathrm{o}}(u)^{-m},
 \end{equation}
 which reproduces \eqref{eq:saddle-go} and continues it by one term: $[z^7]G_{\mathrm{o}} = \tfrac{6569}{1532781250}$, $[z^8]G_{\mathrm{o}} = -\tfrac{60701}{148898750000}$. Equivalently, the Newton-reversion recurrence for $G_{\mathrm{o}}^{-1}(z) = \sum_{p\ge1}d_p z^p$ with $d_1 = \tfrac23$, $d_{k+1} = \frac{C[2k+1]2^k}{k+1}$,
 \[
@@ -570,15 +570,15 @@ difference of argument convention.
 The formal functional equation $\Ye(z)\Ye(-z) = 1$ together with the Bernoulli expansion \eqref{eq:logYe} encodes a family of exact bilinear relations connecting $B_{2n}$ and the even Nemes coefficients.
 
 \begin{theorem}[{Bilinear Bernoulli formula, hyperbolic Wronskian, and quadratic $C[2m]^2$}]\label{thm:bilinear-B}
-Set $\alpha_k := \frac{2^k}{\sqrt{\pi}}C[2k]\Gamma(\tfrac12+k) = (2k-1)!!\,C[2k]$ (with $\alpha_0=1$), so that $\Ye(z)\sim \sum_{k\ge0} \alpha_k z^k$. Split $\Ye(z) = A(z) + B(z)$ into its even and odd parts in $z$: $A(z) := \sum_{j\ge0} \alpha_{2j} z^{2j}$, $B(z) := \sum_{j\ge0} \alpha_{2j+1} z^{2j+1}$ (the symbols $A$ and $B$ are local to this theorem and unrelated to the master series $A(u)$ of Chapter~\ref{ch:padic} and Bernoulli numbers). Then:
+Set $\alpha_k := \frac{2^k}{\sqrt{\pi}}C[2k]\Gamma(\tfrac12+k) = (2k-1)!!\,C[2k]$ (with $\alpha_0=1$), so that $\Ye(z)\sim \sum_{k\ge0} \alpha_k z^k$. Split $\Ye(z) = \Yeev(z) + \Yeod(z)$ into its even and odd parts in $z$: $\Yeev(z) := \sum_{j\ge0} \alpha_{2j} z^{2j}$, $\Yeod(z) := \sum_{j\ge0} \alpha_{2j+1} z^{2j+1}$. Then:
 \begin{enumerate}[label=(\roman*)]
 \item \emph{Exact bilinear formula for $B_{2n}$:} for every integer $n \ge 1$,
 \begin{equation}\label{eq:B2n-bilinear}
   B_{2n} = \frac{2^{2n}\,n}{\pi}\sum_{j=0}^{n-1}(-1)^j(2n-1-2j)\,C[2j]\Gamma\!\left(\tfrac12+j\right)C[4n-2-2j]\Gamma\!\left(2n-\tfrac12-j\right).
 \end{equation}
-\item \emph{Hyperbolic Wronskian generating identity:} in formal power series, $A(z)^2 - B(z)^2 = 1$ (since $A = \cosh(\log \Ye)$ and $B = \sinh(\log \Ye)$), and
+\item \emph{Hyperbolic Wronskian generating identity:} in formal power series, $\Yeev(z)^2 - \Yeod(z)^2 = 1$ (since $\Yeev = \cosh(\log \Ye)$ and $\Yeod = \sinh(\log \Ye)$), and
 \begin{equation}\label{eq:B2n-wronskian}
-  \sum_{n=1}^{\infty}\frac{B_{2n}}{2n}\,z^{2n-2} = \Ye'(z)\,\Ye(-z) = B'(z)A(z) - A'(z)B(z).
+  \sum_{n=1}^{\infty}\frac{B_{2n}}{2n}\,z^{2n-2} = \Ye'(z)\,\Ye(-z) = \Yeod'(z)\Yeev(z) - \Yeev'(z)\Yeod(z).
 \end{equation}
 \item \emph{Quadratic identity for $C[2m]^2$:} for every integer $m \ge 1$,
 \begin{equation}\label{eq:C2m-sq}
@@ -598,7 +598,7 @@ at $N = 2n-2$ gives
 \]
 (the added $j=2n-1$ term vanishes). Folding $j \leftrightarrow 2n-1-j$ (which reverses $(-1)^j$ to $-(-1)^j$) pairs $j$ and $2n-1-j$ into $\sum_{j=0}^{n-1}(-1)^j(2n-1-2j)\,\alpha_j \alpha_{2n-1-j}$. Substituting $\alpha_k = \frac{2^k}{\sqrt{\pi}}C[2k]\Gamma(\tfrac12+k)$ and multiplying by $2n$ produces \eqref{eq:B2n-bilinear}.
 
-For (ii), since $\log\Ye(z)$ is odd in $z$, $\Ye(z) = e^{\log\Ye(z)} = \cosh(\log\Ye) + \sinh(\log\Ye) = A(z) + B(z)$, so $A^2 - B^2 = 1$ and $A'A - B'B = 0$. Therefore $\Ye'(z)\Ye(-z) = (A'+B')(A-B) = (A'A - B'B) + (B'A - A'B) = B'A - A'B$.
+For (ii), since $\log\Ye(z)$ is odd in $z$, $\Ye(z) = e^{\log\Ye(z)} = \cosh(\log\Ye) + \sinh(\log\Ye) = \Yeev(z) + \Yeod(z)$, so $\Yeev^2 - \Yeod^2 = 1$ and $\Yeev'\Yeev - \Yeod'\Yeod = 0$. Therefore $\Ye'(z)\Ye(-z) = (\Yeev'+\Yeod')(\Yeev-\Yeod) = (\Yeev'\Yeev - \Yeod'\Yeod) + (\Yeod'\Yeev - \Yeev'\Yeod) = \Yeod'\Yeev - \Yeev'\Yeod$.
 
 For (iii), equating the coefficient of $z^{2m}$ ($m\ge1$) in $\Ye(z)\Ye(-z)=1$ gives
 \[
@@ -645,12 +645,12 @@ For $\ReE s > 0$,
 \end{theorem}
 
 \begin{proof}
-Define $\Phi(w) := \frac{1}{2\pi}\int_0^\infty e^{-2\pi t}\bigl[\frac{\gstar(-it)}{w+it} + \frac{\gstar(it)}{w-it}\bigr]\dd t$ for $\ReE w \neq 0$, and compare with $F(w) := \gstar(w)-1$ ($\ReE w > 0$) and $F(w) := 1/\gstar(-w)-1$ ($\ReE w < 0$). On $w = i\xi$ ($\xi > 0$), Bose reflection \eqref{eq:bose-refl} gives
+Define $\mathcal V(w) := \frac{1}{2\pi}\int_0^\infty e^{-2\pi t}\bigl[\frac{\gstar(-it)}{w+it} + \frac{\gstar(it)}{w-it}\bigr]\dd t$ for $\ReE w \neq 0$, and compare with $F(w) := \gstar(w)-1$ ($\ReE w > 0$) and $F(w) := 1/\gstar(-w)-1$ ($\ReE w < 0$). On $w = i\xi$ ($\xi > 0$), Bose reflection \eqref{eq:bose-refl} gives
 \[
   F(i\xi + 0^+) - F(i\xi - 0^+) = \gstar(i\xi) - \frac{1}{\gstar(-i\xi)}
   = \gstar(i\xi)\bigl(1 - (1-e^{-2\pi\xi})\bigr) = e^{-2\pi\xi}\gstar(i\xi),
 \]
-which coincides with the Sokhotski--Plemelj jump of $\Phi(w)$ across $i\R_{>0}$ (and by Schwarz symmetry across $-i\R_{>0}$). Since both $F$ and $\Phi$ are $O(|w|^{-1/2})$ near $0$ and $O(|w|^{-1})$ at $\infty$, the difference $G := \Phi - F$ is holomorphic on $\C\setminus\{0\}$ with $|G(w)| = O(|w|^{-1/2})$ near $0$; this growth excludes a pole (a pole of order $m\ge1$ grows like $|w|^{-m}$), so $0$ is a removable singularity of $G$, and $G$ is then bounded on $\C$ and $O(|w|^{-1})$ at infinity. Liouville's theorem forces $G \equiv 0$, i.e.\ $\Phi \equiv F$. Evaluating at $w = s$ and $w = -s$ ($\ReE s > 0$) yields \eqref{eq:bose-Ye} and \eqref{eq:bose-inv} (using $(e^{2\pi t}-1)^{-1}/\gstar(it) = e^{-2\pi t}\gstar(-it)$).
+which coincides with the Sokhotski--Plemelj jump of $\mathcal V(w)$ across $i\R_{>0}$ (and by Schwarz symmetry across $-i\R_{>0}$). Since both $F$ and $\mathcal V$ are $O(|w|^{-1/2})$ near $0$ and $O(|w|^{-1})$ at $\infty$, the difference $G := \mathcal V - F$ is holomorphic on $\C\setminus\{0\}$ with $|G(w)| = O(|w|^{-1/2})$ near $0$; this growth excludes a pole (a pole of order $m\ge1$ grows like $|w|^{-m}$), so $0$ is a removable singularity of $G$, and $G$ is then bounded on $\C$ and $O(|w|^{-1})$ at infinity. Liouville's theorem forces $G \equiv 0$, i.e.\ $\mathcal V \equiv F$. Evaluating at $w = s$ and $w = -s$ ($\ReE s > 0$) yields \eqref{eq:bose-Ye} and \eqref{eq:bose-inv} (using $(e^{2\pi t}-1)^{-1}/\gstar(it) = e^{-2\pi t}\gstar(-it)$).
 \end{proof}
 
 \begin{remark}[Uncrossed pairing caveat]\label{rem:uncrossed}
@@ -684,12 +684,12 @@ Write $f(t) := e^t - t - 1$ and $I_n := \frac{1}{2\pi i}\oint_{(0^+)} f(t)^{-(n+
 \]
 (Since $|\gstar(\pm iy)| \sim (2\pi y)^{-1/2}$ as $y\downarrow0$, the integrand is $O(y^{(n-3)/2})$ and converges absolutely precisely for $n\ge2$.) By Bose reflection \eqref{eq:bose-refl}, $e^{-2\pi y}\gstar(iy) = ((e^{2\pi y}-1)\gstar(-iy))^{-1}$ and $|\gstar(iy)|^2 = (1-e^{-2\pi y})^{-1}$; writing $M_+(s) := \int_0^\infty y^{s-1}((e^{2\pi y}-1)\gstar(-iy))^{-1}\dd y$ gives $a_n^{\mathrm{N}} = \pi^{-1}\ImE(e^{-3n\pi i/4}M_+(n/2))$, which with $\gstar(-iy)^{-1} = \sqrt{1-e^{-2\pi y}}\,e^{-i\theta(y)}$ is \eqref{eq:Cnbose}. Substituting $n=2k$ ($\ImE(i^k M_+) = \ReE(i^{k-1}M_+)$) and $n=2m-1$ ($e^{3\pi i/4}i^m = e^{-\pi i/4}i^{m-2}$) gives \eqref{eq:Cn-even-bose}--\eqref{eq:Cn-odd-bose}.
 
-For the phase bound $0 < \theta(y) < \tfrac{\pi}{4}$, Stieltjes's sawtooth representation $\log\gstar(z) = \int_0^\infty Q_0(t)(z+t)^{-2}\dd t$ with $Q_0(t) = \tfrac12\{t\}(1-\{t\}) \in [0,\tfrac18]$ gives at $z = iy$ ($y>0$):
+For the phase bound $0 < \theta(y) < \tfrac{\pi}{4}$, Stieltjes's sawtooth representation $\log\gstar(z) = \int_0^\infty \mathsf Q_0(t)(z+t)^{-2}\dd t$ with $\mathsf Q_0(t) = \tfrac12\{t\}(1-\{t\}) \in [0,\tfrac18]$ gives at $z = iy$ ($y>0$):
 \[
-  \theta(y) = \int_0^{\infty}\frac{2yt}{(t^2+y^2)^2}Q_0(t)\dd t
+  \theta(y) = \int_0^{\infty}\frac{2yt}{(t^2+y^2)^2}\mathsf Q_0(t)\dd t
   < \frac12\arctan\frac1y + \frac y2\log\frac{y^2}{y^2+1} + \frac{y}{8(y^2+1)} =: g(y),
 \]
-by integrating $Q_0(t)=\tfrac12(t-t^2)$ exactly on $[0,1]$ and bounding $Q_0(t)\le\tfrac18$ on $[1,\infty)$. Setting $u := (y^2+1)^{-1}\in(0,1)$ and using $\log(1-u) < -u-\tfrac12 u^2$ gives $g'(y) = \tfrac12\log(1-u)+\tfrac38 u+\tfrac14 u^2 < -\tfrac18 u < 0$, so $g$ decreases strictly from $g(0^+) = \tfrac{\pi}{4}$. Since the integrand of $\theta(y)$ is positive, $0 < \theta(y) < g(y) < \tfrac{\pi}{4}$ on $(0,\infty)$, from which the constant-sign and period-$8$ assertions follow immediately.
+by integrating $\mathsf Q_0(t)=\tfrac12(t-t^2)$ exactly on $[0,1]$ and bounding $\mathsf Q_0(t)\le\tfrac18$ on $[1,\infty)$. Setting $u := (y^2+1)^{-1}\in(0,1)$ and using $\log(1-u) < -u-\tfrac12 u^2$ gives $g'(y) = \tfrac12\log(1-u)+\tfrac38 u+\tfrac14 u^2 < -\tfrac18 u < 0$, so $g$ decreases strictly from $g(0^+) = \tfrac{\pi}{4}$. Since the integrand of $\theta(y)$ is positive, $0 < \theta(y) < g(y) < \tfrac{\pi}{4}$ on $(0,\infty)$, from which the constant-sign and period-$8$ assertions follow immediately.
 \end{proof}
 
 \begin{remark}[Two-term uncrossed real splittings of \eqref{eq:Cn-even-bose}--\eqref{eq:Cn-odd-bose}]\label{rem:Cnbose-twoterm}
@@ -785,16 +785,16 @@ Adding and subtracting yields \eqref{eq:L-rhos}. Since $-W_0(-e^{-1-x})/(1+W_0(-
 \begin{remark}[ProductLog branch densities and the full-sector kernel]\label{rem:prodlog-branch}
 Theorem~\ref{thm:bernstein} assembles the two real branch densities from their one-sided
 Laplace transforms \eqref{eq:L-rhos}; this remark records the pointwise $x$-variable form of the
-combination and the resulting full-sector kernel.  With $R(W) := W/(1+W)$ as in
-\eqref{eq:rho-def} and the abbreviations $R_\pm(x) := R\bigl(W_\pm(-e^{-1-x})\bigr)$, the
-chain rule gives $\dd_x W_\pm(-e^{-1-x}) = -R_\pm(x)$ (the derivative $W' = W/(z(1+W))$
+combination and the resulting full-sector kernel.  With the abbreviations $\mathsf R_\pm(x) := W_\pm(-e^{-1-x})/(1+W_\pm(-e^{-1-x}))$ as in
+\eqref{eq:rho-def}, the
+chain rule gives $\dd_x W_\pm(-e^{-1-x}) = -\mathsf R_\pm(x)$ (the derivative $W' = W/(z(1+W))$
 in the argument, times $\dd z/\dd x = -z$ at $z = -e^{-1-x}$), whence \eqref{eq:rho-def}
 becomes
 \begin{equation}\label{eq:rho-full}
 \begin{aligned}
-  \rhoeven(x) &= R_{-1}(x) - R_0(x), \qquad
-  \rhoadd(x) = R_0(x) + R_{-1}(x),\\
-  \rho_{\mathrm{full}}(x) &:= \rhoeven(x) + \rhoadd(x) = 2R_{-1}(x)
+  \rhoeven(x) &= \mathsf R_{-1}(x) - \mathsf R_0(x), \qquad
+  \rhoadd(x) = \mathsf R_0(x) + \mathsf R_{-1}(x),\\
+  \rho_{\mathrm{full}}(x) &:= \rhoeven(x) + \rhoadd(x) = 2\mathsf R_{-1}(x)
   = -2\,\frac{\dd}{\dd x}\,W_{-1}(-e^{-1-x}).
 \end{aligned}
 \end{equation}
@@ -809,9 +809,9 @@ full-sector kernel
 consistent with \eqref{eq:Y-exact} since $\Ye(1/s) = \gstar(s)$.  Inverting
 \eqref{eq:eps-tau} at $z = x$ gives the branch composites
 \begin{equation}\label{eq:YeY-branch}
-  R_0(x) = \frac{-1+\varepsilon(x)}{\varepsilon(x)} = 1 - \frac{1}{\varepsilon(x)},
+  \mathsf R_0(x) = \frac{-1+\varepsilon(x)}{\varepsilon(x)} = 1 - \frac{1}{\varepsilon(x)},
   \qquad
-  R_{-1}(x) = \frac{-1-\tau(x)}{-\tau(x)} = 1 + \frac{1}{\tau(x)},
+  \mathsf R_{-1}(x) = \frac{-1-\tau(x)}{-\tau(x)} = 1 + \frac{1}{\tau(x)},
 \end{equation}
 so that $\rhoeven(x) = \tfrac1{\varepsilon(x)} + \tfrac1{\tau(x)}$ and
 $\rhoadd(x) = 2 + \tfrac1{\tau(x)} - \tfrac1{\varepsilon(x)}$.  From \eqref{eq:branch-parity}
@@ -819,15 +819,15 @@ and \eqref{eq:W-puiseux} ($\varepsilon(x) = \sqrt{2x}\,(1 - \tfrac{\sqrt{2x}}{3}
 $\tau(x) = \sqrt{2x}\,(1 + \tfrac{\sqrt{2x}}{3} + \cdots)$) this yields the boundary behaviour
 $\rhoadd(0^+) = \tfrac43 = 2C[1]$ and $\rhoeven(x) \sim \sqrt{2/x}$ as $x \downarrow 0$, and
 $\rhoeven, \rhoadd \to 1$, $\rho_{\mathrm{full}} \to 2$ as $x \to \infty$, with
-$R_{-1}(x) - 1 = 1/\tau(x) \sim 1/(x + \log x)$ approaching its limit logarithmically.
-Two conventions must not be conflated: the composites $R_\pm(x)$ are pointwise branch
+$\mathsf R_{-1}(x) - 1 = 1/\tau(x) \sim 1/(x + \log x)$ approaching its limit logarithmically.
+Two conventions must not be conflated: the composites $\mathsf R_\pm(x)$ are pointwise branch
 combinations, not the extended Gamma functions \eqref{eq:Y-exact} (in earlier notes they were
 denoted $Y_e(x) = 1 - 1/\varepsilon$, $Y(x) = 1 + 1/\tau$, a notation avoided here); and the
-kernel $R_0(x) = W_0(-e^{-1-x})/(1 + W_0(-e^{-1-x}))$ lives on the \emph{negative} argument
+kernel $\mathsf R_0(x) = W_0(-e^{-1-x})/(1 + W_0(-e^{-1-x}))$ lives on the \emph{negative} argument
 $-e^{-1-x}$, unlike the positive-argument kernel $\ell(x) = W_0(e^{x-1})/(1 + W_0(e^{x-1}))$
 of \eqref{eq:ell-def} consumed by the master double-integral operator of
 Section~\ref{sec:double-integral} --- same rational form, different values
-($\ell(0) = W_0(e^{-1})/(1+W_0(e^{-1})) \approx 0.2178$, whereas $R_0(x) \to -\infty$ as $x \downarrow 0$).  All identities
+($\ell(0) = W_0(e^{-1})/(1+W_0(e^{-1})) \approx 0.2178$, whereas $\mathsf R_0(x) \to -\infty$ as $x \downarrow 0$).  All identities
 in this remark were verified to worst relative error $2.7\times10^{-28}$
 (\texttt{numerics/ch\_YeY\_productlog.py}, $51$ checks).
 \end{remark}

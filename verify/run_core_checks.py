@@ -523,8 +523,8 @@ def main():
     #     (i)  L'' = -t(1+rho)^2 [1 - 2 t rho(1+rho)] and the bracket equals g(1-w)/w^2,
     #          g(u) = 1 - u^2 + 2u log u > 0 on (0,1) (g(1) = 0, g' < 0)  ->  L'' < 0  (rigorous);
     #     (ii) Q = 2L''^3 + L''L'''' - L'''^2 = -2 t^3 (1+rho)^5 C(w), where C(w) is the power series
-    #          C(w) = sum_{n>=2} c_n w^n with exact rational coefficients c_n (computed by exact series
-    #          expansion of the displayed expression; c_0 = c_1 = 0).  The c_n below are checked against a
+    #          C(w) = sum_{n>=2} c_n w^n with exact rational coefficients c^PF_n (computed by exact series
+    #          expansion of the displayed expression; c^PF_0 = c^PF_1 = 0).  The c^PF_n below are checked against a
     #          direct high-precision evaluation of Q, and Q < 0 is verified numerically on a grid (NOT a proof
     #          on all of R: the positivity of C(w) on (0,1) is an observation).
     print("\n--- ch3: L'' < 0 (PF_2) and Q = -2 t^3 (1+rho)^5 C(w): series + numeric positivity ---")
@@ -536,7 +536,7 @@ def main():
              Fraction(9077191379, 360215856000), Fraction(22534372801, 977728752000),
              Fraction(187051955491, 8857072224000), Fraction(19860115813, 1024287264000),
              Fraction(2138045401, 119870150400), Fraction(512412192531103, 31168037156256000)]
-    ok("obs:pf3-Q: c_2 = 1/72, c_3 = 13/360, c_4 = 1/20 and c_n > 0 for n = 2..21",
+    ok("obs:pf3-Q: c^PF_2 = 1/72, c^PF_3 = 13/360, c^PF_4 = 1/20 and c^PF_n > 0 for n = 2..21",
        c_pf3[2] == Fraction(1, 72) and c_pf3[3] == Fraction(13, 360) and c_pf3[4] == Fraction(1, 20)
        and all(c > 0 for c in c_pf3[2:]))
 
@@ -590,7 +590,7 @@ def main():
     #       prod_{p<=251}(1-p^{-3/2})^{-1} - sum_{n<=N, smooth} n^{-3/2}.
     #     NOT certified here: nothing else is needed; the three arithmetic lemmas (Step 3 gain,
     #     Step 4 tail domination, Step 5 trap) are proved in the text (thm:solenoid), and the
-    #     remaining constants (zeta(3/2) enclosure, K, 2K/c1, alpha(257)/2, tail domination for
+    #     remaining constants (zeta(3/2) enclosure, sans-serif K, 2K/c1, alpha_S(257)/2, tail domination for
     #     257<=p<=20000, h(20000)) are certified below. The label conj:solenoid is now thm:solenoid.
     print("\n--- ch2 conj:solenoid: interval certificate of the witness (x0, k0), Step 2 ---")
     from fractions import Fraction as _Frac
@@ -702,11 +702,11 @@ def main():
     # ======================================================================
     # 17. ch2, closing section (sec:zst-analogs): star-Stieltjes constants via the J=3 ladder, the pole
     #     ladder at s=0, star-theta, star-eta (Euler-Hasse series by direct binomial sums),
-    #     star prime-power coefficients c_n by Dirichlet convolution, the limit
+    #     star prime-power coefficients c^(a)_n by Dirichlet convolution, the limit
     #     c_{p^k} -> [1-(1-gamma*(1))^k]/k (eq:c-pk), and the defect D on and off the
     #     critical line (R through the J=1 ladder: R(s) = d1 zeta(s+1) + sum n^{-s} e_1(n)).
     #     All sums are direct sums over integers (no nsum, which needs smooth integrands).
-    print("\n--- ch2 analogs: star-Stieltjes, pole ladder, star-theta, star-eta, c_n, defect D ---")
+    print("\n--- ch2 analogs: star-Stieltjes, pole ladder, star-theta, star-eta, c^(a)_n, defect D_FE ---")
     mp.mp.dps = 40
     _d1, _d2, _d3, _d4 = -mp.mpf(1) / 12, mp.mpf(1) / 288, mp.mpf(139) / 51840, -mp.mpf(571) / 2488320
 
