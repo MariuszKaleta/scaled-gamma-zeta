@@ -574,8 +574,10 @@ def main():
     #       i.e. w_n = n^{-3/2} exp(-Sigma_3 - theta), Sigma_3 = 1/(12n) - 1/(360 n^3) + 1/(1260 n^5).
     #     Smooth tail: w_n < n^{-3/2} (Robbins: 1/gamma*(n) < 1), so the tail is at most
     #       prod_{p<=251}(1-p^{-3/2})^{-1} - sum_{n<=N, smooth} n^{-3/2}.
-    #     NOT certified here: the three arithmetic lemmas of Step 1 (directional gain, prime-tail
-    #       domination, induction trap) and Step 3; so this certifies the witness, not the conjecture.
+    #     NOT certified here: nothing else is needed; the three arithmetic lemmas (Step 3 gain,
+    #     Step 4 tail domination, Step 5 trap) are proved in the text (thm:solenoid), and the
+    #     remaining constants (zeta(3/2) enclosure, K, 2K/c1, alpha(257)/2, tail domination for
+    #     257<=p<=20000, h(20000)) are certified below. The label conj:solenoid is now thm:solenoid.
     print("\n--- ch2 conj:solenoid: interval certificate of the witness (x0, k0), Step 2 ---")
     from fractions import Fraction as _Frac
     import math as _math
@@ -642,6 +644,44 @@ def main():
        float(absW.b) < 1.1573e-9 and float(re_s.b - re_s.a) < 1e-20, f"|W| <= {float(absW.b):.12g}")
     ok("conj:solenoid: rho0' = B0 - |W_head| - tail >= 0.0037962 > 0, rho0'/B0 >= 0.910",
        float(rho.a) > 0.0037962 and float((rho / B0).a) > 0.910, f"rho0' >= {float(rho.a):.12g}")
+    iv.dps = 15
+    ok("thm:solenoid: head + smooth tail <= 0.000370899912 (text), so rho0' >= B0 - 0.000370899912 >= 0.00379626716",
+       float(absW.b) + float(tail.b) < 0.000370899912 and float(B0.a) - 0.000370899912 > 0.00379626716,
+       f"head+tail <= {float(absW.b) + float(tail.b):.12g}, tail <= {float(tail.b):.12g}")
+    # thm:solenoid Step 4 constants (interval arithmetic).
+    iv.dps = 40
+    Nz = 20000
+    Sz = iv.fsum([iv.mpf(n) ** iv.mpf("-1.5") for n in range(1, Nz + 1)])
+    z32 = iv.mpf([Sz + 2 / iv.sqrt(Nz + 1), Sz + 2 / iv.sqrt(Nz)])
+    ok("thm:solenoid: zeta(3/2) in [2.6123751719, 2.6123755256] (text)",
+       float(z32.a) > 2.6123751719 and float(z32.b) < 2.6123755256, f"[{float(z32.a):.10f}, {float(z32.b):.10f}]")
+    Kv = z32 * z32 / c1
+    thr = 2 * Kv / c1
+    ok("thm:solenoid: K = zeta(3/2)^2/c1 in [13.6763, 13.6765], 2K/c1 in [54.8150, 54.8152], K/2+zeta(3/2) < 9.451 < K",
+       13.6763 < float(Kv.a) and float(Kv.b) < 13.6765 and 54.8150 < float(thr.a) and float(thr.b) < 54.8152
+       and float((Kv / 2 + z32).b) < 9.451 and 9.451 < float(Kv.a), f"K in [{float(Kv.a):.4f},{float(Kv.b):.4f}]")
+    alpha_lo = (1 - iv.mpf(1) / 3084 - iv.mpf(256) ** iv.mpf("-1.5") - 2 * z32.b * iv.mpf(257) ** iv.mpf("-1.5")) / 2
+    ok("thm:solenoid: alpha(p)/2 >= (1 - 1/3084 - 256^-3/2 - 2 zeta(3/2) 257^-3/2)/2 >= 0.49908 > c1 (text)",
+       float(alpha_lo.a) > 0.49908, f"lower bound {float(alpha_lo.a):.9f}")
+    # tail domination (eq:tail-dom) for 257 <= p <= 20000: primes q <= 1e5 only give a lower bound of the tail
+    import bisect as _bis
+    pmin = [q for q in range(2, 100001) if isp[q]]
+    suf = [0.0] * (len(pmin) + 1)
+    for i in range(len(pmin) - 1, -1, -1):
+        suf[i] = suf[i + 1] + pmin[i] ** (-1.5)
+    worst = min((suf[_bis.bisect_right(pmin, q)] * q ** 1.5, q) for q in pmin if 257 <= q <= 20000)
+    ok("thm:solenoid: min_{257<=p<=20000} p^{3/2} sum_{p<q<=1e5} q^{-3/2} >= 67.81 at p=257 > 2K/c1 (text)",
+       worst[0] > 67.81 and worst[1] == 257 and worst[0] > float(thr.b), f"min = {worst[0]:.4f} at p={worst[1]}")
+    hh = lambda t: t * mp.log(4) / (3 * mp.log(2 * t)) - mp.sqrt(2 * t) - 1
+    hp = mp.log(40000) / 200
+    cA = (mp.log(4) / 3) * (1 - 1 / mp.log(40000))
+    ok("thm:solenoid: h(20000) = 671.16.., 2^-3/2 h(20000) > 237.2 > 54.8152; log(2t)/sqrt(2t) < 0.053, (log4/3)(1-1/log(2t)) > 0.418 at t=20000",
+       abs(hh(20000) - mp.mpf("671.16")) < mp.mpf("0.01") and 2 ** (-1.5) * hh(20000) > 237.2 and hp < 0.053 and cA > 0.418,
+       f"h(20000) = {mp.nstr(hh(20000), 8)}, 2^-3/2 h = {mp.nstr(2**(-1.5)*hh(20000), 8)}")
+    ok("thm:solenoid: 2 pi zeta(5/2) = 8.4288.. and rho0'/(2 pi zeta(5/2)) > 4.5e-4 (arc half-width 4.5e-4 in text)",
+       abs(2 * mp.pi * mp.zeta(mp.mpf(5) / 2) - mp.mpf("8.4288")) < mp.mpf("1e-3")
+       and float(rho.a) / float(2 * mp.pi * mp.zeta(mp.mpf(5) / 2)) > 4.5e-4,
+       f"rho0'/(2 pi zeta(5/2)) = {float(rho.a) / float(2 * mp.pi * mp.zeta(mp.mpf(5) / 2)):.3e}")
     iv.dps = 15
 
     # ======================================================================

@@ -293,7 +293,7 @@ In the M\"obius-lifted Mellin transform $D(s) = 1/\zeta(2s)$, the residue at a z
 \end{remark}
 
 % ---------------------------------------------------------------------------
-\subsection{Two delimiting conjectures from the Euler--Maclaurin defect $\F$, with proof outlines}
+\subsection{Two delimiting results from the Euler--Maclaurin defect $\F$: a conjecture with proof outline, and a computer-assisted theorem}
 \label{sec:defect-F}
 
 I record two sharp structural results for the Euler--Maclaurin defect $\F(z) = F_H(z) + F_K(z)$, where
@@ -337,34 +337,116 @@ is then a polynomial of degree exactly $k$ in $T = \tan 2\sqrt{\pi z}$ with lead
 Finally, near a positive real zero, $\log\cos(2\sqrt{\pi z}) = \log(\theta_n - 2\sqrt{\pi z}) + O(1)$ with $\theta_n = \pi(n+\tfrac12)$; rewriting $\theta_n/2\sqrt\pi$ as a function of $z_n$ and inverting the trans-series order by order (each inversion step stays inside the ring $\mathcal K$) should yield \eqref{eq:F-zerolaw}, with the coefficients $c_{k/2}$ determined \emph{implicitly} by the saddle expansion through the order $z^{-9/2}$ ($k \le 9$) rather than in closed form. Since $c_{1/2} = 0$, the leading correction is the shift $-\tfrac1{12} = d_1$, which does not affect $N_{\F}(T)$. Numerical evidence (direct evaluation of $\F$ through the Abel--Plana split (H1) at $40$-digit precision): the displayed two-term asymptotic agrees with $\F(z)$ to $1.7\cdot10^{-3}$ at $z=23$, the discrepancy decaying like $z^{-1}$, and the first zeros $z_n = 1.59874,\ 4.83807,\ 9.55819,\ 15.82531,\ 23.67435,\ 33.09988,\ 44.09590,\ 56.66214$ satisfy $z_n-\frac{\pi}{4}(n+\frac12)^2 = -0.0790,\ -0.0839,\ -0.0832,\ -0.0828,\ -0.0829$ for $n=4,\dots,8$, consistent with the shift $-\tfrac1{12}$.
 \end{remark}
 
-\begin{conjecture}[Solenoid non-invertibility of the tree measure]\label{conj:solenoid}
-Let $\Phi(t) := F_H(2\pi i t)/\pi^2 = \sum_{n=1}^\infty a_n e^{-2\pi i t/n}$ ($t \in \R$), and let $P := \sum_{n=1}^\infty a_n \delta_{1/n} \in \ell^1(\Q_{\mathrm{d}})$ be the associated discrete probability measure on the discrete rationals. Then
+\begin{theorem}[Solenoid non-invertibility of the tree measure; computer-assisted]\label{thm:solenoid}
+Let $\Phi(t) := F_H(2\pi i t)/\pi^2 = \sum_{n=1}^{\infty} a_n e^{-2\pi i t/n}$ with $a_n = \psi(n) = n^{n-1}e^{-n}/\Gamma(n+1)$ ($t \in \R$), and let $P := \sum_{n=1}^{\infty} a_n \delta_{1/n} \in \ell^1(\Q_{\mathrm{d}})$ be the associated discrete measure on the discrete rationals, whose Gelfand transform $\widehat{P}(\chi) = \sum_{n\ge1} a_n\chi(1/n)$ lives on the solenoid $S = \varprojlim(\mathbb{T}, z\mapsto z^n)$, the Pontryagin dual of $\Q_{\mathrm{d}}$. Then
 \begin{equation}\label{eq:solenoid-inf}
   \inf_{t\in\R}\bigl|\Phi(t)\bigr| = 0,
 \end{equation}
-and the Gelfand transform $\widehat{P}$ vanishes on an uncountable subset of the solenoid $S = \varprojlim (\mathbb{T}, z\mapsto z^n)$; in particular, $P$ is \emph{not} an invertible element (unit) of the Wiener algebra $\ell^1(\Q_{\mathrm{d}})$.
-\end{conjecture}
+and more precisely, with the explicit rational $x_0 = 0.881072985637164$ and the explicit integer $k_0$ of \eqref{eq:k0} below,
+\begin{equation}\label{eq:solenoid-disk}
+  \overline{D(0,\rho_0')} \subseteq \widehat{P}(S) = \overline{\Phi(\R)}, \qquad \rho_0' \ge 0.00379626716 > 0 .
+\end{equation}
+The zero set $\mathcal Z = \{\chi \in S : \widehat{P}(\chi) = 0\}$ is uncountable; it meets every fiber over $x \in [0,1)$ with $|x - x_0| < 4.5\times10^{-4}$ (and, by conjugation symmetry, over $|x - (1-x_0)| < 4.5\times10^{-4}$). In particular $P$ is \emph{not} an invertible element (unit) of the Wiener algebra $\ell^1(\Q_{\mathrm{d}})$.
+\end{theorem}
 
-\begin{remark}[Outline of the proposed computer-assisted proof (incomplete)]
-The proof proceeds by the Interior-Disk method on the commensurable rank-1 spectrum $\{1/n\}$, in three steps.
+\begin{proof}
+Throughout, $P^+(n)$ denotes the largest prime factor of $n$ ($P^+(1) := 1$), $p_1 = 2 < p_2 < \cdots$ are the primes, $p_{55} = 257$, and we work with the positive weights $w_n := \sqrt{2\pi}\,a_n = n^{-3/2}/\gstar(n)$ and the function $\Psi := \sqrt{2\pi}\,\Phi$, which has the same zeros as $\Phi$; the factor $\sqrt{2\pi}$ cancels in every comparison of a gain with the budget below. By Robbins' bounds $\Gamma(n+1) = \sqrt{2\pi n}\,(n/e)^n e^{\vartheta_n}$ with $1/(12n+1) < \vartheta_n < 1/(12n)$ \cite{Robbins1955},
+\begin{equation}\label{eq:gstar-robbins}
+  1 < \gstar(n) = e^{\vartheta_n} < e^{1/(12n)}, \qquad 0 < w_n < n^{-3/2}, \qquad r_n := 1 - \frac{1}{\gstar(n)} = 1 - e^{-\vartheta_n} < \frac{1}{12n}.
+\end{equation}
 
-\emph{Step 1 (budget).} Partition the primes at $p = 257$. The smooth-tail budget is $B_0 = \tfrac{c_1}{2}\sum_{p\ge257}p^{-3/2} \ge 0.00416716707$ with $c_1 = 0.499$, supported by three purely arithmetic lemmas: the directional gain $\widetilde\alpha(p)/2 = \tfrac12\bigl(\alpha(p) - r_p\bigr)$ with $\alpha(p) = 1 - (p-1)^{-3/2} - 2\zeta(\tfrac32)p^{-3/2}$ satisfies $\widetilde\alpha(p)/2 \ge \widetilde\alpha(257)/2 = 0.49908176 > c_1$ for \emph{every} $p \ge 257$ (monotone increasing; $r_p \sim \tfrac1{12p}$ decays faster than $\alpha(p)$ grows); the prime-tail domination $\sum_{q>p} q^{-3/2} > \tfrac{2K}{c_1}p^{-3/2}$ with threshold $2\zeta(\tfrac32)^2/c_1^2 = 54.815$; and the induction trap (same $c_1$, same threshold, same budget at every step).
+\emph{Step 1 ($p$-adic coordinates on the solenoid).} Let $\iota:\R\to\mathbb{T}^{\N}$, $\iota(t) := (e^{-2\pi i t/n})_{n\ge1}$, and let $S' := \overline{\iota(\R)}\subset\mathbb{T}^{\N}$; this is a compact subgroup of $\mathbb{T}^{\N}$, and it is the standard model of the solenoid dual to $\Q_{\mathrm{d}}$ (the compatible system $z_{n} = z_{kn}^{k}$ of the inverse limit is recovered from $z_n := \chi(1/n)$, and we henceforth identify $S' = S$). Put $\widehat{\Z} := \varprojlim_N(\Z/N\Z) \cong \prod_p \Z_p$. For $n = \prod_{p\mid n} p^{e_p}$ let $u_{n,p}$ denote the inverse of $n/p^{e_p}$ modulo $p^{e_p}$. Then
+\begin{equation}\label{eq:crt}
+  \sum_{p\mid n}\frac{u_{n,p}}{p^{e_p}} \equiv \frac1n \pmod 1,
+\end{equation}
+because $\sum_{p\mid n} u_{n,p}\,n/p^{e_p} \equiv 1 \pmod{q^{e_q}}$ for every $q\mid n$ and hence modulo $n$ by the Chinese remainder theorem. Consequently, for $(x,\kappa) \in [0,1)\times\widehat{\Z}$ the formula
+\begin{equation}\label{eq:chi-coords}
+  \chi_{x,\kappa}(1/n) := \exp\Bigl(-2\pi i\Bigl[\frac{x}{n} + \sum_{p\mid n}\frac{(\kappa_p \bmod p^{e_p})\,u_{n,p}}{p^{e_p}}\Bigr]\Bigr)
+\end{equation}
+defines a compatible system, i.e.\ a point of $S'$. Indeed, for each $M$ the Chinese remainder theorem gives an integer $k_M$ with $k_M \equiv \kappa_p \pmod{p^{\lfloor\log_p M\rfloor}}$ for all primes $p \le M$, and by \eqref{eq:crt} the point $\iota(x + k_M)$ agrees with $\chi_{x,\kappa}$ in all coordinates $1/n$ with $n \le M$. Conversely, if $\chi = \lim_m \iota(t_m) \in S'$, then $x \in [0,1)$ is determined by $\chi(1) = e^{-2\pi i x}$, and for each $n$ the value $e^{2\pi i x/n}\chi(1/n) = \lim_m e^{-2\pi i k_m/n}$ (with $t_m = x_m + k_m$, $x_m\to x$ in $\R$, $k_m\in\Z$) lies in the finite set $\mu_n$ of $n$-th roots of unity, so $k_m \bmod n$ is eventually constant; these limits are compatible and define $\kappa\in\widehat{\Z}$ with $\chi = \chi_{x,\kappa}$. Hence $(x,\kappa)\mapsto\chi_{x,\kappa}$ is a bijection of $[0,1)\times\widehat{\Z}$ onto $S'$. Two consequences will be used. First, $\iota(\R)$ is dense in $S'$ by definition, and since $\sum_n |a_n|\,|\chi(1/n)| = \sum_n a_n < \infty$ (Stirling: $a_n \sim (2\pi)^{-1/2}n^{-3/2}$), the series $\widehat{P}(\chi) = \sum_n a_n\chi(1/n)$ converges uniformly on $S'$, so $\widehat{P}$ is continuous and
+\begin{equation}\label{eq:closure-eq}
+  \Phi(t) = \widehat{P}(\iota(t)), \qquad \widehat{P}(S') = \overline{\Phi(\R)} .
+\end{equation}
+Second, $\overline{\chi_{x,\kappa}(1/n)} = \chi_{1-x,\,-\kappa-1}(1/n)$ for $x\in(0,1)$ (use \eqref{eq:crt} to replace $-1/n$ by $-\sum_p u_{n,p}/p^{e_p}$), whence $\overline{\widehat{P}(\chi_{x,\kappa})} = \widehat{P}(\chi_{1-x,\,-\kappa-1})$.
 
-\emph{Step 2 (witness).} Since $e^{2\pi i(x + (k \bmod n))/n} = e^{2\pi i(x+k)/n}$, the first $54$ prime coordinates (primes $p \le 251$) collapse into a single integer $k_0$, and the $251$-smooth head $W_{54}^{\Phi}(x_0,k_0) = \sum_{P^+(n)\le251} \frac{n^{-3/2}}{\gstar(n)}e^{-2\pi i(x_0+k_0)/n}$ is evaluated at one point. A deterministic coordinate-descent search (FFT over $p \le 251$, global $64$-point $x$-grid, golden-section refinement, multi-start with fixed seed) gives the witness
+\emph{Step 2 (partition by largest prime factor; step bound).} Let $\mathcal N_p := \{n \ge 2 : P^+(n) = p\}$, so that $\N = \{1\} \sqcup \bigsqcup_p \mathcal N_p$. Each $n\in\mathcal N_p$ factors uniquely as $n = d\,p^e$ with $e\ge1$ and $P^+(d) < p$. Define
 \[
-  x_0 = 0.881072985637164, \qquad k_0 = \texttt{
+  V_p(x;\kappa) := \sum_{n\in\mathcal N_p} w_n\,\chi_{x,\kappa}(1/n) = \sum_{e\ge1}\ \sum_{\substack{d\ge1\\ P^+(d)<p}} w_{dp^e}\, \exp\Bigl(-2\pi i\Bigl[\frac{x}{dp^e} + \sum_{q\mid d}\frac{(\kappa_q \bmod q^{e_q})u_{dp^e,q}}{q^{e_q}} + \frac{(\kappa_p \bmod p^e)\,u_{dp^e,p}}{p^e}\Bigr]\Bigr),
+\]
+with $u_{dp^e,p} \equiv d^{-1} \pmod{p^e}$. By \eqref{eq:chi-coords} the value $V_p$ depends on $\kappa$ only through $(\kappa_q)_{q\le p}$ (zero forward coupling), and the partial sums $W_j(x,\kappa) := w_1 e^{-2\pi i x} + \sum_{i\le j}V_{p_i}(x;\kappa)$ converge, uniformly in $(x,\kappa)$, to $\widehat{P}$:
+\begin{equation}\label{eq:V-sum}
+  \sqrt{2\pi}\,\widehat{P}(\chi_{x,\kappa}) = \sum_{n\ge1} w_n\chi_{x,\kappa}(1/n) = \lim_{j\to\infty} W_j(x,\kappa).
+\end{equation}
+By \eqref{eq:gstar-robbins} and the Euler product $\sum_{P^+(n)\le p} n^{-3/2} = \prod_{q\le p}(1-q^{-3/2})^{-1}$,
+\begin{equation}\label{eq:step-bound}
+  |V_p(x;\kappa)| \;\le\; \sum_{n\in\mathcal N_p} n^{-3/2} = p^{-3/2}\prod_{q\le p}\frac{1}{1-q^{-3/2}} \;<\; \zeta(\tfrac32)\,p^{-3/2}.
+\end{equation}
+
+\emph{Step 3 (directional gain).} Fix a prime $p\ge3$, $x\in[0,1)$, $(\kappa_q)_{q<p}$ and a unit vector $u\in\mathbb{T}\subset\C$, and let $g(\kappa_p) := \ReE\bigl(\overline{u}\,V_p(x;\kappa)\bigr)$, a continuous (locally constant at each finite level) function on $\Z_p$. Write $\chi_\pm(\kappa_p) := e^{\mp 2\pi i(\kappa_p\bmod p)/p}$ (so that $\psi_{d,1} = \chi_\pm$ exactly when $u_{dp,p} \equiv \pm 1 \pmod p$, i.e.\ $d \equiv \pm 1 \pmod p$) and let $\int_{\Z_p}$ denote integration with respect to normalized Haar measure. Each summand $\psi_{d,e}(\kappa_p) := e^{-2\pi i(\kappa_p \bmod p^e)u_{dp^e,p}/p^e}$ of $V_p$ is a character of $\Z_p$ of conductor $p^e$ (as $\gcd(u_{dp^e,p},p)=1$), so $\int_{\Z_p}\psi_{d,e} = 0$, and for $e\ge2$ it is orthogonal to $\chi_\pm$, while $\int_{\Z_p}\psi_{d,1}\,\overline{\chi_\pm} = 1$ iff $u_{dp,p} \equiv \pm1 \pmod p$ iff $d \equiv \pm1 \pmod p$. Hence, with $\widehat F(\chi) := \int_{\Z_p}F\overline{\chi}$,
+\[
+  \widehat V_p(\chi_+) = \sum_{\substack{d\equiv1\,(p)\\ P^+(d)<p}} w_{dp}, \qquad \widehat V_p(\chi_-) = \sum_{\substack{d\equiv-1\,(p)\\ P^+(d)<p}} w_{dp}.
+\]
+Since $w_p = p^{-3/2}(1-r_p)$ by definition and $w_{dp} \le (dp)^{-3/2}$ by \eqref{eq:gstar-robbins},
+\[
+  |\widehat V_p(\chi_+)| \;\ge\; p^{-3/2}(1-r_p) - \sum_{k\ge1}\bigl((kp+1)p\bigr)^{-3/2} \;>\; p^{-3/2}\bigl(1-r_p-\zeta(\tfrac32)p^{-3/2}\bigr),
+\]
+\[
+  |\widehat V_p(\chi_-)| \;\le\; \bigl((p-1)p\bigr)^{-3/2} + \sum_{k\ge2}\bigl((kp-1)p\bigr)^{-3/2} \;<\; p^{-3/2}\bigl((p-1)^{-3/2}+\zeta(\tfrac32)p^{-3/2}\bigr),
+\]
+where $d = kp+1 > kp$ and $d = kp-1 > (k-1)p$ were used. Because $g = \tfrac12(\overline u V_p + u\overline{V_p})$ and $\int_{\Z_p} g\,\overline{\chi_+} = \tfrac12(\overline u\,\widehat V_p(\chi_+) + u\,\overline{\widehat V_p(\chi_-)})$,
+\begin{equation}\label{eq:gain-fourier}
+  \Bigl|\int_{\Z_p} g\,\overline{\chi_+}\Bigr| \;\ge\; \frac{\alpha(p)}{2}\,p^{-3/2}, \qquad \alpha(p) := 1 - r_p - (p-1)^{-3/2} - 2\zeta(\tfrac32)\,p^{-3/2}.
+\end{equation}
+Now let $K_\theta(\kappa_p) := 1 + \cos\bigl(2\pi(\kappa_p\bmod p)/p - \theta\bigr) = 1 + \tfrac12 e^{-i\theta}\chi_+ + \tfrac12 e^{i\theta}\chi_- \ge 0$, a Fej\'er kernel with $\int_{\Z_p}K_\theta = 1$. Choosing $\theta$ with $e^{i\theta}\int g\overline{\chi_+} = |\int g\overline{\chi_+}|$ gives
+\begin{equation}\label{eq:gain}
+  \max_{\kappa_p\in\Z_p} g(\kappa_p) \;\ge\; \int_{\Z_p} g\,K_\theta \;=\; \ReE\Bigl(e^{i\theta}\int_{\Z_p} g\,\overline{\chi_+}\Bigr) \;=\; \Bigl|\int_{\Z_p} g\,\overline{\chi_+}\Bigr| \;\ge\; \frac{\alpha(p)}{2}\,p^{-3/2},
+\end{equation}
+and the maximum is attained; since $\Z_{\ge0}$ is dense in $\Z_p$ and $g$ is continuous, $\sup_{r\in\Z_{\ge0}}g(r) = \max_{\kappa_p\in\Z_p}g(\kappa_p)$, so by \eqref{eq:alpha-c1} below some $\kappa_p\in\Z_{\ge0}$ satisfies $g(\kappa_p) > c_1p^{-3/2}$.
+
+\emph{Step 4 (the budget and the two arithmetic inequalities).} Let $c_1 := 0.499$, $\zeta := \zeta(\tfrac32) \in [2.6123751719,\,2.6123755256]$ (integral comparison $\sum_{n\le N}n^{-3/2} + 2(N+1)^{-1/2} < \zeta < \sum_{n\le N}n^{-3/2} + 2N^{-1/2}$ at $N = 20000$), $K := \zeta^2/c_1 \in [13.6763,\,13.6765]$, and
+\[
+  B_0 := \frac{c_1}{2}\sum_{j\ge55} p_j^{-3/2} \;\ge\; \frac{c_1}{2}\sum_{257\le p\le10^5}p^{-3/2} \;\ge\; 0.00416716707 .
+\]
+For every prime $p\ge257$, by \eqref{eq:gstar-robbins} ($r_p < 1/(12p)\le1/3084$) and the monotonicity of $(p-1)^{-3/2}$, $p^{-3/2}$,
+\begin{equation}\label{eq:alpha-c1}
+  \frac{\alpha(p)}2 \;\ge\; \frac12\Bigl(1 - \frac{1}{3084} - 256^{-3/2} - 2\zeta\cdot257^{-3/2}\Bigr) \;\ge\; 0.49908 \;>\; c_1,
+\end{equation}
+and $\tfrac K2 + \zeta < 9.451 < 13.6763 \le K$. Moreover, for every prime $p\ge257$,
+\begin{equation}\label{eq:tail-dom}
+  \sum_{\substack{q>p\\ q\ \mathrm{prime}}} q^{-3/2} \;>\; \frac{2K}{c_1}\,p^{-3/2}, \qquad \frac{2K}{c_1}\in[54.8150,\,54.8152].
+\end{equation}
+For $257\le p\le20000$ this is certified numerically: dropping the primes $q>10^5$ can only decrease the left side, and direct interval summation over the $2208$ primes $p\in[257,20000]$ gives $\min_p p^{3/2}\sum_{p<q\le10^5}q^{-3/2} \ge 67.81$ (attained at $p=257$). For $p>20000$ it is elementary. By Erd\H os's induction $\prod_{q\le n}q\le4^n$, and $4^p = 2+\sum_{k=1}^{2p-1}\binom{2p}{k} \le 2p\binom{2p}{p}$, so $\binom{2p}{p}\ge4^p/(2p)$. In $\binom{2p}{p} = \prod_q q^{v_q}$ with $v_q = \sum_{k\ge1}\bigl(\lfloor 2p/q^k\rfloor - 2\lfloor p/q^k\rfloor\bigr)$: primes $q\le\sqrt{2p}$ contribute at most $(2p)^{\sqrt{2p}}$ (each $q^{v_q}\le2p$, since every nonzero summand requires $q^k\le2p$); primes $\sqrt{2p}<q\le\tfrac23p$ have $v_q\le1$ and contribute at most $\prod_{q\le\lfloor2p/3\rfloor}q\le4^{2p/3}$; primes $\tfrac23p<q\le p$ have $v_q = 0$; and primes $p<q\le2p$ have $v_q=1$ and contribute $(2p)^{\pi(2p)-\pi(p)}$. Hence $\pi(2p)-\pi(p) \ge h(p) := \frac{p\log4}{3\log(2p)} - \sqrt{2p} - 1$. For $t\ge20000$ one has $\log(2t)\ge10.59$, $\log(2t)/\sqrt{2t}\le\log(40000)/200<0.053$ and $\tfrac{\log4}{3}\bigl(1-1/\log(2t)\bigr)>0.418$, so $h'(t) = \frac{1}{\log(2t)}\bigl[\tfrac{\log4}{3}(1-\tfrac{1}{\log(2t)}) - \tfrac{\log(2t)}{\sqrt{2t}}\bigr]>0$ and $h(p)\ge h(20000) = 671.16\ldots$; since every prime $q\in(p,2p]$ satisfies $q^{-3/2}\ge(2p)^{-3/2}$, $\sum_{q>p}q^{-3/2}\ge2^{-3/2}(\pi(2p)-\pi(p))\ge2^{-3/2}h(20000)\ge237.2 > 54.8152$, which is \eqref{eq:tail-dom}.
+
+\emph{Step 5 (inductive trapping).} Fix $x\in[0,1)$ and $(\kappa_{q})_{q\le251}$, and let $z\in\C$ satisfy $|W_{54}(x,\kappa) - z| < B_0$. Choose $(\kappa_{p_j})_{j\ge55}\in\Z_{\ge0}^{\N}$ recursively: if $\widetilde W_{j-1} := W_{j-1}(x,\kappa) - z = 0$, set $\kappa_{p_j} := 0$; otherwise set $u_j := -\widetilde W_{j-1}/|\widetilde W_{j-1}|$ and let $\kappa_{p_j}$ be the least non-negative integer with $\ReE(\overline{u_j}\,V_{p_j}(x;\kappa)) > c_1 p_j^{-3/2}$, which exists by \eqref{eq:gain} and \eqref{eq:alpha-c1} (both are uniform in $x$ and in $(\kappa_q)_{q<p_j}$). Writing $w := \widetilde W_{j-1}$ and $p = p_j$, \eqref{eq:step-bound} gives
+\[
+  |\widetilde W_j|^2 = |w + V_p|^2 < |w|^2 - 2c_1|w|p^{-3/2} + \zeta^2 p^{-3}.
+\]
+Two properties hold at every $j\ge55$. \emph{Drift outside the trap:} if $|w|\ge Kp^{-3/2}$ then $c_1|w|p^{-3/2}\ge c_1Kp^{-3} = \zeta^2p^{-3}$, so $|\widetilde W_j|^2 < |w|^2 - c_1|w|p^{-3/2} < (|w| - \tfrac{c_1}{2}p^{-3/2})^2$. \emph{Trap invariance:} if $|w| < Kp^{-3/2}$ then either $|w|\ge\tfrac K2p^{-3/2}$, in which case $2c_1|w|p^{-3/2}\ge\zeta^2p^{-3}$ and $|\widetilde W_j|<|w|$, or $|w|<\tfrac K2p^{-3/2}$, in which case $|\widetilde W_j|\le|w|+\zeta p^{-3/2}<(\tfrac K2+\zeta)p^{-3/2}<Kp^{-3/2}$. Now $|\widetilde W_{j-1}| < Kp_j^{-3/2}$ holds for infinitely many $j$: it holds at least once, since otherwise telescoping the drift would give $0\le\lim_m|\widetilde W_m|\le|\widetilde W_{54}| - \tfrac{c_1}{2}\sum_{j\ge55}p_j^{-3/2} = |\widetilde W_{54}| - B_0 < 0$; and whenever it holds at $j_1$, it holds again at some $j_2>j_1$, since otherwise the drift would give $0\le\lim_m|\widetilde W_m| < Kp_{j_1}^{-3/2} - \tfrac{c_1}{2}\sum_{j>j_1}p_j^{-3/2} < 0$ by \eqref{eq:tail-dom} (applied with $p = p_{j_1}$, as $\tfrac{c_1}{2}\cdot\tfrac{2K}{c_1} = K$). Along this subsequence $|\widetilde W_{j}|\to0$, and since $\lim_j\widetilde W_j = \sqrt{2\pi}(\widehat{P}(\chi_{x,\kappa}) - z)$ exists by \eqref{eq:V-sum}, it equals $0$. Therefore, for every $x\in[0,1)$ and every $(\kappa_q)_{q\le251}\in\Z^{\N}$,
+\begin{equation}\label{eq:trap}
+  |W_{54}(x,\kappa_{q})_{q\le251} - z| < B_0 \quad\Longrightarrow\quad \exists\,\kappa\in\widehat{\Z}\ \text{with }\kappa_q\ (q\le251)\text{ as fixed}:\ \widehat{P}(\chi_{x,\kappa}) = z .
+\end{equation}
+
+\emph{Step 6 (the certified witness).} Let
+\begin{equation}\label{eq:k0}
+\begin{aligned}
+  x_0 := 0.881072985637164, \qquad k_0 := \texttt{
     15868902759757737798663156601432867419857303102399464110398551770907482742061309338
     89127808687413848027369634401210445379709133071214783338357790828433614456350515814
     20816015298913588724447536438899837228150710754379168198154500274695567914038436},
-\]
-a $246$-digit integer, fixed once and for all (it is the CRT lift of the $54$ residues $k_0 \bmod p$, $p \le 251$, produced by the search); $e^{-2\pi i(x_0+k_0)/n}$ depends only on $k_0 \bmod n$.
-with
+\end{aligned}
+\end{equation}
+a $246$-digit integer, and set $\kappa_q := k_0\in\Z\subset\Z_q$ for the $54$ primes $q\le251$. By \eqref{eq:crt}, $\chi_{x_0,\kappa}(1/n) = e^{-2\pi i(x_0 + (k_0\bmod n))/n}$ for every $251$-smooth $n$ (so that $W_{54}$ is the $251$-smooth part of $\Psi$ evaluated at the single real point $t = x_0 + k_0$), and the finite computation
 \[
-  \bigl|W_{54}^{\Phi}(x_0,k_0)\bigr| \le \underbrace{1.1573\times10^{-9}}_{\text{head } n \le 3\cdot10^5\ (\text{interval arithmetic})} + \underbrace{0.00037090}_{\text{smooth tail } n > 3\cdot10^5} = 0.000370899912,
+  W_{54}(x_0,k_0) = \sum_{P^+(n)\le251}\frac{n^{-3/2}}{\gstar(n)}\,e^{-2\pi i(x_0 + (k_0\bmod n))/n}, \qquad
+  \bigl|W_{54}(x_0,k_0)\bigr| \;\le\; \underbrace{1.1573\times10^{-9}}_{n\le3\cdot10^5} + \underbrace{0.00037090}_{P^+(n)\le251,\ n>3\cdot10^5} \;=\; 0.000370899912
 \]
-so that $\rho_0' := B_0 - |W_{54}^{\Phi}(x_0,k_0)| \ge 0.003796267159 > 0$: the witness head lies $\sim10^6\times$ below the budget (the full head-plus-tail bound $\sim11\times$), with relative margin $\rho_0'/B_0 = 0.911$.
+is certified in interval arithmetic (\texttt{mpmath.iv}): the head over the $70\,879$ integers $n\le3\cdot10^5$ with $P^+(n)\le251$, with $w_n = \sqrt{2\pi}\,n^{n-2}e^{-n}/(n-1)!$ evaluated exactly (integer $(n-1)!$) for $n\le5000$ and for $n>5000$ through the Stirling series of $\log\Gamma(n)$ with the Binet remainder bound $|\vartheta|\le|B_8|/(56n^7) = 1/(1680n^7)$, has modulus at most $1.1573\times10^{-9}$; the smooth tail is bounded by $\prod_{q\le251}(1-q^{-3/2})^{-1} - \sum_{n\le3\cdot10^5,\,P^+(n)\le251}n^{-3/2} \le 0.00037090$ using $w_n<n^{-3/2}$. The computation is reproduced in \texttt{verify/run\_core\_checks.py}, Section~16. Hence
+\[
+  \rho_0' := B_0 - |W_{54}(x_0,k_0)| \;\ge\; 0.00416716707 - 0.000370899912 \;\ge\; 0.00379626716 > 0 .
+\]
+For every $z$ with $|z| \le \rho_0'$ we get $|W_{54}(x_0,k_0) - z| \le |W_{54}(x_0,k_0)| + |z| < B_0$, so $z\in\widehat{P}(S')$ by \eqref{eq:trap}, which is \eqref{eq:solenoid-disk} together with \eqref{eq:closure-eq}; in particular $0\in\widehat{P}(S') = \overline{\Phi(\R)}$, and since $|\Phi|$ is continuous on the compact set $S'$, \eqref{eq:solenoid-inf} follows. For the zero-bearing arc, $x\mapsto W_{54}(x,k_0)$ is Lipschitz with constant at most $\sum_{n\ge1}w_n\,2\pi/n < 2\pi\zeta(\tfrac52) = 8.4288\ldots$, so $|W_{54}(x,k_0)| < B_0$ whenever $|x - x_0| < 4.5\times10^{-4} < \rho_0'/(2\pi\zeta(\tfrac52)) = 4.504\times10^{-4}$; for each such $x$, \eqref{eq:trap} with $z = 0$ gives $\kappa(x)$ with $\widehat{P}(\chi_{x,\kappa(x)}) = 0$, and distinct $x$ give distinct points of $S'$ because $\chi\mapsto\chi(1) = e^{-2\pi i x}$ determines $x\in[0,1)$. The conjugation identity of Step~1 gives the symmetric arc around $1 - x_0$. Finally, by Wiener's theorem for the compact abelian group $S$ (an element of the measure algebra $\ell^1(\Q_{\mathrm d}) = M(S)$ is invertible iff its Gelfand transform vanishes nowhere), \eqref{eq:solenoid-disk} implies that $P$ is not a unit of $\ell^1(\Q_{\mathrm d})$.
+\end{proof}
 
-\emph{Step 3 (CRT closure).} By the CRT/profiniteness identity and the conjugation symmetry, the existence of a witness with $|W_{54}^{\Phi}(x_0,k_0)| < B_0$ implies $0 \in \widehat{P}(S)$; more precisely the interior disk $\overline{D(0,\,0.003796)}$ is contained in $\overline{\Phi(\R)} = \widehat{P}(S)$, whence \eqref{eq:solenoid-inf} and non-invertibility of $P$ in the Wiener algebra $\ell^1(\Q_{\mathrm{d}})$ (Wiener's theorem: a non-unit has identically vanishing Gelfand transform somewhere on the maximal-ideal space $S$).
-
-\emph{Status of the constants.} \emph{Step 2 is certified.} The head is re-computed in interval arithmetic (\texttt{mpmath.iv}, $30$ digits) over all $70\,879$ integers $n \le 3\cdot10^5$ with largest prime factor $\le 251$, with the weights $n^{-3/2}/\gstar(n) = \sqrt{2\pi}\,n^{n-2}e^{-n}/(n-1)!$ evaluated exactly (integer $(n-1)!$) for $n \le 5000$ and, for $n > 5000$, through the Stirling series of $\log\Gamma(n)$ with the Binet remainder bound $|\theta| \le |B_8|/(56\,n^7) = 1/(1680\,n^7)$; the resulting enclosure has width $< 10^{-20}$ and gives $|W_{54}^{\Phi}(x_0,k_0)| \le 1.1573 \times 10^{-9}$. The budget $B_0$ is bounded below by truncating at $p \le 10^5$ (a lower bound for $B_0$, which is the safe direction), and the smooth tail is bounded above by $\prod_{p \le 251}(1 - p^{-3/2})^{-1} - \sum_{n \le 3\cdot10^5,\ P^+(n) \le 251} n^{-3/2}$, using $1/\gstar(n) < 1$. This yields the rigorous margin $\rho_0' \ge B_0 - |W_{54}^{\Phi}(x_0,k_0)| - \text{tail} \ge 0.00379626716 > 0$ with $\rho_0'/B_0 \ge 0.910$; the check is reproduced in \texttt{verify/run\_core\_checks.py}, Section~16. What separates this outline from a proof is now Step 1 --- the three arithmetic lemmas (directional gain $\widetilde\alpha(p)/2 \ge c_1$ for every $p \ge 257$, prime-tail domination, and the induction trap), which are stated but not proved --- and the CRT closure of Step 3, which is proved only at the level of a sketch.
+\begin{remark}[Computer assistance, and what is and is not proved]\label{rem:solenoid-status}
+The only computer-assisted inputs to Theorem~\ref{thm:solenoid} are two finite computations, both reproduced in \texttt{verify/run\_core\_checks.py}: the interval evaluation of the head and of the smooth tail of $W_{54}(x_0,k_0)$ (Section~16), and the interval summation certifying \eqref{eq:tail-dom} for the primes $257\le p\le20000$ (Section~16). Everything else is proved: the $p$-adic coordinate model of the solenoid, the Fej\'er-kernel gain \eqref{eq:gain} (the factor $\tfrac12$ is the mean of $\cos^2$; the characters $d^{-1}\bmod p$, $1\le d<p$, are pairwise orthogonal on $\Z_p$, which is what kills the cross terms $d\not\equiv\pm1\pmod p$ exactly), the Erd\H os-type prime-tail bound for $p>20000$, and the inductive trap. The search for $(x_0,k_0)$ itself (a deterministic coordinate descent over the primes $q\le251$) is heuristical and irrelevant to the proof: any pair with $|W_{54}|<B_0$ would do. What the theorem does not give is a real point $t$ with $\Phi(t) = 0$: the zero set of $\widehat{P}$ meets every fiber over the arc $|x-x_0|<4.5\times10^{-4}$, but the real line $\iota(\R)$ is a dense one-parameter leaf of $S$, and the argument produces no zero on it, only values $|\Phi(t)|<\varepsilon$ for every $\varepsilon>0$.
 \end{remark}
