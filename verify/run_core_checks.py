@@ -763,6 +763,109 @@ def main():
     bound = 2 * (mp.zeta(mp.mpf(1) / 2) + mp.mpf(2) / 3 * mp.sqrt(2 * mp.pi))
     ok("ch2b eq:defect-bound: 2(zeta(1/2) + 2 sqrt(2pi)/3) = 0.42146201522216 (text)",
        abs(bound - mp.mpf("0.42146201522216")) < mp.mpf("1e-14"), mp.nstr(bound, 18))
+
+    # ======================================================================
+    # 18. ch4 (rem:greedy-general): the no-beater inequality G_p(M) <= G_p(greedy) for every
+    #     multiset M with sum n*m_n = 2m-1, p in {7,11,13,17,19}.
+    #     (a) The author's census q4_carries_ineq (numerics/ch_p_adic_ext.py), m = 2..300: zero beaters;
+    #         ties are exactly the magnitude-1 configurations k + C_p(M) = C_p(greedy).
+    #     (b) An INDEPENDENT check that does not use the carry identity: an additive DP over the
+    #         parts n maximizing H(M) = R(M) + sum_a v_p(m_a!) = G(M) + v_p((m+r-1)!) at each fixed
+    #         number of parts r, m = 2..40; and for m <= 12 the ground truth on exact Fractions,
+    #         max_M [-v_p(term(M))] - v_p((m-1)!), which also re-verifies v_p(term(M)) = -v_p((m-1)!) - G(M).
+    print("\n--- ch4 rem:greedy-general: no-beater inequality (author's census to m=300 + independent DP) ---")
+    import importlib.util as _ilu
+    import os as _os
+    from math import comb as _comb, factorial as _fact
+    _spec = _ilu.spec_from_file_location("cx", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "numerics", "ch_p_adic_ext.py"))
+    _cx = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_cx)
+    _ok_beaters = True
+    for _p in (7, 11, 13, 17, 19):
+        _ties = 0; _beat = 0
+        for _m in range(2, 301):
+            _gm, _, _, _ = _cx.greedy_parts(_m, _p)
+            _Cg = _cx.C_of_mults(_m, _gm, _p); _Gg = _cx.G_of_mults(_m, _gm, _p)
+            for _k in range(_Cg + 1):
+                _N = 2 * _m - 1; _q, _s = divmod(_N, _p - 2)
+                _E = (_p - 2) * _k + _s
+                if _E > _N: continue
+                for _patch in _cx.gen_patches(_m, _E, _N, _p):
+                    _comp = _cx.complete_with_filler(_N, _patch, _p)
+                    if _comp is None: continue
+                    _G = _cx.G_of_mults(_m, _comp[0], _p)
+                    if _G > _Gg: _beat += 1
+                    elif _G == _Gg: _ties += 1
+        _ok_beaters &= (_beat == 0)
+        ok(f"ch4 no-beater: p={_p}, m=2..300 (author's census): zero beaters, {_ties} magnitude-1 ties", _beat == 0, f"ties={_ties}")
+    ok("ch4 no-beater: C_greedy first reaches 2 at m=41 (p=7) and 3 at m=94 (p=5)",
+       next(m for m in range(2, 2000) if _cx.C_of_mults(m, _cx.greedy_parts(m, 7)[0], 7) == 2) == 41
+       and next(m for m in range(2, 2000) if _cx.C_of_mults(m, _cx.greedy_parts(m, 5)[0], 5) == 3) == 94)
+    for _p, _cnt in ((7, 48), (19, 98)):
+        _multi = sum(1 for _m in range(2, 121) if len(_cx.cohort_scan(_m, _p)[2]) > 1)
+        ok(f"ch4 rem:greedy-general: {_cnt}/119 multi-element max-G cohorts at p={_p}, m=2..120", _multi == _cnt, f"{_multi}/119")
+
+    def _vp(n, p):
+        v = 0
+        while n % p == 0: n //= p; v += 1
+        return v
+    def _vpf(n, p):
+        v = 0
+        while n: n //= p; v += n
+        return v
+    def _greedy_G(m, p):
+        b = p - 2; N = 2 * m - 1; q, s = divmod(N, b)
+        gm = {b: q} if q else {}
+        if s: gm[s] = 1
+        r = sum(gm.values()); R = sum(c * _vp(n + 2, p) for n, c in gm.items())
+        return R - (_vpf(m + r - 1, p) - sum(_vpf(c, p) for c in gm.values()))
+    def _dp_max_G(m, p):
+        N = 2 * m - 1; NEG = -10 ** 9
+        vps = [_vp(n + 2, p) for n in range(N + 1)]; vpfs = [_vpf(c, p) for c in range(N + 1)]
+        dp = [[NEG] * (N + 1) for _ in range(N + 1)]; dp[0][N] = 0
+        for n in range(1, N + 1):
+            for r in range(0, N + 1):
+                row = dp[r]
+                for remN in range(n, N + 1):
+                    cur = row[remN]
+                    if cur == NEG: continue
+                    for cnt in range(1, min(remN // n, N - r) + 1):
+                        v = cur + cnt * vps[n] + vpfs[cnt]
+                        if v > dp[r + cnt][remN - n * cnt]: dp[r + cnt][remN - n * cnt] = v
+        Gmax = NEG
+        for r in range(0, N + 1):
+            if dp[r][0] != NEG: Gmax = max(Gmax, dp[r][0] - _vpf(m + r - 1, p))
+        return Gmax
+    def _brute_gt(m, p):
+        """max over all partitions of N of -v_p(term(M)) - v_p((m-1)!), exact Fractions; also counts identity failures."""
+        N = 2 * m - 1; vprev = _vpf(m - 1, p); Gmax = -10 ** 9; fails = 0; cur = {}
+        def finish():
+            nonlocal Gmax, fails
+            r = sum(cur.values()); num = 1; den = 1
+            for n, c in cur.items():
+                num *= 2 ** c; den *= (n + 2) ** c * _fact(c)
+            t = _Frac(_comb(m + r - 1, r) * _fact(r) * num, den)
+            if r % 2: t = -t
+            G = -(_vp(t.numerator, p) - _vp(t.denominator, p)) - vprev
+            R = sum(c * _vp(n + 2, p) for n, c in cur.items())
+            if G != R - (_vpf(m + r - 1, p) - sum(_vpf(c, p) for c in cur.values())): fails += 1
+            Gmax = max(Gmax, G)
+        def rec(n, rem):
+            if rem == 0: finish(); return
+            if n > rem: return
+            for c in range(rem // n, 0, -1):
+                cur[n] = c; rec(n + 1, rem - n * c)
+            cur.pop(n, None); rec(n + 1, rem)
+        rec(1, N)
+        return Gmax, fails
+    for _p in (7, 11, 13, 17, 19):
+        _bad = sum(1 for _m in range(2, 41) if _dp_max_G(_m, _p) > _greedy_G(_m, _p))
+        ok(f"ch4 no-beater: independent DP (no carry identity), p={_p}, m=2..40: zero beaters", _bad == 0)
+        _badg = 0; _fails = 0
+        for _m in range(2, 13):
+            _Gmax, _f = _brute_gt(_m, _p); _fails += _f
+            _badg += (_Gmax > _greedy_G(_m, _p)) + (_Gmax != _dp_max_G(_m, _p))
+        ok(f"ch4 no-beater: exact-Fraction ground truth p={_p}, m<=12: zero beaters, DP agrees, v_p(term) identity holds",
+           _badg == 0 and _fails == 0, f"bad={_badg} fails={_fails}")
     print("\n=== ALL CORE CHECKS PASSED ===")
 
 if __name__ == "__main__":
