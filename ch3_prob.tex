@@ -17,10 +17,10 @@ and equivalently $\Yo(1/s)/\Ye(1/s) = 2Q(1+s,s) - 1 = 2\,\Prob(\mathrm{Pois}(s) 
 \begin{theorem}[Zeros of $\Yo$ as Gamma-median fixed points and Hadamard obstruction]\label{thm:yo-zeros}
 Let $\varphi(s) := \Yo(1/s)/\Ye(1/s) = 2Q(1+s,s) - 1$, with $Q$ analytically continued in the principal branch. Then:
 \begin{enumerate}[label=(\roman*)]
-\item The zeros of $\varphi$ are the solutions of $Q(1+s,s) = \tfrac12$; on the real half-line $s > 0$ these are the fixed points $s = \lambda(s)$ of the Gamma median. At every negative integer, $\varphi(-n) = -1$ exactly ($n \ge 1$): indeed $P(1-n,-n) = \gamma^{*}(1-n,-n)\,(-n)^{1-n}e^{n}/\Gamma(1-n) = 0$, since $\gamma^{*}(a,z)$ is entire and $\Gamma(1-n)$ has a pole. Across the branch cut $\varphi$ is \emph{not} single-valued real (e.g.\ $\varphi(-\tfrac12) = 1 - 1.9069\ldots i$); consequently $\varphi$ has \emph{no real zeros} on $(-\infty, 0)$, the only real points being the integers where $\varphi = -1 \ne 0$.
+\item The zeros of $\varphi$ are the solutions of $Q(1+s,s) = \tfrac12$; on the real half-line $s > 0$ these are the fixed points $s = \lambda(s)$ of the Gamma median $\lambda(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$ (Section~\ref{sec:choi-pf3}). At every negative integer, $\varphi(-n) = -1$ exactly ($n \ge 1$): indeed $Q(1-n,-n) = \Gamma(1-n,-n)/\Gamma(1-n) = 0$, since $\Gamma(1-n,-n) = (-n)^{1-n}E_{n-1}(-n)$ is finite (DLMF \cite[Eq.~(8.4.13)]{DLMF}) while $\Gamma(1-n)$ has a pole; equivalently $P(1-n,-n) = 1$. Across the branch cut $\varphi$ is in general \emph{not} real-valued (e.g.\ $\varphi(-\tfrac12) = 1 - 1.9069\ldots i$); nevertheless $\varphi$ has \emph{no real zeros} on $(-\infty, 0)$.
 \item \emph{Complex zeros, one pair per gap.} All zeros of $\varphi$ are complex conjugate pairs $s_n = -n - \delta_n + i\,\ImE_n$ ($\delta_n, \ImE_n > 0$), one pair in each gap $(-n-1, -n)$; this is verified numerically for $n \le 3000$ (dps $30$, continuation seeding), and the per-gap uniqueness is not proved in general.
-\item \emph{Reduction to the erfc--Stokes balance.} Writing $a = 1+s$, $\lambda = (a-1)/a$, DLMF \cite{DLMF} gives $Q(a,a-1) = \tfrac12\operatorname{erfc}\bigl(\eta\sqrt{a/2}\bigr) + R_a(\eta)$ with $\tfrac12\eta^2 = \lambda - 1 - \log\lambda = \tfrac1{2a^2} + \tfrac1{3a^3} + \cdots$, so $\eta\sqrt{a/2} = \pm\tfrac{1}{\sqrt{2a}}(1 + O(a^{-1})) \to 0$ and the zero condition $Q = \tfrac12$ is exactly the balance of the leading erfc transition layer ($\tfrac12 \mp \tfrac1{\sqrt{2\pi a}}$) against the Stokes remainders $R_a(\eta)$, both of order $a^{-1/2}$. This reduction is proved; it explains the logarithmic scaling of $\ImE_n$ (the $e^{-2\pi|\ImE|}$-type Stokes factor as $a$ crosses the anti-Stokes rays $\arg a = \pm\tfrac\pi2$) but does not by itself evaluate the constants below.
-\item $\varphi(s)$ is \emph{not} entire: near $s = 0$, the factor $s^{1+s} = e^{(1+s)\log s}$ in $\gamma(1+s,s) = s^{1+s}A(s)$ ($A$ entire) produces a logarithmic branch point with local expansion
+\item \emph{Reduction to the erfc--Stokes balance.} Writing $a = 1+s$ and $\lambda_{\mathrm{D}} := z/a$ for the ratio parameter of DLMF \cite[\S8.12]{DLMF} (here $\lambda_{\mathrm{D}} = (a-1)/a = 1 - 1/a$), DLMF \cite[Eq.~(8.12.4)]{DLMF} gives $Q(a,a-1) = \tfrac12\operatorname{erfc}\bigl(\eta\sqrt{a/2}\bigr) + S(a,\eta)$ with $\tfrac12\eta^2 = \lambda_{\mathrm{D}} - 1 - \log\lambda_{\mathrm{D}} = \tfrac1{2a^2} + \tfrac1{3a^3} + \cdots$, so $\eta\sqrt{a/2} = \pm\tfrac{1}{\sqrt{2a}}(1 + O(a^{-1})) \to 0$ and the zero condition $Q = \tfrac12$ is exactly the balance of the leading erfc transition layer ($\tfrac12 \mp \tfrac1{\sqrt{2\pi a}}$) against the remainder $S(a,\eta)$ (expanded in DLMF (8.12.7)), both of order $a^{-1/2}$. This reduction is proved; it explains the logarithmic scaling of $\ImE_n$ (the $e^{-2\pi|\ImE|}$-type Stokes factor as $a$ crosses the anti-Stokes rays $\arg a = \pm\tfrac\pi2$) but does not by itself evaluate the constants below.
+\item $\varphi(s)$ is \emph{not} entire: near $s = 0$, the factor $s^{1+s} = e^{(1+s)\log s}$ in $\gamma(1+s,s) = s^{1+s}A(s)$, where $A(s) := \sum_{k\ge0}\frac{(-s)^k}{k!\,(1+s+k)}$ is meromorphic with simple poles at $s = -1, -2, \dots$ (equivalently $\gamma(1+s,s) = s^{1+s}\,\Gamma(1+s)\,\gamma^{*}(1+s,s)$ with $\Gamma(1+s)\gamma^{*}(1+s,s)$ entire in $s$, $\gamma^{*}(a,z) := \gamma(a,z)/(\Gamma(a)z^a)$ as in DLMF \cite[\S8.2]{DLMF}), produces a logarithmic branch point with local expansion
 \begin{equation}\label{eq:phi-jet}
   \varphi(s) = 1 - 2s - 2s^2\log s + (3 - 2\gamma)s^2 + O(s^3\log^2 s).
 \end{equation}
@@ -28,7 +28,7 @@ Consequently, although the canonical Weierstrass product
 \[
   \Phi_0(s) := e^{-2s}\prod_{n \ge 1}\bigl[(1-s/s_n)e^{s/s_n}\,(1-s/\overline{s_n})e^{s/\overline{s_n}}\bigr]
 \]
-(indexed over both half-planes, since $\varphi(\overline{s}) = \overline{\varphi(s)}$; each factor $(1-s/s_n)e^{s/s_n}$ has value $1$ and derivative $-1/s_n+1/s_n=0$ at $s=0$, so $\Phi_0(0)=1$ and $\Phi_0'(0)=-2$) converges to an entire function of order~$1$ with the same zeros and $1$-jet ($\varphi(0)=1$, $\varphi'(0)=-2$), $\Phi_0(s) \neq \varphi(s)$: the logarithmic defect $-2s^2\log s$ prevents any classical Hadamard product representation of $\Yo$.
+(pairing each $s_n$ with $\overline{s_n}$, legitimate since $\varphi(\overline{s}) = \overline{\varphi(s)}$; each factor $(1-s/s_n)e^{s/s_n}$ has value $1$ and derivative $-1/s_n+1/s_n=0$ at $s=0$, so $\Phi_0(0)=1$ and $\Phi_0'(0)=-2$) converges, \emph{granting the zero structure of (ii)}, to an entire function of order~$1$ with the same zeros and $1$-jet ($\varphi(0)=1$, $\varphi'(0)=-2$), $\Phi_0(s) \neq \varphi(s)$: the logarithmic defect $-2s^2\log s$ prevents any classical Hadamard product representation of $\Yo$.
 \end{enumerate}
 \end{theorem}
 
@@ -38,23 +38,23 @@ Numerically (deterministic mpmath, dps $30$--$60$, zero ladder to $n = 800$ at d
   \delta_n = \frac14 - \frac{C}{\sqrt n} + o(n^{-1/2}), \qquad
   \ImE_n = \frac{1}{4\pi}\log n + q + o(1),
 \end{equation}
-with $\delta_\infty = \tfrac14$ (the tail $\sqrt n\,(\tfrac14 - \delta_n)$ converges from above: $0.084873$ at $n \ge 50$, $0.084776$ at $n \ge 650$; the raw value $\sqrt{800}\,(\tfrac14 - \delta_{800}) = 0.086427$ is still slowly descending) and $C \approx 0.0847$ \emph{not yet fully resolved} (candidate $C = \tfrac{2}{3\pi\sqrt{2\pi}} = 0.084658$ lies within the drift band); and $\ImE_n/\log n \to \tfrac1{4\pi} = 0.07957747154\ldots$ to $6\times10^{-8}$ (free fit $p = 0.079577412736$, residual at roundoff), with intercept $q \approx 0.1004676$ admitting no PSLQ identification among the standard constants. Sample values: $\delta_1 = 0.1626$, $\ImE_1 = 0.1207$; $\delta_{10} = 0.2212$, $\ImE_{10} = 0.2861$; $\delta_{800} = 0.2469$, $\ImE_{800} = 0.6324$; $\delta_{3000} = 0.2484$, $\ImE_{3000} = 0.7376$. On the positive real axis, $\sqrt{a}\bigl(Q(a,a-1) - \tfrac12\bigr) \to \tfrac{2}{3\sqrt{2\pi}} \approx 0.26596152 > 0$, consistent with the classical median $m(a) = a - \tfrac13 + O(a^{-1})$.
+with $\delta_\infty = \tfrac14$ (the raw values $\sqrt n\,(\tfrac14 - \delta_n)$ decrease slowly from above: $0.0891$ at $n = 50$, $0.0866$ at $n = 650$, $0.0864$ at $n = 800$) and the extrapolated constant $C \approx 0.0847$ \emph{not yet fully resolved} (the candidate $C = \tfrac{2}{3\pi\sqrt{2\pi}} = 0.084658$ lies within the extrapolation band); and $\ImE_n/\log n \to \tfrac1{4\pi} = 0.07957747154\ldots$ to $6\times10^{-8}$ (free fit $p = 0.079577412736$, residual at roundoff), with intercept $q \approx 0.1004676$ admitting no PSLQ identification among the standard constants. Sample values: $\delta_1 = 0.1626$, $\ImE_1 = 0.1207$; $\delta_{10} = 0.2212$, $\ImE_{10} = 0.2861$; $\delta_{800} = 0.2469$, $\ImE_{800} = 0.6324$; $\delta_{3000} = 0.2484$, $\ImE_{3000} = 0.7376$. On the positive real axis, $\sqrt{a}\bigl(Q(a,a-1) - \tfrac12\bigr) \to \tfrac{2}{3\sqrt{2\pi}} \approx 0.26596152 > 0$, consistent with the classical expansion $x(a,\tfrac12) = a - \tfrac13 + \frac{8}{405\,a} + \frac{184}{25515\,a^2} + O(a^{-3})$ of the median $x(a,\tfrac12)$ of $\mathrm{Gamma}(a,1)$ (DLMF \cite[Eq.~(8.12.22)]{DLMF}), whose shift $a = n+1$ reproduces \eqref{eq:choi-asym} through the $n^{-2}$ term.
 \end{numericalobservation}
 
 \begin{proof}
-(i) The identification of the zeros with $Q(1+s,s) = \tfrac12$ is \eqref{eq:closure-P} (for real $s>0$, these are the fixed points of the median by definition of $\lambda$). The value $\varphi(-n) = -1$ follows from the continuation formula in the statement. Non-reality on the cut: the principal branch of $\gamma^{*}(1+s,s)\,s^{1+s}e^{-s}/\Gamma(1+s)$ carries the factor $s^{1+s} = e^{(1+s)\log s}$ with $\log s$ the principal logarithm, so for $s = -x < 0$ ($x \notin \Z$) $\ImE\log s = \pi$ and $\varphi(-x)$ has a non-vanishing imaginary part (verified directly: $\varphi(-\tfrac12) = 1 - 1.9069\ldots i$).
+(i) The identification of the zeros with $Q(1+s,s) = \tfrac12$ is \eqref{eq:closure-P} (for real $s>0$, these are the fixed points of the median by definition of $\lambda$). The value $\varphi(-n) = -1$ is proved as in the statement. Absence of real zeros on the cut: with $\gamma^{*}(a,z) = \sum_{k\ge0}\frac{(-z)^k}{k!\,(a+k)\,\Gamma(a)}$ (entire in $a$, real for real $a,z$) one has $P(a,z) = z^a\gamma^{*}(a,z)$; in particular $\gamma^{*}(-n,z) = z^n$ (DLMF \cite[Eq.~(8.4.12)]{DLMF}), so $P(1-n,-n) = (-n)^{1-n}(-n)^{n-1} = 1$, consistent with $\varphi(-n) = -1$. For $s = -x < 0$ with $x \notin \Z$ the principal branch ($\log s = \log x + i\pi$) gives $P(1-x,-x) = x^{1-x}\,e^{i\pi(1-x)}\,\gamma^{*}(1-x,-x)$ with $\gamma^{*}(1-x,-x) \in \R$. If $\varphi(-x) = 1 - 2P(1-x,-x) = 0$, then $P(1-x,-x) = \tfrac12$, so $\ImE P = x^{1-x}\,\gamma^{*}(1-x,-x)\,\sin(\pi(1-x)) = 0$; since $\sin(\pi(1-x)) \neq 0$, this forces $\gamma^{*}(1-x,-x) = 0$ and hence $P(1-x,-x) = 0$, a contradiction. (Thus $\varphi$ is non-real on the cut except at the integers, where $\varphi(-n) = -1$, and at the isolated points where $\gamma^{*}(1-x,-x) = 0$, where $\varphi(-x) = 1$; e.g.\ $\varphi(-\tfrac12) = 1 - 1.9069\ldots i$, while $\varphi(-x) = 1$ at $x \approx 1.3518,\ 2.3891,\ 5.4269$.)
 
-(ii)--(iii) follow the reduction of item (iii) of the theorem: with $a = 1+s$ and $\lambda = 1 - 1/a$, the transition-region representation $Q(a,z) = \tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) + R_a(\eta)$ (DLMF \cite[\S8.12.8]{DLMF}) gives $\tfrac12\eta^2 = \lambda - 1 - \log\lambda$; since $\lambda = 1 - 1/a$,
+(ii)--(iii) follow the reduction of item (iii) of the theorem: with $a = 1+s$ and $\lambda_{\mathrm{D}} = 1 - 1/a$, the transition-region representation $Q(a,z) = \tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) + S(a,\eta)$ (DLMF \cite[Eq.~(8.12.4)]{DLMF}) gives $\tfrac12\eta^2 = \lambda_{\mathrm{D}} - 1 - \log\lambda_{\mathrm{D}}$; since $\lambda_{\mathrm{D}} = 1 - 1/a$,
 \[
   \tfrac12\eta^2 = -\tfrac1a - \log\bigl(1 - \tfrac1a\bigr) = \frac{1}{2a^2} + \frac{1}{3a^3} + \cdots,
 \]
-so $\eta = \pm\tfrac1a\bigl(1 + \tfrac1{3a} + \cdots\bigr)$ and $\eta\sqrt{a/2} = \pm\tfrac1{\sqrt{2a}} + \cdots \to 0$. Thus $\tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) = \tfrac12 \mp \tfrac1{\sqrt{2\pi a}} + O(a^{-3/2})$ near the transition point, and the zero condition $Q = \tfrac12$ reads $\tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) = \tfrac12 - R_a(\eta)$: a balance of two $O(a^{-1/2})$ quantities. The logarithmic scaling $\ImE_n \sim \tfrac{1}{4\pi}\log n$ is the signature of the $e^{-2\pi|\ImE|}$-type Stokes factor carried by $R_a$ as $a = 1 - n - \delta + i\ImE$ crosses the anti-Stokes ray $\arg a = \pm\tfrac\pi2$, and the offset $\delta_\infty = \tfrac14$ is where the erfc layer's real part re-crosses $\tfrac12$ as the imaginary part is turned on; both mechanisms are captured by the reduction, but the constants $C$ and $q$ require a full Stokes-coefficient matching and remain open (cf.\ Observation~\ref{obs:yo-ladder}).
+so $\eta = \pm\tfrac1a\bigl(1 + \tfrac1{3a} + \cdots\bigr)$ and $\eta\sqrt{a/2} = \pm\tfrac1{\sqrt{2a}} + \cdots \to 0$. Thus $\tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) = \tfrac12 \mp \tfrac1{\sqrt{2\pi a}} + O(a^{-3/2})$ near the transition point, and the zero condition $Q = \tfrac12$ reads $\tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) = \tfrac12 - S(a,\eta)$: a balance of two $O(a^{-1/2})$ quantities. The logarithmic scaling $\ImE_n \sim \tfrac{1}{4\pi}\log n$ is the signature of the $e^{-2\pi|\ImE|}$-type Stokes factor carried by $S(a,\eta)$ as $a = 1 - n - \delta + i\ImE$ crosses the anti-Stokes ray $\arg a = \pm\tfrac\pi2$, and the offset $\delta_\infty = \tfrac14$ is where the erfc layer's real part re-crosses $\tfrac12$ as the imaginary part is turned on; both mechanisms are captured by the reduction, but the constants $C$ and $q$ require a full Stokes-coefficient matching and remain open (cf.\ Observation~\ref{obs:yo-ladder}).
 
 (iv) Expanding $\gamma(1+s,s) = s^{1+s}\sum_{k\ge0}\frac{(-s)^k}{k!(1+s+k)}$ and dividing by $\Gamma(1+s) = 1 - \gamma s + O(s^2)$ gives $P(1+s,s) = s + s^2\log s + (\gamma - \tfrac32)s^2 + O(s^3\log^2 s)$ (the $s^3$ term carries $s^3\log^2 s$ from the second order of $s^{1+s} = s\,e^{s\log s}$); substituting into $\varphi = 1 - 2P$ yields \eqref{eq:phi-jet}. Since $\Phi_0$ is entire whereas $\varphi''(s) = -4\log s + O(1)$ diverges at $s=0$, $\varphi \neq \Phi_0$.
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\subsection{Borel$(1)$ total progeny, Riccati dynamics, and the median-defect density}
+\subsection{Borel$(1)$ total progeny, a cubic Abel equation, and the median-defect density}
 \label{sec:borel-gw}
 
 Let $N$ be the total progeny of a critical Galton--Watson branching process with $\mathrm{Poisson}(1)$ offspring distribution. By the Dwass--Borel theorem \cite{Borel1942,Dwass1969,Tanner1961}, $N$ follows the $\mathrm{Borel}(1)$ law:
@@ -63,10 +63,10 @@ Let $N$ be the total progeny of a critical Galton--Watson branching process with
 \end{equation}
 so the upper-branch rational moments of Theorem~\ref{thm:triple}(i) are $M_m = \E[N^{-m}]$ and $\zst(s) = \sqrt{2\pi}\,\E[N^{3/2-s}]$.
 
-\begin{theorem}[Riccati equation and the Borel--Tanner hierarchy]\label{thm:riccati}
+\begin{theorem}[Cubic Abel equation and the Borel--Tanner hierarchy]\label{thm:riccati}
 Let $L(t) := \E[e^{-tN}] = -W_0(-e^{-1-t})$ ($t > 0$) be the Laplace transform of $N$, and let $\rho(t) := -L'(t) = \E[N e^{-tN}] = L(t)/(1-L(t))$. Then:
 \begin{enumerate}[label=(\roman*)]
-\item The Galton--Watson fixed-point equation $\log L(t) = L(t) - 1 - t$, differentiated twice, yields the autonomous cubic Riccati ODE
+\item The Galton--Watson fixed-point equation $\log L(t) = L(t) - 1 - t$, differentiated twice, yields the autonomous cubic ODE (an Abel equation of the first kind; the label of \eqref{eq:riccati} is retained for consistency with Chapter~\ref{ch:padic})
 \begin{equation}\label{eq:riccati}
   \rho'(t) = -\rho(t)\bigl(1 + \rho(t)\bigr)^2, \qquad \rho(t) = \sum_{n=1}^{\infty} n a_n e^{-nt}.
 \end{equation}
@@ -75,7 +75,9 @@ Let $L(t) := \E[e^{-tN}] = -W_0(-e^{-1-t})$ ($t > 0$) be the Laplace transform o
 \end{theorem}
 
 \begin{proof}
-Differentiating $\log L = L - 1 - t$ gives $L'/L = L' - 1$, hence $-L' = L/(1-L) = \rho$. Differentiating $\rho = L/(1-L)$ once more gives $\rho' = L'/(1-L)^2 = -\rho/(1-L)^2 = -\rho(1+\rho)^2$, since $1/(1-L) = 1+\rho$. Part (ii) follows from the tree substitution $\dd x/x = \tfrac{1-T}{T}\dd T$, which preserves $\Q[T]$ on $T^k$.
+(i) Differentiating $\log L = L - 1 - t$ gives $L'/L = L' - 1$, hence $-L' = L/(1-L) = \rho$. Differentiating $\rho = L/(1-L)$ once more gives $\rho' = L'/(1-L)^2 = -\rho/(1-L)^2 = -\rho(1+\rho)^2$, since $1/(1-L) = 1+\rho$. (ii) By Lagrange inversion, $T(x) := -W_0(-x) = \sum_{m\ge1}\frac{m^{m-1}}{m!}x^m$ satisfies $T(x)^k = \sum_{n\ge k}\frac{k}{n}\frac{n^{n-k}}{(n-k)!}x^n$, so the generating function of $N_k$ is $\E[z^{N_k}] = T(e^{-1}z)^k$ and $\E[e^{-tN_k}] = T(e^{-1-t})^k$. Hence, for $m\ge1$,
+\[  \E[N_k^{-m}] = \frac{1}{(m-1)!}\int_0^{\infty}t^{m-1}\,\E[e^{-tN_k}]\dd t = \frac{1}{(m-1)!}\int_0^{e^{-1}}T(u)^k\bigl(\log\tfrac{e^{-1}}{u}\bigr)^{m-1}\frac{\dd u}{u} = I^m[T^k](e^{-1}),  \]
+the middle integral arising from $e^{-1-t} = ue^{-1}$, and the iterated integral having the closed form $I^m[f](x) = \frac{1}{(m-1)!}\int_0^x f(t)(\log\frac{x}{t})^{m-1}\frac{\dd t}{t}$. The tree substitution $u = Te^{-T}$, $\dd u/u = \frac{1-T}{T}\dd T$, with $T(u) \in (0,1)$ and $T(e^{-1}) = 1$, preserves $\Q[T]$: $I[T^k](x) = \int_0^{T(x)}T^{k-1}(1-T)\dd T = \frac{T(x)^k}{k} - \frac{T(x)^{k+1}}{k+1}$, and by induction $I^m[T^k](x) = R_m(T(x))$ with $R_m \in \Q[T]$. Evaluating at $x = e^{-1}$ gives $\E[N_k^{-m}] = R_m(1) \in \Q$.
 \end{proof}
 
 Now let $\theta_s$ ($s > 0$) be the continuous Ramanujan parameter defined by
@@ -84,7 +86,7 @@ Now let $\theta_s$ ($s > 0$) be the continuous Ramanujan parameter defined by
   = \sqrt{\frac{\pi s}{2}}\,\Yo(1/s)
   = s\int_0^{\infty} e^{-sx}\bigl(G_{\mathrm{o}}^{-1}\bigr)'(x)\dd x,
 \end{equation}
-Here the equalities are exact algebra, not interpolations: the second uses $\gstar(s) = \Gamma(1+s)e^s/(\sqrt{2\pi}\,s^{s+1/2})$ together with $\Yo(1/s) = \gstar(s)\bigl(2Q(1+s,s)-1\bigr)$, so that $\sqrt{\pi s/2}\,\Yo(1/s) = e^s s^{-s}\Gamma(1+s)\bigl(Q(1+s,s)-\tfrac12\bigr) = e^s s^{-s}\Gamma(1+s)\bigl(\tfrac12 - P(1+s,s)\bigr)$; the third uses $\mathcal{L}[\rho_{\mathrm{odd}}](s) = \tfrac2s(1-\theta_s)$ with $\rho_{\mathrm{odd}} = 2\bigl(G_{\mathrm{o}}^{-1}\bigr)'$. At integers $s = n \in \N$ this agrees with Ramanujan's $\theta_n$ in $e^n/2 = \sum_{k=0}^{n-1} n^k/k! + \frac{n^n}{n!}\theta_n$, namely $1 - \theta_n = \frac{n!}{n^n}e^n\bigl(Q(n+1,n) - \tfrac12\bigr)$, with $\theta_0 = \tfrac12$ and $\theta_s \to \tfrac13$ as $s\to\infty$ \cite{Ramanujan1911,FGKP1995,AdellJodra2008,Volkmer2008,Koumandos2013,Bakan2016}.
+here the equalities are exact algebra, not interpolations: the second uses $\gstar(s) = \Gamma(1+s)e^s/(\sqrt{2\pi}\,s^{s+1/2})$ together with $\Yo(1/s) = \gstar(s)\bigl(2Q(1+s,s)-1\bigr)$, so that $\sqrt{\pi s/2}\,\Yo(1/s) = e^s s^{-s}\Gamma(1+s)\bigl(Q(1+s,s)-\tfrac12\bigr) = e^s s^{-s}\Gamma(1+s)\bigl(\tfrac12 - P(1+s,s)\bigr)$; the third uses $\mathcal{L}[\rho_{\mathrm{odd}}](s) = \tfrac2s(1-\theta_s)$ with $\rho_{\mathrm{odd}} = 2\bigl(G_{\mathrm{o}}^{-1}\bigr)'$. At integers $s = n \in \N$ this agrees with Ramanujan's $\theta_n$ in $e^n/2 = \sum_{k=0}^{n-1} n^k/k! + \frac{n^n}{n!}\theta_n$, namely $1 - \theta_n = \frac{n!}{n^n}e^n\bigl(Q(n+1,n) - \tfrac12\bigr)$, with $\theta_0 = \tfrac12$ and $\theta_s \to \tfrac13$ as $s\to\infty$ \cite{Ramanujan1911,FGKP1995,AdellJodra2008,Volkmer2008,Koumandos2013,Bakan2016}.
 
 \begin{theorem}[Continuous median-defect density $g = -6H''$]\label{thm:median-density}
 Put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so $H(0) = 0$, $H'(0) = \tfrac23$, and $H'(\infty) = \tfrac12$. Define $g(x) := -6 H''(x)$. Then $g$ is continuous on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
@@ -125,36 +127,36 @@ $g(x) > 0$ on $(0,\infty)$; equivalently, by (i) of Theorem~\ref{thm:median-dens
 \subsection{Choi's median expansion, strict log-concavity, and the $\mathrm{PF}_3$ observation}
 \label{sec:choi-pf3}
 
-Let $\lambda(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$ be the continuous Gamma median ($Q(1+s,\lambda(s)) = \tfrac12$). Choi \cite{Choi1994} proved $\lambda_n = n + \tfrac23 + O(n^{-1})$ and initiated its asymptotic series; the audited expansion through $n^{-4}$ is
+Let $\lambda(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$ be the continuous Gamma median ($Q(1+s,\lambda(s)) = \tfrac12$), so that $\lambda_n = \lambda(n)$. Choi \cite{Choi1994} proved $\lambda_n = n + \tfrac23 + O(n^{-1})$ and gave the first four terms of the asymptotic series; the audited expansion through $n^{-4}$ is
 \begin{equation}\label{eq:choi-asym}
   \lambda_n = n + \frac{2}{3} + \frac{8}{405\,n} - \frac{64}{5103\,n^2} + \frac{2944}{492075\,n^3} - \frac{20182528}{15345358875\,n^4} + O(n^{-5})
 \end{equation}
-(erratum: the denominator of the $n^{-3}$ coefficient is $492075 = 3^9\cdot 5^2$, not $15309$; the numerator is $2944 = 2^7\cdot 23$). Substituting $t = s + (\lambda(s)-s)y$ isolates the displacement cleanly as
+(through the $n^{-3}$ term this is Choi's series, with $492075 = 3^9\cdot5^2$ and $2944 = 2^7\cdot23$; the $n^{-4}$ term has been re-derived and checked numerically to $n = 400$).
 \[
   1 - \theta_s = \bigl(\lambda(s) - s\bigr)\int_0^1 \bigl[(1 + \alpha y)e^{-\alpha y}\bigr]^s \dd y,
   \qquad \alpha := \frac{\lambda(s) - s}{s},
 \]
 so $\lambda(s) - s \to \tfrac23$ and the integral tends to $1$.
 
-Finally, under the logarithmic change of variable $p = \log t$, Proposition~\ref{prop:zst-G} turns the Mellin transform of $\rho(t)$ into the two-sided Laplace transform $G(s) = \int_{-\infty}^\infty \varrho(p) e^{sp}\dd p$ ($s > 1$) of the positive density
+Finally, under the logarithmic change of variable $p = \log t$, Proposition~\ref{prop:zst-G} turns the Mellin transform of $\rho(t)$ into the two-sided Laplace transform $G(s) = \int_{-\infty}^\infty \varrho(p) e^{sp}\dd p$ ($s > 1$) of the positive function
 \begin{equation}\label{eq:phi-pf3}
   \varrho(p) := e^{-p/2}\,\rho(e^p) \qquad (p \in \R).
 \end{equation}
 
 \begin{theorem}[Strict log-concavity ($\mathrm{PF}_2$) of $\varrho$]\label{thm:pf3}
-The density $\varrho(p) = e^{-p/2}\rho(e^p)$ is strictly log-concave on $\R$: writing $L(p) := \log\varrho(p)$, one has $L''(p) < 0$ for all $p \in \R$.
+The function $\varrho(p) = e^{-p/2}\rho(e^p)$ (which is not integrable: $\varrho(p) \sim \tfrac{1}{\sqrt2}e^{-p}$ as $p \to -\infty$, while $\varrho(p) \to 0$ super-exponentially as $p \to +\infty$) is strictly log-concave on $\R$: writing $L(p) := \log\varrho(p)$, one has $L''(p) < 0$ for all $p \in \R$.
 \end{theorem}
 
 \begin{proof}
-By the Riccati ODE \eqref{eq:riccati}, $L'(p) = -\tfrac12 - t(1+\rho)^2$ ($t = e^p$). Differentiating once more gives $L''(p) = -t(1+\rho)^2\,[1 - 2t\rho(1+\rho)]$. To see that the bracket is positive, put $w := 1 + W_0(-e^{-1-t}) \in (0,1)$, so that $\rho = (1-w)/w$ and $t = -w-\log(1-w)$; then $w^2\,[1-2t\rho(1+\rho)] = g(1-w)$ for $g(u) := 1-u^2+2u\log u$, and $g(1) = 0$, $g'(u) = 2(1-u+\log u) < 0$ on $(0,1)$, so $g > 0$ on $(0,1)$. Hence $L''(p) < 0$ everywhere.
+By the cubic ODE \eqref{eq:riccati}, $L'(p) = -\tfrac12 - t(1+\rho)^2$ ($t = e^p$). Differentiating once more gives $L''(p) = -t(1+\rho)^2\,[1 - 2t\rho(1+\rho)]$. To see that the bracket is positive, put $w := 1 + W_0(-e^{-1-t}) \in (0,1)$, so that $\rho = (1-w)/w$ and $t = -w-\log(1-w)$; then $w^2\,[1-2t\rho(1+\rho)] = g_{\mathrm{L}}(1-w)$ for $g_{\mathrm{L}}(u) := 1-u^2+2u\log u$, and $g_{\mathrm{L}}(1) = 0$, $g_{\mathrm{L}}'(u) = 2(1-u+\log u) < 0$ on $(0,1)$, so $g_{\mathrm{L}} > 0$ on $(0,1)$. Hence $L''(p) < 0$ everywhere.
 \end{proof}
 
 \begin{numericalobservation}[Strict $\mathrm{PF}_3$ and the sign of the Hankel curvature invariant]\label{obs:pf3-Q}
-Numerically, $\varrho$ is strictly P\'olya frequency of order~$3$ ($\mathrm{PF}_3$, in the sense of Karlin \cite{Karlin1968}) on $\R$: the Hankel curvature invariant
+Numerically, the differential $\mathrm{PF}_3$ criterion holds for $\varrho$: the Hankel curvature invariant
 \begin{equation}\label{eq:pf3-Q}
   Q(p) := 2 L''(p)^3 + L''(p)L''''(p) - L'''(p)^2 < 0 \qquad (p \in \R)
 \end{equation}
-is negative on every grid examined. Repeated differentiation of the expression for $L''$ gives the exact structure $Q(p) = -2t^3(1+\rho)^5\,C(w)$, where $C(w) = \sum_{n\ge2} c_n w^n$ is a power series with rational coefficients, $c_2 = \tfrac1{72}$, $c_3 = \tfrac{13}{360}$, $c_4 = \tfrac1{20}$, $c_5 = \tfrac{47}{840}$, and $C(1^-) = 1$. The coefficients $c_n$ are positive for $2 \le n \le 21$ (exact computation), and $C(w) > 0$, equivalently $Q(p) < 0$, on the grid $-12 \le p \le 6$ (step $\tfrac12$), as checked in \texttt{verify/run\_core\_checks.py}. A proof that $C(w) > 0$ on all of $(0,1)$ is not given; strict $\mathrm{PF}_3$ is therefore remains an observation, not a theorem.
+is negative on every grid examined. For a positive $C^4$ function $e^{L}$, nonnegativity of the $3\times3$ minors $\det[e^{L(x_i-y_j)}]_{i,j\le3}$ at coincident points is equivalent to $L''\le0$ and $Q\le0$ (expansion of the minors to fourth order in the spacing); strict $\mathrm{PF}_3$ in the sense of Karlin \cite{Karlin1968} is the global minor condition, which has been checked directly only on finite grids, so Theorem~\ref{thm:pf3} and \eqref{eq:pf3-Q} establish the local (differential) form of strict $\mathrm{PF}_3$ only. Repeated differentiation of the expression for $L''$ gives the exact structure $Q(p) = -2t^3(1+\rho)^5\,C(w)$, where $C(w) = \sum_{n\ge2} c_n w^n$ is a power series with rational coefficients, $c_2 = \tfrac1{72}$, $c_3 = \tfrac{13}{360}$, $c_4 = \tfrac1{20}$, $c_5 = \tfrac{47}{840}$, and $C(1^-) = 1$. The coefficients $c_n$ are positive for $2 \le n \le 21$ (exact computation), and $C(w) > 0$, equivalently $Q(p) < 0$, on the grid $-12 \le p \le 6$ (step $\tfrac12$), as checked in \texttt{verify/run\_core\_checks.py}. A proof that $C(w) > 0$ on all of $(0,1)$ is not given; strict $\mathrm{PF}_3$ therefore remains an observation, not a theorem.
 \end{numericalobservation}
 
 \begin{remark}[Delimitation: $\mathrm{PF}_3$ does not imply the zero-spacing law]

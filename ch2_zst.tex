@@ -110,7 +110,11 @@ For (ii), the residue at $u=0$ of $(u+\log(1-u))^{-m} = (-\tfrac12 u^2 A(u))^{-m
 \end{proof}
 
 \begin{remark}[Formal half-zeta ladder]\label{rem:formal-halfzeta}
-Re-expanding $\zst(\tfrac32-m) = \sum_{j\ge0} d_j \zeta(\tfrac32-m+j)$ yields an asymptotic representation of $C[2m-1]$ in terms of raw half-integer Riemann zeta values $\zeta(\tfrac12 \pm k)$. Because $|d_j|$ grows factorially ($|d_j| \le \Gamma(j)(2\pi)^{-j}$, with $\log|d_j| = \log\bigl(\Gamma(j)(2\pi)^{-j}\bigr) + O(\log j)$; numerically $|d_j|(2\pi)^j/j! = 1.9\cdot10^{-3},\,4.4\cdot10^{-4},\,1.9\cdot10^{-4}$ for $j = 10, 20, 30$, so a parity-dependent power of $j$ is still missing from the asymptotic law), this ladder is \emph{Gevrey-1 divergent} (formal only unless Borel-resummed back to $\zst$ via Theorem~\ref{thm:zst-J}); the convergent exact identity is \eqref{eq:triple}.
+Re-expanding $\zst(\tfrac32-m) = \sum_{j\ge0} d_j \zeta(\tfrac32-m+j)$ yields an asymptotic representation of $C[2m-1]$ in terms of raw half-integer Riemann zeta values $\zeta(\tfrac12 \pm k)$. Because $|d_j|$ grows factorially, this ladder is \emph{Gevrey-1 divergent} (formal only unless Borel-resummed back to $\zst$ via Theorem~\ref{thm:zst-J}); the convergent exact identity is \eqref{eq:triple}. The precise growth law, obtained by a formal singularity analysis of the Borel transform $D(t)=\sum_j d_jt^j/j!$, which has logarithmic branch points at $t=\pm2\pi i n$ (the scale $2\pi$ being that of the Bose reflection identity \eqref{eq:bose-refl}), is
+\begin{equation}\label{eq:dj-asym}
+  d_j = -\frac{j!}{(2\pi)^j}\left[\frac{\sin(\pi j/2)}{\pi j} + \frac{\cos(\pi j/2)}{6j(j-1)} + O(j^{-3})\right],
+\end{equation}
+so that $|d_j|(2\pi)^j/j!\sim1/(\pi j)$ for odd $j$ and $\sim1/(6j(j-1))$ for even $j$ (the leading logarithm has a purely imaginary coefficient, which vanishes on even $j$), and $\operatorname{sgn}d_j=(-1)^{\lfloor j/2\rfloor+1}$. Numerically, the bracket in \eqref{eq:dj-asym} is reproduced to a relative error of $2\cdot10^{-5}$ at $j=300$ and the sign law holds for all $j\le300$; the derivation is formal (the singular expansion of $D$ near $t=2\pi i$ is obtained by formal Borel convolution), so \eqref{eq:dj-asym} is a numerically verified conjecture rather than a theorem.\footnote{Consistently, the Borel sum of $\sum_j d_jw^j$ differs from $1/\gstar(1/w)$ by a term of order $e^{-2\pi/w}$ (Stokes lines at $\arg w=\pm\pi/2$); this does not affect the Borel resummation of Theorem~\ref{thm:zst-J}, which sums $\sum_j d_j\zeta(s+j)$.}
 \end{remark}
 
 % ---------------------------------------------------------------------------
@@ -350,9 +354,9 @@ The zero set $\mathcal Z = \{\chi \in S : \widehat{P}(\chi) = 0\}$ is uncountabl
 \end{theorem}
 
 \begin{proof}
-Throughout, $P^+(n)$ denotes the largest prime factor of $n$ ($P^+(1) := 1$), $p_1 = 2 < p_2 < \cdots$ are the primes, $p_{55} = 257$, and we work with the positive weights $w_n := \sqrt{2\pi}\,a_n = n^{-3/2}/\gstar(n)$ and the function $\Psi := \sqrt{2\pi}\,\Phi$, which has the same zeros as $\Phi$; the factor $\sqrt{2\pi}$ cancels in every comparison of a gain with the budget below. By Robbins' bounds $\Gamma(n+1) = \sqrt{2\pi n}\,(n/e)^n e^{\vartheta_n}$ with $1/(12n+1) < \vartheta_n < 1/(12n)$ \cite{Robbins1955},
+Throughout, $P^+(n)$ denotes the largest prime factor of $n$ ($P^+(1) := 1$), $p_1 = 2 < p_2 < \cdots$ are the primes, $p_{55} = 257$, and we work with the positive weights $\omega_n := \sqrt{2\pi}\,a_n = n^{-3/2}/\gstar(n)$ and the function $\Psi := \sqrt{2\pi}\,\Phi$, which has the same zeros as $\Phi$; the factor $\sqrt{2\pi}$ cancels in every comparison of a gain with the budget below. By Robbins' bounds $\Gamma(n+1) = \sqrt{2\pi n}\,(n/e)^n e^{\vartheta_n}$ with $1/(12n+1) < \vartheta_n < 1/(12n)$ \cite{Robbins1955},
 \begin{equation}\label{eq:gstar-robbins}
-  1 < \gstar(n) = e^{\vartheta_n} < e^{1/(12n)}, \qquad 0 < w_n < n^{-3/2}, \qquad r_n := 1 - \frac{1}{\gstar(n)} = 1 - e^{-\vartheta_n} < \frac{1}{12n}.
+  1 < \gstar(n) = e^{\vartheta_n} < e^{1/(12n)}, \qquad 0 < \omega_n < n^{-3/2}, \qquad r_n := 1 - \frac{1}{\gstar(n)} = 1 - e^{-\vartheta_n} < \frac{1}{12n}.
 \end{equation}
 
 \emph{Step 1 ($p$-adic coordinates on the solenoid).} Let $\iota:\R\to\mathbb{T}^{\N}$, $\iota(t) := (e^{-2\pi i t/n})_{n\ge1}$, and let $S' := \overline{\iota(\R)}\subset\mathbb{T}^{\N}$; this is a compact subgroup of $\mathbb{T}^{\N}$, and it is the standard model of the solenoid dual to $\Q_{\mathrm{d}}$ (the compatible system $z_{n} = z_{kn}^{k}$ of the inverse limit is recovered from $z_n := \chi(1/n)$, and we henceforth identify $S' = S$). Put $\widehat{\Z} := \varprojlim_N(\Z/N\Z) \cong \prod_p \Z_p$. For $n = \prod_{p\mid n} p^{e_p}$ let $u_{n,p}$ denote the inverse of $n/p^{e_p}$ modulo $p^{e_p}$. Then
@@ -371,23 +375,24 @@ Second, $\overline{\chi_{x,\kappa}(1/n)} = \chi_{1-x,\,-\kappa-1}(1/n)$ for $x\i
 
 \emph{Step 2 (partition by largest prime factor; step bound).} Let $\mathcal N_p := \{n \ge 2 : P^+(n) = p\}$, so that $\N = \{1\} \sqcup \bigsqcup_p \mathcal N_p$. Each $n\in\mathcal N_p$ factors uniquely as $n = d\,p^e$ with $e\ge1$ and $P^+(d) < p$. Define
 \begin{align*}
-  V_p(x;\kappa) &:= \sum_{n\in\mathcal N_p} w_n\,\chi_{x,\kappa}(1/n) \\
-  &= \sum_{e\ge1}\ \sum_{\substack{d\ge1\\ P^+(d)<p}} w_{dp^e}\, \exp\Bigl(-2\pi i\Bigl[\frac{x}{dp^e} + \sum_{q\mid d}\frac{(\kappa_q \bmod q^{e_q})u_{dp^e,q}}{q^{e_q}} + \frac{(\kappa_p \bmod p^e)\,u_{dp^e,p}}{p^e}\Bigr]\Bigr),
+  V_p(x;\kappa) &:= \sum_{n\in\mathcal N_p} \omega_n\,\chi_{x,\kappa}(1/n) \\
+  &= \sum_{e\ge1}\ \sum_{\substack{d\ge1\\ P^+(d)<p}} \omega_{dp^e}\, \exp\Bigl(-2\pi i\Bigl[\frac{x}{dp^e} + \sum_{q\mid d}\frac{(\kappa_q \bmod q^{e_q})u_{dp^e,q}}{q^{e_q}} + \frac{(\kappa_p \bmod p^e)\,u_{dp^e,p}}{p^e}\Bigr]\Bigr),
 \end{align*}
-with $u_{dp^e,p} \equiv d^{-1} \pmod{p^e}$. By \eqref{eq:chi-coords} the value $V_p$ depends on $\kappa$ only through $(\kappa_q)_{q\le p}$ (zero forward coupling), and the partial sums $W_j(x,\kappa) := w_1 e^{-2\pi i x} + \sum_{i\le j}V_{p_i}(x;\kappa)$ converge, uniformly in $(x,\kappa)$, to $\widehat{P}$:
+with $u_{dp^e,p} \equiv d^{-1} \pmod{p^e}$. By \eqref{eq:chi-coords} the value $V_p$ depends on $\kappa$ only through $(\kappa_q)_{q\le p}$ (zero forward coupling), and the partial sums $W_j(x,\kappa) := \omega_1 e^{-2\pi i x} + \sum_{i\le j}V_{p_i}(x;\kappa)$ converge, uniformly in $(x,\kappa)$, to $\widehat{P}$:
 \begin{equation}\label{eq:V-sum}
-  \sqrt{2\pi}\,\widehat{P}(\chi_{x,\kappa}) = \sum_{n\ge1} w_n\chi_{x,\kappa}(1/n) = \lim_{j\to\infty} W_j(x,\kappa).
+  \sqrt{2\pi}\,\widehat{P}(\chi_{x,\kappa}) = \sum_{n\ge1} \omega_n\chi_{x,\kappa}(1/n) = \lim_{j\to\infty} W_j(x,\kappa).
 \end{equation}
 By \eqref{eq:gstar-robbins} and the Euler product $\sum_{P^+(n)\le p} n^{-3/2} = \prod_{q\le p}(1-q^{-3/2})^{-1}$,
 \begin{equation}\label{eq:step-bound}
   |V_p(x;\kappa)| \;\le\; \sum_{n\in\mathcal N_p} n^{-3/2} = p^{-3/2}\prod_{q\le p}\frac{1}{1-q^{-3/2}} \;<\; \zeta(\tfrac32)\,p^{-3/2}.
 \end{equation}
 
-\emph{Step 3 (directional gain).} Fix a prime $p\ge3$, $x\in[0,1)$, $(\kappa_q)_{q<p}$ and a unit vector $u\in\mathbb{T}\subset\C$, and let $g(\kappa_p) := \ReE\bigl(\overline{u}\,V_p(x;\kappa)\bigr)$, a continuous (locally constant at each finite level) function on $\Z_p$. Write $\chi_\pm(\kappa_p) := e^{\mp 2\pi i(\kappa_p\bmod p)/p}$ (so that $\psi_{d,1} = \chi_\pm$ exactly when $u_{dp,p} \equiv \pm 1 \pmod p$, i.e.\ $d \equiv \pm 1 \pmod p$) and let $\int_{\Z_p}$ denote integration with respect to normalized Haar measure. Each summand $\psi_{d,e}(\kappa_p) := e^{-2\pi i(\kappa_p \bmod p^e)u_{dp^e,p}/p^e}$ of $V_p$ is a character of $\Z_p$ of conductor $p^e$ (as $\gcd(u_{dp^e,p},p)=1$), so $\int_{\Z_p}\psi_{d,e} = 0$, and for $e\ge2$ it is orthogonal to $\chi_\pm$, while $\int_{\Z_p}\psi_{d,1}\,\overline{\chi_\pm} = 1$ iff $u_{dp,p} \equiv \pm1 \pmod p$ iff $d \equiv \pm1 \pmod p$. Hence, with $\widehat F(\chi) := \int_{\Z_p}F\overline{\chi}$,
+\emph{Step 3 (directional gain).} Fix a prime $p\ge3$, $x\in[0,1)$, $(\kappa_q)_{q<p}$ and a unit vector $u\in\mathbb{T}\subset\C$, and let $g(\kappa_p) := \ReE\bigl(\overline{u}\,V_p(x;\kappa)\bigr)$, a continuous function on $\Z_p$ (a uniformly convergent sum of characters). Write $\chi_\pm(\kappa_p) := e^{\mp 2\pi i(\kappa_p\bmod p)/p}$ (so that $\psi_{d,1} = \chi_\pm$ exactly when $u_{dp,p} \equiv \pm 1 \pmod p$, i.e.\ $d \equiv \pm 1 \pmod p$) and let $\int_{\Z_p}$ denote integration with respect to normalized Haar measure. Each summand $\psi_{d,e}(\kappa_p) := e^{-2\pi i(\kappa_p \bmod p^e)u_{dp^e,p}/p^e}$ of $V_p$ is a character of $\Z_p$ of conductor $p^e$ (as $\gcd(u_{dp^e,p},p)=1$), so $\int_{\Z_p}\psi_{d,e} = 0$, and for $e\ge2$ it is orthogonal to $\chi_\pm$, while $\int_{\Z_p}\psi_{d,1}\,\overline{\chi_\pm} = 1$ iff $u_{dp,p} \equiv \pm1 \pmod p$ iff $d \equiv \pm1 \pmod p$. Hence, with $\widehat F(\chi) := \int_{\Z_p}F\overline{\chi}$,
 \[
-  \widehat V_p(\chi_+) = \sum_{\substack{d\equiv1\,(p)\\ P^+(d)<p}} w_{dp}, \qquad \widehat V_p(\chi_-) = \sum_{\substack{d\equiv-1\,(p)\\ P^+(d)<p}} w_{dp}.
+  \widehat V_p(\chi_+) = \sum_{\substack{d\equiv1\,(p)\\ P^+(d)<p}} \omega_{dp}\,c_{d}(x,\kappa), \qquad \widehat V_p(\chi_-) = \sum_{\substack{d\equiv-1\,(p)\\ P^+(d)<p}} \omega_{dp}\,c_{d}(x,\kappa),
 \]
-Since $w_p = p^{-3/2}(1-r_p)$ by definition and $w_{dp} \le (dp)^{-3/2}$ by \eqref{eq:gstar-robbins},
+where $c_{d}(x,\kappa) := \exp\bigl(-2\pi i\bigl[\tfrac{x}{dp} + \sum_{q\mid d}\tfrac{(\kappa_q \bmod q^{e_q})u_{dp,q}}{q^{e_q}}\bigr]\bigr)$ ($|c_d| = 1$) is the factor of the summand that does not depend on $\kappa_p$.
+Since $\omega_p = p^{-3/2}(1-r_p)$ by definition and $\omega_{dp} \le (dp)^{-3/2}$ by \eqref{eq:gstar-robbins},
 \[
   |\widehat V_p(\chi_+)| \;\ge\; p^{-3/2}(1-r_p) - \sum_{k\ge1}\bigl((kp+1)p\bigr)^{-3/2} \;>\; p^{-3/2}\bigl(1-r_p-\zeta(\tfrac32)p^{-3/2}\bigr),
 \]
@@ -443,14 +448,14 @@ Two properties hold at every $j\ge55$. \emph{Drift outside the trap:} if $|w|\ge
 \[
   \bigl|W_{54}(x_0,k_0)\bigr| \;\le\; \underbrace{1.1573\times10^{-9}}_{n\le3\cdot10^5} + \underbrace{0.000370898754}_{P^+(n)\le251,\ n>3\cdot10^5} \;\le\; 0.000370899912 ,
 \]
-is certified in interval arithmetic (\texttt{mpmath.iv}): the head over the $70\,879$ integers $n\le3\cdot10^5$ with $P^+(n)\le251$, with $w_n = \sqrt{2\pi}\,n^{n-2}e^{-n}/(n-1)!$ evaluated exactly (integer $(n-1)!$) for $n\le5000$ and for $n>5000$ through the Stirling series of $\log\Gamma(n)$ with the Binet remainder bound $|\vartheta|\le|B_8|/(56n^7) = 1/(1680n^7)$, has modulus at most $1.1573\times10^{-9}$; the smooth tail is bounded by $\prod_{q\le251}(1-q^{-3/2})^{-1} - \sum_{n\le3\cdot10^5,\,P^+(n)\le251}n^{-3/2} \le 0.00037090$ using $w_n<n^{-3/2}$. The computation is reproduced in \texttt{verify/run\_core\_checks.py}, Section~16. Hence
+is certified in interval arithmetic (\texttt{mpmath.iv}): the head over the $70\,879$ integers $n\le3\cdot10^5$ with $P^+(n)\le251$, with $\omega_n = \sqrt{2\pi}\,n^{n-2}e^{-n}/(n-1)!$ evaluated exactly (integer $(n-1)!$) for $n\le5000$ and for $n>5000$ through the Stirling series of $\log\Gamma(n)$ with the Binet remainder bound $|\vartheta|\le|B_8|/(56n^7) = 1/(1680n^7)$, has modulus at most $1.1573\times10^{-9}$; the smooth tail is bounded by $\prod_{q\le251}(1-q^{-3/2})^{-1} - \sum_{n\le3\cdot10^5,\,P^+(n)\le251}n^{-3/2} \le 0.00037090$ using $\omega_n<n^{-3/2}$. The computation is reproduced in \texttt{verify/run\_core\_checks.py}, Section~16. Hence
 \[
 \begin{aligned}
   \rho_0' &:= B_0 - |W_{54}(x_0,k_0)| \;\ge\; 0.00416716707651 - 0.000370899912 \\
-  &= 0.00379626716451 \;\ge\; 0.00379626716 > 0 ,
+  &= 0.00379626716451 \;\ge\; 0.00379626716 > 0 .
 \end{aligned}
 \]
-For every $z$ with $|z| \le \rho_0'$ we get $|W_{54}(x_0,k_0) - z| \le |W_{54}(x_0,k_0)| + |z| < B_0$, so $z\in\widehat{P}(S')$ by \eqref{eq:trap}, which is \eqref{eq:solenoid-disk} together with \eqref{eq:closure-eq}; in particular $0\in\widehat{P}(S') = \overline{\Phi(\R)}$, and since $|\Phi|$ is continuous on the compact set $S'$, \eqref{eq:solenoid-inf} follows. For the zero-bearing arc, $x\mapsto W_{54}(x,k_0)$ is Lipschitz with constant at most $\sum_{n\ge1}w_n\,2\pi/n < 2\pi\zeta(\tfrac52) = 8.4288\ldots$, so $|W_{54}(x,k_0)| < B_0$ whenever $|x - x_0| < 4.5\times10^{-4} < \rho_0'/(2\pi\zeta(\tfrac52)) = 4.504\times10^{-4}$; for each such $x$, \eqref{eq:trap} with $z = 0$ gives $\kappa(x)$ with $\widehat{P}(\chi_{x,\kappa(x)}) = 0$, and distinct $x$ give distinct points of $S'$ because $\chi\mapsto\chi(1) = e^{-2\pi i x}$ determines $x\in[0,1)$. The conjugation identity of Step~1 gives the symmetric arc around $1 - x_0$. Finally, by Wiener's theorem for the compact abelian group $S$ (an element of the measure algebra $\ell^1(\Q_{\mathrm d}) = M(S)$ is invertible iff its Gelfand transform vanishes nowhere), \eqref{eq:solenoid-disk} implies that $P$ is not a unit of $\ell^1(\Q_{\mathrm d})$.
+For every $z$ with $|z| \le \rho_0'$ we get $|W_{54}(x_0,k_0) - z| \le |W_{54}(x_0,k_0)| + |z| < B_0$, so $z\in\widehat{P}(S')$ by \eqref{eq:trap}, which is \eqref{eq:solenoid-disk} together with \eqref{eq:closure-eq}; in particular $0\in\widehat{P}(S') = \overline{\Phi(\R)}$, and since $|\Phi|$ is continuous on the compact set $S'$, \eqref{eq:solenoid-inf} follows. For the zero-bearing arc, $x\mapsto W_{54}(x,k_0)$ is Lipschitz with constant at most $\sum_{n\ge1}\omega_n\,2\pi/n < 2\pi\zeta(\tfrac52) = 8.4288\ldots$, so $|W_{54}(x,k_0)| < B_0$ whenever $|x - x_0| < 4.5\times10^{-4} < \rho_0'/(2\pi\zeta(\tfrac52)) = 4.504\times10^{-4}$; for each such $x$, \eqref{eq:trap} with $z = 0$ gives $\kappa(x)$ with $\widehat{P}(\chi_{x,\kappa(x)}) = 0$, and distinct $x$ give distinct points of $S'$ because $\chi\mapsto\chi(1) = e^{-2\pi i x}$ determines $x\in[0,1)$. The conjugation identity of Step~1 gives the symmetric arc around $1 - x_0$. Finally, by Wiener's theorem for the group algebra $\ell^1(\Q_{\mathrm d})$ of the discrete abelian group $\Q_{\mathrm d}$ (a semisimple commutative Banach algebra whose maximal ideal space is the dual group $S$ and whose Gelfand transform is the Fourier--Stieltjes transform $\sum_n a_n\chi(1/n)$): an element is invertible in $\ell^1(\Q_{\mathrm d})$ iff its Gelfand transform vanishes nowhere on $S$. By \eqref{eq:solenoid-disk} $\widehat{P}$ vanishes at some point of $S$, so $P$ is not a unit of $\ell^1(\Q_{\mathrm d})$.
 \end{proof}
 
 \begin{remark}[The two finite computations in the proof, and what is and is not proved]\label{rem:solenoid-status}

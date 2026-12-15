@@ -8,7 +8,7 @@ Clean, self-contained arXiv/GitHub edition of the monograph:
 - `main.tex` — master LaTeX driver (4 chapters + Appendix A + bibliography)
 - `ch1_master.tex` — Chapter 1: master action 𝒢(p), the branch parity split (W₀ / W₋₁), Cauchy product for C[2k], bilinear Bernoulli and C[2m]² identities, the C₀ tetrahedron, uncrossed Bose integrals, Bernstein asymmetry, and the master double-integral operator D[F]
 - `ch2_zst.tex` — Chapter 2: the Gamma-star zeta function ζ_Γ*(s), triple unification E(m), real zeros and ψ_a(x), Bohr zeros in Re s > 1, Lehmer cluster-Rouché transport, unconditional E(¼+it) ≠ 0, and two delimiting theorems from 𝓕 (purity and solenoid non-invertibility)
-- `ch3_prob.tex` — Chapter 3: the probabilistic bridge — lower-incomplete-gamma closure, zeros of Y_o and the Hadamard obstruction, Borel(1)/Galton–Watson trees, Riccati dynamics, the median-defect density g = −6H″, Choi's expansion, and unconditional strict PF₃ positivity
+- `ch3_prob.tex` — Chapter 3: the probabilistic bridge — lower-incomplete-gamma closure, zeros of Y_o and the Hadamard obstruction, Borel(1)/Galton–Watson trees, the cubic Abel equation and the Borel--Tanner hierarchy, the median-defect density g = −6H″, Choi's expansion, and unconditional strict PF₃ positivity
 - `ch4_padic.tex` — Chapter 4: p-adic arithmetic — exact v₃ theorem, Kummer carries, four independent irregularity families (through p ≤ 523), the OEIS numerator bridge O_m, the Fuss–Catalan sporadic-prime law, and the Frobenius/Cartier open problem *(modular: can also be extracted as a standalone preprint)*
 - `app_tables.tex` — Appendix A: compact transform dictionary and exact rational tables
 - `bibliography.tex` — clean bibliography (26 entries; literature links only — the mathematical content is self-contained)
@@ -19,6 +19,7 @@ Clean, self-contained arXiv/GitHub edition of the monograph:
   - `ch_p_adic_ext.py` — the p-adic extension census: greedy form v_p(den E(m)) = q − P_g for p ∈ {7, 11, 13, 17, 19}, fresh drops at p = 23, 29, 31, the carry bound (†) to m = 300, and Channel-B residue classes
   - `ch_hyperU_YeYo.py` — the Y_e / Y_o Hypergeometric-U representations of Chapter 1 (`thm:hyperU-Ye`, the branch-safe ports), 75 checks
   - `ch_critline_checks.py` — the critical-line checks of Chapter 2 at the first zero ρ₁: R(ρ₁) by three routes, the master double-integral at complex weight, the perturbed zero w₁*, and the E-linchpin identity (run blockwise: `$env:TBLK='T1'` etc.)
+  - `ch2_stieltjes_star.py` - the Stieltjes-star chain of `ch2b_analogs.tex` and the critical-line defect of Proposition `prop:D-sharp` (blocks T1--T9; the full run takes over half an hour)
   - `ch_Theta_sharpen.py` — the exact-torus certified bound Θ* < 1.032634312039… (≈3650× tighter than the triangle bound)
 
 ## Build & Verify

@@ -92,8 +92,23 @@ $\zst=\zeta+R$ and $\zeta(s)-\chi(s)\zeta(1-s)=0$ give \eqref{eq:defect-FE} on t
 \end{proof}
 
 \begin{remark}
-Classically the functional equation is the identity $D\equiv0$ for $\xi(s)-\xi(1-s)$, and its approximate forms (Hardy--Littlewood) carry an implicit error $O(x^{-\sigma})$; here the right-hand side of \eqref{eq:defect-FE} is an explicit, absolutely convergent, computable defect. The bound \eqref{eq:defect-bound} is the analog of Proposition~\ref{prop:R-floor}; numerically $|D(\tfrac12+10i)|=3{.}4\cdot10^{-4}$, far below it (Example~\ref{ex:analogs-values}). The weights $d_j\chi(s+j)$ in \eqref{eq:reflection-form} grow factorially, so \eqref{eq:reflection-form} is an asymptotic, not a convergent, representation --- for $\zeta$ the sum has one term and is the functional equation itself.
+Classically the functional equation is the identity $D\equiv0$ for $\xi(s)-\xi(1-s)$, and its approximate forms (Hardy--Littlewood) carry an implicit error $O(x^{-\sigma})$; here the right-hand side of \eqref{eq:defect-FE} is an explicit, absolutely convergent, computable defect. The bound \eqref{eq:defect-bound} is the analog of Proposition~\ref{prop:R-floor}; numerically $|D(\tfrac12+10i)|=3{.}4\cdot10^{-4}$, far below it (a zero of $D$ on the line lies at $t=10.02\ldots$; see Proposition~\ref{prop:D-sharp} and Example~\ref{ex:analogs-values}). The weights $d_j\chi(s+j)$ in \eqref{eq:reflection-form} grow factorially, so \eqref{eq:reflection-form} is an asymptotic, not a convergent, representation --- for $\zeta$ the sum has one term and is the functional equation itself.
 \end{remark}
+
+\begin{proposition}[The defect on the critical line: sharp bounds]\label{prop:D-sharp}
+Let $k_n:=n^{-1/2}(1-w_n)>0$, $K:=\sum_n k_n=-R(\tfrac12)=0.2107310076\ldots$ and $S_2:=\sum_n k_n^{2}$, with $D$ as in Proposition~\ref{prop:defect-FE}. Then
+\begin{equation}\label{eq:D-sharp}
+  \sup_{t\in\R}\bigl|D(\tfrac12+it)\bigr|=\limsup_{t\to\infty}\bigl|D(\tfrac12+it)\bigr|=2K=0.4214620152\ldots,
+\end{equation}
+the supremum being not attained, and
+\begin{equation}\label{eq:D-meansquare}
+  \frac1T\int_0^T\bigl|D(\tfrac12+it)\bigr|^{2}\dd t\;\longrightarrow\;2S_2=2\sum_{n\ge1}\frac{(1-w_n)^{2}}{n}=0.0148080439\ldots\qquad(T\to\infty).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Schwarz symmetry $R(\tfrac12-it)=\overline{R(\tfrac12+it)}$, and $|\chi(\tfrac12+it)|=1$, so $D=R-\chi\overline R$ on the line and $|D|\le2|R|\le2K$. For \eqref{eq:D-meansquare}, $R(\tfrac12+it)=\sum_n k_n e^{-it\log n}$ is almost periodic with $\sum k_n<\infty$, so $\frac1T\int_0^T|R|^{2}\dd t\to S_2$ by orthogonality (truncating at $M$, the error is at most $2K\sum_{n>M}k_n$). Expanding $|D|^{2}=2|R|^{2}-2\ReE(\overline\chi R^{2})$ and truncating $R^{2}=\sum_{n,m}k_n k_m e^{-it\log(nm)}$ the same way, it suffices to note that the mean of $\overline{\chi(\tfrac12+it)}e^{-it\log(nm)}$ tends to $0$ for fixed $n,m$: its phase has derivative $-\log\frac{t}{2\pi}+O(t^{-2})+\log(nm)$ by Stirling's formula for $\arg\Gamma(\tfrac14+\tfrac{it}2)$, which stays bounded away from $0$ for large $t$, so the first-derivative test applies. For the lower bound in \eqref{eq:D-sharp}, let $\rho<K$ and $M$ with $\sum_{n\le M}k_n>\rho$; since the numbers $\log p$, $p$ prime, are $\mathbb Q$-linearly independent, Kronecker's theorem gives arbitrarily large $t_0$ with $t_0\log n\equiv0\pmod{2\pi}$ to any fixed precision for all $n\le M$, whence $|R(\tfrac12+it_0)|>\rho$. Put $G:=\chi\overline R/R$, so that $|D|=2|R||\sin(\tfrac12\arg G)|$. With $K_1:=\sum_n k_n\log n$ we have $|R'|\le K_1$, so on $I=[t_0,t_0+\Delta]$, $\Delta:=4\pi/\log(t_0/2\pi)$, we have $|R|\ge\tfrac\rho2$ for $t_0$ large and $\frac{\dd}{\dd t}\arg G\le-\tfrac12\log(t_0/2\pi)$, because $\frac{\dd}{\dd t}\arg\chi(\tfrac12+it)=-\log\frac{t}{2\pi}+O(t^{-2})$ while $|\frac{\dd}{\dd t}\arg R|\le K_1/|R|$. Hence $\arg G$ decreases by at least $2\pi$ across $I$, so some $t_1\in I$ has $\arg G(t_1)\equiv\pi\pmod{2\pi}$ and $|D(\tfrac12+it_1)|=2|R(\tfrac12+it_1)|\ge2(\rho-K_1\Delta)$, which exceeds $2\rho-\varepsilon$ for $t_0$ large; $\rho<K$ being arbitrary, the $\limsup$ is $2K$. Finally $|D(\tfrac12+it)|=2K$ would force $|R(\tfrac12+it)|=K$, i.e.\ $e^{-it\log n}=1$ for all $n$, hence $t\log2\equiv t\log3\equiv0\pmod{2\pi}$ and $t=0$; but $D(\tfrac12)=0$.
+\end{proof}
 
 \begin{proposition}[Star-theta: the analog of the theta representation]\label{prop:star-theta}
 Let $\vartheta_{\mathrm{st}}(t) := \sum_{n\ge1}\frac{e^{-\pi n^2t}}{\gstar(n)}$ for $t>0$, and $\Lambda_*(s) := \pi^{-s/2}\Gamma(s/2)\zst(s)$. Then

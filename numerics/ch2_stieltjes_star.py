@@ -21,6 +21,9 @@ Checks (deterministic, mpmath dps 50):
   T6  star-theta vartheta_st(t) = sum e^{-pi n^2 t}/G*(n): Mellin pair with
       Lambda_*(s) = pi^{-s/2} Gamma(s/2) zst(s); small-t asymptotics with a
       log t term (double pole of Lambda_* at s = 0), no modular law.
+  T8  defect D(1/2+it) = R(1/2+it) - chi(1/2+it) R(1/2-it) on the critical line (Prop. prop:D-sharp):
+        sup|D| = limsup|D| = 2A with A = sum n^-1/2 (1-w_n) = -R(1/2);  mean square -> 2 S_2, S_2 = sum (1-w_n)^2/n;
+        zero of D on the line near t = 10.02.
 """
 import sys
 import time
@@ -426,6 +429,31 @@ for J in (11, 19, 29):
     S[J] = mp.fsum([d30[j - 1] / (mp.mpf("0.37") - 1 + j) for j in range(1, J + 1)])
     print(f"  partial sum sum_{{j<={J}}} d_j/(s-1+j) at s=0.37: {ns(S[J], 10)}")
 ok("T7(vi) sum_j d_j/(s-1+j) diverges (|S_29| > 1e3 |S_11|)", abs(S[29]) > 1000 * abs(S[11]))
+
+# --- T8: defect D(1/2+it) = R(1/2+it) - chi(1/2+it) R(1/2-it) on the critical line  (Prop. prop:D-sharp, Ch. 2b)
+#   sup |D| = limsup |D| = 2A, A = sum n^-1/2 (1 - w_n) = -R(1/2);  (1/T) int_0^T |D|^2 dt -> 2 S_2,  S_2 = sum (1-w_n)^2 / n
+A9 = -R_exact(mp.mpf("0.5"))
+ok("T8(i) A = -R(1/2) = 0.210731007611...,  2A = 0.421462015222...", abs(2 * A9 - mp.mpf("0.4214620152221604")) < mp.mpf("1e-16"), ns(A9, 20))
+# S_2 with Stirling tail: (1-w_n)^2 = sum_j c_j n^-j, c_j = sum_{i+l=j} d_i d_l,  tail_j = c_j zeta(j+1, N+1)
+CS = [None] + [sum(d[i] * d[j - i] for i in range(1, j)) for j in range(1, 8)]
+N9 = 3000
+S2 = mp.fsum([(1 - W[n]) ** 2 / n for n in range(1, N9 + 1)]) + mp.fsum([CS[j] * mp.zeta(j + 1, N9 + 1) for j in range(2, 8)])
+ok("T8(ii) S_2 = sum (1-w_n)^2/n = 0.007404021966...,  2 S_2 = 0.014808043932...", abs(2 * S2 - mp.mpf("0.0148080439325")) < mp.mpf("1e-12"), f"S2 = {ns(S2, 18)}, RMS -> {ns(mp.sqrt(2 * S2), 8)}")
+def Dline(t, N=N7):
+    s = mp.mpf("0.5") + 1j * t
+    return R_exact(s, N) - chi(s) * R_exact(mp.conj(s), N)
+ok("T8(iii) |chi(1/2+it)| = 1 (t = 0.3, 7.5, 300)", all(abs(abs(chi(mp.mpf("0.5") + 1j * t)) - 1) < mp.mpf("1e-40") for t in (mp.mpf("0.3"), mp.mpf("7.5"), mp.mpf(300))))
+def MS(T, h, N=1000):
+    with mp.workdps(20):
+        return mp.fsum([abs(Dline(h * k, N)) ** 2 for k in range(0, int(T / h) + 1)]) * h / T
+ms100a, ms100b, ms200 = MS(mp.mpf(100), mp.mpf("0.25")), MS(mp.mpf(100), mp.mpf("0.125")), MS(mp.mpf(200), mp.mpf("0.25"))
+ok("T8(iv) mean square (1/T) int_0^T |D(1/2+it)|^2 dt -> 2 S_2 (slow, ~1/log T, convergence: T = 100 steps 0.25/0.125 agree to 1e-3; MS(200) closer to 2 S_2 than MS(100))", abs(ms100a - ms100b) < mp.mpf("1e-3") and abs(ms200 - 2 * S2) < abs(ms100b - 2 * S2), f"MS(100) = {ns(ms100b, 6)}, MS(200) = {ns(ms200, 6)}, 2 S_2 = {ns(2 * S2, 6)}")
+# D e^{-i arg(chi)/2} is purely imaginary on the line (D = R - chi R-bar, |chi| = 1), so its imaginary part has an ordinary zero
+def Dreal(t):
+    s = mp.mpf("0.5") + 1j * t
+    return mp.im(Dline(t) * mp.exp(-0.5j * mp.arg(chi(s))))
+t0z = mp.findroot(Dreal, (mp.mpf("9.8"), mp.mpf("10.3")))
+ok("T8(v) zero of D on the line near t = 10.02 (|D| < 1e-30)", abs(Dline(t0z)) < mp.mpf("1e-30"), f"t = {ns(t0z, 8)}, |D(1/2+10i)| = {ns(abs(Dline(10)), 3)}")
 
 print("\n=== %s ===" % ("ALL ANALOGUE CHECKS PASSED" if fails == 0 else f"{fails} CHECK(S) FAILED"))
 sys.exit(1 if fails else 0)
