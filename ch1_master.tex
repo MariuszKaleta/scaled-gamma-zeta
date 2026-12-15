@@ -104,6 +104,10 @@ Since $w_+ > -1 > w_-$, the uniqueness of the two real branches of Lambert $W$ f
 proving (i). For (ii), $w = 1 + W_0(-e^{-1-z})$ solves $-w - \log(1-w) = z$, i.e.\ $\tfrac12 w^2 A(w) = z$. Expanding $w$ in $v = \sqrt{2z}$ via Lagrange--B\"urmann gives $[v^n]w = \tfrac{1}{n}[u^{n-1}]A(u)^{-n/2} = (-1)^{n-1}C[n-1]/n$ by \eqref{eq:Cn-LB}; separating odd powers ($n=2k+1$, antisymmetric in $v \mapsto -v$, which exchanges $W_0$ and $W_{-1}$) from even powers ($n=2k+2$, symmetric in $v \mapsto -v$) yields \eqref{eq:W-puiseux}, with convergence radius $2\pi$ determined by the nearest branch points $z = \pm 2\pi i$ (where $-e^{-1-z} = -e^{-1}$ on the adjacent sheets).
 \end{proof}
 
+\begin{remark}[Credit for the coefficient split]\label{rem:branch-parity-credit}
+The coefficient-level content of \eqref{eq:W-puiseux} is prior art. O'Sullivan \cite[Prop.~4.1]{OSullivan2023} shows that the Stirling coefficients $\gamma_r$ and Ramanujan's $\rho_r$ are, up to the normalising factors $(2r+1)!!/2^{(2r+1)/2}$ and $-(2r+2)!!/2^{(2r+2)/2}$, the coefficients of $t^{r+1/2}$ and of $t^{r+1}$ in Watson's function $U(t) = \sum_j c_j\,t^{j/2}$, and thereby proves the relation $\psi_r = (-1)^{r+1}\rho_r$ conjectured in \cite{OSullivan2022}. By \eqref{eq:branch-parity}, $U(z) = -W_{-1}(-e^{-1-z}) = 1 + \X(z) + G_{\mathrm{o}}^{-1}(z)$ (the branch form of $U$ is Volkmer's \cite{Volkmer2008}), so the two coefficient families of O'Sullivan are precisely the two Puiseux halves of \eqref{eq:W-puiseux}, and on the master action $U(\G(p)) = p\,(1+\coth p)$. What is new here is the uniformization itself: the change of variable $w_\pm = -p(\coth p \mp 1)$, the master action $\G$, the two-sheet (anti)symmetrization \eqref{eq:branch-parity}, and the $Y$-family built on it.
+\end{remark}
+
 \begin{corollary}[Master Cauchy product for the even Nemes coefficients]\label{cor:cauchy-even}
 For every integer $k \ge 0$,
 \begin{equation}\label{eq:cauchy-even}
