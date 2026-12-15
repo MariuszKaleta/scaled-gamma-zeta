@@ -261,7 +261,7 @@ whose second integral evaluates to $e^{1/z}z^{\,1/z}\Gamma(1/z)\big/\sqrt{2\pi z
   \Yo(z) = \frac{1}{\sqrt{2\pi z}}\int_0^{\infty} e^{-x/z}\left(\frac{W_0(-e^{-1-x})}{1+W_0(-e^{-1-x})}
   + \frac{W_{-1}(-e^{-1-x})}{1+W_{-1}(-e^{-1-x})}\right)\dd x.
 \end{equation}
-Third, on the negative side the two real branches $W_0, W_{-1}$ are conjugate at the cut argument $-e^{t-1}\in(-\infty,-1/e]$, so taking the real part strips the branch information and leaves a single universal form valid for \emph{all} $s>0$. It is obtained by rotating the $x$-contour of \eqref{eq:Yo-branchsum} from $[0,\infty)$ to $(-\infty,0]$ through the upper half-plane (where $e^{-x/z}$ decays for $z<0$) and evaluating $z=-1/s$ on the upper lip, $1/\sqrt{2\pi z} = -\tfrac{i}{2\pi}\sqrt{2\pi s}$, so that the left-hand side is the sectorial value \eqref{eq:Y-negative}:
+Third, on the negative side the two real branches $W_0, W_{-1}$ are conjugate at the cut argument $-e^{t-1}\in(-\infty,-1/e]$, so taking the real part strips the branch information and leaves a single universal form valid for \emph{all} $s>0$. It is obtained by a \emph{formal} rotation of the $x$-contour of \eqref{eq:Yo-branchsum} from $[0,\infty)$ to $(-\infty,0]$ through the upper half-plane (where the integrand is analytic, as $\Im(-e^{-1-x})>0$ for $0<\Im x<2\pi$, and $e^{-x/z}$ decays for $z<0$ once $\Re x<0$) and evaluating $z=-1/s$ on the upper lip. The rotation is formal: for $z<0$ the integral \eqref{eq:Yo-branchsum} over $[0,\infty)$ does not converge (its integrand grows like $e^{x/|z|}$), and for $z>0$ the rotated integral does not, so \eqref{eq:Yo-refix} is a numerically verified identity (see the companion verification script) rather than a consequence of \eqref{eq:Yo-branchsum} by Cauchy's theorem. Concretely, $1/\sqrt{2\pi z} = -\tfrac{i}{2\pi}\sqrt{2\pi s}$, so that the left-hand side is the sectorial value \eqref{eq:Y-negative}:
 \begin{equation}\label{eq:Yo-refix}
   \Yo\!\left(-\frac1s\right) = -\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty} e^{-st}\,
   \ReE\!\left[\frac{W_0(-e^{t-1})}{1+W_0(-e^{t-1})}\right]\dd t.
@@ -298,7 +298,7 @@ Since $\G$ is even in $p$, its functional inverse $p = \G^{-1}(z)$ is a series i
 \[
   \G^{-1}(z) = \sqrt{2z}\Bigl(1 + \tfrac{z}{18} + \tfrac{z^2}{1080} - \tfrac{139\,z^3}{680400} - \tfrac{571\,z^4}{146966400} + \tfrac{163879\,z^5}{67898476800} + \cdots\Bigr),
 \]
-and this master-inverse \emph{is} the even part of the branch decomposition: $\G^{-1}(z) \equiv \X(z) = \sum_k\frac{C[2k]}{1+2k}(2z)^{k+1/2}$, with $G_{\mathrm{e}}^{-1}(x) = -i\,\X(-x)/\pi$ (Theorem~\ref{thm:branch-parity}). Inverting $z = \G(p) = w f(w)$ with $w = p^2$, $f(w) = \sum_{n\ge0}b_{n+1}w^n$, $b_n = \frac{2^{2n}B_{2n}}{(2n)!}\bigl(1+\tfrac1{2n}\bigr)$, by Lagrange--B\"urmann gives the purely rational bridge
+and this master-inverse \emph{is} the even part of the branch decomposition: $\G^{-1}(z) \equiv \X(z) = \sum_k\frac{C[2k]}{1+2k}(2z)^{k+1/2}$, with $G_{\mathrm{e}}^{-1}(x) = -i\,\X(-x)/\pi$ (Corollary~\ref{cor:saddle-geinv}, with the branches $G_{\mathrm e}, G_{\mathrm o}$ of Theorem~\ref{thm:branch-parity}). Inverting $z = \G(p) = w f(w)$ with $w = p^2$, $f(w) = \sum_{n\ge0}b_{n+1}w^n$, $b_n = \frac{2^{2n}B_{2n}}{(2n)!}\bigl(1+\tfrac1{2n}\bigr)$, by Lagrange--B\"urmann gives the purely rational bridge
 \begin{equation}\label{eq:saddle-lb-bridge}
   \sum_{m=1}^{K} m\,a_m\,[u^{K-m}]\,F(u)^K = 2^{K-1}\,C[2K-1],
   \qquad a_m := \frac{2^{2m}B_{2m}}{(2m)!},\quad F := \frac1f,
@@ -412,7 +412,7 @@ $\gstar(-it)^{-1} = -\tfrac{2}{\sqrt{2\pi}}\sinh(\pi t)\,t^{1/2}e^{i\pi/4}f_1(-t
 \[
   J_+ = -\frac{\sqrt z}{2\pi\sqrt{2\pi}}\int_0^{\infty} \frac{t\,f_1(-t)\,e^{-\pi t}}{t + i/z}\,\dd t .
 \]
-(3)~\emph{Abel-regularized Fubini and $t$-integration.} The swap of the $x$- and $t$-integrals is not literal ($\int|\ell|\dd x = \infty$); exactly as in step (3) of the proof of Theorem~\ref{thm:hyperU-Ye}, one damps $\ell(x) \to \ell(x)e^{-\varepsilon x}$ with $0<\varepsilon<1$ (then $\ell e^{-\varepsilon x}\in L^1(\R)$ and $e^{-(\pi+\varepsilon)t}$ damps the $t$-integral), applies Fubini, and passes to the Abel limit. With $a = \pi - ix + \varepsilon$ and $w_\varepsilon := (x+i\pi-i\varepsilon)/z$ (so $|\arg w_\varepsilon|<\pi$),
+(3)~\emph{Abel-regularized Fubini and $t$-integration.} The swap of the $x$- and $t$-integrals is not literal ($\int|\ell|\dd x = \infty$); exactly as in step (3) of the proof of Theorem~\ref{thm:hyperU-Ye}, one damps $\ell(x) \to \ell(x)e^{-\varepsilon x}$ with $0<\varepsilon<1$ (then $\ell e^{-\varepsilon x}\in L^1(\R)$ and $e^{-(\pi+\varepsilon)t}$ damps the $t$-integral), applies Fubini, and passes to the Abel limit. With $a = \pi - ix + \varepsilon$ and $w_\varepsilon := (x+i\pi+i\varepsilon)/z$ (so $|\arg w_\varepsilon|<\pi$),
 \[
   \int_0^{\infty}\frac{t\,e^{-at}}{t+i/z}\,\dd t
   = \frac1a - \frac{i}{z}\int_0^{\infty}\frac{e^{-at}}{t+i/z}\,\dd t
@@ -428,16 +428,16 @@ using $\int_0^{\infty}e^{-at}(t+b)^{-1}\dd t = e^{ab}\Gamma(0,ab)$ for $\ReE a>0
   \pi\int_0^{\infty}\frac{\dd u}{(1+u+\log u)^2+\pi^2}
   = \frac{i}{2}\,\Phi(1) = \frac{i}{2}\cdot 2\pi i\,E(1) = -\pi\,E(1) = \frac{\pi}{3},
 \]
-using $E(1) = \Phi(1)/(2\pi i) = -\tfrac13$ (Theorem~\ref{thm:triple}(ii)). Hence, with $J(z) := \int_{-\infty}^{\infty}\ell(x)\,U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)\dd x$,
+using $E(1) = \Phi(1)/(2\pi i) = -\tfrac13$ (Theorem~\ref{thm:triple}(ii)). Hence, with $J_1(z) := \int_{-\infty}^{\infty}\ell(x)\,U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)\dd x$,
 \[
-  2\,\ReE J_+ = -\frac{\sqrt z}{\pi\sqrt{2\pi}}\left[\frac{\pi}{3} + \frac{\Im J(z)}{z}\right].
+  2\,\ReE J_+ = -\frac{\sqrt z}{\pi\sqrt{2\pi}}\left[\frac{\pi}{3} + \frac{\Im J_1(z)}{z}\right].
 \]
 (5)~\emph{Combination.} Since $\tfrac23\sqrt{2/\pi} = \tfrac43/\sqrt{2\pi}$,
 \[
-  \Yo(z) = \frac43\sqrt{\frac{z}{2\pi}} - \frac13\sqrt{\frac{z}{2\pi}} - \frac{\Im J(z)}{\pi\sqrt{2\pi z}}
-  = \sqrt{\frac{z}{2\pi}} + \frac{1}{2\pi i}\cdot\frac{-1}{\sqrt{2\pi z}}\cdot 2i\,\Im J(z),
+  \Yo(z) = \frac43\sqrt{\frac{z}{2\pi}} - \frac13\sqrt{\frac{z}{2\pi}} - \frac{\Im J_1(z)}{\pi\sqrt{2\pi z}}
+  = \sqrt{\frac{z}{2\pi}} + \frac{1}{2\pi i}\cdot\frac{-1}{\sqrt{2\pi z}}\cdot 2i\,\Im J_1(z),
 \]
-and $U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr) = \overline{U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)}$, so $2i\,\Im J(z) = \int\ell(x)\bigl[U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr) - U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr)\bigr]\dd x$. This is \eqref{eq:hyperU-contour}.
+and $U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr) = \overline{U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)}$, so $2i\,\Im J_1(z) = \int\ell(x)\bigl[U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr) - U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr)\bigr]\dd x$. This is \eqref{eq:hyperU-contour}.
 \end{proof}
 
 \begin{remark}[Numerical stability]\label{rem:saddle-hyperU}
@@ -622,7 +622,7 @@ every reciprocal factors cleanly through $1/\gstar(s)$ as $1/Y(1/s) = \frac{1}{2
 \end{theorem}
 
 \begin{proof}
-Equations \eqref{eq:C0-tetra} and \eqref{eq:Yo-signed} follow immediately from \eqref{eq:gstar}--\eqref{eq:Y-exact} and $\Gamma(1+s,s)-\gamma(1+s,s) = \int_0^\infty t^s e^{-t}\sgn(t-s)\dd t$. At $s=-n$, $Q(1-n,-n)=0$ gives $2Q-1 = -1$, and $\Res_{s=-n}\gstar(s) = \frac{i}{2\pi\gstar(n)}$ via Euler reflection.
+Equations \eqref{eq:C0-tetra} and \eqref{eq:Yo-signed} follow immediately from \eqref{eq:gstar}--\eqref{eq:Y-exact} and $\Gamma(1+s,s)-\gamma(1+s,s) = \int_0^\infty t^s e^{-t}\sgn(t-s)\dd t$. At $s=-n$, $Q(1-n,-n)=0$ gives $2Q-1 = -1$, and $\Res_{s=-n}\gstar(s) = \frac{i}{2\pi\gstar(n)}$, from $\Res_{s=-n}\Gamma(s) = (-1)^n/n!$ and $(-n)^{n+\frac12} = (-1)^n i\,n^{n+\frac12}$ on the upper lip.
 \end{proof}
 
 \begin{theorem}[Uncrossed Bose resurgence representation {\cite{Nemes2016}}]\label{thm:bose-uncrossed}
@@ -646,7 +646,7 @@ Define $\Phi(w) := \frac{1}{2\pi}\int_0^\infty e^{-2\pi t}\bigl[\frac{\gstar(-it
   F(i\xi + 0^+) - F(i\xi - 0^+) = \gstar(i\xi) - \frac{1}{\gstar(-i\xi)}
   = \gstar(i\xi)\bigl(1 - (1-e^{-2\pi\xi})\bigr) = e^{-2\pi\xi}\gstar(i\xi),
 \]
-which coincides with the Sokhotski--Plemelj jump of $\Phi(w)$ across $i\R_{>0}$ (and by Schwarz symmetry across $-i\R_{>0}$). Since both $F$ and $\Phi$ are $O(|w|^{-1/2})$ near $0$ and $O(|w|^{-1})$ at $\infty$, Liouville's theorem forces $\Phi \equiv F$. Evaluating at $w = s$ and $w = -s$ ($\ReE s > 0$) yields \eqref{eq:bose-Ye} and \eqref{eq:bose-inv} (using $(e^{2\pi t}-1)^{-1}/\gstar(it) = e^{-2\pi t}\gstar(-it)$).
+which coincides with the Sokhotski--Plemelj jump of $\Phi(w)$ across $i\R_{>0}$ (and by Schwarz symmetry across $-i\R_{>0}$). Since both $F$ and $\Phi$ are $O(|w|^{-1/2})$ near $0$ and $O(|w|^{-1})$ at $\infty$, the difference $G := \Phi - F$ is holomorphic on $\C\setminus\{0\}$ with $|G(w)| = O(|w|^{-1/2})$ near $0$; this growth excludes a pole (a pole of order $m\ge1$ grows like $|w|^{-m}$), so $0$ is a removable singularity of $G$, and $G$ is then bounded on $\C$ and $O(|w|^{-1})$ at infinity. Liouville's theorem forces $G \equiv 0$, i.e.\ $\Phi \equiv F$. Evaluating at $w = s$ and $w = -s$ ($\ReE s > 0$) yields \eqref{eq:bose-Ye} and \eqref{eq:bose-inv} (using $(e^{2\pi t}-1)^{-1}/\gstar(it) = e^{-2\pi t}\gstar(-it)$).
 \end{proof}
 
 \begin{remark}[Uncrossed pairing caveat]\label{rem:uncrossed}

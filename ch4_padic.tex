@@ -56,11 +56,11 @@ so that, by $v_p\binom{m+r-1}{r} = v_p((m+r-1)!) - v_p((m-1)!) - v_p(r!)$ and th
 \begin{equation}\label{eq:term-val}
   v_p\bigl(T(\mathcal{M})\bigr) = -\,v_p\bigl((m-1)!\bigr) - G_p(\mathcal{M}).
 \end{equation}
-Writing $N = 2m-1 = q(p-2)+s$ with $0 \le s \le p-3$ ($q$ fillers $b = p-2$ plus a patch part $s+1$ when $s > 0$), the greedy multiset has $R_p(\text{greedy}) = q$ (its parts are $n = p-2$, with $v_p(n+2) = 1$, and possibly $n = s+1 \le p-2$, with $v_p(n+2) = 0$). The Kummer carry count
+Writing $N = 2m-1 = q(p-2)+s$ with $0 \le s \le p-3$ ($q$ fillers $b = p-2$ plus a patch part $s$ when $s > 0$), the greedy multiset has $R_p(\text{greedy}) = q$ (its parts are $n = p-2$, with $v_p(n+2) = 1$, and possibly $n = s \le p-3$, with $v_p(n+2) = 0$). The Kummer carry count
 \[
   C_p(\mathcal{M}) := \frac{s_p(m-1)+\sum_a s_p(m_a)-s_p(m+r-1)}{p-1} = P_p(\mathcal{M}) - v_p\bigl((m-1)!\bigr) \ge 0
 \]
-($s_p$ the base-$p$ digit sum; by Legendre's formula $C_p(\mathcal{M})$ is the number of carries when $m-1, m_1, \dots, m_A$ are added in base $p$) gives the transfer identity, in which $v_p((m-1)!)$ has cancelled identically,
+($s_p$ the base-$p$ digit sum; by Legendre's formula $C_p(\mathcal{M})$ is the number of carries when $m-1, m_1, \dots, m_A$ are added in base $p$; $A$ is the number of distinct parts) gives the transfer identity, in which $v_p((m-1)!)$ has cancelled identically,
 \[
   P_p(\text{greedy}) - P_p(\mathcal{M}) = C_p(\text{greedy}) - C_p(\mathcal{M}).
 \]
@@ -75,7 +75,7 @@ The first odd prime entering $D_m$ obeys a von Staudt--Clausen onset: every prim
   v_p(D_m) = \max\bigl(0,\, G_{\max} - \delta\bigr), \qquad
   v_p\bigl(\num(E(m))\bigr) = \max\bigl(0,\, \delta - G_{\max}\bigr),
 \]
-with $\delta = 0$ iff that normalized sum is a $p$-unit (no cancellation), and a drop $\delta \ge 1$ possible only when the max-$G$ cohort has several members of both signs. The first anomalous drops occur at $p=23$ ($m^*=6$, $G_{\max}=0$, cohort signs $27/29$), $p=29$ ($m^*=19$, $G_{\max}=1$), and $p=31$ ($m^*=22$, $G_{\max}=1$), each with $\delta = 1$; greedy attains $G_{\max}$ in each case (with $C_p(\text{greedy})=0$), and the next nine $m$ after each drop carry $\delta = 0$.
+with $\delta = 0$ iff that normalized sum is a $p$-unit (no cancellation), and a drop $\delta \ge 1$ possible only when the max-$G$ cohort has several members of both signs. The first anomalous drops occur at $p=23$ ($m^*=6$, $G_{\max}=0$, cohort signs $27/29$; as $G_{\max}=0$ here, the factor $23$ shows up in the numerator, $23 \mid \num(E(6))$, rather than being missing from the denominator), $p=29$ ($m^*=19$, $G_{\max}=1$), and $p=31$ ($m^*=22$, $G_{\max}=1$), each with $\delta = 1$; greedy attains $G_{\max}$ in each case (with $C_p(\text{greedy})=0$), and the next nine $m$ after each drop carry $\delta = 0$.
 
 At the other end of the odd-prime scale, the drop mechanism is \emph{structurally absent}:
 
@@ -113,8 +113,8 @@ greedy parts, the identity
   \qquad P_p(\text{greedy}) = v_p\bigl((m+r-1)!\bigr) - v_p(q!),
 \]
 holds in the exact census — verified for all $m=2..300$ at $p\in\{7,11,13,17,19\}$ ($299/299$ values of $m$ for each $p$, with zero numerator events), and greedy is a max-$G$ maximizer in the cohort census ($0$ violations among the $119$ values $m=2..120$). However the
-max-$G$ cohort is \emph{multi-element} from $m=2$ on (universal cohorts $\{3\},\{7\},\{15\}$,
-gaining $\{30\}$ at $p\ge11$ and $\{56\}$ at $p\ge13$; e.g.\ $48/119$ multi-cohort $m$ at $p=7$,
+max-$G$ cohort is \emph{multi-element} from $m=2$ on (cohort $\{3\}$ for all $p\ge7$, then $\{7\}$ and $\{15\}$ from $p\ge11$,
+$\{30\}$ from $p\ge13$ (with $29$ members at $p=13$) and $\{56\}$ from $p\ge17$; e.g.\ $48/119$ multi-cohort $m$ at $p=7$,
 $98/119$ at $p=19$), so the singleton-cohort structure that makes \eqref{eq:G5} numerically accessible for
 $p=5$ is a $p=5$ accident, not a pattern: the tie mechanism is present already at $p=7$ and
 produces drops only when the cohort's sign cancellation is unfavourable. The carries
@@ -153,7 +153,7 @@ The extended Gamma hierarchy generates four natural $p$-adic irregularity predic
 \end{enumerate}
 
 \begin{numericalobservation}[Independence census of the four irregularity families]\label{prop:four-families}
-Across the audited census $p \le 523$ ($97$ odd primes) the four families are pairwise distinct, and their incidence statistics are consistent with independence (this is a census statement, not a proof of independence):
+Across the audited census $p \le 523$ ($98$ odd primes) the four families are pairwise distinct, and their incidence statistics are consistent with independence (this is a census statement, not a proof of independence):
 \begin{itemize}
 \item Kummer-irregular: $29$ primes; Nemes-irregular (odd $\cup$ even): $56$ primes; Choi-irregular: $35$ primes (computed via $O(K^3\log K)$ modular $(v,u)$-adic reversion through $K=360$).
 \item There are $10$ \emph{exclusively-Choi} primes (regular for Kummer and both Nemes sectors): $\{5, 7, 11, 13, 17, 19, 173, 179, 197, 419\}$.
@@ -204,7 +204,7 @@ so that $O_m := |\num_m|/2^{m+1}$ is an odd integer with $\gcd(O_m, D_m) = 1$ th
 \begin{equation}\label{eq:Om-bridge}
   C[2m-1] = (-1)^{m+\lfloor m/2\rfloor}\,\frac{2\,O_m}{(m-1)!\,D_m},
 \end{equation}
-i.e.\ read over the common denominator $(m-1)!\,D_m$, the numerator of $C[2m-1]$ is $(-1)^{m+\lfloor m/2\rfloor}\,2O_m$ (the exponent $m+\lfloor m/2 \rfloor$, not $m$: verified against $C[3] = -\tfrac2{135}$, $C[5] = \tfrac1{2835}$, $C[7] = \tfrac1{25515}$, $C[9] = -\tfrac{281}{151559100}$). In OEIS notation, $O_m = \mathrm{A264150}(m-1)$ (up to sign; Luschny \cite{Luschny2015}, who also noted the $2^{m+1}$ divisibility) and $D_m = \mathrm{A065973}(m-1)$ (cf.\ \cite{ReshetnikovSkirrow2015}).
+i.e.\ read over the common denominator $(m-1)!\,D_m$, the numerator of $C[2m-1]$ is $(-1)^{m+\lfloor m/2\rfloor}\,2O_m$ (the exponent $m+\lfloor m/2 \rfloor$, not $m$: verified against $C[3] = -\tfrac2{135}$, $C[5] = \tfrac1{2835}$, $C[7] = \tfrac1{25515}$, $C[9] = -\tfrac{281}{151559100}$). In OEIS notation, $O_m = \mathrm{A264150}(m-1)$ (up to sign; Luschny \cite{Luschny2015}, who also noted the $2^{m+1}$ divisibility) and $D_m = \mathrm{A065973}(m-1)$ (OEIS, N.~J.~A.~Sloane, 2001; the numerators $\mathrm{A260306}$ of the related $\theta$-expansion are cited in the Introduction).
 \end{numericalobservation}
 
 \begin{example}[$m=2$: the whole arithmetic on one coefficient]\label{ex:m2}

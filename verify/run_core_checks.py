@@ -490,19 +490,33 @@ def main():
     ok("thm:E-nonvanishing c_A = zeta(5/4) - zst(5/4) in [0.110812, 0.117761]",
        mp.mpf("0.110812") <= cA and cA + cA_tail <= mp.mpf("0.117761"),
        f"c_A in [{mp.nstr(cA, 9)}, {mp.nstr(cA + cA_tail, 9)}]")
+    # lem:bohr-apollonius: inf_t Re zeta(5/4 - it) = F(lambda_*), with lambda_* the root of
+    #   sum_p asin(lambda r_p / sqrt(1+lambda^2)) = atan(lambda)  and  F = prod rho_p / sqrt(1+lambda^2);
+    # the Euler product at theta_p = pi (value zeta(5/2)/zeta(5/4) = 0.2919) is NOT the infimum.
     zlb = mpmz(mp.mpf(5) / 2) / mpmz(mp.mpf(5) / 4)
-    ok("thm:E-nonvanishing: Re zeta(5/4 - it) >= zeta(5/2)/zeta(5/4) = 0.291938... > c_A^hi",
-       abs(zlb - mp.mpf("0.291938")) < mp.mpf("1e-6") and zlb > mp.mpf("0.117761"), f"{mp.nstr(zlb, 10)}")
-    delta = zlb - mp.mpf("0.117761")
-    ok("thm:E-nonvanishing: delta = 0.174177...", abs(delta - mp.mpf("0.174177")) < mp.mpf("1e-6"))
+    pr14 = [q for q in range(2, 10001) if all(q % d for d in range(2, int(q ** 0.5) + 1))]
+    rr14 = [mp.mpf(q) ** (-mp.mpf(5) / 4) for q in pr14]
+    g14 = lambda lm: mp.fsum([mp.asin(lm * x / mp.sqrt(1 + lm ** 2)) for x in rr14]) - mp.atan(lm)
+    lam14 = mp.findroot(g14, 4.0)
+    F14 = mp.exp(mp.fsum([mp.log(mp.sqrt(1 + lam14 ** 2) / (mp.sqrt(1 + lam14 ** 2 * (1 - x * x)) + x)) for x in rr14])) \
+        / mp.sqrt(1 + lam14 ** 2)
+    ok("lem:bohr-apollonius: lambda_* (p <= 1e4) = 3.166... (-> 3.82416 with tail)", abs(lam14 - mp.mpf("3.1663")) < mp.mpf("1e-3"), mp.nstr(lam14, 8))
+    ok("lem:bohr-apollonius: F(lambda_*) (p <= 1e4) = 0.231... > c_A^hi and < zeta(5/2)/zeta(5/4)",
+       abs(F14 - mp.mpf("0.231")) < mp.mpf("2e-3") and F14 > mp.mpf("0.117761") and F14 < zlb, mp.nstr(F14, 10))
+    A14 = mp.fsum([mp.asin(x) for x in rr14]); R14 = mp.fsum(rr14)
+    crude14 = zlb * mp.exp(A14 ** 2 / (2 * R14)) * mp.cos(A14)
+    ok("lem:bohr-apollonius: explicit certificate (zeta(5/2)/zeta(5/4)) exp(A^2/2R) cos A (p <= 1e4) = 0.1375... > c_A^hi",
+       abs(crude14 - mp.mpf("0.1375")) < mp.mpf("1e-3") and crude14 > mp.mpf("0.117761"), mp.nstr(crude14, 10))
+    delta = mp.mpf("0.2051") - mp.mpf("0.117761")
+    ok("thm:E-nonvanishing: delta = 0.2051 - c_A^hi = 0.087339 > 0.0873 (text)", delta > mp.mpf("0.0873"))
     M14 = mp.re(2 * (mp.fsum([mp.quad(lambda r: r ** (-mp.mpf(5) / 4) * gstar(r) * abs(sin(pi * r)), [k, k + mp.mpf("0.5"), k + 1])
                          for k in range(0, 200)])
                + (2 / pi) * 4 * mp.mpf(200) ** (-mp.mpf(1) / 4)))   # analytic tail (2/pi) Int_200^inf r^{-5/4}
     ok("thm:E-nonvanishing: M = 2 Int r^{-5/4} gamma*(r) |sin(pi r)| dr = 16.4042...",
        abs(M14 - mp.mpf("16.4042")) < mp.mpf("2e-3"), f"M={mp.nstr(M14, 8)}")
     T0 = log(M14 / delta) / pi
-    ok("thm:E-nonvanishing: T_0 = 2 > log(M/delta)/pi = 1.4470...",
-       abs(T0 - mp.mpf("1.4470")) < mp.mpf("1e-3") and T0 < 2, f"{mp.nstr(T0, 7)}")
+    ok("thm:E-nonvanishing: T_0 = 2 > log(M/delta)/pi = 1.6665...",
+       abs(T0 - mp.mpf("1.6665")) < mp.mpf("1e-3") and T0 < 2, f"{mp.nstr(T0, 7)}")
     ok("thm:E-nonvanishing: delta - M e^{-pi T_0} > 0 at T_0 = 2", delta - M14 * exp(-2 * pi) > 0)
 
     # 15. ch3 (PF_2 / obs:pf3-Q): with rho = (1-w)/w, w = 1 + W_0(-e^{-1-t}), t = e^p, L(p) = log rho:
