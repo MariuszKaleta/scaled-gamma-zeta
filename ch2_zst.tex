@@ -370,9 +370,10 @@ defines a compatible system, i.e.\ a point of $S'$. Indeed, for each $M$ the Chi
 Second, $\overline{\chi_{x,\kappa}(1/n)} = \chi_{1-x,\,-\kappa-1}(1/n)$ for $x\in(0,1)$ (use \eqref{eq:crt} to replace $-1/n$ by $-\sum_p u_{n,p}/p^{e_p}$), whence $\overline{\widehat{P}(\chi_{x,\kappa})} = \widehat{P}(\chi_{1-x,\,-\kappa-1})$.
 
 \emph{Step 2 (partition by largest prime factor; step bound).} Let $\mathcal N_p := \{n \ge 2 : P^+(n) = p\}$, so that $\N = \{1\} \sqcup \bigsqcup_p \mathcal N_p$. Each $n\in\mathcal N_p$ factors uniquely as $n = d\,p^e$ with $e\ge1$ and $P^+(d) < p$. Define
-\[
-  V_p(x;\kappa) := \sum_{n\in\mathcal N_p} w_n\,\chi_{x,\kappa}(1/n) = \sum_{e\ge1}\ \sum_{\substack{d\ge1\\ P^+(d)<p}} w_{dp^e}\, \exp\Bigl(-2\pi i\Bigl[\frac{x}{dp^e} + \sum_{q\mid d}\frac{(\kappa_q \bmod q^{e_q})u_{dp^e,q}}{q^{e_q}} + \frac{(\kappa_p \bmod p^e)\,u_{dp^e,p}}{p^e}\Bigr]\Bigr),
-\]
+\begin{align*}
+  V_p(x;\kappa) &:= \sum_{n\in\mathcal N_p} w_n\,\chi_{x,\kappa}(1/n) \\
+  &= \sum_{e\ge1}\ \sum_{\substack{d\ge1\\ P^+(d)<p}} w_{dp^e}\, \exp\Bigl(-2\pi i\Bigl[\frac{x}{dp^e} + \sum_{q\mid d}\frac{(\kappa_q \bmod q^{e_q})u_{dp^e,q}}{q^{e_q}} + \frac{(\kappa_p \bmod p^e)\,u_{dp^e,p}}{p^e}\Bigr]\Bigr),
+\end{align*}
 with $u_{dp^e,p} \equiv d^{-1} \pmod{p^e}$. By \eqref{eq:chi-coords} the value $V_p$ depends on $\kappa$ only through $(\kappa_q)_{q\le p}$ (zero forward coupling), and the partial sums $W_j(x,\kappa) := w_1 e^{-2\pi i x} + \sum_{i\le j}V_{p_i}(x;\kappa)$ converge, uniformly in $(x,\kappa)$, to $\widehat{P}$:
 \begin{equation}\label{eq:V-sum}
   \sqrt{2\pi}\,\widehat{P}(\chi_{x,\kappa}) = \sum_{n\ge1} w_n\chi_{x,\kappa}(1/n) = \lim_{j\to\infty} W_j(x,\kappa).
@@ -426,23 +427,28 @@ Two properties hold at every $j\ge55$. \emph{Drift outside the trap:} if $|w|\ge
   |W_{54}(x,\kappa_{q})_{q\le251} - z| < B_0 \quad\Longrightarrow\quad \exists\,\kappa\in\widehat{\Z}\ \text{with }\kappa_q\ (q\le251)\text{ as fixed}:\ \widehat{P}(\chi_{x,\kappa}) = z .
 \end{equation}
 
-\emph{Step 6 (the certified witness).} Let
+\emph{Step 6 (the certified witness).} Let $x_0 := 0.881072985637164$ and let $k_0$ be the $246$-digit integer
 \begin{equation}\label{eq:k0}
 \begin{aligned}
-  x_0 := 0.881072985637164, \qquad k_0 := \texttt{
-    15868902759757737798663156601432867419857303102399464110398551770907482742061309338
-    89127808687413848027369634401210445379709133071214783338357790828433614456350515814
-    20816015298913588724447536438899837228150710754379168198154500274695567914038436},
+  k_0 = {}&\texttt{15868902759757737798663156601432867419857303102399464110398551} \\
+  {}&\texttt{77090748274206130933889127808687413848027369634401210445379709} \\
+  {}&\texttt{13307121478333835779082843361445635051581420816015298913588724} \\
+  {}&\texttt{447536438899837228150710754379168198154500274695567914038436}
 \end{aligned}
 \end{equation}
-a $246$-digit integer, and set $\kappa_q := k_0\in\Z\subset\Z_q$ for the $54$ primes $q\le251$. By \eqref{eq:crt}, $\chi_{x_0,\kappa}(1/n) = e^{-2\pi i(x_0 + (k_0\bmod n))/n}$ for every $251$-smooth $n$ (so that $W_{54}$ is the $251$-smooth part of $\Psi$ evaluated at the single real point $t = x_0 + k_0$), and the finite computation
+(in groups of $62$ digits), and set $\kappa_q := k_0\in\Z\subset\Z_q$ for the $54$ primes $q\le251$. By \eqref{eq:crt}, $\chi_{x_0,\kappa}(1/n) = e^{-2\pi i(x_0 + (k_0\bmod n))/n}$ for every $251$-smooth $n$ (so that $W_{54}$ is the $251$-smooth part of $\Psi$ evaluated at the single real point $t = x_0 + k_0$), and the finite computation
 \[
-  W_{54}(x_0,k_0) = \sum_{P^+(n)\le251}\frac{n^{-3/2}}{\gstar(n)}\,e^{-2\pi i(x_0 + (k_0\bmod n))/n}, \qquad
-  \bigl|W_{54}(x_0,k_0)\bigr| \;\le\; \underbrace{1.1573\times10^{-9}}_{n\le3\cdot10^5} + \underbrace{0.00037090}_{P^+(n)\le251,\ n>3\cdot10^5} \;=\; 0.000370899912
+  W_{54}(x_0,k_0) = \sum_{P^+(n)\le251}\frac{n^{-3/2}}{\gstar(n)}\,e^{-2\pi i(x_0 + (k_0\bmod n))/n}
+\]
+\[
+  \bigl|W_{54}(x_0,k_0)\bigr| \;\le\; \underbrace{1.1573\times10^{-9}}_{n\le3\cdot10^5} + \underbrace{0.000370898754}_{P^+(n)\le251,\ n>3\cdot10^5} \;\le\; 0.000370899912 ,
 \]
 is certified in interval arithmetic (\texttt{mpmath.iv}): the head over the $70\,879$ integers $n\le3\cdot10^5$ with $P^+(n)\le251$, with $w_n = \sqrt{2\pi}\,n^{n-2}e^{-n}/(n-1)!$ evaluated exactly (integer $(n-1)!$) for $n\le5000$ and for $n>5000$ through the Stirling series of $\log\Gamma(n)$ with the Binet remainder bound $|\vartheta|\le|B_8|/(56n^7) = 1/(1680n^7)$, has modulus at most $1.1573\times10^{-9}$; the smooth tail is bounded by $\prod_{q\le251}(1-q^{-3/2})^{-1} - \sum_{n\le3\cdot10^5,\,P^+(n)\le251}n^{-3/2} \le 0.00037090$ using $w_n<n^{-3/2}$. The computation is reproduced in \texttt{verify/run\_core\_checks.py}, Section~16. Hence
 \[
-  \rho_0' := B_0 - |W_{54}(x_0,k_0)| \;\ge\; 0.00416716707 - 0.000370899912 \;\ge\; 0.00379626716 > 0 .
+\begin{aligned}
+  \rho_0' &:= B_0 - |W_{54}(x_0,k_0)| \;\ge\; 0.00416716707651 - 0.000370899912 \\
+  &= 0.00379626716451 \;\ge\; 0.00379626716 > 0 ,
+\end{aligned}
 \]
 For every $z$ with $|z| \le \rho_0'$ we get $|W_{54}(x_0,k_0) - z| \le |W_{54}(x_0,k_0)| + |z| < B_0$, so $z\in\widehat{P}(S')$ by \eqref{eq:trap}, which is \eqref{eq:solenoid-disk} together with \eqref{eq:closure-eq}; in particular $0\in\widehat{P}(S') = \overline{\Phi(\R)}$, and since $|\Phi|$ is continuous on the compact set $S'$, \eqref{eq:solenoid-inf} follows. For the zero-bearing arc, $x\mapsto W_{54}(x,k_0)$ is Lipschitz with constant at most $\sum_{n\ge1}w_n\,2\pi/n < 2\pi\zeta(\tfrac52) = 8.4288\ldots$, so $|W_{54}(x,k_0)| < B_0$ whenever $|x - x_0| < 4.5\times10^{-4} < \rho_0'/(2\pi\zeta(\tfrac52)) = 4.504\times10^{-4}$; for each such $x$, \eqref{eq:trap} with $z = 0$ gives $\kappa(x)$ with $\widehat{P}(\chi_{x,\kappa(x)}) = 0$, and distinct $x$ give distinct points of $S'$ because $\chi\mapsto\chi(1) = e^{-2\pi i x}$ determines $x\in[0,1)$. The conjugation identity of Step~1 gives the symmetric arc around $1 - x_0$. Finally, by Wiener's theorem for the compact abelian group $S$ (an element of the measure algebra $\ell^1(\Q_{\mathrm d}) = M(S)$ is invertible iff its Gelfand transform vanishes nowhere), \eqref{eq:solenoid-disk} implies that $P$ is not a unit of $\ell^1(\Q_{\mathrm d})$.
 \end{proof}

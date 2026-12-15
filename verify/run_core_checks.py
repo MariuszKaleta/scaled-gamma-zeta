@@ -645,8 +645,9 @@ def main():
     ok("conj:solenoid: rho0' = B0 - |W_head| - tail >= 0.0037962 > 0, rho0'/B0 >= 0.910",
        float(rho.a) > 0.0037962 and float((rho / B0).a) > 0.910, f"rho0' >= {float(rho.a):.12g}")
     iv.dps = 15
-    ok("thm:solenoid: head + smooth tail <= 0.000370899912 (text), so rho0' >= B0 - 0.000370899912 >= 0.00379626716",
-       float(absW.b) + float(tail.b) < 0.000370899912 and float(B0.a) - 0.000370899912 > 0.00379626716,
+    ok("thm:solenoid: head <= 1.1573e-9, smooth tail <= 0.000370898754, head + tail <= 0.000370899912 (text), so rho0' >= B0 - 0.000370899912 >= 0.00379626716",
+       float(absW.b) < 1.1573e-9 and float(tail.b) < 0.000370898754 and float(absW.b) + float(tail.b) < 0.000370899912
+       and float(B0.a) > 0.00416716707651 and float(B0.a) - 0.000370899912 > 0.00379626716451,
        f"head+tail <= {float(absW.b) + float(tail.b):.12g}, tail <= {float(tail.b):.12g}")
     # thm:solenoid Step 4 constants (interval arithmetic).
     iv.dps = 40
