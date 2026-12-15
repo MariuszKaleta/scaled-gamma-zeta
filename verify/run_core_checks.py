@@ -408,6 +408,27 @@ def main():
         err = abs(Yo_refix_LHS(s) - Yo_refix_RHS(s))
         ok(f"eq:Yo-refix Yo Re-form s={s}", err < mp.mpf('1e-8'),
            f"err={mp.nstr(err, 3)}")
+    # rem:Y-int-Yo: naive no-Re branch form misses the even counter-term 1/g*(s)
+    def f0_cut(u):
+        W = lambertw(-exp(u - 1), 0)
+        return W / (1 + W)
+    def naive_branch(s):
+        s = mp.mpc(s)
+        val = mp.quad(lambda u: exp(-s * u) * f0_cut(u), [mp.mpf(0), mp.mpf(1), mp.mpf(3), mp.mpf(10), mp.inf])
+        return II / pi * sqrt(2 * pi * s) * val
+    for s in [mp.mpf('0.5'), mp.mpf(1), mp.mpf(2)]:
+        err = abs(naive_branch(s) + 1 / gstar(s) - Yo_refix_LHS(s))
+        ok(f"rem:Y-int-Yo naive branch form + 1/g*(s) = Yo(-1/s) s={s}", err < mp.mpf('1e-8'),
+           f"err={mp.nstr(err, 3)}")
+    def mellin_even(s):
+        s = mp.mpf(s)
+        val = mp.quad(lambda t: t ** (-s - 1) * (lambda W: W / (1 + W))(lambertw(t / mp.e)),
+                      [mp.mpf(0), mp.mpf('0.01'), mp.mpf('0.5'), mp.mpf(1), mp.mpf(2), mp.mpf(10), mp.inf])
+        return sqrt(2 * pi * s) / pi * sin(pi * (1 - s)) * val
+    for s in [mp.mpf('0.3'), mp.mpf('0.5'), mp.mpf('0.7')]:
+        err = abs(mellin_even(s) - 1 / gstar(s)) / (1 / abs(gstar(s)))
+        ok(f"rem:Y-int-Yo Mellin form of 1/g*(s) s={s}", err < mp.mpf('1e-6'),
+           f"rel err={mp.nstr(err, 3)}")
 
     # 13. Port (i): rho_even/rho_odd/rho_full branch identities + Laplace forms
     print("\n--- Port (i): rho branch identities (eq:rho-full) + Laplace (eq:L-rhos) ---")
@@ -957,6 +978,51 @@ def main():
     ok("ch4 the drops are isolated: no further event for p=23,29,31 in the nine values of m after each drop",
        all(next(e[1] for e in _ev if e[0] == _p and e[1] > _ms) > _ms + 9 for _p, _ms in ((23, 6), (29, 19), (31, 22))),
        f"events={_ev}")
+    print("\n--- ch2 thm:zst-realzeros (S4)-(S5): cut-sum F(x), remainder and derivative bounds, one zero per neighbourhood (x in [5, 25]) ---")
+    _A2, _A2l, _Cl = mp.mpf("0.0479"), mp.mpf("0.0725"), mp.mpf("0.968")
+    def _r_cut(th):
+        return 1 - th / mp.tan(th) + mp.log(th / mp.sin(th))
+    def _S_cut(x, k):
+        n = x + mp.mpf(3) / 2
+        pts = [mp.mpf(0), mp.mpf("0.01"), mp.mpf("0.3"), mp.mpf("1.5"), mp.mpf("3"), mp.pi - mp.mpf("1e-3"), mp.pi] if k == 1 else [mp.mpf(0), mp.mpf("0.5"), mp.mpf("2"), mp.pi]
+        return 2j * mp.quad(lambda th: (_r_cut(th) + 2j * pi * k) ** (-n), pts)
+    def _F_cut(x):
+        n = x + mp.mpf(3) / 2
+        pre = (2 * pi) ** (x + 1) * mp.gamma(n) / (mp.sqrt(2 * pi) * mp.gamma(x + 1))
+        return pre * mp.re(mp.e ** (-1j * pi * x) * (_S_cut(x, 1) + _S_cut(x, 2) + _S_cut(x, 3)))
+    _lead = lambda x: mp.cos(3 * pi * x / 2) - pi / (6 * x) * mp.sin(3 * pi * x / 2)
+    def _Rhi(x):
+        return (4 * pi * mp.sqrt(x + 1) / ((x + mp.mpf("0.5")) * (x - mp.mpf("0.5"))) * _A2
+                + mp.sqrt(x + 1) * 2 ** (-(x + 1.5)) * (1 + 2 / (x + 0.5)))
+    def _R1hi(x):
+        n = x + 1.5
+        zh = 2 ** (-n) * (1 + 2 / (n - 1))
+        zhp = 2 ** (-n) * (mp.log(2) + 2 * (mp.log(2) / (n - 1) + 1 / (n - 1) ** 2))
+        b = 4 * pi * mp.sqrt(x + 1) / ((x + mp.mpf("0.5")) * (x - mp.mpf("0.5")))
+        return (b * _A2 * (3 * pi / 2 + 1 / (2 * (x + 1)) + 1 / (x + 0.5) + 1 / (x - 0.5))
+                + b * _A2l + mp.sqrt(x + 1) * ((3 * pi / 2 + 1 / (2 * (x + 1)) + _Cl / pi) * zh + zhp))
+    _grid = [mp.mpf(5) + mp.mpf(i) / 24 for i in range(0, 24 * 20 + 1)]
+    _vals = [(_x, _F_cut(_x)) for _x in _grid]
+    ok("ch2 (S4): R_hi(5) < 0.0965 and R_1,hi(5) < 0.616; R_hi, x R_hi, R_1,hi decreasing on [5, 25]",
+       _Rhi(5) < mp.mpf("0.0965") and _R1hi(5) < mp.mpf("0.616")
+       and all(_Rhi(_grid[i + 1]) <= _Rhi(_grid[i]) and _grid[i + 1] * _Rhi(_grid[i + 1]) <= _grid[i] * _Rhi(_grid[i]) and _R1hi(_grid[i + 1]) <= _R1hi(_grid[i]) for i in range(len(_grid) - 1)),
+       f"Rhi(5)={mp.nstr(_Rhi(5), 6)} R1hi(5)={mp.nstr(_R1hi(5), 6)}")
+    _okB = True; _worst = mp.inf
+    for _x, _fx in _vals:
+        _rem = abs(_fx - _lead(_x)); _bd = mp.sin(mp.pi / 8) - mp.pi / (6 * _x) - _Rhi(_x)
+        _k = mp.nint((3 * _x - 1) / 2); _dist = abs(_x - (2 * _k + 1) / 3)
+        if _dist > mp.mpf(1) / 12:
+            if abs(_fx) < _bd: _okB = False
+        else:
+            _lb = 3 * pi / 2 * mp.cos(mp.pi / 8) - (mp.pi ** 2 / (4 * _x) + mp.pi / (6 * _x ** 2) + _R1hi(_x))
+            _m = abs(mp.diff(_F_cut, _x)) - _lb
+            _worst = min(_worst, _m)
+            if _m < 0: _okB = False
+        if _rem > _Rhi(_x) * 1.0 + mp.mpf("1e-9"): _okB = False
+    ok("ch2 (S4)-(S5): |F - lead| <= R_hi, |F| >= sin(pi/8) - pi/(6x) - R_hi outside, |F'| >= 3pi/2 cos(pi/8) - (...) - R_1,hi inside the 1/12-neighbourhoods",
+       _okB, f"min(|F'|-lb)={mp.nstr(_worst, 4)}")
+    _okC = all(mp.sign(_F_cut(m)) == mp.sign(mp.diff(_F_cut, m)) for m in (7, 9, 11, 13))
+    ok("ch2 (S5): sgn F(m) = sgn F'(m) at the odd gap boundaries m = 7, 9, 11, 13", _okC)
     print("\n=== ALL CORE CHECKS PASSED ===")
 
 if __name__ == "__main__":

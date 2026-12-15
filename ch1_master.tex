@@ -270,7 +270,7 @@ Third, on the negative side the two real branches $W_0, W_{-1}$ are conjugate at
   \Yo\!\left(-\frac1s\right) = +\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty} e^{-st}\,
   \ReE\!\left[\frac{W_0(-e^{t-1})}{1+W_0(-e^{t-1})}\right]\dd t.
 \end{equation}
-The even/odd contrast is structural: the even sector closes through the anti-symmetrization $W_0 - W_{-1}$ (the generator, carrying the tree series; cf.\ the ProductLog branch remark \ref{rem:prodlog-branch} below), the odd sector through the symmetrization $\ReE\bigl(W_0(-e^{t-1})\bigr) = \tfrac12\bigl(W_0(-e^{t-1}) + W_{-1}(-e^{t-1})\bigr)$ (the two branches are conjugates at this cut argument) --- a counter-term with no tree series. The naive no-$\ReE$ form $-\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty}e^{-st}\frac{W(-e^{t-1})}{1+W(-e^{t-1})}\dd t$ is correct only for $0<s<1$ and only together with the Mellin counter-term $-\sin\pi(1-s)\int_0^{\infty}t^{-s-1}\frac{W(t/e)}{1+W(t/e)}\dd t$, which vanishes at integer $s$; the signed form \eqref{eq:Yo-signed} is the positive-side companion.
+The even/odd contrast is structural: the even sector closes through the anti-symmetrization $W_0 - W_{-1}$ (the generator, carrying the tree series; cf.\ the ProductLog branch remark \ref{rem:prodlog-branch} below), the odd sector through the symmetrization $\ReE\bigl(W_0(-e^{t-1})\bigr) = \tfrac12\bigl(W_0(-e^{t-1}) + W_{-1}(-e^{t-1})\bigr)$ (the two branches are conjugates at this cut argument) --- a counter-term with no tree series. The naive no-$\ReE$ form $\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty}e^{-st}\frac{W_0(-e^{t-1})}{1+W_0(-e^{t-1})}\dd t$ misses the even counter-term: it equals $Y_o(-1/s)-Y_e(-1/s)$ for every $s>0$, i.e.\ one copy of $Y_e(-1/s)=1/\gstar(s)$ has to be added (numerically verified in the companion script). Written as a Mellin integral, the counter-term is $1/\gstar(s)=\frac{\sqrt{2\pi s}}{\pi}\,\sin\pi(1-s)\int_0^{\infty}t^{-s-1}\frac{W(t/e)}{1+W(t/e)}\dd t$, convergent only for $0<s<1$, with the prefactor $\sin\pi(1-s)$ vanishing at integer $s$; the signed form \eqref{eq:Yo-signed} is the positive-side companion.
 \end{remark}
 
 \begin{remark}[Hankel contour form]\label{rem:saddle-hankel}
@@ -388,60 +388,6 @@ The map $p \mapsto -p(\coth p - 1)$ sends $p = iy_k$ to the value $w_k := -y_k\c
 \end{equation} The parametrization \eqref{eq:saddle-real-branches} is the classical quadratrix of Hippias read at the level of the Lambert $W$ equation: the map $t \mapsto \pi t\cot(\pi t)$, the even phase variable of Theorem~\ref{thm:saddle-ye}, is the tractrix-type curve anciently used for circle quadrature (Corless et al.\ \cite{Corless1996}, \S4, eqs.~(4.4)--(4.5)).
 \end{remark}
 
-\begin{theorem}[Hypergeometric-$U$ representation of $\Yo$]\label{thm:hyperU-contour}
-For $z > 0$, with $W_0$ the principal branch (the argument $e^{x-1} > 0$),
-\begin{equation}\label{eq:hyperU-contour}
-  \Yo(z) = \sqrt{\frac{1}{2\pi}}\,\sqrt z
-  + \frac{1}{2\pi i}\int_{-\infty}^{\infty}
-  \frac{-1}{\sqrt{2\pi z}}
-  \left(U\!\left(1,1,\frac{x+i\pi}{z}\right) - U\!\left(1,1,\frac{x-i\pi}{z}\right)\right)
-   \frac{W_0(e^{x-1})}{1+W_0(e^{x-1})}\,\dd x.
-\end{equation}
-\end{theorem}
-
-\begin{proof}
-The derivation parallels the proof of Theorem~\ref{thm:hyperU-Ye} (stated after this theorem; its step (2) identity, used below, relies only on Lemma~\ref{lem:ell-laplace}--\eqref{eq:ell-abel} and the Bose reflection \eqref{eq:bose-refl}, so there is no circularity), but it starts from the uncrossed Bose representation \eqref{eq:Yo-bose} of Proposition~\ref{prop:Yo-bose-ILT} (valid for $\ReE z > 0$) rather than from the divergent odd Nemes series, so no formal (Borel) resummation step is needed.
-(1)~\emph{Starting point.} Writing \eqref{eq:Yo-bose} at the argument $1/z$ (so that its variable $z$ becomes $1/z$ here) and simplifying $i \pm tz = \pm i(1 \mp itz)$ gives $\Yo(z) = \tfrac23\sqrt{2z/\pi} + J_+ + J_-$ with
-\[
-  J_\pm = \frac{z^{3/2}}{2\pi i}\int_0^{\infty} e^{-2\pi t}\,
-  \frac{\mp i\,e^{\pm i\pi/4}\,\sqrt t\;\gstar(\pm it)}{1 \mp i t z}\,\dd t .
-\]
-For real $z>0$ one has $\gstar(-it) = \overline{\gstar(it)}$, hence $J_- = \overline{J_+}$ and $\Yo(z) - \tfrac23\sqrt{2z/\pi} = 2\,\ReE J_+$.
-(2)~\emph{Bose reflection and Lambert-$W$ injection.} By \eqref{eq:bose-refl}, $e^{-2\pi t}\gstar(it) = \gstar(-it)^{-1}/(e^{2\pi t}-1)$. Taking the complex conjugate of the identity of step (2) in the proof of Theorem~\ref{thm:hyperU-Ye} gives
-$\gstar(-it)^{-1} = -\tfrac{2}{\sqrt{2\pi}}\sinh(\pi t)\,t^{1/2}e^{i\pi/4}f_1(-t)$, where $f_1(-t) := \lim_{\varepsilon\to0^+}\int_{-\infty}^\infty\ell(x)e^{-(\varepsilon-it)x}\dd x = \overline{f_1(t)}$ is the Abel value \eqref{eq:ell-abel} at $-t$. Since $\sinh(\pi t)/(e^{2\pi t}-1) = \tfrac12e^{-\pi t}$, $(\mp i)e^{\pm i\pi/4}(-2)e^{i\pi/4}\cdot\tfrac12 = -1$, and $(1-itz)^{-1} = i/\bigl(z(t+i/z)\bigr)$,
-\[
-  J_+ = -\frac{\sqrt z}{2\pi\sqrt{2\pi}}\int_0^{\infty} \frac{t\,f_1(-t)\,e^{-\pi t}}{t + i/z}\,\dd t .
-\]
-(3)~\emph{Abel-regularized Fubini and $t$-integration.} The swap of the $x$- and $t$-integrals is not literal ($\int|\ell|\dd x = \infty$); exactly as in step (3) of the proof of Theorem~\ref{thm:hyperU-Ye}, one damps $\ell(x) \to \ell(x)e^{-\varepsilon x}$ with $0<\varepsilon<1$ (then $\ell e^{-\varepsilon x}\in L^1(\R)$ and $e^{-(\pi+\varepsilon)t}$ damps the $t$-integral), applies Fubini, and passes to the Abel limit. With $a = \pi - ix + \varepsilon$ and $w_\varepsilon := (x+i\pi+i\varepsilon)/z$ (so $|\arg w_\varepsilon|<\pi$),
-\[
-  \int_0^{\infty}\frac{t\,e^{-at}}{t+i/z}\,\dd t
-  = \frac1a - \frac{i}{z}\int_0^{\infty}\frac{e^{-at}}{t+i/z}\,\dd t
-  = \frac1a - \frac{i}{z}\,e^{w_\varepsilon}\Gamma(0,w_\varepsilon)
-  = \frac1a - \frac{i}{z}\,U(1,1,w_\varepsilon),
-\]
-using $\int_0^{\infty}e^{-at}(t+b)^{-1}\dd t = e^{ab}\Gamma(0,ab)$ for $\ReE a>0$, $|\arg b|<\pi$, and $U(1,1,w) = e^{w}\Gamma(0,w)$ (DLMF \cite[\S13.6.10]{DLMF}). Since $U(1,1,w) \sim w^{-1}$ as $|w|\to\infty$ in $|\arg w|<\pi$ (from $\Gamma(0,w)\sim e^{-w}/w$, DLMF \cite[\S8.11]{DLMF}), the bracket below is $O\bigl((1+x^2)^{-1}\bigr)$ uniformly for small $\varepsilon$, so dominated convergence gives
-\[
-  J_+ = -\frac{\sqrt z}{2\pi\sqrt{2\pi}}\int_{-\infty}^{\infty} \ell(x)\left[\frac{1}{\pi - ix} - \frac{i}{z}\,U\!\left(1,1,\frac{x+i\pi}{z}\right)\right]\dd x .
-\]
-(4)~\emph{The constant.} The real part $\ReE\int\ell(x)(\pi-ix)^{-1}\dd x = \pi\int\ell(x)(\pi^2+x^2)^{-1}\dd x$ is absolutely convergent. Under $x = 1+u+\log u$ one has $\ell(x)\dd x = \dd u$ (Lemma~\ref{lem:ell-laplace}), and by the definition \eqref{eq:E-def} of $\Phi$,
-\[
-  \pi\int_0^{\infty}\frac{\dd u}{(1+u+\log u)^2+\pi^2}
-  = \frac{i}{2}\,\Phi(1) = \frac{i}{2}\cdot 2\pi i\,E(1) = -\pi\,E(1) = \frac{\pi}{3},
-\]
-using $E(1) = \Phi(1)/(2\pi i) = -\tfrac13$ (Theorem~\ref{thm:triple}(ii)). Hence, with $J_1(z) := \int_{-\infty}^{\infty}\ell(x)\,U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)\dd x$,
-\[
-  2\,\ReE J_+ = -\frac{\sqrt z}{\pi\sqrt{2\pi}}\left[\frac{\pi}{3} + \frac{\Im J_1(z)}{z}\right].
-\]
-(5)~\emph{Combination.} Since $\tfrac23\sqrt{2/\pi} = \tfrac43/\sqrt{2\pi}$,
-\[
-  \Yo(z) = \frac43\sqrt{\frac{z}{2\pi}} - \frac13\sqrt{\frac{z}{2\pi}} - \frac{\Im J_1(z)}{\pi\sqrt{2\pi z}}
-  = \sqrt{\frac{z}{2\pi}} + \frac{1}{2\pi i}\cdot\frac{-1}{\sqrt{2\pi z}}\cdot 2i\,\Im J_1(z),
-\]
-and $U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr) = \overline{U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)}$, so $2i\,\Im J_1(z) = \int\ell(x)\bigl[U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr) - U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr)\bigr]\dd x$. This is \eqref{eq:hyperU-contour}.
-\end{proof}
-
-The odd representation \eqref{eq:hyperU-contour} has an even companion with the same argument convention $(x \mp i\pi)/z$:
-
 \begin{theorem}[Hypergeometric-$U$ representation of $\Ye$]\label{thm:hyperU-Ye}
 For real $z>0$,
 \begin{equation}\label{eq:hyperU-Ye}
@@ -516,6 +462,60 @@ Since $\Gamma(\tfrac32) = \sqrt\pi/2$ and $\sqrt\pi/\sqrt{2\pi} = 1/\sqrt2$, thi
 $I_+ = \sqrt2\,J(z)/(8\pi\sqrt z)$, and $\Ye(z)-1 = 2\ReE I_+ = \frac{\sqrt2}{4\pi\sqrt z}\ReE J(z)$
 is \eqref{eq:hyperU-Ye}. The $u$-form \eqref{eq:hyperU-Ye-uform} follows by the Lagrange substitution
 of the statement.
+\end{proof}
+
+The even representation \eqref{eq:hyperU-Ye} has an odd companion with the same argument convention $(x \mp i\pi)/z$:
+
+\begin{theorem}[Hypergeometric-$U$ representation of $\Yo$]\label{thm:hyperU-contour}
+For $z > 0$, with $W_0$ the principal branch (the argument $e^{x-1} > 0$),
+\begin{equation}\label{eq:hyperU-contour}
+  \Yo(z) = \sqrt{\frac{1}{2\pi}}\,\sqrt z
+  + \frac{1}{2\pi i}\int_{-\infty}^{\infty}
+  \frac{-1}{\sqrt{2\pi z}}
+  \left(U\!\left(1,1,\frac{x+i\pi}{z}\right) - U\!\left(1,1,\frac{x-i\pi}{z}\right)\right)
+   \frac{W_0(e^{x-1})}{1+W_0(e^{x-1})}\,\dd x.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The derivation parallels the proof of Theorem~\ref{thm:hyperU-Ye}, using its step (2) identity, but it starts from the uncrossed Bose representation \eqref{eq:Yo-bose} of Proposition~\ref{prop:Yo-bose-ILT} (valid for $\ReE z > 0$) rather than from the divergent odd Nemes series, so no formal (Borel) resummation step is needed.
+(1)~\emph{Starting point.} Writing \eqref{eq:Yo-bose} at the argument $1/z$ (so that its variable $z$ becomes $1/z$ here) and simplifying $i \pm tz = \pm i(1 \mp itz)$ gives $\Yo(z) = \tfrac23\sqrt{2z/\pi} + J_+ + J_-$ with
+\[
+  J_\pm = \frac{z^{3/2}}{2\pi i}\int_0^{\infty} e^{-2\pi t}\,
+  \frac{\mp i\,e^{\pm i\pi/4}\,\sqrt t\;\gstar(\pm it)}{1 \mp i t z}\,\dd t .
+\]
+For real $z>0$ one has $\gstar(-it) = \overline{\gstar(it)}$, hence $J_- = \overline{J_+}$ and $\Yo(z) - \tfrac23\sqrt{2z/\pi} = 2\,\ReE J_+$.
+(2)~\emph{Bose reflection and Lambert-$W$ injection.} By \eqref{eq:bose-refl}, $e^{-2\pi t}\gstar(it) = \gstar(-it)^{-1}/(e^{2\pi t}-1)$. Taking the complex conjugate of the identity of step (2) in the proof of Theorem~\ref{thm:hyperU-Ye} gives
+$\gstar(-it)^{-1} = -\tfrac{2}{\sqrt{2\pi}}\sinh(\pi t)\,t^{1/2}e^{i\pi/4}f_1(-t)$, where $f_1(-t) := \lim_{\varepsilon\to0^+}\int_{-\infty}^\infty\ell(x)e^{-(\varepsilon-it)x}\dd x = \overline{f_1(t)}$ is the Abel value \eqref{eq:ell-abel} at $-t$. Since $\sinh(\pi t)/(e^{2\pi t}-1) = \tfrac12e^{-\pi t}$, $(\mp i)e^{\pm i\pi/4}(-2)e^{i\pi/4}\cdot\tfrac12 = -1$, and $(1-itz)^{-1} = i/\bigl(z(t+i/z)\bigr)$,
+\[
+  J_+ = -\frac{\sqrt z}{2\pi\sqrt{2\pi}}\int_0^{\infty} \frac{t\,f_1(-t)\,e^{-\pi t}}{t + i/z}\,\dd t .
+\]
+(3)~\emph{Abel-regularized Fubini and $t$-integration.} The swap of the $x$- and $t$-integrals is not literal ($\int|\ell|\dd x = \infty$); exactly as in step (3) of the proof of Theorem~\ref{thm:hyperU-Ye}, one damps $\ell(x) \to \ell(x)e^{-\varepsilon x}$ with $0<\varepsilon<1$ (then $\ell e^{-\varepsilon x}\in L^1(\R)$ and $e^{-(\pi+\varepsilon)t}$ damps the $t$-integral), applies Fubini, and passes to the Abel limit. With $a = \pi - ix + \varepsilon$ and $w_\varepsilon := (x+i\pi+i\varepsilon)/z$ (so $|\arg w_\varepsilon|<\pi$),
+\[
+  \int_0^{\infty}\frac{t\,e^{-at}}{t+i/z}\,\dd t
+  = \frac1a - \frac{i}{z}\int_0^{\infty}\frac{e^{-at}}{t+i/z}\,\dd t
+  = \frac1a - \frac{i}{z}\,e^{w_\varepsilon}\Gamma(0,w_\varepsilon)
+  = \frac1a - \frac{i}{z}\,U(1,1,w_\varepsilon),
+\]
+using $\int_0^{\infty}e^{-at}(t+b)^{-1}\dd t = e^{ab}\Gamma(0,ab)$ for $\ReE a>0$, $|\arg b|<\pi$, and $U(1,1,w) = e^{w}\Gamma(0,w)$ (DLMF \cite[\S13.6.10]{DLMF}). Since $U(1,1,w) \sim w^{-1}$ as $|w|\to\infty$ in $|\arg w|<\pi$ (from $\Gamma(0,w)\sim e^{-w}/w$, DLMF \cite[\S8.11]{DLMF}), the bracket below is $O\bigl((1+x^2)^{-1}\bigr)$ uniformly for small $\varepsilon$, so dominated convergence gives
+\[
+  J_+ = -\frac{\sqrt z}{2\pi\sqrt{2\pi}}\int_{-\infty}^{\infty} \ell(x)\left[\frac{1}{\pi - ix} - \frac{i}{z}\,U\!\left(1,1,\frac{x+i\pi}{z}\right)\right]\dd x .
+\]
+(4)~\emph{The constant.} The real part $\ReE\int\ell(x)(\pi-ix)^{-1}\dd x = \pi\int\ell(x)(\pi^2+x^2)^{-1}\dd x$ is absolutely convergent. Under $x = 1+u+\log u$ one has $\ell(x)\dd x = \dd u$ (Lemma~\ref{lem:ell-laplace}), and by the definition \eqref{eq:E-def} of $\Phi$,
+\[
+  \pi\int_0^{\infty}\frac{\dd u}{(1+u+\log u)^2+\pi^2}
+  = \frac{i}{2}\,\Phi(1) = \frac{i}{2}\cdot 2\pi i\,E(1) = -\pi\,E(1) = \frac{\pi}{3},
+\]
+using $E(1) = \Phi(1)/(2\pi i) = -\tfrac13$ (Theorem~\ref{thm:triple}(ii)). Hence, with $J_1(z) := \int_{-\infty}^{\infty}\ell(x)\,U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)\dd x$,
+\[
+  2\,\ReE J_+ = -\frac{\sqrt z}{\pi\sqrt{2\pi}}\left[\frac{\pi}{3} + \frac{\Im J_1(z)}{z}\right].
+\]
+(5)~\emph{Combination.} Since $\tfrac23\sqrt{2/\pi} = \tfrac43/\sqrt{2\pi}$,
+\[
+  \Yo(z) = \frac43\sqrt{\frac{z}{2\pi}} - \frac13\sqrt{\frac{z}{2\pi}} - \frac{\Im J_1(z)}{\pi\sqrt{2\pi z}}
+  = \sqrt{\frac{z}{2\pi}} + \frac{1}{2\pi i}\cdot\frac{-1}{\sqrt{2\pi z}}\cdot 2i\,\Im J_1(z),
+\]
+and $U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr) = \overline{U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)}$, so $2i\,\Im J_1(z) = \int\ell(x)\bigl[U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr) - U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr)\bigr]\dd x$. This is \eqref{eq:hyperU-contour}.
 \end{proof}
 
 \begin{remark}[Numerical stability, proven range, and the whole family]\label{rem:hyperU-family}
@@ -666,7 +666,7 @@ Writing out $\ReE$ and $\ImE$ in \eqref{eq:Cn-even-bose}--\eqref{eq:Cn-odd-bose}
 All integrals in Theorem~\ref{thm:Cnbose} and \eqref{eq:Cn-even-twoterm}--\eqref{eq:Cn-odd-twoterm} are exact and absolutely convergent (no asymptotic or Borel resummation is involved; as $y\downarrow0$, $\gstar(\pm iy)^{-1}\sim\sqrt{2\pi y}$ is integrable against $y^{k-1}$ and $y^{m-3/2}$). Exchanging $\gstar(-iy)$ and $\gstar(iy)$ (the crossed pairing) fails by the same Bose-reflection mismatch as in Remark~\ref{rem:uncrossed}.
 \end{remark}
 
-\begin{remark}[Numerical verification of the chain and the closed form]\label{rem:chain-verdict}
+\begin{remark}[Status of the chain and of the closed form]\label{rem:chain-verdict}
 The following three-step derivation (\texttt{numerics/ch\_pasted\_chain2.py}, mpmath dps $40$--$60$, exact rational coefficients) links the odd Nemes coefficients to the half-integer zeta values. It starts from the formal half-zeta ladder of Remark~\ref{rem:formal-halfzeta}, specialized to the odd coefficients, the identity
 \[
   C[2i-1] = 2\sum_{k\ge0}(-1)^{k+i}\,2^{\,k-1/2-i}\,\frac{C[2k]\,\Gamma(\tfrac12+k)}{\pi\,\Gamma(i)}\,\zeta\bigl(\tfrac32+k-i\bigr)
@@ -676,7 +676,9 @@ The following three-step derivation (\texttt{numerics/ch\_pasted\_chain2.py}, mp
 \sum_{i\ge1}\frac{C[2i-1]}{2}z^i=\frac z4\Bigl[1-\mathcal B\!\Bigl(-\frac z2\Bigr)\Bigr],
 \qquad \mathcal B(w)=\sum_{m\ge1}\frac{E(m)\,w^{m-1}}{(m-1)!},
 \]
-is exact (verified $\le1.15\cdot10^{-41}$ at $z=\tfrac12,1,2$) and \emph{convergent} with radius $4\pi$ in $z$: the factorial growth $E(m)\sim(m-1)!/(2\pi)^m$ is exactly cancelled by the factor $(m-1)!$ in the denominator of $\mathcal B(w)$, leaving $E(m)/(m-1)!\sim(2\pi)^{-m}$; (iii) the outer $k$-ladder of the first identity remains \emph{formal/Gevrey-$1$} (term ratios $|t_{k+1}/t_k|\to(k+\tfrac12)/(2\pi)$, optimal truncation $K^\ast=6\approx2\pi$, errors $3$--$4\times$ the smallest term, alternating) — the correction fixes the algebra, not convergence, consistently with Remark~\ref{rem:formal-halfzeta}. As an application, Corollary~\ref{cor:DF-apps}(iii) realizes $(\zst(s)-\zeta(s))/\sqrt{2\pi}$ as a convergent double integral with coefficients $c_k=k^{-s}$ satisfying $\sum|c_k|/k<\infty$; the Bose moments $2^kC[2k]\Gamma(\tfrac12+k)\sim k!/(2\pi)^k$ of the $k$-ladder fail that condition, so the convergent reading of the ladder requires the Borel completion (Remark~\ref{rem:formal-halfzeta}). A pointwise companion check verifies the two-sheet decomposition of Theorem~\ref{thm:branch-parity} on both branches, with the Puiseux halves separating to $\le7.6\cdot10^{-37}$ (\texttt{numerics/ch\_pasted\_branchpair.py}).
+is not a numerical finding but a consequence of Theorem~\ref{thm:triple}(ii) and the exact value $E(1)=1-2C[1]$: since $E(m)/(m-1)!=(-1)^m2^mC[2m-1]$ for $m\ge2$ and $(-1)^m(-1)^{m-1}=-1$, 
+$\tfrac z4[1-\mathcal B(-\tfrac z2)] = \tfrac z4\bigl(1-E(1)\bigr) - \tfrac z4\sum_{m\ge2}(-1)^m2^mC[2m-1]\bigl(\tfrac{-z}{2}\bigr)^{m-1} = \tfrac{C[1]}2z + \tfrac z2\sum_{m\ge2}C[2m-1]z^{m-1} = \sum_{i\ge1}\tfrac{C[2i-1]}2z^i$ 
+coefficient for coefficient (the numerical check agrees to $\le1.15\cdot10^{-41}$ at $z=\tfrac12,1,2$), whereas the derivation of this identity through the divergent $k$-ladder is only formal. The series is \emph{convergent} with radius $4\pi$ in $z$: the factorial growth $E(m)\sim(m-1)!/(2\pi)^m$ is exactly cancelled by the factor $(m-1)!$ in the denominator of $\mathcal B(w)$, leaving $E(m)/(m-1)!\sim(2\pi)^{-m}$; (iii) the outer $k$-ladder of the first identity remains \emph{formal/Gevrey-$1$} (term ratios $|t_{k+1}/t_k|\to(k+\tfrac12)/(2\pi)$, optimal truncation $K^\ast=6\approx2\pi$, errors $3$--$4\times$ the smallest term, alternating) — the correction fixes the algebra, not convergence, consistently with Remark~\ref{rem:formal-halfzeta}. As an application, Corollary~\ref{cor:DF-apps}(iii) realizes $(\zst(s)-\zeta(s))/\sqrt{2\pi}$ as a convergent double integral with coefficients $c_k=k^{-s}$ satisfying $\sum|c_k|/k<\infty$; the Bose moments $2^kC[2k]\Gamma(\tfrac12+k)\sim k!/(2\pi)^k$ of the $k$-ladder fail that condition, so the convergent reading of the ladder requires the Borel completion (Remark~\ref{rem:formal-halfzeta}). A pointwise companion check verifies the two-sheet decomposition of Theorem~\ref{thm:branch-parity} on both branches, with the Puiseux halves separating to $\le7.6\cdot10^{-37}$ (\texttt{numerics/ch\_pasted\_branchpair.py}).
 \end{remark}
 
 \begin{proposition}[{Bose integral for $\Yo$ and its explicit lower-gamma inverse Laplace transform}]\label{prop:Yo-bose-ILT}
