@@ -110,7 +110,7 @@ For (ii), the residue at $u=0$ of $(u+\log(1-u))^{-m} = (-\tfrac12 u^2 A(u))^{-m
 \end{proof}
 
 \begin{remark}[Formal half-zeta ladder]\label{rem:formal-halfzeta}
-Re-expanding $\zst(\tfrac32-m) = \sum_{j\ge0} d_j \zeta(\tfrac32-m+j)$ yields an asymptotic representation of $C[2m-1]$ in terms of raw half-integer Riemann zeta values $\zeta(\tfrac12 \pm k)$. Because $|d_j|$ grows factorially ($|d_j| \sim \Gamma(j)(2\pi)^{-j}$), this ladder is \emph{Gevrey-1 divergent} (formal only unless Borel-resummed back to $\zst$ via Theorem~\ref{thm:zst-J}); the convergent exact identity is \eqref{eq:triple}.
+Re-expanding $\zst(\tfrac32-m) = \sum_{j\ge0} d_j \zeta(\tfrac32-m+j)$ yields an asymptotic representation of $C[2m-1]$ in terms of raw half-integer Riemann zeta values $\zeta(\tfrac12 \pm k)$. Because $|d_j|$ grows factorially ($|d_j| \le \Gamma(j)(2\pi)^{-j}$, with $\log|d_j| = \log\bigl(\Gamma(j)(2\pi)^{-j}\bigr) + O(\log j)$; numerically $|d_j|(2\pi)^j/j! = 1.9\cdot10^{-3},\,4.4\cdot10^{-4},\,1.9\cdot10^{-4}$ for $j = 10, 20, 30$, so a parity-dependent power of $j$ is still missing from the asymptotic law), this ladder is \emph{Gevrey-1 divergent} (formal only unless Borel-resummed back to $\zst$ via Theorem~\ref{thm:zst-J}); the convergent exact identity is \eqref{eq:triple}.
 \end{remark}
 
 % ---------------------------------------------------------------------------

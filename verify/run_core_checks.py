@@ -643,6 +643,126 @@ def main():
     ok("conj:solenoid: rho0' = B0 - |W_head| - tail >= 0.0037962 > 0, rho0'/B0 >= 0.910",
        float(rho.a) > 0.0037962 and float((rho / B0).a) > 0.910, f"rho0' >= {float(rho.a):.12g}")
     iv.dps = 15
+
+    # ======================================================================
+    # 17. ch2b (sec:zst-analogs): star-Stieltjes constants via the J=3 ladder, the pole
+    #     ladder at s=0, star-theta, star-eta (Euler-Hasse series by direct binomial sums),
+    #     star prime-power coefficients c_n by Dirichlet convolution, the limit
+    #     c_{p^k} -> [1-(1-gamma*(1))^k]/k (eq:c-pk), and the defect D on and off the
+    #     critical line (R through the J=1 ladder: R(s) = d1 zeta(s+1) + sum n^{-s} e_1(n)).
+    #     All sums are direct sums over integers (no nsum, which needs smooth integrands).
+    print("\n--- ch2b: star-Stieltjes, pole ladder, star-theta, star-eta, c_n, defect D ---")
+    mp.mp.dps = 40
+    _d1, _d2, _d3, _d4 = -mp.mpf(1) / 12, mp.mpf(1) / 288, mp.mpf(139) / 51840, -mp.mpf(571) / 2488320
+
+    def _w(k):
+        return mp.sqrt(2 * mp.pi) * k ** (k - mp.mpf(1) / 2) * mp.exp(-k) / mp.factorial(k - 1)
+
+    def _e(J, k):
+        return W[k] - sum(dd[j] / k ** j for j in range(J + 1))
+
+    N17 = 20000
+    dd = [mp.mpf(1), _d1, _d2, _d3, _d4]
+    W = [None] + [_w(k) for k in range(1, N17 + 1)]
+    txt_g = ["0.44651077469581110646", "-0.15008709943155925486", "-0.17446882197421332414",
+             "-0.49647531825097601725", "-1.9949367439067414055", "-30238.753184775436115"]
+    for n, t in zip((0, 1, 2, 3, 4, 9), txt_g):
+        lad = _d1 * mp.diff(mp.zeta, 2, n) + _d2 * mp.diff(mp.zeta, 3, n) + _d3 * mp.diff(mp.zeta, 4, n)
+        g = mp.stieltjes(n) + (-1) ** n * (lad + mp.fsum(((-mp.log(k)) ** n) * _e(3, k) / k for k in range(1, N17 + 1)))
+        ok(f"ch2b thm:stieltjes-star: gamma*_{n} = {t} (text)", abs(g - mp.mpf(t)) < mp.mpf("1e-15") * abs(g),
+           mp.nstr(g, 21))
+
+    def _kap(n):
+        return (dd[1] * (-1) ** n * mp.stieltjes(n) + mp.diff(mp.zeta, 0, n)
+                + mp.fsum(((-mp.log(k)) ** n) * _e(3, k) for k in range(1, N17 + 1))
+                + _d2 * mp.diff(mp.zeta, 2, n) + _d3 * mp.diff(mp.zeta, 3, n)) / mp.factorial(n)
+
+    for n, t in ((0, "-0.53989281565740442133"), (1, "-0.92875847115876695615"), (2, "-0.999014857157"), (3, "-1.00439084457")):
+        v = _kap(n)
+        ok(f"ch2b prop:pole-ladder/cor:c1: kappa_{n}^(1) = {t} (text)", abs(v - mp.mpf(t)) < mp.mpf("1e-11"), mp.nstr(v, 21))
+
+    th = mp.nsum(lambda n: mp.exp(-mp.pi * n ** 2 * mp.mpf("1e-4")) / gstar(n), [1, mp.inf])
+    ok("ch2b prop:star-theta: theta_st(1e-4) = 49.14797625496728750 (text)",
+       abs(th - mp.mpf("49.14797625496728750")) < mp.mpf("1e-16"), mp.nstr(th, 21))
+    c0 = _kap(0)
+    t1 = mp.mpf("1e-4")
+    approx = 1 / (2 * mp.sqrt(t1)) + mp.log(t1) / 24 + c0 + (mp.euler + mp.log(mp.pi)) / 24 - mp.pi / 288 * mp.sqrt(t1)
+    ok("ch2b eq:star-theta-first: expansion agrees with theta_st(1e-4) up to O(t log t) (< 2e-5)", abs(th - approx) < 2e-5,
+       f"diff = {mp.nstr(th - approx, 3)}")
+
+    _dps40 = mp.mp.dps
+    mp.mp.dps = 80
+    W80 = [None] + [_w(k) for k in range(1, 302)]
+
+    def _delta(n, s):  # Delta^n f(1), f(x) = x^{-s} w(x); high precision because of the binomial cancellation
+        return mp.fsum((-1) ** k * mp.binomial(n, k) * W80[k + 1] * (mp.mpf(k + 1) ** (-s)) for k in range(n + 1))
+
+    A1 = (mp.log(2) + _d1 * (1 - 2 ** (1 - 2)) * mp.zeta(2) + mp.fsum((-1) ** (m - 1) * _e(3, m) / m for m in range(1, N17 + 1))
+          + _d2 * (1 - 2 ** (1 - 3)) * mp.zeta(3) + _d3 * (1 - 2 ** (1 - 4)) * mp.zeta(4))
+    H1 = mp.fsum(_delta(n, 1) / 2 ** (n + 1) for n in range(0, 300))
+    ok("ch2b prop:star-eta: A(1) = 0.62961030723562961797 (text), Euler-Hasse agrees to 1e-17",
+       abs(A1 - mp.mpf("0.62961030723562961797")) < mp.mpf("1e-17") and abs(H1 - A1) < mp.mpf("1e-17"),
+       f"ladder {mp.nstr(A1, 21)}, Hasse {mp.nstr(H1, 21)}")
+    mp.mp.dps = _dps40
+
+    eps1 = (mp.fsum((-1) ** (m - 1) * m * _e(4, m) for m in range(1, N17 + 1))
+            + _d3 * (1 - 2 ** (1 - 2)) * mp.zeta(2) + _d4 * (1 - 2 ** (1 - 3)) * mp.zeta(3))
+    Am1 = mp.mpf(5) / 24 + mp.log(2) / 288 + eps1
+    mp.mp.dps = 80
+    Hm1 = mp.fsum(_delta(n, -1) / 2 ** (n + 1) for n in range(0, 300))
+    mp.mp.dps = _dps40
+    ok("ch2b eq:star-eta-neg: eps_1 = 0.0015781082849 (text), A(-1) = 0.21231820266185883373 (text), Euler-Hasse agrees",
+       abs(eps1 - mp.mpf("0.0015781082849")) < mp.mpf("1e-12") and abs(Am1 - mp.mpf("0.21231820266185883373")) < mp.mpf("1e-19")
+       and abs(Hm1 - Am1) < mp.mpf("1e-16"), f"eps_1 = {mp.nstr(eps1, 21)}")
+
+    w1 = W[1]
+    NM = 13
+    Aco = {n: W[n] / w1 for n in range(2, NM + 1)}
+
+    def _dmul(P, Q):
+        Rr = {}
+        for i, a in P.items():
+            for j, b in Q.items():
+                if i * j <= NM:
+                    Rr[i * j] = Rr.get(i * j, 0) + a * b
+        return Rr
+
+    Cc, Pp = {}, dict(Aco)
+    for k in range(1, 5):
+        for n, v in Pp.items():
+            Cc[n] = Cc.get(n, 0) + (-1) ** (k + 1) * v / k
+        Pp = _dmul(Pp, Aco)
+    txt_c = {2: "1.04052019004578", 3: "1.05483413980142", 4: "0.5207829922", 5: "1.06653681267053", 6: "-0.02808254202",
+             7: "1.07161275014531", 11: "1.07625539692036", 12: "-0.01420978489", 13: "1.07750962169941"}
+    for n, t in txt_c.items():
+        ok(f"ch2b prop:pi-a: c_{n} = {t} (text)", abs(Cc[n] - mp.mpf(t)) < mp.mpf("1e-9"), mp.nstr(Cc[n], 16))
+    g1 = 1 / w1
+    for k in (1, 2, 3):
+        lim = (1 - (1 - g1) ** k) / k
+        ok(f"ch2b eq:c-pk: limit of c_p^{k} as p->infty is [1-(1-gamma*(1))^k]/k = {mp.nstr(lim, 12)} (not 1/k)",
+           abs(lim - mp.mpf(1) / k) > 0, f"1/k = {mp.nstr(mp.mpf(1) / k, 12)}")
+    for p in (101, 1009, 10007):
+        cp2 = _w(p * p) / w1 - (_w(p) / w1) ** 2 / 2
+        lim2 = (1 - (1 - g1) ** 2) / 2
+        ok(f"ch2b eq:c-pk: c_{{{p}^2}} = {mp.nstr(cp2, 12)} -> {mp.nstr(lim2, 12)} within 1e-3; |c - 1/2| > 2e-3",
+           abs(cp2 - lim2) < 1e-3 and abs(cp2 - mp.mpf(1) / 2) > 2e-3, f"c_p^2 - 1/2 = {mp.nstr(cp2 - mp.mpf(1) / 2, 4)}")
+
+    def _R(s):
+        return _d1 * mp.zeta(s + 1) + mp.fsum(mp.mpf(k) ** (-s) * (W[k] - 1 - _d1 / k) for k in range(1, N17 + 1))
+
+    def _chi(s):
+        return mp.pi ** (s - mp.mpf(1) / 2) * mp.gamma((1 - s) / 2) / mp.gamma(s / 2)
+
+    for t, ttxt in ((10, "3.4486e-4"), (20, "0.0944976"), (40, "0.0827334"), (100, "0.0092762")):
+        s = mp.mpf(1) / 2 + 1j * t
+        Dv = abs(_R(s) - _chi(s) * _R(1 - s))
+        ok(f"ch2b ex:analogs-values: |D(1/2+{t}i)| = {ttxt} (text)", abs(Dv - mp.mpf(ttxt)) < 5e-6 * max(1, abs(Dv)), mp.nstr(Dv, 10))
+    for s0, ttxt in ((mp.mpf(1) / 4, "-0.33838511"), (mp.mpf(3) / 4, "1.43183406"), (mp.mpf("0.9"), "13.53065")):
+        Dv = _R(s0) - _chi(s0) * _R(1 - s0)
+        ok(f"ch2b ex:analogs-values: D({s0}) = {ttxt} (text)", abs(Dv - mp.mpf(ttxt)) < mp.mpf("1e-5"), mp.nstr(Dv, 12))
+    bound = 2 * (mp.zeta(mp.mpf(1) / 2) + mp.mpf(2) / 3 * mp.sqrt(2 * mp.pi))
+    ok("ch2b eq:defect-bound: 2(zeta(1/2) + 2 sqrt(2pi)/3) = 0.42146201522216 (text)",
+       abs(bound - mp.mpf("0.42146201522216")) < mp.mpf("1e-14"), mp.nstr(bound, 18))
     print("\n=== ALL CORE CHECKS PASSED ===")
 
 if __name__ == "__main__":

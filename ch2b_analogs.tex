@@ -1,0 +1,281 @@
+% =============================================================================
+%  Chapter 2 (addendum): classical representations of zeta and their analogs
+%  for zst.  Numerically verified by numerics/ch2_stieltjes_star.py (40 checks).
+% =============================================================================
+\subsection{Classical Representations of $\zeta$ and Their Analogs for $\zst$}\label{sec:zst-analogs}
+
+We compare the standard representations of $\zeta(s)$ with their counterparts for $\zst(s)$. The counterparts of the Laurent expansion at $s=1$ (Stieltjes constants), of the completed function (theta function), and of the alternating companion (Dirichlet eta) are new; all others are Theorems~\ref{thm:zst-J}, \ref{thm:triple}, \ref{thm:zst-realzeros} and~\ref{thm:psia}. Throughout, $w_k := 1/\gstar(k)$, $e_J(k) := w_k - \sum_{j\le J} d_j k^{-j}$ and $\gamma_n$ are the classical Stieltjes constants.
+
+\begin{theorem}[Star-Stieltjes constants]\label{thm:stieltjes-star}
+In the disk $|s-1|<1$,
+\begin{equation}\label{eq:stieltjes-star}
+  \zst(s) = \frac{1}{s-1} + \sum_{n=0}^{\infty}\frac{(-1)^n\gamma_n^*}{n!}\,(s-1)^n,
+\end{equation}
+and the radius of convergence is exactly $1$. The constants $\gamma_n^*$ admit the equivalent representations
+\begin{align}
+  \gamma_n^* &= \gamma_n + \sum_{k=1}^{\infty}\frac{(\log k)^n}{k}\,\Bigl(\frac{1}{\gstar(k)}-1\Bigr),\label{eq:gamstar-series}\\
+  \gamma_n^* &= \lim_{N\to\infty}\Bigl[\sum_{k=1}^{N}\frac{(\log k)^n}{k\,\gstar(k)} - \frac{(\log N)^{n+1}}{n+1}\Bigr],\label{eq:gamstar-limit}\\
+  \gamma_n^* &= \gamma_n + (-1)^n\Bigl[\sum_{j=1}^{J} d_j\,\zeta^{(n)}(j+1) + \sum_{k=1}^{\infty}\frac{(-\log k)^n}{k}\,e_J(k)\Bigr]\qquad(J\ge0),\label{eq:gamstar-ladder}
+\end{align}
+with absolutely convergent series in \eqref{eq:gamstar-series} and \eqref{eq:gamstar-ladder}. Moreover, for every fixed $J\ge1$,
+\begin{equation}\label{eq:gamstar-gevrey}
+  \frac{\gamma_n^*}{n!} = \sum_{i=1}^{J}\frac{d_i}{i^{\,n+1}} + O_J\bigl((J+1)^{-n}\bigr),
+  \qquad\text{in particular}\qquad
+  \frac{\gamma_n^*}{n!} = -\frac{1}{12} + \frac{1}{288\cdot 2^{n+1}} + O\bigl(3^{-n}\bigr),
+\end{equation}
+so that $\gamma_n^*\sim -n!/12$.
+\end{theorem}
+
+\begin{proof}
+$R(s) := \zst(s)-\zeta(s) = \sum_{k\ge1}k^{-s}(w_k-1)$ is holomorphic on $\ReE s>0$ (Robbins' bounds \cite{Robbins1955} give $w_k-1=O(k^{-1})$) and may be differentiated termwise there; hence \eqref{eq:stieltjes-star} holds in $|s-1|<1$, the poles of $\zst$ with $\ReE s\le1$ lying at $s=0,-1,\dots$, and expanding $R^{(n)}(1)$ gives \eqref{eq:gamstar-series}. Combining with $\sum_{k\le N}\frac{(\log k)^n}{k} = \frac{(\log N)^{n+1}}{n+1}+\gamma_n+o(1)$ gives \eqref{eq:gamstar-limit}. Inserting $w_k-1=\sum_{j\le J}d_jk^{-j}+e_J(k)$ into \eqref{eq:gamstar-series} and using $\sum_k\frac{(-\log k)^n}{k^{j+1}}=(-1)^n\zeta^{(n)}(j+1)$ gives \eqref{eq:gamstar-ladder}. For \eqref{eq:gamstar-gevrey}, put $w=s-1$ in Theorem~\ref{thm:zst-J}:
+$\zst(1+w) = \frac1w+\sum_{i\le J}\frac{d_i}{w+i}+H_J(w)$, where $H_J(w) := \sum_{i\le J}d_i\,g(w+i) + \sum_{k\ge1}k^{-1-w}e_J(k)$ and $g(u) := \zeta(1+u)-1/u$ is entire; hence $H_J$ is holomorphic in $|w|<J+1$ and Cauchy's estimate on $|w|=r<J+1$ gives $|[w^n]H_J|\le M_J(r)r^{-n}$. Since $[w^n]\frac1{w+i}=(-1)^ni^{-n-1}$ and $\gamma_n^*=(-1)^nn!\,[w^n](\zst(1+w)-1/w)$, the first assertion follows; $J=1$ gives $\gamma_n^*/n!\to d_1=-1/12$, so the coefficients of \eqref{eq:stieltjes-star} do not decay geometrically and the radius is at most $1$. The displayed expansion is $J=2$.
+\end{proof}
+
+\begin{remark}[Contrast with $\zeta$]
+The Laurent series of $\zeta$ at $s=1$ has infinite radius and $\gamma_n/n!\to0$. For $\zst$ the pole lattice $\{1-j\}$ caps the radius at exactly $1$ and the constants become factorial, $\gamma_n^*\sim-n!/12$: the leading term is the contribution $\int_1^\infty(\log x)^n\bigl(-\tfrac1{12x}\bigr)\frac{\dd x}{x}=-\tfrac{n!}{12}$ of the residue $d_1$ in \eqref{eq:gamstar-series}, and the sub-leading terms $d_2\,2^{-n-1}$, $d_3\,3^{-n-1}$ in \eqref{eq:gamstar-gevrey} are the next residues. The lattice of poles is thus encoded in the high-order Stieltjes constants.
+\end{remark}
+
+\begin{proposition}[Pole ladder]\label{prop:pole-ladder}
+For $j\ge0$ and $u := s-(1-j)$, in $|u|<1$,
+\begin{equation}\label{eq:pole-ladder}
+  \zst(s) = \frac{d_j}{u} + \sum_{n=0}^{\infty}\kappa_n^{(j)}u^n,\qquad
+  \kappa_n^{(j)} = \frac{1}{n!}\Bigl[d_j(-1)^n\gamma_n + \sum_{i<j}d_i\,\zeta^{(n)}(1+i-j) + \sum_{k=1}^{\infty}\frac{(-\log k)^n}{k^{1-j}}\,e_j(k)\Bigr],
+\end{equation}
+with absolutely convergent series and radius of convergence exactly $1$; $\kappa_n^{(0)} = (-1)^n\gamma_n^*/n!$, and
+\begin{equation}\label{eq:kappa-asym}
+  \kappa_n^{(j)} = -d_{j-1} + (-1)^n d_{j+1} + O_j(2^{-n})\qquad(j\ge1),
+\end{equation}
+the two terms being the contributions of the adjacent poles $u=\pm1$.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:zst-J} with $J=j$ at $s=1-j+u$ gives $\zst = \sum_{i\le j}d_i\zeta(1+i-j+u) + \sum_k k^{j-1}e_j(k)k^{-u}$; expand $\zeta(1+u)$ at $u=0$ and differentiate termwise (justified by $e_j(k)=O(k^{-j-1})$). The radius is exactly $1$ because $\zst(s)-d_j/u$ has simple poles with nonzero residues at $u=\pm1$ (Theorem~\ref{thm:zst-realzeros}: $d_i\ne0$ for all $i$) and no singularity in $|u|<1$; expanding the two adjacent poles at $u=0$ gives \eqref{eq:kappa-asym}.
+\end{proof}
+
+\begin{corollary}[The analog of $\zeta'(0)=-\tfrac12\log(2\pi)$]\label{cor:c1}
+With $\zst(s) = -\frac{1}{12s} + c_0 + c_1 s + O(s^2)$ near $s=0$ ($c_0 = \kappa_0^{(1)}$, Theorem~\ref{thm:zst-J}(ii)),
+\begin{equation}\label{eq:c1}
+  c_1 = \kappa_1^{(1)} = \zeta'(0) + \frac{\gamma_1}{12} - \sum_{k=1}^{\infty}(\log k)\,e_1(k) = -0.92875847115876695615\ldots
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+$\zst = \zeta - \frac1{12}\zeta(s+1) + E_1(s)$ with $E_1(s)=\sum_k k^{-s}e_1(k)$ holomorphic on $\ReE s>-1$; take the coefficient of $s$.
+\end{proof}
+
+\begin{remark}[No Mittag--Leffler expansion over the pole lattice, no Hadamard product]\label{rem:hadamard}
+The function $\xi_*(s) := \zst(s)/\Gamma(s-1)$ is entire (the simple zeros of $1/\Gamma(s-1)$ at $s=1-j$ cancel the poles of $\zst$), and the residues of $\zst$ become its values:
+\begin{equation}\label{eq:xi-star}
+  \xi_*(1-j) = \lim_{s\to1-j}\frac{\zst(s)}{\Gamma(s-1)} = (-1)^j\,j!\,d_j\qquad(j\ge0),
+\end{equation}
+because $1/\Gamma(s-1)\sim(-1)^j j!\,(s-1+j)$ near $s=1-j$. Two classical constructions fail here. First, the Mittag--Leffler series of $\zst$ over its poles diverges: $|d_j|$ grows factorially, $\log|d_j|=\log\bigl(j!\,(2\pi)^{-j}\bigr)+O(\log j)$ (Remark~\ref{rem:formal-halfzeta}; numerically $|d_j|(2\pi)^j/j!=1.9\cdot10^{-3},\,1.9\cdot10^{-4}$ for $j=10,30$, see Example~\ref{ex:analogs-values}), so the terms $d_j/(s-1+j)$ do not even tend to zero; the lattice $\{1-j\}$ is a Gevrey-$1$ object and the only convergent sums over it are the Stieltjes series of Theorem~\ref{thm:stieltjes-star} with the weights $i^{-n-1}$ (equivalently, the finite-$J$ ladder of Theorem~\ref{thm:zst-J}, whose remainders $e_J$ are not summable in $J$). Second, $\xi_*$ is entire of order at most $1$ (as $\zst$ is of polynomial growth in vertical strips and $1/\Gamma(s-1)$ is of order $1$), so Hadamard's theorem gives, formally, a genus-$1$ product $\xi_*(s)=e^{a+bs}\prod_{\rho}(1-s/\rho)e^{s/\rho}$ over the zeros $\rho$ of $\zst$; but as the zeros of $\zst$ are not known (Conjecture~\ref{thm:bohr-zeros}) this is a tautology rather than a representation, and there is no symmetry to pair the factors: for $\xi$ the functional equation pairs $\rho$ with $1-\rho$ and the Euler product factors $\xi$ over the primes, whereas $\zst$ has neither (Theorem~\ref{thm:zst-J}(iii)--(iv)).
+\end{remark}
+
+\begin{proposition}[Reflection through the functional equation of $\zeta$: an exact defect]\label{prop:defect-FE}
+Let $\chi(s) := \pi^{s-1/2}\frac{\Gamma((1-s)/2)}{\Gamma(s/2)}$ (so $\zeta(s)=\chi(s)\zeta(1-s)$ and $|\chi(\tfrac12+it)|=1$) and $R(s) := \zst(s)-\zeta(s)=\sum_{n\ge1}n^{-s}(w_n-1)$, holomorphic on $\ReE s>0$. Then for $0<\ReE s<1$,
+\begin{equation}\label{eq:defect-FE}
+  \zst(s)-\chi(s)\,\zst(1-s) = D(s) := R(s)-\chi(s)\,R(1-s),
+\end{equation}
+where $D$ is holomorphic in the open strip, $D(\tfrac12)=0$, $D(s)\to+\infty$ as $s\to1$ with $D(s)\sim\frac{1}{6(1-s)^2}$, $D(s)\sim-\frac{1}{12s}$ as $s\to0$, and on the critical line
+\begin{equation}\label{eq:defect-bound}
+  \bigl|D(\tfrac12+it)\bigr| \le -2R(\tfrac12) = 2\Bigl(\zeta(\tfrac12)+\tfrac23\sqrt{2\pi}\Bigr) = 0.42146201\ldots\qquad(t\in\R).
+\end{equation}
+In particular $\zst$ satisfies no identity $\zst(s)=\chi(s)\zst(1-s)$; the defect $D$, given by two absolutely convergent series in the strip, measures the asymmetry of the one-sided pole lattice. More generally, for every $J\ge0$ and $\ReE s>-J$,
+\begin{equation}\label{eq:reflection-form}
+  \zst(s) = \sum_{j\le J}d_j\,\chi(s+j)\,\zeta(1-s-j) + \sum_{n\ge1}n^{-s}e_J(n),
+\end{equation}
+which expresses $\zst$ on the left through values of $\zeta$ on the right.
+\end{proposition}
+
+\begin{proof}
+$\zst=\zeta+R$ and $\zeta(s)-\chi(s)\zeta(1-s)=0$ give \eqref{eq:defect-FE} on the strip, where $s\mapsto1-s$ stays in $\ReE s>0$ so that both $R$-terms are holomorphic; $\chi$ is holomorphic in the open strip (its numerator has poles only at $s=1,3,5,\dots$ and its denominator only at $s=0,-2,\dots$). At $s=\tfrac12$, $\chi(\tfrac12)=1$ and $D(\tfrac12)=R(\tfrac12)-R(\tfrac12)=0$. As $s\to1$, $\zst(s)\sim-\frac1{1-s}$, $\zst(1-s)\sim-\frac1{12(1-s)}$ and $\chi(s)\sim\frac2{1-s}$, whence \eqref{eq:defect-FE} gives the stated asymptotics; as $s\to0$, $\chi(s)\sim\frac{s}{2}\to0$ and $D(s)\sim R(s)\sim-\frac1{12s}$. For \eqref{eq:defect-bound}, $0<w_n<1$ (Robbins' bounds \cite{Robbins1955}) gives $|R(\tfrac12+it)|\le\sum_n n^{-1/2}(1-w_n)=-R(\tfrac12)$; by the Schwarz symmetry $R(\tfrac12-it)=\overline{R(\tfrac12+it)}$, so $D=R-\chi\overline R$ has modulus at most $2|R|$; and $-R(\tfrac12)=\zeta(\tfrac12)-\zst(\tfrac12)=\zeta(\tfrac12)+\tfrac23\sqrt{2\pi}$ by Theorem~\ref{thm:triple}(ii). Finally \eqref{eq:reflection-form} is Theorem~\ref{thm:zst-J} with $\zeta(s+j)=\chi(s+j)\zeta(1-s-j)$.
+\end{proof}
+
+\begin{remark}
+Classically the functional equation is the identity $D\equiv0$ for $\xi(s)-\xi(1-s)$, and its approximate forms (Hardy--Littlewood) carry an implicit error $O(x^{-\sigma})$; here the right-hand side of \eqref{eq:defect-FE} is an explicit, absolutely convergent, computable defect. The bound \eqref{eq:defect-bound} is the analog of Proposition~\ref{prop:R-floor}; numerically $|D(\tfrac12+10i)|=3{.}4\cdot10^{-4}$, far below it (Example~\ref{ex:analogs-values}). The weights $d_j\chi(s+j)$ in \eqref{eq:reflection-form} grow factorially, so \eqref{eq:reflection-form} is an asymptotic, not a convergent, representation --- for $\zeta$ the sum has one term and is the functional equation itself.
+\end{remark}
+
+\begin{proposition}[Star-theta: the analog of the theta representation]\label{prop:star-theta}
+Let $\vartheta_{\mathrm{st}}(t) := \sum_{n\ge1}\frac{e^{-\pi n^2t}}{\gstar(n)}$ for $t>0$, and $\Lambda_*(s) := \pi^{-s/2}\Gamma(s/2)\zst(s)$. Then
+\begin{equation}\label{eq:star-theta-mellin}
+  \Lambda_*(s) = \int_0^{\infty}\vartheta_{\mathrm{st}}(t)\,t^{s/2-1}\dd t\qquad(\ReE s>1),
+\end{equation}
+and $\vartheta_{\mathrm{st}}$ has, as $t\to0^+$, the factorially divergent asymptotic expansion
+\begin{equation}\label{eq:star-theta-asym}
+  \vartheta_{\mathrm{st}}(t)\;\sim\;\sum_{l\ge0}\frac{\varpi_l}{2}\,t^{l-1/2} + \sum_{m\ge0}t^m\Bigl(\frac{\beta_m}{2} - \frac{\alpha_m}{4}\log t\Bigr),
+\end{equation}
+obtained from the poles of $\Lambda_*$: simple poles at $s=1-2l$ ($l\ge0$) of residue $\varpi_l := \pi^{l-1/2}\Gamma(\tfrac12-l)d_{2l}$, and double poles at $s=-2m$ ($m\ge0$), where
+\[
+  \alpha_m := \frac{2(-1)^m\pi^m d_{2m+1}}{m!},\qquad
+  \beta_m := \frac{(-1)^m\pi^m}{m!}\Bigl(2\kappa_0^{(2m+1)} + \bigl[\psi(m+1)-\log\pi\bigr]d_{2m+1}\Bigr).
+\]
+For every $N$ and $\varepsilon>0$, the remainder after the terms with $l\le N$, $m\le N$ is $O_{N,\varepsilon}(t^{N+1/2-\varepsilon})$. In particular
+\begin{equation}\label{eq:star-theta-first}
+  \vartheta_{\mathrm{st}}(t) = \frac{1}{2}t^{-1/2} + \frac{1}{24}\log t + c_0 + \frac{\gamma+\log\pi}{24} - \frac{\pi}{288}\,t^{1/2} + O\bigl(t\,|\log t|\bigr).
+\end{equation}
+There is no modular law: $\vartheta_{\mathrm{st}}$ satisfies no identity $\vartheta_{\mathrm{st}}(1/t) = t^{-1/2}\vartheta_{\mathrm{st}}(t) + P(t)$ with $P$ algebraic.
+\end{proposition}
+
+\begin{proof}
+Termwise integration in \eqref{eq:star-theta-mellin} gives $\Gamma(s/2)\pi^{-s/2}\zst(s)$ for $\ReE s>1$. By Theorem~\ref{thm:zst-J}, $\zst(s)$ has simple poles at $s=1-j$ of residue $d_j$ and is of polynomial growth in vertical strips, while $\Gamma(s/2)$ decays like $e^{-\pi|\ImE s|/2}$; Mellin inversion therefore gives $\vartheta_{\mathrm{st}}(t) = \frac{1}{4\pi i}\int_{(c)}\Lambda_*(s)\,t^{-s/2}\dd s$ with $c>1$, and shifting the contour left picks up the residues of $\Lambda_*(s)t^{-s/2}/2$. At $s=1-2l$ ($l\ge0$) the pole is simple, giving $\frac{\varpi_l}{2}t^{l-1/2}$. At $s=-2m$, $\Gamma(s/2)$ and $\zst(s)$ both have poles; with $u=s+2m$,
+$\Gamma(s/2) = \frac{(-1)^m}{m!}\bigl[\frac2u+\psi(m+1)\bigr]+O(u)$, $\zst(s) = \frac{d_{2m+1}}{u}+\kappa_0^{(2m+1)}+O(u)$, $\pi^{-s/2} = \pi^m\bigl(1-\frac u2\log\pi\bigr)+O(u^2)$, whence $\Lambda_*(s) = \frac{\alpha_m}{u^2}+\frac{\beta_m}{u}+O(1)$ and the residue of $\frac12\Lambda_*(s)t^{-s/2}$ is $t^m\bigl(\frac{\beta_m}{2}-\frac{\alpha_m}{4}\log t\bigr)$. On $\ReE s=-2N-1+\varepsilon$ the integrand is $O(t^{N+1/2-\varepsilon/2})$, which proves the remainder estimate. The coefficients $\varpi_l$ grow factorially (as do the $d_j$), so the series diverges for every $t$. For \eqref{eq:star-theta-first}: $\varpi_0=1$, $\varpi_1=-\pi/144$, $\alpha_0=2d_1=-\tfrac16$ and $\beta_0 = 2c_0+\tfrac{\gamma+\log\pi}{12}$. Finally, suppose $\vartheta_{\mathrm{st}}(1/t) = t^{-1/2}\vartheta_{\mathrm{st}}(t)+P(t)$ for $t>0$ with $P$ an algebraic function. As $t\to0^+$ the left side tends to $0$ exponentially, so $t^{1/2}\vartheta_{\mathrm{st}}(t) = -t^{1/2}P(t)+o(t^{1/2})$. By \eqref{eq:star-theta-first}, $t^{1/2}\vartheta_{\mathrm{st}}(t)=\tfrac12+\tfrac1{24}t^{1/2}\log t+O(t^{1/2})$, whence $P(t)=-\tfrac12t^{-1/2}-\tfrac1{24}\log t+O(1)$. But an algebraic function has a convergent Puiseux expansion in powers of $t^{1/N}$ near $t=0$, which contains no logarithmic term; since $|\log t|\to\infty$, the $O(1)$ term cannot absorb it. Hence no such $P$ exists.
+\end{proof}
+
+\begin{remark}
+Classically $\vartheta(t) := \sum_{n\ge1}e^{-\pi n^2t}$ obeys the exact modular law $\vartheta(1/t) = t^{-1/2}\vartheta(t)+\tfrac12(t^{-1/2}-1)$ (Poisson summation), which is the functional equation of $\zeta$ in Mellin form; the completed function $\pi^{-s/2}\Gamma(s/2)\zeta(s)$ has only the two poles $s=0,1$. For $\zst$ the completed function $\Lambda_*$ has infinitely many poles, simple at $s=1,-1,-3,\dots$ and double at $s=0,-2,-4,\dots$ (the poles of $\Gamma(s/2)$ are no longer cancelled, since $\zst$ has no trivial zeros), and the modular law is replaced by the divergent expansion \eqref{eq:star-theta-asym}, whose logarithmic terms are the fingerprint of the double poles. Proposition~\ref{prop:zst-G} is a second Mellin representation of $\zst$, with the exponentially weighted density $\rho(t)=-W_0(-e^{-1-t})/(1+W_0(-e^{-1-t}))$ in place of the Gaussian kernel.
+\end{remark}
+
+\begin{proposition}[Star-eta]\label{prop:star-eta}
+$A(s) := \sum_{m\ge1}\frac{(-1)^{m-1}}{m^s\gstar(m)}$ ($\ReE s>0$) extends to an entire function. For every $J\ge0$ and $\ReE s>-J$,
+\begin{equation}\label{eq:star-eta-J}
+  A(s) = \sum_{i=0}^{J}d_i\,\eta(s+i) + \sum_{m=1}^{\infty}\frac{(-1)^{m-1}}{m^s}\,e_J(m),\qquad \eta(s) := (1-2^{1-s})\zeta(s),
+\end{equation}
+and for all $s\in\C$ (Euler--Hasse series, absolutely convergent)
+\begin{equation}\label{eq:star-eta-hasse}
+  A(s) = \sum_{n=0}^{\infty}2^{-n-1}\sum_{k=0}^{n}(-1)^k\binom{n}{k}\,\frac{(k+1)^{-s}}{\gstar(k+1)}.
+\end{equation}
+At the non-positive integers, with $q_n := \sum_{i=0}^{n}d_i\,\eta(i-n)\in\Q$ and $\varepsilon_n := \sum_{m\ge1}(-1)^{m-1}m^ne_{n+1}(m)$ (absolutely convergent),
+\begin{equation}\label{eq:star-eta-neg}
+  A(-n) = q_n + d_{n+1}\log 2 + \varepsilon_n .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Continuation.} For $\ReE s>-J$ the series $\sum_m(-1)^{m-1}m^{-s}e_J(m)$ is absolutely convergent (terms $O(m^{-\ReE s-J-1})$) and $\sum_{i\le J}d_i\eta(s+i)$ is entire, so \eqref{eq:star-eta-J} holds on $\ReE s>0$ by rearrangement and defines the continuation on $\ReE s>-J$; $J$ is arbitrary.
+
+\emph{Euler's transformation at $z=1$.} With $f(m) := m^{-s}w_m$ and $\Delta f(m) := f(m)-f(m+1)$, Euler's transformation of alternating series gives $\sum_{m\ge1}(-1)^{m-1}f(m)=\sum_{n\ge0}\frac{\Delta^nf(1)}{2^{n+1}}$ whenever the right-hand side converges absolutely, the left-hand side being then interpreted by Abel's theorem (see below); here $\Delta^nf(1)=\sum_{k=0}^{n}(-1)^k\binom{n}{k}f(k+1)$.
+
+\emph{The differences are polynomially bounded.} Fix $S>0$ and $|s|\le S$. The function $x\mapsto f(x)=x^{-s}w(x)$ is holomorphic on $\C\setminus(-\infty,0]$ and, by Stirling's formula, $w$ is bounded on $\ReE x\ge\tfrac12$ and $|x^{-s}|\le(1+|x|)^{2S}$ there; hence $|f(x)|\le C_S(1+|x|)^{2S}$ for $\ReE x\ge\tfrac34$. By the Nörlund--Rice formula, for a contour $\gamma$ enclosing $1,\dots,n+1$ counter-clockwise,
+\[
+  \Delta^nf(1)=\frac{(-1)^nn!}{2\pi i}\int_\gamma\frac{f(z)}{(z-1)(z-2)\cdots(z-n-1)}\,\dd z .
+\]
+Deform $\gamma$ into the rectangle with vertices $\tfrac34\pm in$ and $n+2\pm in$; this is legitimate because $f$ is holomorphic on and inside the rectangle (its singularities lie on $(-\infty,0]$). On the two horizontal sides $|f(z)|\le C_Sn^{2S}$ and $|(z-1)\cdots(z-n-1)|\ge n^{n+1}$ (each factor has modulus at least $n$), so their total contribution is $O(n!\,n^{2S-n})=o(1)$. On the right side $|f(z)|\le C_Sn^{2S}$ and $|(z-1)\cdots(z-n-1)|=(n+1)!$, so its contribution is $O(n^{2S})$. On the left side $z=\tfrac34+iy$, using $\prod_{k=1}^{n+1}(z-k)=(-1)^{n+1}\Gamma(n+2-z)/\Gamma(1-z)$,
+\[
+  \frac{n!}{|(z-1)\cdots(z-n-1)|}=\frac{n!\,|\Gamma(\tfrac14-iy)|}{|\Gamma(n+\tfrac54-iy)|}.
+\]
+Stirling's formula gives, for $a\ge1$ and $|y|\le a$, $|\Gamma(a+iy)|\le\Gamma(a)\exp\bigl(O(1)-\pi y^2/(8a)\bigr)$ (from $\Re\bigl[(z-\tfrac12)\Log z-z\bigr]$ with $z=a+iy$, using $\arg(a+iy)\ge(\pi/4)(y/a)$ for $0\le y\le a$), and for $|y|\ge a$, $|\Gamma(a+iy)|\le C\,|y|^{a-1/2}e^{-\pi|y|/2}e^{Ca}$. Since $n!/\Gamma(n+\tfrac54)=O(n^{-1/4})$ and $|\Gamma(\tfrac14-iy)|\le C(1+|y|)^{1/2}e^{\pi|y|/2}\cdot e^{-\pi|y|/2}=C(1+|y|)^{1/2}$, the left side contributes at most
+\[
+  C_S\int_{-\infty}^{\infty}(1+|y|)^{2S}\min\bigl(n^{-1/4}(1+|y|)^{1/2}e^{-cy^2/n},\,|y|^{-n-1}\bigr)\dd y=O_S(n^{2S+3/4}).
+\]
+Altogether $|\Delta^nf(1)|\le C_S\,n^{C_S}$ for $|s|\le S$.
+
+\emph{Conclusion.} Both series $\sum_n 2^{-n-1}\Delta^nf(1)$ and $\sum_m(-1)^{m-1}f(m)$ converge: the first one absolutely and locally uniformly in $s$ by the bound just proved, the second one on $\ReE s>0$ since $A(s)=\eta(s)+\sum_m(-1)^{m-1}m^{-s}(w_m-1)$ with the second series absolutely convergent. Euler's transformation at $z=1$ applies for every $s$ with $\ReE s>0$ and gives \eqref{eq:star-eta-hasse} there. Both sides of \eqref{eq:star-eta-hasse} are then entire: the right-hand side by the locally uniform absolute convergence just proved, the left-hand side by the first step. Hence \eqref{eq:star-eta-hasse} holds on $\C$.
+
+\emph{Non-positive integers.} In \eqref{eq:star-eta-J} take $J=n+1$ and $s=-n$: $\eta(i-n)\in\Q$ for $0\le i\le n$ and $\eta(1)=\log2$.
+\end{proof}
+
+\begin{proposition}[The star prime-power counting function $\Pi_a$]\label{prop:pi-a}
+Let $w_1 := 1/\gstar(1)=\sqrt{2\pi}/e$, $A_n := w_n/w_1=\gstar(1)/\gstar(n)$, $\Pi(x) := \sum_{p^k\le x}\frac1k$ (Riemann's function, the inverse Mellin transform of $\log\zeta$) and $\Pi_a(x) := \sum_{n\le x}\Lambda_a(n)/\log n$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item For $\ReE s>\tfrac32$, $\Log\frac{\zst(s)}{w_1}=\sum_{n\ge2}\frac{\Lambda_a(n)}{\log n}\,n^{-s}$, the series being absolutely convergent, and
+$\Pi_a(x)=\frac{\psi_a(x)}{\log x}+\int_2^x\frac{\psi_a(t)}{t\log^2t}\dd t$.
+\item With $c_n := \Lambda_a(n)/\log n$, for every prime $p$, $c_p=A_p=\gstar(1)/\gstar(p)$ \emph{exactly}; in general
+\begin{equation}\label{eq:c-n}
+  c_n=\sum_{k\ge1}\frac{(-1)^{k+1}}{k}\sum_{\substack{n_1\cdots n_k=n\\n_i\ge2}}\prod_{i=1}^{k}A_{n_i},
+\end{equation}
+so $c_{p^2}=A_{p^2}-\tfrac12A_p^2$, and for fixed $k\ge1$
+\begin{equation}\label{eq:c-pk}
+  c_{p^k}=\frac{1-(1-\gstar(1))^k}{k}+O_k(p^{-1})\qquad(p\to\infty),
+\end{equation}
+so that $c_{p^k}-\frac1k=\frac{(-1)^{k+1}}{k}\bigl(\gstar(1)-1\bigr)^k+O_k(p^{-1})$: the limit is close to $1/k$ for $k\ge2$ only because $\gstar(1)-1=0.0844\ldots$ is small.
+\item With $U(s) := \Log\frac{\zst(s)}{w_1\zeta(s)}=\Log\frac1{w_1}+\Log\Bigl(1+\frac{R(s)}{\zeta(s)}\Bigr)$, $U$ is holomorphic at $s=1$ with $U(1)=\Log(1/w_1)=1-\tfrac12\log(2\pi)=0.08106146679\ldots$; for $\ReE s>\tfrac32$, $U(s)=\sum_{n\ge2}b_nn^{-s}$ with $b_n:=\frac{\Lambda_a(n)-\Lambda(n)}{\log n}$; hence
+\begin{equation}\label{eq:Pi-a-split}
+  \Pi_a(x)=\Pi(x)+Q(x),\qquad Q(x):=\sum_{n\le x}b_n=\frac{\psi_a(x)-\psi(x)}{\log x}+\int_2^x\frac{\psi_a(t)-\psi(t)}{t\log^2t}\dd t .
+\end{equation}
+Moreover $-U'(s)=-\frac{\zst'}{\zst}(s)+\frac{\zeta'}{\zeta}(s)$ is holomorphic at $s=1$, has residue $m_\rho$ at every zero $\rho$ of $\zeta$ of multiplicity $m_\rho$ with $\zst(\rho)\ne0$, and residue $-m_{\rho^*}$ at every zero $\rho^*$ of $\zst$ of multiplicity $m_{\rho^*}$ with $\zeta(\rho^*)\ne0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $\zst$ is zero-free on $\ReE s\ge\tfrac32$ (Theorem~\ref{thm:psia}(i)) and $-\zst'/\zst=\sum_{n\ge1}\Lambda_a(n)n^{-s}$ converges absolutely there, so integration along real paths from $\sigma\to+\infty$, where both sides tend to $0$, gives the first claim (the branch of $\Log$ being the one that vanishes at infinity). Partial summation with $\Lambda_a(1)=0$ gives the second. (ii) $\zst(s)/w_1=1+\sum_{n\ge2}A_nn^{-s}=:\;1+z(s)$ for $\ReE s>1$, and for $\ReE s$ large, $|z(s)|<1$, so $\Log(1+z)=\sum_k(-1)^{k+1}z^k/k$; identifying Dirichlet coefficients (absolutely convergent) gives \eqref{eq:c-n}, and the coefficient of $p^{-s}$ is $A_p$. For $n=p^k$ the inner sum ranges over compositions $a_1+\dots+a_m=k$ ($1\le m\le k$); since $A_{p^a}=\gstar(1)/\gstar(p^a)\to\gstar(1)$ as $p\to\infty$, uniformly in $a\ge1$ (Robbins' bounds give $A_{p^a}-\gstar(1)=\gstar(1)\bigl(1-\gstar(p^a)\bigr)/\gstar(p^a)=O(1/p)$), replacing $A_{p^{a_i}}$ by $\gstar(1)$ gives $\sum_{m=1}^k\frac{(-1)^{m+1}}{m}\gstar(1)^m\binom{k-1}{m-1}=\frac{1-(1-\gstar(1))^k}{k}$ by the binomial theorem (using $\binom{k-1}{m-1}/m=\binom{k}{m}/k$), which is \eqref{eq:c-pk}. (iii) $U=\Log\frac{\zst}{w_1}-\Log\zeta$ and $R/\zeta\to0$ as $s\to1$ give $U(1)=\Log(1/w_1)$; subtracting the absolutely convergent series for $\Log\zeta(s)=\sum_{n\ge2}\frac{\Lambda(n)}{\log n}n^{-s}$ from (i) gives $U(s)=\sum b_nn^{-s}$ without constant term, and partial summation gives \eqref{eq:Pi-a-split}. Finally $-U'=-\frac{(R/\zeta)'}{1+R/\zeta}$ with $1+R/\zeta=\zst/\zeta$; near a zero $\rho$ of $\zeta$ of multiplicity $m_\rho$ with $\zst(\rho)\ne0$, $R/\zeta\sim\frac{\zst(\rho)}{\zeta^{(m_\rho)}(\rho)}(s-\rho)^{-m_\rho}$, whence $-U'\sim\frac{m_\rho}{s-\rho}$; near a zero $\rho^*$ of $\zst$ with $\zeta(\rho^*)\ne0$, $-U'=-\zst'/\zst+\zeta'/\zeta$ has residue $-m_{\rho^*}$; and at $s=1$ both $-\zst'/\zst$ and $\zeta'/\zeta$ have the pole $-\frac1{s-1}$, which cancels.
+\end{proof}
+
+\begin{numericalobservation}[The defect $Q$ is unbounded and grows at the scale of the error term in the prime number theorem]\label{obs:Q-growth}
+(Figure~\ref{fig:pi-a}; \texttt{numerics/plot\_pi\_a.py}, $x\le10^6$.) Although $c_p\to\gstar(1)=1.0844\ldots$ (the jumps of $\Pi_a$ at primes exceed $1$ by $8\%$), the jumps $b_n$ at the other integers are negative and compensate to high order, so that $Q$ stays small on this range; but $Q$ is \emph{not} bounded and does not grow logarithmically: $\max_{x\le X}|Q(x)|=1.45,\ 3.65,\ 9.5,\ 24.2$ for $X=10^3,10^4,10^5,10^6$, a growth by a factor $\approx2.6$ per decade, i.e.\ like $x^{0.41\ldots0.5}$, the scale of $\psi(x)-x$. This is what Proposition~\ref{prop:pi-a}(iii) predicts: the only singularities of $-U'$ in the critical strip are the poles at the zeros of $\zeta$ and at the neighbouring zeros of $\zst$ (which transport the zeros of $\zeta$, cf.\ Observation~\ref{obs:cluster-rouche}), so $Q$ should oscillate with the amplitude of the classical prime number theorem error, and no main term appears. If Conjecture~\ref{thm:bohr-zeros} holds, the zeros of $\zst$ with $\ReE\rho^*\to\sigma_0>1$ eventually dominate through terms $-x^{\rho^*}/\rho^*$ of size $x^{\sigma_0}/|\rho^*|$; but up to $10^6$ this contribution is invisible, since the factor $x^{\sigma_0-1/2}\le1.57$ is still below the noise. The conjectural growth of $Q$ is therefore $\Omega_\pm(x^{\sigma_0-\varepsilon})$, which the range $x\le10^6$ cannot detect.
+\end{numericalobservation}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{numerics/plots/pi_a.png}
+\caption{The star prime-power counting function $\Pi_a(x)=\sum_{n\le x}\Lambda_a(n)/\log n$ against Riemann's $\Pi(x)=\sum_{p^k\le x}1/k$ (\texttt{numerics/plot\_pi\_a.py}). (a) The jumps $c_n=\Lambda_a(n)/\log n$ for $n\le60$: at primes $c_p=\Gamma^*(1)/\Gamma^*(p)\to\Gamma^*(1)=1.0844\ldots$ (Proposition~\ref{prop:pi-a}(ii)); at prime powers $c_{p^k}\approx\frac{1-(1-\Gamma^*(1))^k}{k}$, i.e.\ $1/k$ up to $O(0.0844^k)$ (Proposition~\ref{prop:pi-a}(ii)); at all other $n$ the jumps are small and negative. (b) $\Pi_a$ against $\Pi$ and $\mathrm{li}(x)$ for $x\le200$. (c) The defect $Q(x)=\Pi_a(x)-\Pi(x)$ on logarithmic scales up to $10^6$, with the guides $0.03\,x^{1/2}$ (classical zero scale) and $0.5\,x^{1.0326}$ (the growth that would dominate if $\Theta_*=1.0326$, Conjecture~\ref{thm:bohr-zeros}).}
+\label{fig:pi-a}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.44\textwidth}p{0.50\textwidth}@{}}
+\toprule
+Classical $\zeta(s)$ & Analog for $\zst(s)$ \\
+\midrule
+Pole at $s=1$, residue $1$ & Poles $s=1-j$ of residue $d_j$ (Thm~\ref{thm:zst-J}) \\
+Euler product & none: not multiplicative; but $\Log\frac{\zst}{w_1}=\sum_{n\ge2}\frac{\Lambda_a(n)}{\log n}n^{-s}$ with $c_p=\frac{\Gamma^*(1)}{\Gamma^*(p)}$ exactly (Prop~\ref{prop:pi-a}) \\
+Functional equation $\zeta(s)=\chi(s)\zeta(1-s)$ & none; instead the defect identity $\zst(s)-\chi(s)\zst(1-s)=D(s)$ with $|D|\le0.4215$ on the critical line (Prop~\ref{prop:defect-FE}) \\
+$\Pi(x)=\sum_{p^k\le x}\frac1k$ & $\Pi_a(x)=\Pi(x)+Q(x)$; $Q$ unbounded, of the scale of the PNT error term up to $10^6$ (Prop~\ref{prop:pi-a}, Obs~\ref{obs:Q-growth}) \\
+Hadamard product for $\xi(s)$ & none: $\xi_*=\zst/\Gamma(s-1)$ is entire, but its zeros are unknown and there is no symmetry pairing them (Rem~\ref{rem:hadamard}) \\
+$\Gamma(s)\zeta(s)=\int_0^\infty\frac{t^{s-1}}{e^t-1}\dd t$ & $\zst(s)=\frac{\sqrt{2\pi}}{\Gamma(s-\frac12)}\int_0^1 h(w)^{s-3/2}\dd w$ (Prop~\ref{prop:zst-G}) \\
+$\pi^{-s/2}\Gamma(s/2)\zeta(s)=\int_0^\infty\vartheta(t)t^{s/2-1}\dd t$, with the modular law for $\vartheta$ & $\Lambda_*(s)=\int_0^\infty\vartheta_{\mathrm{st}}(t)t^{s/2-1}\dd t$, with the divergent expansion \eqref{eq:star-theta-asym} and no modular law (Prop~\ref{prop:star-theta}) \\
+Laurent series at $s=1$: coefficients $\gamma_n$, radius $\infty$ & coefficients $\gamma_n^*\sim-n!/12$, radius $1$ (Thm~\ref{thm:stieltjes-star}) \\
+$\zeta(-n)=-\frac{B_{n+1}}{n+1}$, \ $\zeta'(0)=-\tfrac12\log(2\pi)$ & $\Res_{s=1-j}\zst=d_j$ (Thm~\ref{thm:zst-J}), \ $c_1$ as in \eqref{eq:c1} (Cor~\ref{cor:c1}) \\
+Trivial zeros $\zeta(-2m)=0$ & no trivial zeros; $N_{\R}(T)=\tfrac32T+O(1)$ (Thm~\ref{thm:zst-realzeros}) \\
+$\zeta(2m)=(-1)^{m+1}\frac{B_{2m}(2\pi)^{2m}}{2(2m)!}$ & $\zst(\tfrac32+m)=\sqrt{2\pi}\,M_m$, \ $\zst(\tfrac32-m)=\tfrac{\sqrt{2\pi}}2E(m)$ (Thm~\ref{thm:triple}) \\
+$\eta(s)$ entire, Hasse series & $A(s)$ entire, Euler--Hasse series \eqref{eq:star-eta-hasse} (Prop~\ref{prop:star-eta}) \\
+$-\frac{\zeta'}{\zeta}=\sum\Lambda(n)n^{-s}$ & $-\frac{\zst'}{\zst}=\sum\Lambda_a(n)n^{-s}$ (Thm~\ref{thm:psia}) \\
+\bottomrule
+\end{tabular}
+\caption{Dictionary of the classical $\zeta$-representations and their analogs for $\zst$.}
+\label{tab:analogs}
+\end{table}
+
+\begin{example}[Numerical values]\label{ex:analogs-values}
+All values below are reproduced to $50$ digits by two independent routes (Cauchy coefficients of the finite-$J$ evaluator; closed formulas with exact tails) in \texttt{numerics/ch2\_stieltjes\_star.py}.
+\[
+\begin{array}{c|r|r|r}
+n & \gamma_n & \gamma_n^* & \gamma_n^*/n!\\ \hline
+0 & 0.577215664902 & 0.44651077469581110646 & 0.446510774696\\
+1 & -0.0728158454837 & -0.15008709943155925486 & -0.150087099432\\
+2 & -0.00969036319287 & -0.17446882197421332414 & -0.0872344109871\\
+3 & 0.0020538344203 & -0.49647531825097601725 & -0.0827458863752\\
+4 & 0.00232537006547 & -1.9949367439067414055 & -0.0831223643294\\
+9 & -0.0000343947744181 & -30238.753184775436115 & -0.0833328028920
+\end{array}
+\]
+so that $\gamma_n^*/n!\to-\tfrac1{12}$. Pole ladder at $s=0$ (Proposition~\ref{prop:pole-ladder}):
+\[
+  c_0 = -0.53989281565740442133\ldots,\qquad c_1 = -0.92875847115876695615\ldots,
+\]
+\[
+  \kappa_2^{(1)} = -0.999014857157\ldots,\qquad \kappa_3^{(1)} = -1.00439084457\ldots
+\]
+(the limit in \eqref{eq:kappa-asym} is $-1+(-1)^n/288$). Star-theta:
+\[
+  \vartheta_{\mathrm{st}}(10^{-4}) = 49.14797625496728750\ldots,\qquad
+  c_0 + \frac{\gamma+\log\pi}{24} = -0.46814508437611554488\ldots,
+\]
+in agreement with \eqref{eq:star-theta-first} up to $O(t|\log t|)$. Star-eta:
+\[
+  A(1) = 0.62961030723562961797\ldots = \log2-\frac{\eta(2)}{12}+\sum_m(-1)^{m-1}\frac{e_1(m)}m,
+\]
+\[
+  A(-1) = \frac5{24}+\frac{\log2}{288}+0.0015781082849\ldots = 0.21231820266185883373\ldots
+\]
+Star prime powers and the defect (T7 block of the same script; Propositions~\ref{prop:pi-a} and~\ref{prop:defect-FE}):
+\[
+  c_2 = 1.04052019004578\ldots,\quad c_3 = 1.05483413980142\ldots,\quad c_5 = 1.06653681267053\ldots,
+\]
+\[
+  c_7 = 1.07161275014531\ldots,\quad c_{11} = 1.07625539692036\ldots,\quad c_{13} = 1.07750962169941\ldots\ \longrightarrow\ \Gamma^*(1),
+\]
+\[
+  c_4 = 0.5207829922\ldots,\qquad c_6 = -0.02808254202\ldots,\qquad c_{12} = -0.01420978489\ldots,
+\]
+\[
+  U(1) = \Log\frac1{w_1} = 0.08106146679532725822\ldots = 1-\tfrac12\log(2\pi),
+\]
+\[
+  |D(\tfrac12+10i)| = 3.4486\cdot10^{-4},\qquad |D(\tfrac12+20i)| = 0.0944976\ldots,
+\]
+\[
+  |D(\tfrac12+40i)| = 0.0827334\ldots,\qquad |D(\tfrac12+100i)| = 0.0092762\ldots,
+\]
+against the bound \eqref{eq:defect-bound} $0.42146201522216\ldots$; off the line $D(\tfrac14)=-0.33838511\ldots$, $D(\tfrac34)=1.43183406\ldots$, $D(0.9)=13.53065\ldots$ (the asymptotic $\frac1{6(1-s)^2}$ gives $16.67$ there).
+\end{example}
