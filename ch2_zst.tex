@@ -626,7 +626,7 @@ the supremum being not attained, and
 \end{proposition}
 
 \begin{proof}
-By Schwarz symmetry $R(\tfrac12-it)=\overline{R(\tfrac12+it)}$, and $|\chi(\tfrac12+it)|=1$, so $D_{\mathrm{FE}}=R-\chi\overline R$ on the line and $|D_{\mathrm{FE}}|\le2|R|\le2\mathsf K$. For \eqref{eq:D-meansquare}, $R(\tfrac12+it)=\sum_n \mathsf k_n e^{-it\log n}$ is almost periodic with $\sum \mathsf k_n<\infty$, so $\frac1T\int_0^T|R|^{2}\dd t\to S_2$ by orthogonality (truncating at $M$, the error is at most $2\mathsf K\sum_{n>M}\mathsf k_n$). Expanding $|D_{\mathrm{FE}}|^{2}=2|R|^{2}-2\ReE(\overline\chi R^{2})$ and truncating $R^{2}=\sum_{n,m}\mathsf k_n\mathsf k_m e^{-it\log(nm)}$ the same way, it suffices to note that the mean of $\overline{\chi(\tfrac12+it)}e^{-it\log(nm)}$ tends to $0$ for fixed $n,m$: its phase has derivative $-\log\frac{t}{2\pi}+O(t^{-2})+\log(nm)$ by Stirling's formula for $\arg\Gamma(\tfrac14+\tfrac{it}2)$, which stays bounded away from $0$ for large $t$, so the first-derivative test applies. For the lower bound in \eqref{eq:D-sharp}, let $\rho<\mathsf K$ and $M$ with $\sum_{n\le M}\mathsf k_n>\rho$; since the numbers $\log p$, $p$ prime, are $\mathbb Q$-linearly independent, Kronecker's theorem gives arbitrarily large $t_0$ with $t_0\log n\equiv0\pmod{2\pi}$ to any fixed precision for all $n\le M$, whence $|R(\tfrac12+it_0)|>\rho$. Put $G:=\chi\overline R/R$, so that $|D_{\mathrm{FE}}|=2|R||\sin(\tfrac12\arg G)|$. With $\mathsf K_1:=\sum_n \mathsf k_n\log n$ we have $|R'|\le \mathsf K_1$, so on $I=[t_0,t_0+\Delta]$, $\Delta:=4\pi/\log(t_0/2\pi)$, we have $|R|\ge\tfrac\rho2$ for $t_0$ large and $\frac{\dd}{\dd t}\arg G\le-\tfrac12\log(t_0/2\pi)$, because $\frac{\dd}{\dd t}\arg\chi(\tfrac12+it)=-\log\frac{t}{2\pi}+O(t^{-2})$ while $|\frac{\dd}{\dd t}\arg R|\le K_1/|R|$. Hence $\arg G$ decreases by at least $2\pi$ across $I$, so some $t_1\in I$ has $\arg G(t_1)\equiv\pi\pmod{2\pi}$ and $|D_{\mathrm{FE}}(\tfrac12+it_1)|=2|R(\tfrac12+it_1)|\ge2(\rho-K_1\Delta)$, which exceeds $2\rho-\varepsilon$ for $t_0$ large; $\rho<\mathsf K$ being arbitrary, the $\limsup$ is $2\mathsf K$. Finally $|D_{\mathrm{FE}}(\tfrac12+it)|=2\mathsf K$ would force $|R(\tfrac12+it)|=\mathsf K$, i.e.\ $e^{-it\log n}=1$ for all $n$, hence $t\log2\equiv t\log3\equiv0\pmod{2\pi}$ and $t=0$; but $D_{\mathrm{FE}}(\tfrac12)=0$.
+By Schwarz symmetry $R(\tfrac12-it)=\overline{R(\tfrac12+it)}$, and $|\chi(\tfrac12+it)|=1$, so $D_{\mathrm{FE}}=R-\chi\overline R$ on the line and $|D_{\mathrm{FE}}|\le2|R|\le2\mathsf K$. For \eqref{eq:D-meansquare}, $R(\tfrac12+it)=\sum_n \mathsf k_n e^{-it\log n}$ is almost periodic with $\sum \mathsf k_n<\infty$, so $\frac1T\int_0^T|R|^{2}\dd t\to S_2$ by orthogonality (truncating at $M$, the error is at most $2\mathsf K\sum_{n>M}\mathsf k_n$). Expanding $|D_{\mathrm{FE}}|^{2}=2|R|^{2}-2\ReE(\overline\chi R^{2})$ and truncating $R^{2}=\sum_{n,m}\mathsf k_n\mathsf k_m e^{-it\log(nm)}$ the same way, it suffices to note that the mean of $\overline{\chi(\tfrac12+it)}e^{-it\log(nm)}$ tends to $0$ for fixed $n,m$: its phase has derivative $-\log\frac{t}{2\pi}+O(t^{-2})+\log(nm)$ by Stirling's formula for $\arg\Gamma(\tfrac14+\tfrac{it}2)$, which stays bounded away from $0$ for large $t$, so the first-derivative test applies. For the lower bound in \eqref{eq:D-sharp}, let $\rho<\mathsf K$ and $M$ with $\sum_{n\le M}\mathsf k_n>\rho$; since the numbers $\log p$, $p$ prime, are $\mathbb Q$-linearly independent, Kronecker's theorem gives arbitrarily large $t_0$ with $t_0\log n\equiv0\pmod{2\pi}$ to any fixed precision for all $n\le M$, whence $|R(\tfrac12+it_0)|>\rho$. Put $G:=\chi\overline R/R$, so that $|D_{\mathrm{FE}}|=2|R||\sin(\tfrac12\arg G)|$. With $\mathsf \mathsf K_1:=\sum_n \mathsf k_n\log n$ we have $|R'|\le \mathsf \mathsf K_1$, so on $I=[t_0,t_0+\Delta]$, $\Delta:=4\pi/\log(t_0/2\pi)$, we have $|R|\ge\tfrac\rho2$ for $t_0$ large and $\frac{\dd}{\dd t}\arg G\le-\tfrac12\log(t_0/2\pi)$, because $\frac{\dd}{\dd t}\arg\chi(\tfrac12+it)=-\log\frac{t}{2\pi}+O(t^{-2})$ while $|\frac{\dd}{\dd t}\arg R|\le \mathsf K_1/|R|$. Hence $\arg G$ decreases by at least $2\pi$ across $I$, so some $t_1\in I$ has $\arg G(t_1)\equiv\pi\pmod{2\pi}$ and $|D_{\mathrm{FE}}(\tfrac12+it_1)|=2|R(\tfrac12+it_1)|\ge2(\rho-\mathsf K_1\Delta)$, which exceeds $2\rho-\varepsilon$ for $t_0$ large; $\rho<\mathsf K$ being arbitrary, the $\limsup$ is $2\mathsf K$. Finally $|D_{\mathrm{FE}}(\tfrac12+it)|=2\mathsf K$ would force $|R(\tfrac12+it)|=\mathsf K$, i.e.\ $e^{-it\log n}=1$ for all $n$, hence $t\log2\equiv t\log3\equiv0\pmod{2\pi}$ and $t=0$; but $D_{\mathrm{FE}}(\tfrac12)=0$.
 \end{proof}
 
 \begin{proposition}[Star-theta: the analog of the theta representation]\label{prop:star-theta}
@@ -707,11 +707,11 @@ $\Pi_a(x)=\frac{\psi_a(x)}{\log x}+\int_2^x\frac{\psi_a(t)}{t\log^2t}\dd t$.
 \begin{equation}\label{eq:c-n}
   c^{(a)}_n=\sum_{k\ge1}\frac{(-1)^{k+1}}{k}\sum_{\substack{n_1\cdots n_k=n\\n_i\ge2}}\prod_{i=1}^{k}A_{n_i},
 \end{equation}
-so $c_{p^2}=A_{p^2}-\tfrac12\widetilde w_p^2$, and for fixed $k\ge1$
+so $c^{(a)}_{p^2}=A_{p^2}-\tfrac12\widetilde w_p^2$, and for fixed $k\ge1$
 \begin{equation}\label{eq:c-pk}
-  c_{p^k}=\frac{1-(1-\gstar(1))^k}{k}+O_k(p^{-1})\qquad(p\to\infty),
+  c^{(a)}_{p^k}=\frac{1-(1-\gstar(1))^k}{k}+O_k(p^{-1})\qquad(p\to\infty),
 \end{equation}
-so that $c_{p^k}-\frac1k=\frac{(-1)^{k+1}}{k}\bigl(\gstar(1)-1\bigr)^k+O_k(p^{-1})$: the limit is close to $1/k$ for $k\ge2$ only because $\gstar(1)-1=0.0844\ldots$ is small.
+so that $c^{(a)}_{p^k}-\frac1k=\frac{(-1)^{k+1}}{k}\bigl(\gstar(1)-1\bigr)^k+O_k(p^{-1})$: the limit is close to $1/k$ for $k\ge2$ only because $\gstar(1)-1=0.0844\ldots$ is small.
 \item With $U_{\zst}(s) := \Log\frac{\zst(s)}{w_1\zeta(s)}=\Log\frac1{w_1}+\Log\Bigl(1+\frac{R(s)}{\zeta(s)}\Bigr)$, $U_{\zst}$ is holomorphic at $s=1$ with $U_{\zst}(1)=\Log(1/w_1)=1-\tfrac12\log(2\pi)=0.08106146679\ldots$; for $\ReE s>\tfrac32$, $U_{\zst}(s)=\sum_{n\ge2}b_nn^{-s}$ with $b_n:=\frac{\Lambda_a(n)-\Lambda(n)}{\log n}$; hence
 \begin{equation}\label{eq:Pi-a-split}
   \Pi_a(x)=\Pi(x)+Q_\Pi(x),\qquad Q_\Pi(x):=\sum_{n\le x}b_n=\frac{\psi_a(x)-\psi(x)}{\log x}+\int_2^x\frac{\psi_a(t)-\psi(t)}{t\log^2t}\dd t .
@@ -731,7 +731,7 @@ Moreover $-U_{\zst}'(s)=-\frac{\zst'}{\zst}(s)+\frac{\zeta'}{\zeta}(s)$ is holom
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.85\textwidth]{numerics/plots/pi_a.png}
-\caption{The star prime-power counting function $\Pi_a(x)=\sum_{n\le x}\Lambda_a(n)/\log n$ against Riemann's $\Pi(x)=\sum_{p^k\le x}1/k$ (\texttt{numerics/plot\_pi\_a.py}). (a) The jumps $c^{(a)}_n=\Lambda_a(n)/\log n$ for $n\le60$: at primes $c^{(a)}_p=\Gamma^*(1)/\Gamma^*(p)\to\Gamma^*(1)=1.0844\ldots$ (Proposition~\ref{prop:pi-a}(ii)); at prime powers $c_{p^k}\approx\frac{1-(1-\Gamma^*(1))^k}{k}$, i.e.\ $1/k$ up to $O(0.0844^k)$ (Proposition~\ref{prop:pi-a}(ii)); at all other $n$ the jumps are small and negative. (b) $\Pi_a$ against $\Pi$ and $\mathrm{li}(x)$ for $x\le200$. (c) The defect $Q_\Pi(x)=\Pi_a(x)-\Pi(x)$ on logarithmic scales up to $10^6$, with the guides $0.03\,x^{1/2}$ (classical zero scale) and $0.5\,x^{1.0326}$ (the growth that would dominate if $\Theta_*=1.0326$, Conjecture~\ref{thm:bohr-zeros}).}
+\caption{The star prime-power counting function $\Pi_a(x)=\sum_{n\le x}\Lambda_a(n)/\log n$ against Riemann's $\Pi(x)=\sum_{p^k\le x}1/k$ (\texttt{numerics/plot\_pi\_a.py}). (a) The jumps $c^{(a)}_n=\Lambda_a(n)/\log n$ for $n\le60$: at primes $c^{(a)}_p=\gstar(1)/\gstar(p)\to\gstar(1)=1.0844\ldots$ (Proposition~\ref{prop:pi-a}(ii)); at prime powers $c^{(a)}_{p^k}\approx\frac{1-(1-\gstar(1))^k}{k}$, i.e.\ $1/k$ up to $O(0.0844^k)$ (Proposition~\ref{prop:pi-a}(ii)); at all other $n$ the jumps are small and negative. (b) $\Pi_a$ against $\Pi$ and $\mathrm{li}(x)$ for $x\le200$. (c) The defect $Q_\Pi(x)=\Pi_a(x)-\Pi(x)$ on logarithmic scales up to $10^6$, with the guides $0.03\,x^{1/2}$ (classical zero scale) and $0.5\,x^{1.0326}$ (the growth that would dominate if $\Theta_*=1.0326$, Conjecture~\ref{thm:bohr-zeros}).}
 \label{fig:pi-a}
 \end{figure}
 
@@ -742,7 +742,7 @@ Moreover $-U_{\zst}'(s)=-\frac{\zst'}{\zst}(s)+\frac{\zeta'}{\zeta}(s)$ is holom
 Classical $\zeta(s)$ & Analog for $\zst(s)$ \\
 \midrule
 Pole at $s=1$, residue $1$ & Poles $s=1-j$ of residue $d_j$ (Thm~\ref{thm:zst-J}) \\
-Euler product & none: not multiplicative; but $\Log\frac{\zst}{w_1}=\sum_{n\ge2}\frac{\Lambda_a(n)}{\log n}n^{-s}$ with $c^{(a)}_p=\frac{\Gamma^*(1)}{\Gamma^*(p)}$ exactly (Prop~\ref{prop:pi-a}) \\
+Euler product & none: not multiplicative; but $\Log\frac{\zst}{w_1}=\sum_{n\ge2}\frac{\Lambda_a(n)}{\log n}n^{-s}$ with $c^{(a)}_p=\frac{\gstar(1)}{\gstar(p)}$ exactly (Prop~\ref{prop:pi-a}) \\
 Functional equation $\zeta(s)=\chi(s)\zeta(1-s)$ & none; instead the defect identity $\zst(s)-\chi(s)\zst(1-s)=D_{\mathrm{FE}}(s)$ with $|D_{\mathrm{FE}}|\le0.4215$ on the critical line (Prop~\ref{prop:defect-FE}) \\
 $\Pi(x)=\sum_{p^k\le x}\frac1k$ & $\Pi_a(x)=\Pi(x)+Q_\Pi(x)$; $Q_\Pi$ unbounded, of the scale of the PNT error term up to $10^6$ (Prop~\ref{prop:pi-a}, Obs~\ref{obs:Q-growth}) \\
 Hadamard product for $\xi(s)$ & none: $\xi_*=\zst/\Gamma(s-1)$ is entire, but its zeros are unknown and there is no symmetry pairing them (Rem~\ref{rem:hadamard}) \\
@@ -797,7 +797,7 @@ Star prime powers and the defect (T7 block of the same script; Propositions~\ref
   c^{(a)}_2 = 1.04052019004578\ldots,\quad c^{(a)}_3 = 1.05483413980142\ldots,\quad c^{(a)}_5 = 1.06653681267053\ldots,
 \]
 \[
-  c^{(a)}_7 = 1.07161275014531\ldots,\quad c^{(a)}_{11} = 1.07625539692036\ldots,\quad c^{(a)}_{13} = 1.07750962169941\ldots\ \longrightarrow\ \Gamma^*(1),
+  c^{(a)}_7 = 1.07161275014531\ldots,\quad c^{(a)}_{11} = 1.07625539692036\ldots,\quad c^{(a)}_{13} = 1.07750962169941\ldots\ \longrightarrow\ \gstar(1),
 \]
 \[
   c^{(a)}_4 = 0.5207829922\ldots,\qquad c^{(a)}_6 = -0.02808254202\ldots,\qquad c^{(a)}_{12} = -0.01420978489\ldots,
