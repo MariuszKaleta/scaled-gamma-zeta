@@ -30,7 +30,7 @@ Write $N = 2m-1$ and let $V(n_1,\dots,n_r) := v_3\binom{m+r-1}{r} - \sum_{i=1}^r
 \end{align*}
 \emph{Lemma A (deficit floor).} $f(e) \ge \tfrac56 e$ for every $e \ge 1$: for $1 \le e \le 5$ this is a direct check, and for $e \ge 6$, $v_3(e+3) \le \log_3(e+3)$ while $\phi(e) = \tfrac e6 + 1 - \log_3(e+3)$ is increasing with $\phi(6) = 0$. Hence $D \ge \tfrac56 k_3$.
 
-\emph{Lemma B (uniform binomial bound).} First the exact identity $\Delta(m,k_3) = v_3\binom{3m-2}{k} - v_3\binom{2m-1}{k}$: since $r = 2m-1-k_3$, one has $\binom{m+r-1}{r} = \binom{3m-2-k_3}{m-1}$, and the quotient $\binom{3m-2}{m-1}\big/\binom{3m-2-k_3}{m-1} = \prod_{j=1}^{k}\frac{3m-1-j}{2m-j} = \binom{3m-2}{k}\big/\binom{2m-1}{k}$. Now with $N = 3m-2 \equiv 1 \pmod 3$, $M = 2m-1$, and the linear coupling $3M = 2N+1$, the indicator expansion $v_3(\cdot) = \sum_{a\ge1}\mathbf 1[3^a \mid \cdot]$ gives
+\emph{Lemma B (uniform binomial bound).} First the exact identity $\Delta(m,k_3) = v_3\binom{3m-2}{k_3} - v_3\binom{2m-1}{k_3}$: since $r = 2m-1-k_3$, one has $\binom{m+r-1}{r} = \binom{3m-2-k_3}{m-1}$, and the quotient $\binom{3m-2}{m-1}\big/\binom{3m-2-k_3}{m-1} = \prod_{j=1}^{k_3}\frac{3m-1-j}{2m-j} = \binom{3m-2}{k_3}\big/\binom{2m-1}{k_3}$. Now with $N = 3m-2 \equiv 1 \pmod 3$, $M = 2m-1$, and the linear coupling $3M = 2N+1$, the indicator expansion $v_3(\cdot) = \sum_{a\ge1}\mathbf 1[3^a \mid \cdot]$ gives
 \[
   \Delta(m,k_3) = \sum_{a\ge1} T_a, \qquad
   T_a = \mathbf 1\bigl[N \bmod 3^a < k_3 \bmod 3^a\bigr] - \mathbf 1\bigl[M \bmod 3^a < k_3 \bmod 3^a\bigr] \in \{-1,0,1\}.
@@ -240,13 +240,23 @@ a power series with coefficients in $\Q[d]$ and a double zero at $w=0$; hence $t
   M_1^{(d)} = \int_0^1 (1-w)\,t_d'(w)\dd w = (d-1)\int_0^1 \frac{w}{d-w}\dd w = (d-1)\Bigl(d\log\frac{d}{d-1} - 1\Bigr).
 \]
 This number is transcendental for every finite integer $d \ge 2$: $\log\frac{d}{d-1}$ is the logarithm of an algebraic number different from $0$ and $1$, hence transcendental (Hermite--Lindemann), and multiplication by the nonzero algebraic $(d-1)d$ cannot cancel it. In the tree limit $d \to \infty$, where the outer pole $w=d$ escapes to infinity and the cubic ODE \eqref{eq:riccati} becomes autonomous, $M_1^{(d)} \to \tfrac12$.
+\item \emph{The Catalan collapse.} For every integer $m \ge 2$, the lower branch at $d=2$ is the constant
+\begin{equation}\label{eq:FC-collapse}
+  E^{(2)}(m) = (-1)^m\,4 .
+\end{equation}
+\emph{Proof.} For $d = 2$, $t_2(w) = 2\log(1-\tfrac w2) - \log(1-w) = \log\bigl(1 + \tfrac{w^2}{4(1-w)}\bigr)$. Put $z := \tfrac{w^2}{4(1-w)}$, i.e.\ $w^2 + 4zw - 4z = 0$; this is a two-sheeted cover of a slit punctured neighbourhood of $z = 0$, with sheets $w_\pm(z) = -2z \pm 2\sqrt{z^2+z}$, both tending to $0$ as $z \to 0$ and, by Vieta's formula, $w_+(z) + w_-(z) = -4z$, hence $w_+'(z) + w_-'(z) = -4$. For $m \ge 2$ the meromorphic form $t_2(w)^{-m}\dd w$ has its only pole in $|w| < \tfrac12$ at $w = 0$; deforming the residue contour sheet by sheet through the cover ($t_2(w) = \log(1+z)$, $\dd w = w_\pm'(z)\dd z$) gives
+\[
+  [w^{-1}]\,t_2(w)^{-m} = \sum_{\pm}\operatorname{Res}_{z=0}\bigl(\log(1+z)\bigr)^{-m}w_\pm'(z)\,\dd z
+  = -4\,\operatorname{Res}_{z=0}\frac{\dd z}{\bigl(\log(1+z)\bigr)^m}.
+\]
+Writing $u := \log(1+z)$, so that $z = e^u - 1$ and $\dd z = e^u\dd u$, the last residue equals $\operatorname{Res}_{u=0}u^{-m}e^u\dd u = [u^{m-1}]e^u = 1/(m-1)!$. Hence $E^{(2)}(m) = (-1)^{m+1}(m-1)!\cdot\bigl(-4/(m-1)!\bigr) = (-1)^m 4$.
 \end{enumerate}
 \end{proposition}
 
 \begin{numericalobservation}[Fuss--Catalan dichotomy: the $d=2$ collapse, polynomial numerator, and sporadic denominators]\label{obs:FC-census}
-The following refinements of Proposition~\ref{prop:FC-core} are verified numerically (exact integer arithmetic through the ranges of Table~\ref{tab:ch4-census}) but not proved:
+Apart from the collapse (i), which is now proved, the following refinements of Proposition~\ref{prop:FC-core} are verified numerically (exact integer arithmetic through the ranges of Table~\ref{tab:ch4-census}) but not proved:
 \begin{enumerate}[label=(\roman*)]
-\item The lower branch collapses at the Catalan value $d=2$ to the constant $E^{(2)}(m) = (-1)^m 4$ (a proof for all $m$ is open).
+\item The lower branch collapses at the Catalan value $d=2$ to the constant $E^{(2)}(m) = (-1)^m 4$; this is proved in Proposition~\ref{prop:FC-core}(iii), \eqref{eq:FC-collapse}, and is the only member of the family for which such a closed form is known.
 \item Writing
 \[
   E^{(d)}(m) = \frac{(d+1)\,P_m(d)}{D_m\,d^{m-1}(d-1)^m},
@@ -270,7 +280,7 @@ $P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$, with $2$-adic denominator va
 
 \begin{table}[ht]
 \centering
-\caption{Census ranges of Chapter~\ref{ch:padic}. A range is the extent to which a statement has been checked, not a bound of its validity; the methods are described at the references given, and none of these censuses is reproduced by \texttt{verify/run\_core\_checks.py} (see the Introduction).}
+\caption{Census ranges of Chapter~\ref{ch:padic}. A range is the extent to which a statement has been checked, not a bound of its validity; the methods are described at the references given. The onset census, the anomalous events, the no-beater inequality, the cohort census (at $p=7$ and $p=19$) and the Catalan collapse are reproduced by \texttt{verify/run\_core\_checks.py}; the other censuses are not (see the Introduction).}
 \label{tab:ch4-census}
 \small
 \begin{tabular}{@{}p{3.2cm}p{3.4cm}p{5.6cm}p{2.4cm}@{}}
@@ -283,12 +293,12 @@ $p=5$ cohort & $m\le 60$ & the greedy max-$G$ cohort is a singleton & Obs.~\ref{
 $p=5$ coupling bounds & $m\le 200$, $1\le r<q$ & $2X\le q$, $2Y+2\ge r+1$; factorial embedding $v_5(X!)-v_5(Y!) \le v_5(q!)-v_5(r!)$ & Obs.~\ref{obs:p5-clean} \\
 Greedy identity, $p\in\{7,11,13,17,19\}$ & $2\le m\le 300$ & $v_p(\den E(m)) = G_p(\text{greedy})$; zero numerator events & Rem.~\ref{rem:greedy-general} \\
 Cohort census & $2\le m\le 120$ & greedy is a max-$G$ maximizer (zero violations) & Rem.~\ref{rem:greedy-general} \\
-No-beater inequality & $m\le 300$, $p\in\{5,7,11,13\}$ & $C_p(\text{greedy}) \le k + C_p(\mathcal M)$ for every competitor $\mathcal M$ & Rem.~\ref{rem:greedy-general} \\
+No-beater inequality & $2\le m\le 300$, $p\in\{7,11,13,17,19\}$ & $C_p(\text{greedy}) \le k + C_p(\mathcal M)$ for every competitor $\mathcal M$ & Rem.~\ref{rem:greedy-general} \\
 Four irregularity families & $p\le 523$ ($98$ odd primes); Choi predicate by modular $(v,u)$-adic reversion through $K=360$ & pairwise distinct; incidence counts, exclusively-Choi primes, pairwise and triple intersections & Obs.~\ref{obs:four-families} \\
 Nemes-irregular density & $p\le 10^4$ & density $0.621 \to 1-e^{-1}$; drop multiplicities $\mathrm{Poisson}(1)|_{\ge1}$ & Obs.~\ref{obs:four-families} \\
 Numerator law & $2\le m\le 300$ & $v_2(\num_m) = m+1$, $\sgn(\num_m) = (-1)^{\lfloor m/2\rfloor}$, $\gcd(O_m,D_m) = 1$ & Obs.~\ref{obs:Om-bridge} \\
 Coprimality & $m\le 80$ & $\gcd(O_m,(m-1)!) = 1$ & Obs.~\ref{obs:Om-coprime} \\
-Catalan collapse $d=2$ & $m\le 200$ & $E^{(2)}(m) = (-1)^m 4$ & Obs.~\ref{obs:FC-census}(i) \\
+Catalan collapse $d=2$ & $m\le 200$ (census) & $E^{(2)}(m) = (-1)^m 4$ (proved) & Prop.~\ref{prop:FC-core}(iii), Obs.~\ref{obs:FC-census}(i) \\
 Palindromic numerator & $m\le 60$ & $P_m(d)$ palindromic of degree $2m-2$ & Obs.~\ref{obs:FC-census}(ii) \\
 $2$-adic denominator law (Fuss--Catalan) & no separate range recorded & trichotomy in $d \bmod 4$ for $v_2(\den E^{(d)}(m))$ & Obs.~\ref{obs:FC-census}(ii) \\
 Sporadic denominators & $m\le 800$ ($p\le 503$); exact $c_{1,m}$ levels $m\le 400$ & channels A and B; residue classes mod $p-2$ & Obs.~\ref{obs:FC-census}(iii) \\

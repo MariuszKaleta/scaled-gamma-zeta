@@ -978,7 +978,26 @@ def main():
     ok("ch4 the drops are isolated: no further event for p=23,29,31 in the nine values of m after each drop",
        all(next(e[1] for e in _ev if e[0] == _p and e[1] > _ms) > _ms + 9 for _p, _ms in ((23, 6), (29, 19), (31, 22))),
        f"events={_ev}")
-    print("\n--- ch2 thm:zst-realzeros (S4)-(S5): cut-sum F(x), remainder and derivative bounds, one zero per neighbourhood (x in [5, 25]) ---")
+    print("\n--- ch4 prop:FC-core(iii): Catalan collapse E^(2)(m) = (-1)^m 4 (exact, m = 2..10) ---")
+    _W2 = 24
+    def _ser_inv(c):
+        r = [Fraction(0)] * len(c); r[0] = Fraction(1) / c[0]
+        for k in range(1, len(c)):
+            r[k] = -sum(c[i] * r[k - i] for i in range(1, k + 1)) / c[0]
+        return r
+    def _ser_mul(a, b):
+        return [sum(a[i] * b[k - i] for i in range(k + 1)) for k in range(len(a))]
+    _t2 = [Fraction(0)] * _W2
+    for k in range(2, _W2): _t2[k] = Fraction(1, k) * (1 - Fraction(1, 2 ** (k - 1)))
+    _t2inv = _ser_inv(_t2[2:]) + [Fraction(0)] * 2          # t_2^{-1} = w^{-2} * (...)
+    _badE2 = []
+    for m in range(2, 11):
+        tm = [Fraction(1)] + [Fraction(0)] * (_W2 - 1)
+        for _ in range(m): tm = _ser_mul(tm, _t2inv)
+        E2 = (-1) ** (m + 1) * factorial(m - 1) * tm[2 * m - 1]   # [w^{-1}] t_2^{-m}
+        if E2 != (-1) ** m * 4: _badE2.append((m, E2))
+    ok("ch4 Catalan collapse: E^(2)(m) = (-1)^m 4 exactly for m = 2..10 (residue proof prop:FC-core(iii))", not _badE2, f"bad={_badE2}")
+    print("\n--- ch2 thm:zst-realzeros (S4)-(S5): cut-sum F(x), remainder and derivative bounds, one zero per neighbourhood (x in [4, 25]) ---")
     _A2, _A2l, _Cl = mp.mpf("0.0479"), mp.mpf("0.0725"), mp.mpf("0.968")
     def _r_cut(th):
         return 1 - th / mp.tan(th) + mp.log(th / mp.sin(th))
@@ -1001,12 +1020,13 @@ def main():
         b = 4 * pi * mp.sqrt(x + 1) / ((x + mp.mpf("0.5")) * (x - mp.mpf("0.5")))
         return (b * _A2 * (3 * pi / 2 + 1 / (2 * (x + 1)) + 1 / (x + 0.5) + 1 / (x - 0.5))
                 + b * _A2l + mp.sqrt(x + 1) * ((3 * pi / 2 + 1 / (2 * (x + 1)) + _Cl / pi) * zh + zhp))
-    _grid = [mp.mpf(5) + mp.mpf(i) / 24 for i in range(0, 24 * 20 + 1)]
+    _grid = [mp.mpf(4) + mp.mpf(i) / 24 for i in range(0, 24 * 21 + 1)]
     _vals = [(_x, _F_cut(_x)) for _x in _grid]
-    ok("ch2 (S4): R_hi(5) < 0.0965 and R_1,hi(5) < 0.616; R_hi, x R_hi, R_1,hi decreasing on [5, 25]",
-       _Rhi(5) < mp.mpf("0.0965") and _R1hi(5) < mp.mpf("0.616")
+    ok("ch2 (S4): R_hi(4) < 0.1569, R_1,hi(4) < 1.0039, R_hi(5) < 0.0965, R_1,hi(5) < 0.616, 5 R_hi(5) < 0.4825; R_hi, x R_hi, R_1,hi decreasing on [4, 25]",
+       _Rhi(4) < mp.mpf("0.1569") and _R1hi(4) < mp.mpf("1.0039") and _Rhi(5) < mp.mpf("0.0965") and _R1hi(5) < mp.mpf("0.616")
+       and 5 * _Rhi(5) < mp.mpf("0.4825")
        and all(_Rhi(_grid[i + 1]) <= _Rhi(_grid[i]) and _grid[i + 1] * _Rhi(_grid[i + 1]) <= _grid[i] * _Rhi(_grid[i]) and _R1hi(_grid[i + 1]) <= _R1hi(_grid[i]) for i in range(len(_grid) - 1)),
-       f"Rhi(5)={mp.nstr(_Rhi(5), 6)} R1hi(5)={mp.nstr(_R1hi(5), 6)}")
+       f"Rhi(4)={mp.nstr(_Rhi(4), 6)} R1hi(4)={mp.nstr(_R1hi(4), 6)} Rhi(5)={mp.nstr(_Rhi(5), 6)} R1hi(5)={mp.nstr(_R1hi(5), 6)}")
     _okB = True; _worst = mp.inf
     for _x, _fx in _vals:
         _rem = abs(_fx - _lead(_x)); _bd = mp.sin(mp.pi / 8) - mp.pi / (6 * _x) - _Rhi(_x)
@@ -1021,8 +1041,8 @@ def main():
         if _rem > _Rhi(_x) * 1.0 + mp.mpf("1e-9"): _okB = False
     ok("ch2 (S4)-(S5): |F - lead| <= R_hi, |F| >= sin(pi/8) - pi/(6x) - R_hi outside, |F'| >= 3pi/2 cos(pi/8) - (...) - R_1,hi inside the 1/12-neighbourhoods",
        _okB, f"min(|F'|-lb)={mp.nstr(_worst, 4)}")
-    _okC = all(mp.sign(_F_cut(m)) == mp.sign(mp.diff(_F_cut, m)) for m in (7, 9, 11, 13))
-    ok("ch2 (S5): sgn F(m) = sgn F'(m) at the odd gap boundaries m = 7, 9, 11, 13", _okC)
+    _okC = all(mp.sign(_F_cut(m)) == mp.sign(mp.diff(_F_cut, m)) == -mp.sign(mp.sin(3 * mp.pi * m / 2)) for m in (5, 7, 9, 11, 13))
+    ok("ch2 (S5): sgn F(m) = sgn F'(m) = -sgn sin(3 pi m / 2) at the odd integers m = 5, 7, 9, 11, 13", _okC)
     print("\n=== ALL CORE CHECKS PASSED ===")
 
 if __name__ == "__main__":

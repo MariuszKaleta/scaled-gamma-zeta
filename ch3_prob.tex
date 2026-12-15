@@ -48,7 +48,7 @@ with $\delta_\infty = \tfrac14$ (the raw values $\sqrt n\,(\tfrac14 - \delta_n)$
 \[
   \tfrac12\eta^2 = -\tfrac1a - \log\bigl(1 - \tfrac1a\bigr) = \frac{1}{2a^2} + \frac{1}{3a^3} + \cdots,
 \]
-so $\eta = \pm\tfrac1a\bigl(1 + \tfrac1{3a} + \cdots\bigr)$ and $\eta\sqrt{a/2} = \pm\tfrac1{\sqrt{2a}} + \cdots \to 0$. Thus $\tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) = \tfrac12 \mp \tfrac1{\sqrt{2\pi a}} + O(a^{-3/2})$ near the transition point, and the zero condition $Q = \tfrac12$ reads $\tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) = \tfrac12 - S(a,\eta)$: a balance of two $O(a^{-1/2})$ quantities. Heuristically, the balance is governed by an exponentially small Stokes factor carried by $S(a,\eta)$ when the imaginary part is turned on, which is consistent with the logarithmic scaling $\ImE_n \sim \tfrac{1}{4\pi}\log n$; but the precise form of the balance, and in particular the constants $C$ and $q$, requires a full Stokes-coefficient matching and remains open. No proof of (ii) is given: it is a numerical statement (Observation~\ref{obs:yo-ladder}).
+so $\eta\sqrt{a/2} = \pm\tfrac1{\sqrt{2a}}\bigl(1 + O(a^{-1})\bigr) \to 0$ with either sign of $\eta$. For the root $\eta<0$ selected in the statement, $\tfrac12\operatorname{erfc}(\eta\sqrt{a/2}) = \tfrac12 + \tfrac1{\sqrt{2\pi a}} + O(a^{-3/2})$ near the transition point (for $\eta>0$ the sign of the second term is reversed), and the zero condition $Q = \tfrac12$ reads $\tfrac12 + \tfrac1{\sqrt{2\pi a}} + O(a^{-3/2}) = \tfrac12 - S(a,\eta)$, i.e.\ $S(a,\eta) = -\tfrac1{\sqrt{2\pi a}} + O(a^{-3/2})$: a balance of two $O(a^{-1/2})$ quantities. Heuristically, the balance is governed by an exponentially small Stokes factor carried by $S(a,\eta)$ when the imaginary part is turned on, which is consistent with the logarithmic scaling $\ImE_n \sim \tfrac{1}{4\pi}\log n$; but the precise form of the balance, and in particular the constants $C$ and $q$, requires a full Stokes-coefficient matching and remains open. No proof of (ii) is given: it is a numerical statement (Observation~\ref{obs:yo-ladder}).
 
 (iv) Expanding $\gamma(1+s,s) = s^{1+s}\sum_{k\ge0}\frac{(-s)^k}{k!(1+s+k)}$ and dividing by $\Gamma(1+s) = 1 - \gamma s + O(s^2)$ gives $P(1+s,s) = s + s^2\log s + (\gamma - \tfrac32)s^2 + O(s^3\log^2 s)$ (the $s^3$ term carries $s^3\log^2 s$ from the second order of $s^{1+s} = s\,e^{s\log s}$); substituting into $\varphi = 1 - 2P$ yields \eqref{eq:phi-jet}. Since $\Phi_{\mathrm{W}}$ is entire whereas $\varphi''(s) = -4\log s + O(1)$ diverges at $s=0$, $\varphi \neq \Phi_{\mathrm{W}}$.
 \end{proof}
@@ -102,13 +102,13 @@ Put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so $H(0) = 0$, $H'(0) = \tfrac23
 \end{theorem}
 
 \begin{proof}
-Integrating $1 - \theta_s = s\int_0^\infty e^{-sx} H'(x)\dd x$ by parts gives $1 - \theta_s = H'(0) + \int_0^\infty e^{-sx} H''(x)\dd x = \tfrac23 - \tfrac16\int_0^\infty e^{-sx} g(x)\dd x$, which rearranges to (i). Since (for $m\ge2$, by Theorem~\ref{thm:triple}(ii))
+Integrating $1 - \theta_s = s\int_0^\infty e^{-sx} H'(x)\dd x$ by parts gives $1 - \theta_s = \bigl[-e^{-sx}H'(x)\bigr]_0^\infty + \int_0^\infty e^{-sx} H''(x)\dd x = H'(0) + \int_0^\infty e^{-sx} H''(x)\dd x = \tfrac23 - \tfrac16\int_0^\infty e^{-sx} g(x)\dd x$ (the boundary term at infinity vanishes for $s>0$ because $H'(x)\to\tfrac12$ is bounded), which rearranges to (i); letting $s\downarrow0$ also records the normalisation $\int_0^\infty g(x)\dd x = -6\int_0^\infty H''(x)\dd x = 6\bigl(H'(0)-H'(\infty)\bigr) = 6\bigl(\tfrac23-\tfrac12\bigr) = 1$, so that $\theta_{0^+} = \tfrac12$. Since (for $m\ge2$, by Theorem~\ref{thm:triple}(ii))
 \[
   H(x) = \sum_{m\ge1} \frac{2^{m-1}C[2m-1]}{m}\,x^m
   = \frac23 x + \sum_{m\ge2} \frac{(-1)^m E(m)}{2\,m!}\,x^m
 \]
 differentiating $j+2$ times at $x=0$ yields $g^{(j)}(0) = -6 H^{(j+2)}(0) = 3(-1)^{j+1} E(j+2)$, giving (ii).
-For (iii), recall $\rhoadd = R_0 + R_{-1}$ with $R_{-1}(x) = 1 + 1/\tau(x)$ and $R_0(x) = 1 - \tfrac1{\varepsilon(x)} = -\rho_0(x)$, where $\rho_0(x) = \sum_{n\ge1} n a_n e^{-nx} \to 0$ exponentially and $\tau(x) \sim x + \log x$; hence
+For (iii), recall $\rhoadd = \mathsf R_0 + \mathsf R_{-1}$ with $\mathsf R_{-1}(x) = 1 + 1/\tau(x)$ and $\mathsf R_0(x) = 1 - \tfrac1{\varepsilon(x)} = -\rho_0(x)$, where $\rho_0(x) = \sum_{n\ge1} n a_n e^{-nx} \to 0$ exponentially and $\tau(x) \sim x + \log x$; hence
 \[
   H'(x) = \tfrac12\rhoadd(x) = \tfrac12\bigl(-\rho_0(x) + 1 + 1/\tau(x)\bigr) = \tfrac12 + \tfrac{1}{2\tau(x)} + O(e^{-x}),
 \]
