@@ -13,7 +13,7 @@ Let $\{d_j\}_{j\ge0}$ be the inverse Stirling coefficients defined by the asympt
   = 1 - \frac{1}{12n} + \frac{1}{288n^2} + \frac{139}{51840 n^3} - \frac{571}{2488320 n^4} + \cdots
   \qquad (n \to \infty),
 \]
-so that $d_j = (-1)^j (2j-1)!!\,C[2j]$ and $\sgn(d_j) = (-1)^{\lfloor j/2\rfloor + 1}$ for $j \ge 1$ ($d_0 = 1$).
+so that $d_j = (-1)^j (2j-1)!!\,C[2j]$ and $\sgn(d_j) = (-1)^{\lfloor j/2\rfloor + 1}$ for $j \ge 1$ ($d_0 = 1$; the sign law is the period-$8$ law for $\sgn C[n]$ of Theorem~\ref{thm:Cnbose}, restricted to $n = 2j$).
 
 \begin{theorem}[Finite-$J$ representation and meromorphic continuation of $\zst$]\label{thm:zst-J}
 For $\ReE s > 1$, define the Gamma-star zeta function
@@ -141,7 +141,7 @@ $\zst(-x) = -\sqrt{2/\pi}\,\Gamma(\tfrac32+x)\cos(\pi x)\,G(-x)$ with $G(-x) = \
 \item \emph{Hankel deformation to an exact cut sum.} With $t = h(w)$ and $u = W_0(-e^{-1-t})$ (so $w = 1+u$, $t = -1-u-\log(-u)$, and $u \in (-1, 0)$ for $t \in (0, \infty)$ on the real axis),
 \[
   \mathcal S(x) := 2i\sum_{k\ge1}\int_0^{\pi}\bigl(r(\theta)+2\pi i k\bigr)^{-x-3/2}\dd\theta,
-  \qquad r(\theta) := G_{\mathrm{e}}(\theta/\pi) = 1 - \theta\cot\theta + \log\frac{\theta}{\sin\theta},
+  \qquad r(\theta) := G_{\mathrm{e}}(\theta/\pi) = 1 - \theta\cot\theta + \log\frac{\theta}{\sin\theta} (\text{the even Watson function } G_{\mathrm{e}} \text{ of } \eqref{eq:watson-ge}\text{)},
 \]
 where $\theta \in (0,\pi)$ is the angular variable on the cut, $r$ is real and increasing with $r(0^+) = 0$ (so $r(\theta) \sim \theta^2/2$ near the endpoint), and the dominant (Gaussian) endpoint of the $k$-th cut is $\theta = 0^+$, where $r(\theta) + 2\pi i k \to 2\pi i k$. Then $\zst(-x) = \dfrac{\Gamma(x+\tfrac32)}{\sqrt{2\pi}\,\sin(\pi x)}\,\ReE\bigl[e^{-i\pi x}\mathcal S(x)\bigr]$. The normalized object
 \[
@@ -154,13 +154,13 @@ is entire (the integer poles of $\zst(-x)$ are cancelled by $\sin(\pi x)$, and t
   \cos\!\Bigl(\tfrac{3\pi}{2}x - \tfrac{\pi}{2}j\Bigr)
   = \cos\frac{3\pi x}{2} - \frac{\pi}{6x}\sin\frac{3\pi x}{2} + O(x^{-2}),
 \]
-with the exact coefficient tie $(2j+1)!!\,b_j = 2^{j}r_j$, where $v(r)=\sqrt{2r}\sum_{j\ge0}b_jr^{j}$ is the inverse of $\theta\mapsto r(\theta)$ near $\theta=0$ and $r_j = d_j$ (the inverse-Stirling coefficients). The higher cuts $k\ge2$ obey the pointwise domination $|r(\theta)+2\pi i k| \ge |r(\theta)+2\pi i|$, contributing $O(2^{-x})$.
+with the exact coefficient tie $(2j+1)!!\,b_j = 2^{j}r_j$, where $v(r)=\sqrt{2r}\sum_{j\ge0}b_jr^{j}$ is the inverse of $\theta\mapsto r(\theta)$ near $\theta=0$ and $r_j = d_j$ (the inverse-Stirling coefficients). The higher cuts $k\ge2$ obey the pointwise domination $|r(\theta)+2\pi i k| \ge |r(\theta)+2\pi i|$, contributing $O(\sqrt{x}\,2^{-x})$ by the bound displayed in (S4).
 \item \emph{Rigorous remainder control.} Write $R^{(1)}(x)$ for the remainder of the $k=1$ cut beyond the leading two terms, $R_{\ge2}(x)$ for the total contribution of the cuts $k \ge 2$, and $R_{\mathrm{hi}}(x) := |R^{(1)}(x)| + |R_{\ge2}(x)|$. Two integrations by parts give $|R^{(1)}(x)| \le \dfrac{4\pi\sqrt{x+1}}{(x+\tfrac12)(x-\tfrac12)}\,A_2$ with $A_2 = 0.0479$, and, with $\nu := x + \tfrac32$ (the exponent of the cut integrand),
 \[
   |R_{\ge2}(x)| \le \sqrt{x+1}\,2^{-\nu}\Bigl(1+\frac{2}{\nu-1}\Bigr),
 \]
-using $|r(\theta)+2\pi i k| \ge 2\pi k$ and $\sum_{k\ge2}(2\pi k)^{-\nu} = (2\pi)^{-\nu}(\zeta(\nu)-1) \le 2^{-\nu}/(\nu-1)$ for $\nu > 1$; the derivative bounds carry the constants $A_{2,\log} = 0.0725$ and $C_{\log} = 0.968$.
-\item \emph{Conclusion.} Outside $\delta = \tfrac1{12}$-neighbourhoods of the one-term zeros $x_k^* = \tfrac{2k+1}{3}$, $|\cos\tfrac{3\pi x}{2}| \ge \sin\tfrac\pi8 > \tfrac{\pi}{6x} + R_{\mathrm{hi}}(x)$, so $F \ne 0$ there. Inside each neighbourhood, $|F'|>0$, so there is exactly one zero. At a gap boundary $x=m$, $\sgn F(m) = -\sgn\sin\tfrac{3\pi m}{2} = \sgn F'(m)$ pushes the unique zero strictly to the left of $m$. Counting per unit gap yields $2$ zeros in every odd gap $n\ge5$ and $1$ zero in every even gap $n \ge 6$; the gaps $n=1,\dots,4$ are settled by a $40$-digit direct verification. Summing per-gap counts gives \eqref{eq:zst-NT}; both zeros of an odd gap lie within $O(n^{-3/2})$ of adjacent one-term zeros separated by $\tfrac23$, giving $\Delta_{\mathrm{short}}(n) = \tfrac23 + O(n^{-3/2})$.
+using $|r(\theta)+2\pi i k| \ge 2\pi k$ and $\sum_{k\ge2}(2\pi k)^{-\nu} = (2\pi)^{-\nu}(\zeta(\nu)-1) \le 2^{-\nu}/(\nu-1)$ for $\nu > 1$; the derivative bounds (the analogues of the two displayed estimates for the $x$-differentiated integrand, which are what make $|F'|>0$ in (S5)) carry the constants $A_{2,\log} = 0.0725$ and $C_{\log} = 0.968$.
+\item \emph{Conclusion.} Outside $\delta = \tfrac1{12}$-neighbourhoods of the one-term zeros $x_k^* = \tfrac{2k+1}{3}$, $|\cos\tfrac{3\pi x}{2}| \ge \sin\tfrac\pi8 > \tfrac{\pi}{6x} + R_{\mathrm{hi}}(x)$, so $F \ne 0$ there. Inside each neighbourhood, $|F'|>0$, so there is exactly one zero. At an odd gap boundary $x=m$ (where the leading term $\cos\tfrac{3\pi x}{2}$ of the expansion in (S3) vanishes and the $j=1$ term dominates), $\sgn F(m) = -\sgn\sin\tfrac{3\pi m}{2} = \sgn F'(m)$ pushes the unique zero strictly to the left of $m$. Counting per unit gap yields $2$ zeros in every odd gap $n\ge5$ and $1$ zero in every even gap $n \ge 6$; the gaps $n=1,\dots,4$ are settled by a $40$-digit direct verification. Summing per-gap counts gives \eqref{eq:zst-NT}; both zeros of an odd gap lie within $O(n^{-3/2})$ of adjacent one-term zeros separated by $\tfrac23$, giving $\Delta_{\mathrm{short}}(n) = \tfrac23 + O(n^{-3/2})$.
 \end{enumerate}
 \end{proof}
 
@@ -187,9 +187,9 @@ is a \emph{numerical observation}, not part of Theorem~\ref{thm:zst-realzeros}: 
 \end{remark}
 
 \begin{theorem}[Explicit formula for $\psi_a(x)$: truncated identity and conditional residue form]\label{thm:psia}
-Define the weighted von Mangoldt function $\Lambda_a(n)$ by $-\frac{\zst'(s)}{\zst(s)} = \sum_{n=1}^\infty \Lambda_a(n) n^{-s}$ --- a Dirichlet series whose abscissa of absolute convergence equals $\max(1, \Theta_*)$, where $\Theta_*$ is the zero abscissa of $\zst$ (numerically $\Theta_* \approx 1.0326 > 1$, cf.\ Section~\ref{sec:zst-zeros-complex}; that $\Theta_*>1$ is Conjecture~\ref{thm:bohr-zeros}, so unconditionally the abscissa is only known to lie in $[1, \tfrac32]$, and \emph{not} merely $\ReE s > 1$) --- and its summatory function $\psi_a(x) := \sum_{n \le x} \Lambda_a(n)$ (with the usual half-jump at integers).
+Define the weighted von Mangoldt function $\Lambda_a(n)$ by $-\frac{\zst'(s)}{\zst(s)} = \sum_{n=1}^\infty \Lambda_a(n) n^{-s}$ --- a Dirichlet series which converges absolutely for $\ReE s > \tfrac32$ (item (i) below), so that its abscissa of absolute convergence lies in $[1, \tfrac32]$ and \emph{not} merely to the right of $\ReE s > 1$; it is natural to conjecture that this abscissa equals $\max(1, \Theta_*)$, where $\Theta_*$ is the zero abscissa of $\zst$ (numerically $\Theta_* \approx 1.0326 > 1$, cf.\ Section~\ref{sec:zst-zeros-complex}; that $\Theta_*>1$ is Conjecture~\ref{thm:bohr-zeros}) --- and its summatory function $\psi_a(x) := \sum_{n \le x} \Lambda_a(n)$ (with the usual half-jump at integers).
 \begin{enumerate}[label=(\roman*)]
-\item \emph{Unconditional truncated Perron identity.} $\zst$ is zero-free on $\ReE s \ge \tfrac32$: indeed $|\zst(s)| \ge \zeta(3)/\zeta(\tfrac32) - \tfrac1{12}\zeta(\tfrac52) - \tfrac1{288}\zeta(\tfrac72) > 0.34$ there, since $0 < 1 - 1/\gstar(n) \le 1 - e^{-1/(12n)} < \tfrac1{12n}$ by Robbins' bounds $e^{1/(12n+1)} < \gstar(n) < e^{1/(12n)}$ \cite{Robbins1955} (so $|1/\gstar(n) - 1| \le \tfrac1{12n}$, which is stronger than needed) and $|\zeta(\sigma+it)| \ge \zeta(2\sigma)/\zeta(\sigma)$ for $\sigma>1$. Consequently, for every $x > 1$ and $Y \ge 2$,
+\item \emph{Unconditional truncated Perron identity.} $\zst$ is zero-free on $\ReE s \ge \tfrac32$: indeed $|\zst(s)| \ge \zeta(3)/\zeta(\tfrac32) - \tfrac1{12}\zeta(\tfrac52) > 0.34$ there, since $0 < 1 - 1/\gstar(n) \le 1 - e^{-1/(12n)} < \tfrac1{12n}$ by Robbins' bounds $e^{1/(12n+1)} < \gstar(n) < e^{1/(12n)}$ \cite{Robbins1955} (so $|1/\gstar(n) - 1| \le \tfrac1{12n}$, which is stronger than needed) and $|\zeta(\sigma+it)| \ge \zeta(2\sigma)/\zeta(\sigma)$ for $\sigma>1$. Consequently, for every $x > 1$ and $Y \ge 2$,
 \begin{equation}\label{eq:psia-perron}
   \psi_a(x) = \frac{1}{2\pi i}\int_{3/2-iY}^{3/2+iY}\Bigl(-\frac{\zst'(s)}{\zst(s)}\Bigr)\frac{x^s}{s}\dd s
   + O\!\left(\sum_{n\ge1}|\Lambda_a(n)|\Bigl(\frac{x}{n}\Bigr)^{3/2}\min\Bigl(1,\ \frac{1}{Y\,|\log(x/n)|}\Bigr)\right),
@@ -205,7 +205,7 @@ where the sum runs over all zeros $\rho$ of $\zst(s)$ (summed symmetrically in $
 \end{theorem}
 
 \begin{proof}
-(i) Perron's formula applied to the absolutely convergent Dirichlet series $-\frac{\zst'(s)}{\zst(s)}\frac{x^s}{s}$ at $c = \tfrac32$ gives $\psi_a(x) = \frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}(-\frac{\zst'}{\zst})(s)\frac{x^s}{s}\dd s$ (for $x \notin \Z_{>1}$; the half-jump convention is absorbed in the error term), with the standard truncation error displayed in \eqref{eq:psia-perron}, in which $|\Lambda_a(n)|$ is required because the coefficients are signed. The pole $s=1$ (residue $d_0 = 1$ of $\zst$, hence residue $+x$ of the integrand) lies to the left of the line $c=\tfrac32$ and is \emph{not} crossed by this contour; it contributes the term $+x$ only when the contour is shifted left, as in (ii). The zero-free bound (same constants as in the statement): $|R(s)| \le \sum_n n^{-\sigma}\bigl(1 - e^{-1/(12n)}\bigr) < \tfrac1{12}\zeta(\sigma+1)$, while $|\zeta(\sigma+it)| \ge \prod_p(1+p^{-\sigma})^{-1} = \zeta(2\sigma)/\zeta(\sigma)$; at $\sigma = \tfrac32$ this gives $|\zst| \ge \zeta(3)/\zeta(\tfrac32) - \tfrac1{12}\zeta(\tfrac52) - \tfrac1{288}\zeta(\tfrac72) = 0.3444\ldots > 0.34$.
+(i) Perron's formula applied to the absolutely convergent Dirichlet series $-\frac{\zst'(s)}{\zst(s)}\frac{x^s}{s}$ at $c = \tfrac32$ gives $\psi_a(x) = \frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}(-\frac{\zst'}{\zst})(s)\frac{x^s}{s}\dd s$ (for $x \notin \Z_{>1}$; the half-jump convention is absorbed in the error term), with the standard truncation error displayed in \eqref{eq:psia-perron}, in which $|\Lambda_a(n)|$ is required because the coefficients are signed. The pole $s=1$ (residue $d_0 = 1$ of $\zst$, hence residue $+x$ of the integrand) lies to the left of the line $c=\tfrac32$ and is \emph{not} crossed by this contour; it contributes the term $+x$ only when the contour is shifted left, as in (ii). The zero-free bound (same constants as in the statement): $|R(s)| \le \sum_n n^{-\sigma}\bigl(1 - e^{-1/(12n)}\bigr) < \tfrac1{12}\zeta(\sigma+1)$, while $|\zeta(\sigma+it)| \ge \prod_p(1+p^{-\sigma})^{-1} = \zeta(2\sigma)/\zeta(\sigma)$; at $\sigma = \tfrac32$ this gives $|\zst| \ge \zeta(3)/\zeta(\tfrac32) - \tfrac1{12}\zeta(\tfrac52) = 0.3483\ldots > 0.34$.
 
 (ii) Shifting the contour left, the residue bookkeeping is purely local. The simple pole of $\zst$ at $s=1$ contributes residue $+x$; each zero $\rho$ of $\zst$ contributes $-x^\rho/\rho$; each simple pole $s = 1-j$ ($j \ge 2$) of $\zst$ gives a simple pole of $-\zst'/\zst$ with residue $+1$, contributing $\sum_{j\ge2} x^{1-j}/(1-j) = \log(1-x^{-1})$; and at $s=0$, $\zst(s) = -\tfrac{1}{12s} + c_{\zst,0} + O(s)$ gives $-\frac{\zst'(s)}{\zst(s)} = \frac{1}{s} + 12c_{\zst,0} + O(s)$, producing a double pole of $-\frac{\zst'}{\zst}\frac{x^s}{s}$ with residue $\log x + 12c_{\zst,0}$. Combining $\log x + \log(1-x^{-1}) = \log(x-1)$ yields \eqref{eq:psia} --- \emph{modulo} the tail and zero-sum convergence hypotheses stated in the theorem, which are not proved here.
 \end{proof}
@@ -293,9 +293,9 @@ where $\lambda_\sigma=0$ if $\mathrm{P}(\sigma)\le1$, and otherwise $\lambda_\si
 \end{lemma}
 
 \begin{proof}
-Write $r_p:=p^{-\sigma}$. The pointwise bound $\ReE(1-re^{i\theta})^{-1}\ge(1+r)^{-1}$ (the left side increases with $\cos\theta$) does not by itself bound the real part of the product, since $\ReE(z_1z_2)=\ReE z_1\,\ReE z_2-\ImE z_1\,\ImE z_2$; the modulus and the argument of each factor must be coupled.
+Write $x_p:=p^{-\sigma}$. The pointwise bound $\ReE(1-re^{i\theta})^{-1}\ge(1+r)^{-1}$ (the left side increases with $\cos\theta$) does not by itself bound the real part of the product, since $\ReE(z_1z_2)=\ReE z_1\,\ReE z_2-\ImE z_1\,\ImE z_2$; the modulus and the argument of each factor must be coupled.
 
-\emph{(i) Bohr reduction.} Since $\sum_pr_p<\infty$, the product $\prod_p(1-r_pe^{i\theta_p})^{-1}$ converges uniformly on the torus $\mathbb T^{\mathcal P}$, so $\mathcal G(\theta):=\ReE\prod_p(1-r_pe^{i\theta_p})^{-1}$ is continuous there. As $\{\log p\}_p$ is $\mathbb Q$-linearly independent, the curve $\theta_p\equiv t\log p\pmod{2\pi}$ is dense in the torus (Kronecker), and $\inf_t\ReE\zeta(\sigma-it)=\min_\theta\mathcal G(\theta)$.
+\emph{(i) Bohr reduction.} Since $\sum_px_p<\infty$, the product $\prod_p(1-x_pe^{i\theta_p})^{-1}$ converges uniformly on the torus $\mathbb T^{\mathcal P}$, so $\mathcal G(\theta):=\ReE\prod_p(1-x_pe^{i\theta_p})^{-1}$ is continuous there. As $\{\log p\}_p$ is $\mathbb Q$-linearly independent, the curve $\theta_p\equiv t\log p\pmod{2\pi}$ is dense in the torus (Kronecker), and $\inf_t\ReE\zeta(\sigma-it)=\min_\theta\mathcal G(\theta)$.
 
 \emph{(ii) Apollonius circle.} For $|w|=r<1$ the point $z=(1-w)^{-1}$ traces the circle $|z-(1-r^{2})^{-1}|=r/(1-r^{2})$. Hence, with $\varrho=|z|$ and $\phi=\arg z$ ($|\phi|\le\arcsin r$), $\varrho^{2}(1-r^{2})-2\varrho\cos\phi+1=0$, i.e. $\varrho\in\{\rho_-(|\phi|),\rho_+(|\phi|)\}$ with
 \[
@@ -303,29 +303,29 @@ Write $r_p:=p^{-\sigma}$. The pointwise bound $\ReE(1-re^{i\theta})^{-1}\ge(1+r)
 \]
 in particular $\varrho\ge\rho_-(|\phi|)$: a non-zero argument forces a larger modulus.
 
-\emph{(iii) Modulus--argument coupling.} Writing $z_p:=(1-r_pe^{i\theta_p})^{-1}$ we have $\zeta=\prod_pz_p$, so $\mathcal G=\bigl(\prod_p\varrho_p\bigr)\cos\bigl(\sum_p\phi_p\bigr)$. Since $\cos$ decreases on $[0,\pi]$, $\sum_p|\phi_p|\le A_\sigma<\tfrac\pi2$, and $\rho_-$ increases,
+\emph{(iii) Modulus--argument coupling.} Writing $z_p:=(1-x_pe^{i\theta_p})^{-1}$ we have $\zeta=\prod_pz_p$, so $\mathcal G=\bigl(\prod_p\varrho_p\bigr)\cos\bigl(\sum_p\phi_p\bigr)$. Since $\cos$ decreases on $[0,\pi]$, $\sum_p|\phi_p|\le A_\sigma<\tfrac\pi2$, and $\rho_-$ increases,
 \[
   \mathcal G(\theta)\;\ge\;\prod_p\rho_-(s_p)\,\cos\Bigl(\sum_ps_p\Bigr),\qquad s_p:=|\phi_p|,
 \]
-with equality when all $\phi_p\ge0$ lie on the branch $\rho_-$. Therefore $\min\mathcal G=\min\{\prod_p\rho_-(s_p)\cos S\}$ over $s_p\in[0,\arcsin r_p]$ with $\sum_ps_p=S\le A_\sigma$.
+with equality when all $\phi_p\ge0$ lie on the branch $\rho_-$. Therefore $\min\mathcal G=\min\{\prod_p\rho_-(s_p)\cos S\}$ over $s_p\in[0,\arcsin x_p]$ with $\sum_ps_p=S\le A_\sigma$.
 
-\emph{(iv) Inner minimisation.} For $\ell_p:=\log\rho_-$ on $[0,\arcsin r_p]$,
+\emph{(iv) Inner minimisation.} For $\ell_p:=\log\rho_-$ on $[0,\arcsin x_p]$,
 \[
-  \ell_p'(s)=\frac{\sin s}{\sqrt{r_p^{2}-\sin^{2}s}},\qquad \ell_p''(s)=\frac{r_p^{2}\cos s}{(r_p^{2}-\sin^{2}s)^{3/2}}>0,
+  \ell_p'(s)=\frac{\sin s}{\sqrt{x_p^{2}-\sin^{2}s}},\qquad \ell_p''(s)=\frac{x_p^{2}\cos s}{(x_p^{2}-\sin^{2}s)^{3/2}}>0,
 \]
 so $\ell_p$ is strictly convex and, for fixed $S$, the product is minimised at the unique point where $\ell_p'(s_p)=\lambda$ for all $p$ (Lagrange). This gives
 \[
-  \sin s_p=\frac{\lambda r_p}{\sqrt{1+\lambda^{2}}},\qquad \rho_-(s_p)=\frac{\sqrt{1+\lambda^{2}}}{\sqrt{1+\lambda^{2}(1-r_p^{2})}+r_p},
+  \sin s_p=\frac{\lambda x_p}{\sqrt{1+\lambda^{2}}},\qquad \rho_-(s_p)=\frac{\sqrt{1+\lambda^{2}}}{\sqrt{1+\lambda^{2}(1-x_p^{2})}+x_p},
 \]
 an interior point for every $p$, since $\lambda/\sqrt{1+\lambda^{2}}<1$.
 
 \emph{(v) Outer minimisation.} Let $\mathcal H(S)$ denote the inner minimum of (iv) multiplied by $\cos S$. By the envelope theorem $\frac{\dd}{\dd S}\log\mathcal H=\lambda(S)-\tan S$, where $S=\Xi_\sigma(\lambda)$. As $\tan$ is increasing, $\lambda-\tan S$ has the sign of $\arctan\lambda-\Xi_\sigma(\lambda)=:-g_\sigma(\lambda)$, and
 \[
-  g_\sigma'(\lambda)=\frac{1}{1+\lambda^{2}}\bigl(\Sigma_\sigma(\lambda)-1\bigr),\qquad \Sigma_\sigma(\lambda):=\sum_p\frac{r_p}{\sqrt{1+\lambda^{2}(1-r_p^{2})}},
+  g_\sigma'(\lambda)=\frac{1}{1+\lambda^{2}}\bigl(\Sigma_\sigma(\lambda)-1\bigr),\qquad \Sigma_\sigma(\lambda):=\sum_p\frac{x_p}{\sqrt{1+\lambda^{2}(1-x_p^{2})}},
 \]
-where $\Sigma_\sigma$ strictly decreases from $\Sigma_\sigma(0)=\mathrm{P}(\sigma)$ to $0$. If $\mathrm{P}(\sigma)\le1$ then $g_\sigma<0$ on $(0,\infty)$, $\mathcal H$ increases and the minimum is at $\lambda=0$, where the product is $\prod_p(1+r_p)^{-1}=\zeta(2\sigma)/\zeta(\sigma)$. If $\mathrm{P}(\sigma)>1$, then $g_\sigma$ increases on $(0,\tilde\lambda)$ and decreases on $(\tilde\lambda,\infty)$, where $\Sigma_\sigma(\tilde\lambda)=1$; since $g_\sigma(0)=0$ and $g_\sigma(\infty)=A_\sigma-\tfrac\pi2<0$, $g_\sigma$ has exactly one positive root $\lambda_\sigma$, $\mathcal H$ decreases for $\lambda<\lambda_\sigma$ and increases for $\lambda>\lambda_\sigma$, and $\min\mathcal G=\mathcal H(\lambda_\sigma)=\mathcal M_\sigma(\lambda_\sigma)$, with $\cos S=\cos(\arctan\lambda_\sigma)=(1+\lambda_\sigma^{2})^{-1/2}$ at the minimum.
+where $\Sigma_\sigma$ strictly decreases from $\Sigma_\sigma(0)=\mathrm{P}(\sigma)$ to $0$. If $\mathrm{P}(\sigma)\le1$ then $g_\sigma<0$ on $(0,\infty)$, $\mathcal H$ increases and the minimum is at $\lambda=0$, where the product is $\prod_p(1+x_p)^{-1}=\zeta(2\sigma)/\zeta(\sigma)$. If $\mathrm{P}(\sigma)>1$, then $g_\sigma$ increases on $(0,\tilde\lambda)$ and decreases on $(\tilde\lambda,\infty)$, where $\Sigma_\sigma(\tilde\lambda)=1$; since $g_\sigma(0)=0$ and $g_\sigma(\infty)=A_\sigma-\tfrac\pi2<0$, $g_\sigma$ has exactly one positive root $\lambda_\sigma$, $\mathcal H$ decreases for $\lambda<\lambda_\sigma$ and increases for $\lambda>\lambda_\sigma$, and $\min\mathcal G=\mathcal H(\lambda_\sigma)=\mathcal M_\sigma(\lambda_\sigma)$, with $\cos S=\cos(\arctan\lambda_\sigma)=(1+\lambda_\sigma^{2})^{-1/2}$ at the minimum.
 
-\emph{(vi) Evaluation for $\sigma=\tfrac54$.} All series converge absolutely. Truncating at $p\le3\cdot10^{6}$ and bounding the tail through $\mathrm{P}(\tfrac54)=1.34356457\ldots$ gives $\lambda_{5/4}=3.82416\ldots$ and $\mathcal M_{5/4}(\lambda_{5/4})=0.2051\ldots$ (convergence in the number of primes retained: $0.2493$ for $300$ primes, $0.2334$ for $1000$, $0.2243$ for $3000$, $0.2101$ for $2.2\cdot10^{5}$, $0.2051$ with the tail). A cruder but entirely explicit certificate, independent of this evaluation, follows from $\rho_-(s)\ge\frac{1}{1+r}\exp\!\bigl(\frac{s^{2}}{2r}\bigr)$ on $[0,\arcsin r]$ and Cauchy--Schwarz ($\sum_ps_p^{2}/r_p\ge S^{2}/\mathrm{P}(\sigma)$):
+\emph{(vi) Evaluation for $\sigma=\tfrac54$.} All series converge absolutely. Truncating at $p\le3\cdot10^{6}$ and bounding the tail through $\mathrm{P}(\tfrac54)=1.34356457\ldots$ gives $\lambda_{5/4}=3.82416\ldots$ and $\mathcal M_{5/4}(\lambda_{5/4})=0.2051\ldots$ (convergence in the number of primes retained: $0.2493$ for $300$ primes, $0.2334$ for $1000$, $0.2243$ for $3000$, $0.2101$ for $2.2\cdot10^{5}$, $0.2051$ with the tail). A cruder but entirely explicit certificate, independent of this evaluation, follows from $\rho_-(s)\ge\frac{1}{1+r}\exp\!\bigl(\frac{s^{2}}{2r}\bigr)$ on $[0,\arcsin r]$ and Cauchy--Schwarz ($\sum_ps_p^{2}/x_p\ge S^{2}/\mathrm{P}(\sigma)$):
 \[
   \mathcal G(\theta)\;\ge\;\frac{\zeta(\tfrac52)}{\zeta(\tfrac54)}\,\exp\Bigl(\frac{A_{5/4}^{2}}{2\,\mathrm{P}(\tfrac54)}\Bigr)\cos A_{5/4}\;=\;0.1214\ldots>0.117761\ldots
 \]
@@ -414,7 +414,7 @@ The zero set $\mathcal Z = \{\chi \in S : \widehat{P}(\chi) = 0\}$ is uncountabl
 \begin{proof}
 Throughout, $P^+(n)$ denotes the largest prime factor of $n$ ($P^+(1) := 1$), $p_1 = 2 < p_2 < \cdots$ are the primes, $p_{55} = 257$, and we work with the positive weights $\omega_n := \sqrt{2\pi}\,a_n = n^{-3/2}/\gstar(n)$ and the function $\Psi := \sqrt{2\pi}\,\Phi_{\mathrm{S}}$, which has the same zeros as $\Phi_{\mathrm{S}}$; the factor $\sqrt{2\pi}$ cancels in every comparison of a gain with the budget below. By Robbins' bounds $\Gamma(n+1) = \sqrt{2\pi n}\,(n/e)^n e^{\vartheta_n}$ with $1/(12n+1) < \vartheta_n < 1/(12n)$ \cite{Robbins1955},
 \begin{equation}\label{eq:gstar-robbins}
-  1 < \gstar(n) = e^{\vartheta_n} < e^{1/(12n)}, \qquad 0 < \omega_n < n^{-3/2}, \qquad r_n := 1 - \frac{1}{\gstar(n)} = 1 - e^{-\vartheta_n} < \frac{1}{12n}.
+  1 < \gstar(n) = e^{\vartheta_n} < e^{1/(12n)}, \qquad 0 < \omega_n < n^{-3/2}, \qquad 1 - \frac{1}{\gstar(n)} = 1 - e^{-\vartheta_n} < \frac{1}{12n}.
 \end{equation}
 
 \emph{Step 1 ($p$-adic coordinates on the solenoid).} Let $\iota:\R\to\mathbb{T}^{\N}$, $\iota(t) := (e^{-2\pi i t/n})_{n\ge1}$, and let $S' := \overline{\iota(\R)}\subset\mathbb{T}^{\N}$; this is a compact subgroup of $\mathbb{T}^{\N}$, and it is the standard model of the solenoid dual to $\Q_{\mathrm{d}}$ (the compatible system $z_{n} = z_{kn}^{k}$ of the inverse limit is recovered from $z_n := \chi(1/n)$, and we henceforth identify $S' = S$). Put $\widehat{\Z} := \varprojlim_N(\Z/N\Z) \cong \prod_p \Z_p$. For $n = \prod_{p\mid n} p^{e_p}$ let $u_{n,p}$ denote the inverse of $n/p^{e_p}$ modulo $p^{e_p}$. Then
@@ -442,7 +442,7 @@ with $u_{dp^e,p} \equiv d^{-1} \pmod{p^e}$. By \eqref{eq:chi-coords} the value $
 \end{equation}
 By \eqref{eq:gstar-robbins} and the Euler product $\sum_{P^+(n)\le p} n^{-3/2} = \prod_{q\le p}(1-q^{-3/2})^{-1}$,
 \begin{equation}\label{eq:step-bound}
-  |V_p(x;\kappa)| \;\le\; \sum_{n\in\mathcal N_p} n^{-3/2} = p^{-3/2}\prod_{q\le p}\frac{1}{1-q^{-3/2}} \;<\; \zeta(\tfrac32)\,p^{-3/2}.
+  |V_p(x;\kappa)| \;\le\; \sum_{n\in\mathcal N_p} n^{-3/2} \;\le\; p^{-3/2}\prod_{q\le p}\frac{1}{1-q^{-3/2}} \;<\; \zeta(\tfrac32)\,p^{-3/2}.
 \end{equation}
 
 \emph{Step 3 (directional gain).} Fix a prime $p\ge3$, $x\in[0,1)$, $(\kappa_q)_{q<p}$ and a unit vector $u\in\mathbb{T}\subset\C$, and let $g(\kappa_p) := \ReE\bigl(\overline{u}\,V_p(x;\kappa)\bigr)$, a continuous function on $\Z_p$ (a uniformly convergent sum of characters). Write $\chi_\pm(\kappa_p) := e^{\mp 2\pi i(\kappa_p\bmod p)/p}$ (so that $\psi_{d,1} = \chi_\pm$ exactly when $u_{dp,p} \equiv \pm 1 \pmod p$, i.e.\ $d \equiv \pm 1 \pmod p$) and let $\int_{\Z_p}$ denote integration with respect to normalized Haar measure. Each summand $\psi_{d,e}(\kappa_p) := e^{-2\pi i(\kappa_p \bmod p^e)u_{dp^e,p}/p^e}$ of $V_p$ is a character of $\Z_p$ of conductor $p^e$ (as $\gcd(u_{dp^e,p},p)=1$), so $\int_{\Z_p}\psi_{d,e} = 0$, and for $e\ge2$ it is orthogonal to $\chi_\pm$, while $\int_{\Z_p}\psi_{d,1}\,\overline{\chi_\pm} = 1$ iff $u_{dp,p} \equiv \pm1 \pmod p$ iff $d \equiv \pm1 \pmod p$. Hence, with $\widehat F(\chi) := \int_{\Z_p}F\overline{\chi}$,
@@ -450,16 +450,16 @@ By \eqref{eq:gstar-robbins} and the Euler product $\sum_{P^+(n)\le p} n^{-3/2} =
   \widehat V_p(\chi_+) = \sum_{\substack{d\equiv1\,(p)\\ P^+(d)<p}} \omega_{dp}\,c_{d}(x,\kappa), \qquad \widehat V_p(\chi_-) = \sum_{\substack{d\equiv-1\,(p)\\ P^+(d)<p}} \omega_{dp}\,c_{d}(x,\kappa),
 \]
 where $c_{d}(x,\kappa) := \exp\bigl(-2\pi i\bigl[\tfrac{x}{dp} + \sum_{q\mid d}\tfrac{(\kappa_q \bmod q^{e_q})u_{dp,q}}{q^{e_q}}\bigr]\bigr)$ ($|c_d| = 1$) is the factor of the summand that does not depend on $\kappa_p$.
-Since $\omega_p = p^{-3/2}(1-r_p)$ by definition and $\omega_{dp} \le (dp)^{-3/2}$ by \eqref{eq:gstar-robbins},
+Since $\omega_p = p^{-3/2}(1-x_p)$ by definition and $\omega_{dp} \le (dp)^{-3/2}$ by \eqref{eq:gstar-robbins},
 \[
-  |\widehat V_p(\chi_+)| \;\ge\; p^{-3/2}(1-r_p) - \sum_{k\ge1}\bigl((kp+1)p\bigr)^{-3/2} \;>\; p^{-3/2}\bigl(1-r_p-\zeta(\tfrac32)p^{-3/2}\bigr),
+  |\widehat V_p(\chi_+)| \;\ge\; p^{-3/2}(1-x_p) - \sum_{k\ge1}\bigl((kp+1)p\bigr)^{-3/2} \;>\; p^{-3/2}\bigl(1-x_p-\zeta(\tfrac32)p^{-3/2}\bigr),
 \]
 \[
   |\widehat V_p(\chi_-)| \;\le\; \bigl((p-1)p\bigr)^{-3/2} + \sum_{k\ge2}\bigl((kp-1)p\bigr)^{-3/2} \;<\; p^{-3/2}\bigl((p-1)^{-3/2}+\zeta(\tfrac32)p^{-3/2}\bigr),
 \]
 where $d = kp+1 > kp$ and $d = kp-1 > (k-1)p$ were used. Because $g = \tfrac12(\overline u V_p + u\overline{V_p})$ and $\int_{\Z_p} g\,\overline{\chi_+} = \tfrac12(\overline u\,\widehat V_p(\chi_+) + u\,\overline{\widehat V_p(\chi_-)})$,
 \begin{equation}\label{eq:gain-fourier}
-  \Bigl|\int_{\Z_p} g\,\overline{\chi_+}\Bigr| \;\ge\; \frac{\alpha_{\mathrm{S}}(p)}{2}\,p^{-3/2}, \qquad \alpha_{\mathrm{S}}(p) := 1 - r_p - (p-1)^{-3/2} - 2\zeta(\tfrac32)\,p^{-3/2}.
+  \Bigl|\int_{\Z_p} g\,\overline{\chi_+}\Bigr| \;\ge\; \frac{\alpha_{\mathrm{S}}(p)}{2}\,p^{-3/2}, \qquad \alpha_{\mathrm{S}}(p) := 1 - x_p - (p-1)^{-3/2} - 2\zeta(\tfrac32)\,p^{-3/2}.
 \end{equation}
 Now let $K_\theta(\kappa_p) := 1 + \cos\bigl(2\pi(\kappa_p\bmod p)/p - \theta\bigr) = 1 + \tfrac12 e^{-i\theta}\chi_+ + \tfrac12 e^{i\theta}\chi_- \ge 0$, a Fej\'er kernel with $\int_{\Z_p}K_\theta = 1$. Choosing $\theta$ with $e^{i\theta}\int g\overline{\chi_+} = |\int g\overline{\chi_+}|$ gives
 \begin{equation}\label{eq:gain}
@@ -471,7 +471,7 @@ and the maximum is attained; since $\Z_{\ge0}$ is dense in $\Z_p$ and $g$ is con
 \[
   B_0 := \frac{c_{\mathrm{S}}}{2}\sum_{j\ge55} p_j^{-3/2} \;\ge\; \frac{c_{\mathrm{S}}}{2}\sum_{257\le p\le10^5}p^{-3/2} \;\ge\; 0.00416716707 .
 \]
-For every prime $p\ge257$, by \eqref{eq:gstar-robbins} ($r_p < 1/(12p)\le1/3084$) and the monotonicity of $(p-1)^{-3/2}$, $p^{-3/2}$,
+For every prime $p\ge257$, by \eqref{eq:gstar-robbins} ($x_p < 1/(12p)\le1/3084$) and the monotonicity of $(p-1)^{-3/2}$, $p^{-3/2}$,
 \begin{equation}\label{eq:alpha-c1}
   \frac{\alpha_{\mathrm{S}}(p)}2 \;\ge\; \frac12\Bigl(1 - \frac{1}{3084} - 256^{-3/2} - 2Z\cdot257^{-3/2}\Bigr) \;\ge\; 0.49908 \;>\; c_{\mathrm{S}},
 \end{equation}
@@ -481,11 +481,11 @@ and $\tfrac{K_{\mathrm{S}}}{2} + Z < 9.451 < 13.6763 \le K_{\mathrm{S}}$. Moreov
 \end{equation}
 For $257\le p\le20000$ this is certified numerically: dropping the primes $q>10^5$ can only decrease the left side, and direct interval summation over the $2208$ primes $p\in[257,20000]$ gives $\min_p p^{3/2}\sum_{p<q\le10^5}q^{-3/2} \ge 67.81$ (attained at $p=257$). For $p>20000$ it is elementary. By Erd\H os's induction $\prod_{q\le n}q\le4^n$, and $4^p = 2+\sum_{k=1}^{2p-1}\binom{2p}{k} \le 2p\binom{2p}{p}$, so $\binom{2p}{p}\ge4^p/(2p)$. In $\binom{2p}{p} = \prod_q q^{v_q}$ with $v_q = \sum_{k\ge1}\bigl(\lfloor 2p/q^k\rfloor - 2\lfloor p/q^k\rfloor\bigr)$: primes $q\le\sqrt{2p}$ contribute at most $(2p)^{\sqrt{2p}}$ (each $q^{v_q}\le2p$, since every nonzero summand requires $q^k\le2p$); primes $\sqrt{2p}<q\le\tfrac23p$ have $v_q\le1$ and contribute at most $\prod_{q\le\lfloor2p/3\rfloor}q\le4^{2p/3}$; primes $\tfrac23p<q\le p$ have $v_q = 0$; and primes $p<q\le2p$ have $v_q=1$ and contribute $(2p)^{\pi(2p)-\pi(p)}$. Hence $\pi(2p)-\pi(p) \ge h(p) := \frac{p\log4}{3\log(2p)} - \sqrt{2p} - 1$. For $t\ge20000$ one has $\log(2t)\ge10.59$, $\log(2t)/\sqrt{2t}\le\log(40000)/200<0.053$ and $\tfrac{\log4}{3}\bigl(1-1/\log(2t)\bigr)>0.418$, so $h'(t) = \frac{1}{\log(2t)}\bigl[\tfrac{\log4}{3}(1-\tfrac{1}{\log(2t)}) - \tfrac{\log(2t)}{\sqrt{2t}}\bigr]>0$ and $h(p)\ge h(20000) = 671.16\ldots$; since every prime $q\in(p,2p]$ satisfies $q^{-3/2}\ge(2p)^{-3/2}$, $\sum_{q>p}q^{-3/2}\ge2^{-3/2}(\pi(2p)-\pi(p))\ge2^{-3/2}h(20000)\ge237.2 > 54.8152$, which is \eqref{eq:tail-dom}.
 
-\emph{Step 5 (inductive trapping).} Fix $x\in[0,1)$ and $(\kappa_{q})_{q\le251}$, and let $z\in\C$ satisfy $|W_{54}(x,\kappa) - z| < B_0$. Choose $(\kappa_{p_j})_{j\ge55}\in\Z_{\ge0}^{\N}$ recursively: if $\widetilde W_{j-1} := W_{j-1}(x,\kappa) - z = 0$, set $\kappa_{p_j} := 0$; otherwise set $u_j := -\widetilde W_{j-1}/|\widetilde W_{j-1}|$ and let $\kappa_{p_j}$ be the least non-negative integer with $\ReE(\overline{u_j}\,V_{p_j}(x;\kappa)) > c_{\mathrm{S}} p_j^{-3/2}$, which exists by \eqref{eq:gain} and \eqref{eq:alpha-c1} (both are uniform in $x$ and in $(\kappa_q)_{q<p_j}$). Writing $w := \widetilde W_{j-1}$ and $p = p_j$, \eqref{eq:step-bound} gives
+\emph{Step 5 (inductive trapping).} Fix $x\in[0,1)$ and $(\kappa_{q})_{q\le251}$, and let $z\in\C$ satisfy $|W_{54}(x,\kappa) - z| < B_0$. Choose $(\kappa_{p_j})_{j\ge55}\in\Z_{\ge0}^{\N}$ recursively: if $\widetilde W_{j-1} := W_{j-1}(x,\kappa) - z = 0$, set $\kappa_{p_j} := 0$; otherwise set $u_j := -\widetilde W_{j-1}/|\widetilde W_{j-1}|$ and let $\kappa_{p_j}$ be the least non-negative integer with $\ReE(\overline{u_j}\,V_{p_j}(x;\kappa)) > c_{\mathrm{S}} p_j^{-3/2}$, which exists by \eqref{eq:gain} and \eqref{eq:alpha-c1} (both are uniform in $x$ and in $(\kappa_q)_{q<p_j}$). Writing $\beta := \widetilde W_{j-1}$ and $p = p_j$, \eqref{eq:step-bound} gives
 \[
-  |\widetilde W_j|^2 = |w + V_p|^2 < |w|^2 - 2c_{\mathrm{S}}|w|p^{-3/2} + Z^2 p^{-3}.
+  |\widetilde W_j|^2 = |\beta + V_p|^2 < |\beta|^2 - 2c_{\mathrm{S}}|\beta|p^{-3/2} + Z^2 p^{-3}.
 \]
-Two properties hold at every $j\ge55$. \emph{Drift outside the trap:} if $|w|\ge Kp^{-3/2}$ then $c_{\mathrm{S}}|w|p^{-3/2}\ge c_{\mathrm{S}}Kp^{-3} = Z^2p^{-3}$, so $|\widetilde W_j|^2 < |w|^2 - c_{\mathrm{S}}|w|p^{-3/2} < (|w| - \tfrac{c_{\mathrm{S}}}{2}p^{-3/2})^2$. \emph{Trap invariance:} if $|w| < Kp^{-3/2}$ then either $|w|\ge\tfrac{K_{\mathrm{S}}}{2}p^{-3/2}$, in which case $2c_{\mathrm{S}}|w|p^{-3/2}\ge Z^2p^{-3}$ and $|\widetilde W_j|<|w|$, or $|w|<\tfrac{K_{\mathrm{S}}}{2}p^{-3/2}$, in which case $|\widetilde W_j|\le|w|+Z p^{-3/2}<(\tfrac{K_{\mathrm{S}}}{2}+Z)p^{-3/2}<Kp^{-3/2}$. Now $|\widetilde W_{j-1}| < Kp_j^{-3/2}$ holds for infinitely many $j$: it holds at least once, since otherwise telescoping the drift would give $0\le\lim_m|\widetilde W_m|\le|\widetilde W_{54}| - \tfrac{c_{\mathrm{S}}}{2}\sum_{j\ge55}p_j^{-3/2} = |\widetilde W_{54}| - B_0 < 0$; and whenever it holds at $j_1$, it holds again at some $j_2>j_1$, since otherwise the drift would give $0\le\lim_m|\widetilde W_m| < Kp_{j_1}^{-3/2} - \tfrac{c_{\mathrm{S}}}{2}\sum_{j>j_1}p_j^{-3/2} < 0$ by \eqref{eq:tail-dom} (applied with $p = p_{j_1}$, as $\tfrac{c_{\mathrm{S}}}{2}\cdot\tfrac{2K_{\mathrm{S}}}{c_{\mathrm{S}}} = K_{\mathrm{S}}$). Along this subsequence $|\widetilde W_{j}|\to0$, and since $\lim_j\widetilde W_j = \sqrt{2\pi}(\widehat{P}(\chi_{x,\kappa}) - z)$ exists by \eqref{eq:V-sum}, it equals $0$. Therefore, for every $x\in[0,1)$ and every $(\kappa_q)_{q\le251}\in\Z^{\N}$,
+Two properties hold at every $j\ge55$. \emph{Drift outside the trap:} if $|\beta|\ge Kp^{-3/2}$ then $c_{\mathrm{S}}|\beta|p^{-3/2}\ge c_{\mathrm{S}}Kp^{-3} = Z^2p^{-3}$, so $|\widetilde W_j|^2 < |\beta|^2 - c_{\mathrm{S}}|\beta|p^{-3/2} < (|\beta| - \tfrac{c_{\mathrm{S}}}{2}p^{-3/2})^2$. \emph{Trap invariance:} if $|\beta| < Kp^{-3/2}$ then either $|\beta|\ge\tfrac{K_{\mathrm{S}}}{2}p^{-3/2}$, in which case $2c_{\mathrm{S}}|\beta|p^{-3/2}\ge Z^2p^{-3}$ and $|\widetilde W_j|<|\beta|$, or $|\beta|<\tfrac{K_{\mathrm{S}}}{2}p^{-3/2}$, in which case $|\widetilde W_j|\le|\beta|+Z p^{-3/2}<(\tfrac{K_{\mathrm{S}}}{2}+Z)p^{-3/2}<Kp^{-3/2}$. Now $|\widetilde W_{j-1}| < Kp_j^{-3/2}$ holds for infinitely many $j$: it holds at least once, since otherwise telescoping the drift would give $0\le\lim_m|\widetilde W_m|\le|\widetilde W_{54}| - \tfrac{c_{\mathrm{S}}}{2}\sum_{j\ge55}p_j^{-3/2} = |\widetilde W_{54}| - B_0 < 0$; and whenever it holds at $j_1$, it holds again at some $j_2>j_1$, since otherwise the drift would give $0\le\lim_m|\widetilde W_m| < Kp_{j_1}^{-3/2} - \tfrac{c_{\mathrm{S}}}{2}\sum_{j>j_1}p_j^{-3/2} < 0$ by \eqref{eq:tail-dom} (applied with $p = p_{j_1}$, as $\tfrac{c_{\mathrm{S}}}{2}\cdot\tfrac{2K_{\mathrm{S}}}{c_{\mathrm{S}}} = K_{\mathrm{S}}$). Along this subsequence $|\widetilde W_{j}|\to0$, and since $\lim_j\widetilde W_j = \sqrt{2\pi}(\widehat{P}(\chi_{x,\kappa}) - z)$ exists by \eqref{eq:V-sum}, it equals $0$. Therefore, for every $x\in[0,1)$ and every $(\kappa_q)_{q\le251}\in\Z^{\N}$,
 \begin{equation}\label{eq:trap}
   |W_{54}(x,\kappa_{q})_{q\le251} - z| < B_0 \quad\Longrightarrow\quad \exists\,\kappa\in\widehat{\Z}\ \text{with }\kappa_q\ (q\le251)\text{ as fixed}:\ \widehat{P}(\chi_{x,\kappa}) = z .
 \end{equation}
@@ -523,7 +523,7 @@ The proof of Theorem~\ref{thm:solenoid} uses two finite computations, both certi
 % ---------------------------------------------------------------------------
 \subsection{Classical Representations of $\zeta$ and Their Analogs for $\zst$}\label{sec:zst-analogs}
 
-We compare the standard representations of $\zeta(s)$ with their counterparts for $\zst(s)$. The counterparts of the Laurent expansion at $s=1$ (Stieltjes constants), of the completed function (theta function), and of the alternating companion (Dirichlet eta) are new; all others are Theorems~\ref{thm:zst-J}, \ref{thm:triple}, \ref{thm:zst-realzeros} and~\ref{thm:psia}. Throughout, $w_k := 1/\gstar(k)$, $e_J(k) := w_k - \sum_{j\le J} d_j k^{-j}$ and $\gamma_n$ are the classical Stieltjes constants.
+We compare the standard representations of $\zeta(s)$ with their counterparts for $\zst(s)$. The counterparts of the Laurent expansion at $s=1$ (Stieltjes constants), of the completed function (theta function), and of the alternating companion (Dirichlet eta) are new; all others are Theorems~\ref{thm:zst-J}, \ref{thm:triple}, \ref{thm:zst-realzeros} and~\ref{thm:psia}. Throughout, $e_J(k) := 1/\gstar(k) - \sum_{j\le J} d_j k^{-j}$ and $\gamma_n$ are the classical Stieltjes constants.
 
 \begin{theorem}[Star-Stieltjes constants]\label{thm:stieltjes-star}
 In the disk $|s-1|<1$,
@@ -546,7 +546,7 @@ so that $\gamma_n^*\sim -n!/12$.
 \end{theorem}
 
 \begin{proof}
-$R(s) := \zst(s)-\zeta(s) = \sum_{k\ge1}k^{-s}(w_k-1)$ is holomorphic on $\ReE s>0$ (Robbins' bounds \cite{Robbins1955} give $w_k-1=O(k^{-1})$) and may be differentiated termwise there; hence \eqref{eq:stieltjes-star} holds in $|s-1|<1$, the poles of $\zst$ with $\ReE s\le1$ lying at $s=0,-1,\dots$, and expanding $R^{(n)}(1)$ gives \eqref{eq:gamstar-series}. Combining with $\sum_{k\le N}\frac{(\log k)^n}{k} = \frac{(\log N)^{n+1}}{n+1}+\gamma_n+o(1)$ gives \eqref{eq:gamstar-limit}. Inserting $w_k-1=\sum_{j\le J}d_jk^{-j}+e_J(k)$ into \eqref{eq:gamstar-series} and using $\sum_k\frac{(-\log k)^n}{k^{j+1}}=(-1)^n\zeta^{(n)}(j+1)$ gives \eqref{eq:gamstar-ladder}. For \eqref{eq:gamstar-gevrey}, put $w=s-1$ in Theorem~\ref{thm:zst-J}:
+$R(s) := \zst(s)-\zeta(s) = \sum_{k\ge1}k^{-s}(1/\gstar(k)-1)$ is holomorphic on $\ReE s>0$ (Robbins' bounds \cite{Robbins1955} give $1/\gstar(k)-1=O(k^{-1})$) and may be differentiated termwise there; hence \eqref{eq:stieltjes-star} holds in $|s-1|<1$, the poles of $\zst$ with $\ReE s\le1$ lying at $s=0,-1,\dots$, and expanding $R^{(n)}(1)$ gives \eqref{eq:gamstar-series}. Combining with $\sum_{k\le N}\frac{(\log k)^n}{k} = \frac{(\log N)^{n+1}}{n+1}+\gamma_n+o(1)$ gives \eqref{eq:gamstar-limit}. Inserting $1/\gstar(k)-1=\sum_{j\le J}d_jk^{-j}+e_J(k)$ into \eqref{eq:gamstar-series} and using $\sum_k\frac{(-\log k)^n}{k^{j+1}}=(-1)^n\zeta^{(n)}(j+1)$ gives \eqref{eq:gamstar-ladder}. For \eqref{eq:gamstar-gevrey}, put $w=s-1$ in Theorem~\ref{thm:zst-J}:
 $\zst(1+w) = \frac1w+\sum_{i\le J}\frac{d_i}{w+i}+H_J(w)$, where $H_J(w) := \sum_{i\le J}d_i\,g(w+i) + \sum_{k\ge1}k^{-1-w}e_J(k)$ and $g(u) := \zeta(1+u)-1/u$ is entire; hence $H_J$ is holomorphic in $|w|<J+1$ and Cauchy's estimate on $|w|=r<J+1$ gives $|[w^n]H_J|\le M_J(r)r^{-n}$. Since $[w^n]\frac1{w+i}=(-1)^ni^{-n-1}$ and $\gamma_n^*=(-1)^nn!\,[w^n](\zst(1+w)-1/w)$, the first assertion follows; $J=1$ gives $\gamma_n^*/n!\to d_1=-1/12$, so the coefficients of \eqref{eq:stieltjes-star} do not decay geometrically and the radius is at most $1$. The displayed expansion is $J=2$.
 \end{proof}
 
@@ -557,24 +557,24 @@ The Laurent series of $\zeta$ at $s=1$ has infinite radius and $\gamma_n/n!\to0$
 \begin{proposition}[Pole ladder]\label{prop:pole-ladder}
 For $j\ge0$ and $u := s-(1-j)$, in $|u|<1$,
 \begin{equation}\label{eq:pole-ladder}
-  \zst(s) = \frac{d_j}{u} + \sum_{n=0}^{\infty}\kappa_n^{(j)}u^n,\qquad
-  \kappa_n^{(j)} = \frac{1}{n!}\Bigl[d_j(-1)^n\gamma_n + \sum_{i<j}d_i\,\zeta^{(n)}(1+i-j) + \sum_{k=1}^{\infty}\frac{(-\log k)^n}{k^{1-j}}\,e_j(k)\Bigr],
+  \zst(s) = \frac{d_j}{u} + \sum_{n=0}^{\infty}\mathsf c_n^{(j)}u^n,\qquad
+  \mathsf c_n^{(j)} = \frac{1}{n!}\Bigl[d_j(-1)^n\gamma_n + \sum_{i<j}d_i\,\zeta^{(n)}(1+i-j) + \sum_{k=1}^{\infty}\frac{(-\log k)^n}{k^{1-j}}\,e_j(k)\Bigr],
 \end{equation}
-with absolutely convergent series and radius of convergence exactly $1$; $\kappa_n^{(0)} = (-1)^n\gamma_n^*/n!$, and
+with absolutely convergent series and radius of convergence exactly $1$; $\mathsf c_n^{(0)} = (-1)^n\gamma_n^*/n!$, and
 \begin{equation}\label{eq:kappa-asym}
-  \kappa_n^{(j)} = -d_{j-1} + (-1)^n d_{j+1} + O_j(2^{-n})\qquad(j\ge1),
+  \mathsf c_n^{(j)} = -d_{j-1} + (-1)^n d_{j+1} + O_j(2^{-n})\qquad(j\ge1),
 \end{equation}
 the two terms being the contributions of the adjacent poles $u=\pm1$.
 \end{proposition}
 
 \begin{proof}
-Theorem~\ref{thm:zst-J} with $J=j$ at $s=1-j+u$ gives $\zst = \sum_{i\le j}d_i\zeta(1+i-j+u) + \sum_k k^{j-1}e_j(k)k^{-u}$; expand $\zeta(1+u)$ at $u=0$ and differentiate termwise (justified by $e_j(k)=O(k^{-j-1})$). The radius is exactly $1$ because $\zst(s)-d_j/u$ has simple poles with nonzero residues at $u=\pm1$ (Theorem~\ref{thm:zst-realzeros}: $d_i\ne0$ for all $i$) and no singularity in $|u|<1$; expanding the two adjacent poles at $u=0$ gives \eqref{eq:kappa-asym}.
+Theorem~\ref{thm:zst-J} with $J=j$ at $s=1-j+u$ gives $\zst = \sum_{i\le j}d_i\zeta(1+i-j+u) + \sum_k k^{j-1}e_j(k)k^{-u}$; expand $\zeta(1+u)$ at $u=0$ and differentiate termwise (justified by $e_j(k)=O(k^{-j-1})$). The radius is exactly $1$ because $\zst(s)-d_j/u$ has simple poles with nonzero residues at $u=\pm1$ (Section~\ref{sec:zst-def}: $\sgn(d_j)=(-1)^{\lfloor j/2\rfloor+1}$, so $d_i\ne0$ for all $i$) and no singularity in $|u|<1$; expanding the two adjacent poles at $u=0$ gives \eqref{eq:kappa-asym}.
 \end{proof}
 
 \begin{corollary}[The analog of $\zeta'(0)=-\tfrac12\log(2\pi)$]\label{cor:c1}
-With $\zst(s) = -\frac{1}{12s} + c_{\zst,0} + c_{\zst,1} s + O(s^2)$ near $s=0$ ($c_{\zst,0} = \kappa_0^{(1)}$, Theorem~\ref{thm:zst-J}(ii)),
+With $\zst(s) = -\frac{1}{12s} + c_{\zst,0} + c_{\zst,1} s + O(s^2)$ near $s=0$ ($c_{\zst,0} = \mathsf c_0^{(1)}$, Theorem~\ref{thm:zst-J}(ii)),
 \begin{equation}\label{eq:c1}
-  c_{\zst,1} = \kappa_1^{(1)} = \zeta'(0) + \frac{\gamma_1}{12} - \sum_{k=1}^{\infty}(\log k)\,e_1(k) = -0.92875847115876695615\ldots
+  c_{\zst,1} = \mathsf c_1^{(1)} = \zeta'(0) + \frac{\gamma_1}{12} - \sum_{k=1}^{\infty}(\log k)\,e_1(k) = -0.92875847115876695615\ldots
 \end{equation}
 \end{corollary}
 
@@ -587,7 +587,7 @@ The function $\xi_*(s) := \zst(s)/\Gamma(s-1)$ is entire (the simple zeros of $1
 \begin{equation}\label{eq:xi-star}
   \xi_*(1-j) = \lim_{s\to1-j}\frac{\zst(s)}{\Gamma(s-1)} = (-1)^j\,j!\,d_j\qquad(j\ge0),
 \end{equation}
-because $1/\Gamma(s-1)\sim(-1)^j j!\,(s-1+j)$ near $s=1-j$. Two classical constructions fail here. First, the Mittag--Leffler series of $\zst$ over its poles diverges: $|d_j|$ grows factorially, $\log|d_j|=\log\bigl(j!\,(2\pi)^{-j}\bigr)+O(\log j)$ (Remark~\ref{rem:formal-halfzeta}; numerically $|d_j|(2\pi)^j/j!=1.9\cdot10^{-3},\,1.9\cdot10^{-4}$ for $j=10,30$, see Example~\ref{ex:analogs-values}), so the terms $d_j/(s-1+j)$ do not even tend to zero; the lattice $\{1-j\}$ is a Gevrey-$1$ object and the only convergent sums over it are the Stieltjes series of Theorem~\ref{thm:stieltjes-star} with the weights $i^{-n-1}$ (equivalently, the finite-$J$ ladder of Theorem~\ref{thm:zst-J}, whose remainders $e_J$ are not summable in $J$). Second, $\xi_*$ is entire of order at most $1$ (as $\zst$ is of polynomial growth in vertical strips and $1/\Gamma(s-1)$ is of order $1$), so Hadamard's theorem gives, formally, a genus-$1$ product $\xi_*(s)=e^{a+bs}\prod_{\rho}(1-s/\rho)e^{s/\rho}$ over the zeros $\rho$ of $\zst$; but as the zeros of $\zst$ are not known (Conjecture~\ref{thm:bohr-zeros}) this is a tautology rather than a representation, and there is no symmetry to pair the factors: for $\xi$ the functional equation pairs $\rho$ with $1-\rho$ and the Euler product factors $\xi$ over the primes, whereas $\zst$ has neither (Theorem~\ref{thm:zst-J}(iii)--(iv)).
+because $1/\Gamma(s-1)\sim(-1)^j j!\,(s-1+j)$ near $s=1-j$. Two classical constructions fail here. First, the Mittag--Leffler series of $\zst$ over its poles diverges: $|d_j|$ grows factorially, $\log|d_j|=\log\bigl(j!\,(2\pi)^{-j}\bigr)+O(\log j)$ (Remark~\ref{rem:formal-halfzeta}; numerically $|d_j|(2\pi)^j/j!=1.9\cdot10^{-3},\,1.9\cdot10^{-4}$ for $j=10,30$, see Example~\ref{ex:analogs-values}), so the terms $d_j/(s-1+j)$ do not even tend to zero; the lattice $\{1-j\}$ is a Gevrey-$1$ object and the only convergent sums over it are the Stieltjes series of Theorem~\ref{thm:stieltjes-star} with the weights $i^{-n-1}$ (equivalently, the finite-$J$ ladder of Theorem~\ref{thm:zst-J}, whose remainders $e_J$ are not summable in $J$). Second, $\xi_*$ is entire, and \emph{if} it were of order at most $1$ (which would require polynomial bounds on $\zst$ as $|s| \to \infty$ in all directions, not only in vertical strips; such bounds are not available to the left, where the finite-$J$ ladder involves the factorially growing $d_j$), Hadamard's theorem would give, formally, a genus-$1$ product $\xi_*(s)=e^{a+bs}\prod_{\rho}(1-s/\rho)e^{s/\rho}$ over the zeros $\rho$ of $\zst$; but as the zeros of $\zst$ are not known (Conjecture~\ref{thm:bohr-zeros}) this is a tautology rather than a representation, and there is no symmetry to pair the factors: for $\xi$ the functional equation pairs $\rho$ with $1-\rho$ and the Euler product factors $\xi$ over the primes, whereas $\zst$ has neither (Theorem~\ref{thm:zst-J}(iii)--(iv)).
 \end{remark}
 
 \begin{proposition}[Reflection through the functional equation of $\zeta$: an exact defect]\label{prop:defect-FE}
@@ -641,7 +641,7 @@ and $\vartheta_{\mathrm{st}}$ has, as $t\to0^+$, the factorially divergent asymp
 obtained from the poles of $\Lambda_*$: simple poles at $s=1-2l$ ($l\ge0$) of residue $\varpi_l := \pi^{l-1/2}\Gamma(\tfrac12-l)d_{2l}$, and double poles at $s=-2m$ ($m\ge0$), where
 \[
   \alpha^{*}_m := \frac{2(-1)^m\pi^m d_{2m+1}}{m!},\qquad
-  \beta^{*}_m := \frac{(-1)^m\pi^m}{m!}\Bigl(2\kappa_0^{(2m+1)} + \bigl[\psi(m+1)-\log\pi\bigr]d_{2m+1}\Bigr).
+  \beta^{*}_m := \frac{(-1)^m\pi^m}{m!}\Bigl(2\mathsf c_0^{(2m+1)} + \bigl[\psi(m+1)-\log\pi\bigr]d_{2m+1}\Bigr).
 \]
 For every $N$ and $\varepsilon>0$, the remainder after the terms with $l\le N$, $m\le N$ is $O_{N,\varepsilon}(t^{N+1/2-\varepsilon})$. In particular
 \begin{equation}\label{eq:star-theta-first}
@@ -652,7 +652,7 @@ There is no modular law: $\vartheta_{\mathrm{st}}$ satisfies no identity $\varth
 
 \begin{proof}
 Termwise integration in \eqref{eq:star-theta-mellin} gives $\Gamma(s/2)\pi^{-s/2}\zst(s)$ for $\ReE s>1$. By Theorem~\ref{thm:zst-J}, $\zst(s)$ has simple poles at $s=1-j$ of residue $d_j$ and is of polynomial growth in vertical strips, while $\Gamma(s/2)$ decays like $e^{-\pi|\ImE s|/2}$; Mellin inversion therefore gives $\vartheta_{\mathrm{st}}(t) = \frac{1}{4\pi i}\int_{(c)}\Lambda_*(s)\,t^{-s/2}\dd s$ with $c>1$, and shifting the contour left picks up the residues of $\Lambda_*(s)t^{-s/2}/2$. At $s=1-2l$ ($l\ge0$) the pole is simple, giving $\frac{\varpi_l}{2}t^{l-1/2}$. At $s=-2m$, $\Gamma(s/2)$ and $\zst(s)$ both have poles; with $u=s+2m$,
-$\Gamma(s/2) = \frac{(-1)^m}{m!}\bigl[\frac2u+\psi(m+1)\bigr]+O(u)$, $\zst(s) = \frac{d_{2m+1}}{u}+\kappa_0^{(2m+1)}+O(u)$, $\pi^{-s/2} = \pi^m\bigl(1-\frac u2\log\pi\bigr)+O(u^2)$, whence $\Lambda_*(s) = \frac{\alpha^{*}_m}{u^2}+\frac{\beta^{*}_m}{u}+O(1)$ and the residue of $\frac12\Lambda_*(s)t^{-s/2}$ is $t^m\bigl(\frac{\beta^{*}_m}{2}-\frac{\alpha^{*}_m}{4}\log t\bigr)$. On $\ReE s=-2N-1+\varepsilon$ the integrand is $O(t^{N+1/2-\varepsilon/2})$, which proves the remainder estimate. The coefficients $\varpi_l$ grow factorially (as do the $d_j$), so the series diverges for every $t$. For \eqref{eq:star-theta-first}: $\varpi_0=1$, $\varpi_1=-\pi/144$, $\alpha^{*}_0=2d_1=-\tfrac16$ and $\beta^{*}_0 = 2c_{\zst,0}+\tfrac{\gamma+\log\pi}{12}$. Finally, suppose $\vartheta_{\mathrm{st}}(1/t) = t^{-1/2}\vartheta_{\mathrm{st}}(t)+P(t)$ for $t>0$ with $P$ an algebraic function. As $t\to0^+$ the left side tends to $0$ exponentially, so $t^{1/2}\vartheta_{\mathrm{st}}(t) = -t^{1/2}P(t)+o(t^{1/2})$. By \eqref{eq:star-theta-first}, $t^{1/2}\vartheta_{\mathrm{st}}(t)=\tfrac12+\tfrac1{24}t^{1/2}\log t+O(t^{1/2})$, whence $P(t)=-\tfrac12t^{-1/2}-\tfrac1{24}\log t+O(1)$. But an algebraic function has a convergent Puiseux expansion in powers of $t^{1/N}$ near $t=0$, which contains no logarithmic term; since $|\log t|\to\infty$, the $O(1)$ term cannot absorb it. Hence no such $P$ exists.
+$\Gamma(s/2) = \frac{(-1)^m}{m!}\bigl[\frac2u+\psi(m+1)\bigr]+O(u)$, $\zst(s) = \frac{d_{2m+1}}{u}+\mathsf c_0^{(2m+1)}+O(u)$, $\pi^{-s/2} = \pi^m\bigl(1-\frac u2\log\pi\bigr)+O(u^2)$, whence $\Lambda_*(s) = \frac{\alpha^{*}_m}{u^2}+\frac{\beta^{*}_m}{u}+O(1)$ and the residue of $\frac12\Lambda_*(s)t^{-s/2}$ is $t^m\bigl(\frac{\beta^{*}_m}{2}-\frac{\alpha^{*}_m}{4}\log t\bigr)$. On $\ReE s=-2N-1+\varepsilon$ the integrand is $O(t^{N+1/2-\varepsilon/2})$, which proves the remainder estimate. The coefficients $\varpi_l$ grow factorially (as do the $d_j$), so the series diverges for every $t$. For \eqref{eq:star-theta-first}: $\varpi_0=1$, $\varpi_1=-\pi/144$, $\alpha^{*}_0=2d_1=-\tfrac16$ and $\beta^{*}_0 = 2c_{\zst,0}+\tfrac{\gamma+\log\pi}{12}$. Finally, suppose $\vartheta_{\mathrm{st}}(1/t) = t^{-1/2}\vartheta_{\mathrm{st}}(t)+P(t)$ for $t>0$ with $P$ an algebraic function. As $t\to0^+$ the left side tends to $0$ exponentially, so $t^{1/2}\vartheta_{\mathrm{st}}(t) = -t^{1/2}P(t)+o(t^{1/2})$. By \eqref{eq:star-theta-first}, $t^{1/2}\vartheta_{\mathrm{st}}(t)=\tfrac12+\tfrac1{24}t^{1/2}\log t+O(t^{1/2})$, whence $P(t)=-\tfrac12t^{-1/2}-\tfrac1{24}\log t+O(1)$. But an algebraic function has a convergent Puiseux expansion in powers of $t^{1/N}$ near $t=0$, which contains no logarithmic term; since $|\log t|\to\infty$, the $O(1)$ term cannot absorb it. Hence no such $P$ exists.
 \end{proof}
 
 \begin{remark}
@@ -725,7 +725,7 @@ Moreover $-U_{\zst}'(s)=-\frac{\zst'}{\zst}(s)+\frac{\zeta'}{\zeta}(s)$ is holom
 \end{proof}
 
 \begin{numericalobservation}[The defect $Q_\Pi$ is unbounded and grows at the scale of the error term in the prime number theorem]\label{obs:Q-growth}
-(Figure~\ref{fig:pi-a}; \texttt{numerics/plot\_pi\_a.py}, $x\le10^6$.) Although $c^{(a)}_p\to\gstar(1)=1.0844\ldots$ (the jumps of $\Pi_a$ at primes exceed $1$ by $8\%$), the jumps $b_n$ at the other integers are negative and compensate to high order, so that $Q_\Pi$ stays small on this range; but $Q_\Pi$ is \emph{not} bounded and does not grow logarithmically: $\max_{x\le X}|Q_\Pi(x)|=1.45,\ 3.65,\ 9.5,\ 24.2$ for $X=10^3,10^4,10^5,10^6$, a growth by a factor $\approx2.6$ per decade, i.e.\ like $x^{0.41\ldots0.5}$, the scale of $\psi(x)-x$. This is what Proposition~\ref{prop:pi-a}(iii) predicts: the only singularities of $-U_{\zst}'$ in the critical strip are the poles at the zeros of $\zeta$ and at the neighbouring zeros of $\zst$ (which transport the zeros of $\zeta$, cf.\ Observation~\ref{obs:cluster-rouche}), so $Q_\Pi$ should oscillate with the amplitude of the classical prime number theorem error, and no main term appears. If Conjecture~\ref{thm:bohr-zeros} holds, the zeros of $\zst$ with $\ReE\rho^*\to\sigma_0>1$ eventually dominate through terms $-x^{\rho^*}/\rho^*$ of size $x^{\sigma_0}/|\rho^*|$; but up to $10^6$ this contribution is invisible, since the factor $x^{\sigma_0-1/2}\le1.57$ is still below the noise. The conjectural growth of $Q_\Pi$ is therefore $\Omega_\pm(x^{\sigma_0-\varepsilon})$, which the range $x\le10^6$ cannot detect.
+(Figure~\ref{fig:pi-a}; \texttt{numerics/plot\_pi\_a.py}, $x\le10^6$.) Although $c^{(a)}_p\to\gstar(1)=1.0844\ldots$ (the jumps of $\Pi_a$ at primes exceed $1$ by $8\%$), the jumps $b_n$ at the other integers are negative and compensate to high order, so that $Q_\Pi$ stays small on this range; but $Q_\Pi$ is \emph{not} bounded and does not grow logarithmically: $\max_{x\le X}|Q_\Pi(x)|=1.45,\ 3.65,\ 9.5,\ 24.2$ for $X=10^3,10^4,10^5,10^6$, a growth by a factor $\approx2.6$ per decade, i.e.\ like $x^{0.41\ldots0.5}$, the scale of $\psi(x)-x$. This is what Proposition~\ref{prop:pi-a}(iii) predicts: the only singularities of $-U_{\zst}'$ in the critical strip are the poles at the zeros of $\zeta$ and at the neighbouring zeros of $\zst$ (which transport the zeros of $\zeta$, cf.\ Observation~\ref{obs:cluster-rouche}), so $Q_\Pi$ should oscillate with the amplitude of the classical prime number theorem error, and no main term appears. If Conjecture~\ref{thm:bohr-zeros} holds, the zeros of $\zst$ with $\ReE\rho^*\to\sigma_0>1$ eventually dominate through terms $-x^{\rho^*}/\rho^*$ of size $x^{\sigma_0}/|\rho^*|$; but up to $10^6$ this contribution is invisible in the census of Figure~\ref{fig:pi-a} (the real parts of the zeros of $\zst$ that dominate the explicit formula on this range are not known). The conjectural growth of $Q_\Pi$ is therefore $\Omega_\pm(x^{\sigma_0-\varepsilon})$, which the range $x\le10^6$ cannot detect.
 \end{numericalobservation}
 
 \begin{figure}[ht]
@@ -778,7 +778,7 @@ so that $\gamma_n^*/n!\to-\tfrac1{12}$. Pole ladder at $s=0$ (Proposition~\ref{p
   c_{\zst,0} = -0.53989281565740442133\ldots,\qquad c_{\zst,1} = -0.92875847115876695615\ldots,
 \]
 \[
-  \kappa_2^{(1)} = -0.999014857157\ldots,\qquad \kappa_3^{(1)} = -1.00439084457\ldots
+  \mathsf c_2^{(1)} = -0.999014857157\ldots,\qquad \mathsf c_3^{(1)} = -1.00439084457\ldots
 \]
 (the limit in \eqref{eq:kappa-asym} is $-1+(-1)^n/288$). Star-theta:
 \[

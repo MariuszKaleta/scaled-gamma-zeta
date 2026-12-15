@@ -70,12 +70,12 @@ With $k := q - R_p(\mathcal{M}) \ge 0$ (the number of greedy fillers minus the t
 \end{equation}
 so a competitor beats greedy ($G_p(\mathcal{M}) > G_p(\text{greedy})$) exactly when $k + C_p(\mathcal{M}) < C_p(\text{greedy})$, and ties with it exactly when $k + C_p(\mathcal{M}) = C_p(\text{greedy})$.
 
-The first odd prime entering $D_m$ obeys a von Staudt--Clausen onset: every prime $p \ge 5$ enters $D_m$ at $m = (p-1)/2$. However, unlike $p=3$, for $p \ge 5$ multiple multisets can tie for the maximal value $G_{\max} := \max_{\mathcal{M}} G_p(\mathcal{M})$, and sign cancellation inside this max-$G$ cohort can lower $v_p(D_m)$. Since $v_p(E(m)) = v_p((m-1)!) + v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr)$ and $v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr) \ge \min_{\mathcal{M}} v_p(T(\mathcal{M})) = -v_p((m-1)!) - G_{\max}$ by \eqref{eq:term-val}, one has $v_p(E(m)) = -G_{\max} + \delta$ with $\delta \ge 0$ the exact order of vanishing of the normalized cohort sum $\sum_{G_p(\mathcal{M}) = G_{\max}} T(\mathcal{M})\,p^{\,v_p((m-1)!) + G_{\max}}$; hence
+The first odd prime entering $D_m$ obeys a von Staudt--Clausen onset: every prime $p \ge 5$ enters $D_m$ at $m = (p-1)/2$ (census: verified from the exact denominators $D_m$ for every $p \le 113$, i.e.\ all $p$ with $(p-1)/2 \le 60$, the range of Table~\ref{tab:ch4-census}; the general statement is unproved). However, unlike $p=3$, for $p \ge 5$ multiple multisets can tie for the maximal value $G_{\max} := \max_{\mathcal{M}} G_p(\mathcal{M})$, and sign cancellation inside this max-$G$ cohort can lower $v_p(D_m)$. Since $v_p(E(m)) = v_p((m-1)!) + v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr)$ and $v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr) \ge \min_{\mathcal{M}} v_p(T(\mathcal{M})) = -v_p((m-1)!) - G_{\max}$ by \eqref{eq:term-val}, one has $v_p(E(m)) = -G_{\max} + \delta$ with $\delta \ge 0$ the exact order of vanishing of the normalized cohort sum $\sum_{G_p(\mathcal{M}) = G_{\max}} T(\mathcal{M})\,p^{\,v_p((m-1)!) + G_{\max}}$; hence
 \[
   v_p(D_m) = \max\bigl(0,\, G_{\max} - \delta\bigr), \qquad
   v_p\bigl(\num(E(m))\bigr) = \max\bigl(0,\, \delta - G_{\max}\bigr),
 \]
-with $\delta = 0$ iff that normalized sum is a $p$-unit (no cancellation), and a drop $\delta \ge 1$ possible only when the max-$G$ cohort has several members of both signs. The first anomalous drops occur at $p=23$ ($m^*=6$, $G_{\max}=0$, cohort signs $27/29$; as $G_{\max}=0$ here, the factor $23$ shows up in the numerator, $23 \mid \num(E(6))$, rather than being missing from the denominator), $p=29$ ($m^*=19$, $G_{\max}=1$), and $p=31$ ($m^*=22$, $G_{\max}=1$), each with $\delta = 1$; greedy attains $G_{\max}$ in each case (with $C_p(\text{greedy})=0$), and the next nine $m$ after each drop carry $\delta = 0$.
+with $\delta = 0$ iff that normalized sum is a $p$-unit (no cancellation), and a drop $\delta \ge 1$ possible only when the max-$G$ cohort has several members of both signs. The first anomalous drops occur at $p=23$ ($m^*=6$, $G_{\max}=0$, cohort signs $27/29$; as $G_{\max}=0$ here, the factor $23$ shows up in the numerator, $23 \mid \num(E(6))$, rather than being missing from the denominator), $p=29$ ($m^*=19$, $G_{\max}=1$), and $p=31$ ($m^*=22$, $G_{\max}=1$), each with $\delta = 1$; greedy attains $G_{\max}$ in each case (with $C_p(\text{greedy})=0$), and in the census the next nine $m$ after each drop again carry $\delta = 0$.
 
 At the other end of the odd-prime scale, the drop mechanism is \emph{structurally absent}:
 
@@ -113,9 +113,7 @@ greedy parts, the identity
   \qquad P_p(\text{greedy}) = v_p\bigl((m+r-1)!\bigr) - v_p(q!),
 \]
 holds in the exact census, with zero numerator events, and greedy is a max-$G$ maximizer in the cohort census ($0$ violations), over the ranges of Table~\ref{tab:ch4-census} at $p\in\{7,11,13,17,19\}$. However the
-max-$G$ cohort is \emph{multi-element} from $m=2$ on (cohort $\{3\}$ for all $p\ge7$, then $\{7\}$ and $\{15\}$ from $p\ge11$,
-$\{30\}$ from $p\ge13$ (with $29$ members at $p=13$) and $\{56\}$ from $p\ge17$; e.g.\ $48/119$ multi-cohort $m$ at $p=7$,
-$98/119$ at $p=19$), so the singleton-cohort structure that makes \eqref{eq:G5} numerically accessible for
+max-$G$ cohort is \emph{multi-element} from $m=2$ on (in the cohort census its size is $3$, $7$ and $15$ at $m=2,3,4$ for every $p\ge7$, and $30$ and $56$ at $m=5,6$ for $p=11$; overall, $48$ of the $119$ values $m\le120$ are multi-cohort at $p=7$ and $98$ of $119$ at $p=19$), so the singleton-cohort structure that makes \eqref{eq:G5} numerically accessible for
 $p=5$ is a $p=5$ accident, not a pattern: the tie mechanism is present already at $p=7$ and
 produces drops only when the cohort's sign cancellation is unfavourable. The carries
 inequality itself has the following status. By \eqref{eq:G-gap}, greedy is a maximizer of $G_p$
@@ -152,7 +150,7 @@ The extended Gamma hierarchy generates four natural $p$-adic irregularity predic
 \item \textbf{Choi-irregular:} $p$ exhibits a valuation drop in the Choi Gamma-median coefficients $c_k$ of \eqref{eq:choi-asym} (onset $k_c = (p-3)/2$).
 \end{enumerate}
 
-\begin{numericalobservation}[Independence census of the four irregularity families]\label{prop:four-families}
+\begin{numericalobservation}[Independence census of the four irregularity families]\label{obs:four-families}
 Across the census range of Table~\ref{tab:ch4-census} ($98$ odd primes) the four families are pairwise distinct, and their incidence statistics are consistent with independence (this is a census statement, not a proof of independence):
 \begin{itemize}
 \item Kummer-irregular: $29$ primes; Nemes-irregular (odd $\cup$ even): $56$ primes; Choi-irregular: $35$ primes.
@@ -280,14 +278,14 @@ $P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$, with $2$-adic denominator va
 Census & Range & Statement & Reference \\
 \midrule
 $p=5$ closed forms & $2\le m\le 5000$ & identity of the triplet, $B$- and greedy forms of $G_5(m)$, eq.~\eqref{eq:G5} & Obs.~\ref{obs:p5-clean} \\
-$p=5$ valuation & $m\le 300$ & $v_5(\den E(m)) = G_5(m)$ against the Nemes recurrence; no $5 \mid \num(C[2m-1])$, no $5 \mid O_m$ & Obs.~\ref{obs:p5-clean} \\
+$p=5$ valuation & $m\le 60$ & $v_5(\den E(m)) = G_5(m)$ against the Nemes recurrence; no $5 \mid \num(C[2m-1])$, no $5 \mid O_m$ & Obs.~\ref{obs:p5-clean} \\
 $p=5$ cohort & $m\le 60$ & the greedy max-$G$ cohort is a singleton & Obs.~\ref{obs:p5-clean}, Conj.~\ref{conj:p5-clean} \\
 $p=5$ coupling bounds & $m\le 200$, $1\le r<q$ & $2X\le q$, $2Y+2\ge r+1$; factorial embedding $v_5(X!)-v_5(Y!) \le v_5(q!)-v_5(r!)$ & Obs.~\ref{obs:p5-clean} \\
 Greedy identity, $p\in\{7,11,13,17,19\}$ & $2\le m\le 300$ & $v_p(\den E(m)) = G_p(\text{greedy})$; zero numerator events & Rem.~\ref{rem:greedy-general} \\
 Cohort census & $2\le m\le 120$ & greedy is a max-$G$ maximizer (zero violations) & Rem.~\ref{rem:greedy-general} \\
-No-beater inequality & $m\le 300$, $p\in\{7,11,13,17,19\}$ & $C_p(\text{greedy}) \le k + C_p(\mathcal M)$ for every competitor $\mathcal M$ & Rem.~\ref{rem:greedy-general} \\
-Four irregularity families & $p\le 523$ ($98$ odd primes); Choi predicate by modular $(v,u)$-adic reversion through $K=360$ & pairwise distinct; incidence counts, exclusively-Choi primes, pairwise and triple intersections & Obs.~\ref{prop:four-families} \\
-Nemes-irregular density & $p\le 10^4$ & density $0.621 \to 1-e^{-1}$; drop multiplicities $\mathrm{Poisson}(1)|_{\ge1}$ & Obs.~\ref{prop:four-families} \\
+No-beater inequality & $m\le 300$, $p\in\{5,7,11,13\}$ & $C_p(\text{greedy}) \le k + C_p(\mathcal M)$ for every competitor $\mathcal M$ & Rem.~\ref{rem:greedy-general} \\
+Four irregularity families & $p\le 523$ ($98$ odd primes); Choi predicate by modular $(v,u)$-adic reversion through $K=360$ & pairwise distinct; incidence counts, exclusively-Choi primes, pairwise and triple intersections & Obs.~\ref{obs:four-families} \\
+Nemes-irregular density & $p\le 10^4$ & density $0.621 \to 1-e^{-1}$; drop multiplicities $\mathrm{Poisson}(1)|_{\ge1}$ & Obs.~\ref{obs:four-families} \\
 Numerator law & $2\le m\le 300$ & $v_2(\num_m) = m+1$, $\sgn(\num_m) = (-1)^{\lfloor m/2\rfloor}$, $\gcd(O_m,D_m) = 1$ & Obs.~\ref{obs:Om-bridge} \\
 Coprimality & $m\le 80$ & $\gcd(O_m,(m-1)!) = 1$ & Obs.~\ref{obs:Om-coprime} \\
 Catalan collapse $d=2$ & $m\le 200$ & $E^{(2)}(m) = (-1)^m 4$ & Obs.~\ref{obs:FC-census}(i) \\

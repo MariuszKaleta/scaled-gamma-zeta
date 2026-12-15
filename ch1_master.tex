@@ -159,7 +159,7 @@ Four properties make this deformation exact. (i)~\emph{Regularity}: $u'(\theta) 
   = z\Bigl(\theta\cot\theta + \log\frac{|\sin\theta|}{|\theta|} - \log z\Bigr)
   = z\bigl(1 - G_{\mathrm{e}}(\theta/\pi) - \log z\bigr),
 \]
-by $G_{\mathrm{e}}(t) = 1 - \pi t\cot(\pi t) - \log\frac{\sin\pi t}{\pi t}$. (iv)~\emph{Admissible ends}: $u(\theta) \to -\infty \mp i\pi z$ as $\theta \to \mp\pi$, where $e^u u^{-z} \to 0$; the path stays in $\C\setminus(-\infty,0]$ (it meets the real axis only at $u = z$) and winds once counterclockwise around $0$, so it is homotopic to $\mathcal H$ in the domain of analyticity, with vanishing connecting arcs at infinity.
+by $G_{\mathrm{e}}(t) = 1 - \pi t\cot(\pi t) - \log\frac{\sin\pi t}{\pi t}$. (iv)~\emph{Admissible ends}: $u(\theta) \to -\infty \mp i\pi z$ as $\theta \to \mp\pi$, where $e^u u^{-z} \to 0$; the path stays in $\C\setminus(-\infty,0]$ (it meets the real axis only at $u = z$) and winds once counterclockwise around $0$, so it is homotopic to $\mathcal H$ in the domain of analyticity, with vanishing connecting arcs at infinity (taken at $\ReE u = -R$, $R\to\infty$, inside the lower and the upper half-plane respectively, so that they avoid the cut $(-\infty,0]$ and $e^u u^{-z}\to0$ uniformly on them).
 
 Substituting $u = u(\theta)$,
 \[
@@ -206,7 +206,7 @@ The increasing bijection $G_{\mathrm{e}}\colon[0,1)\to[0,\infty)$ endows $[0,\in
   \int_0^{\infty} e^{-zx}\dd\mu(x) = \int_0^1 e^{-z\,G_{\mathrm{e}}(u)}\dd u
   = \frac{1}{\sqrt{2\pi z}\,\gstar(z)} = \frac{\Ye(-1/z)}{\sqrt{2\pi z}}.
 \end{equation}
-The moment $\int_0^{\infty}x^m\dd\mu(x)$ diverges for every $m \ge 1$ (the $x^{-2}$ fat tail), so $\dd\mu$ has no power moments beyond $m=0$; in particular the kernel $\mathcal K_{\mathrm{o}}(z)$ of Remark~\ref{rem:saddle-go} below carries no moment expansion in $1/z$.
+The moment $\int_0^{\infty}x^m\dd\mu(x)$ diverges for every $m \ge 1$ (the $x^{-2}$ fat tail), so $\dd\mu$ has no power moments beyond $m=0$.
 \end{corollary}
 
 \begin{proof}
@@ -265,9 +265,9 @@ whose second integral evaluates to $e^{1/z}z^{\,1/z}\Gamma(1/z)\big/\sqrt{2\pi z
   \Yo(z) = \frac{1}{\sqrt{2\pi z}}\int_0^{\infty} e^{-x/z}\left(\frac{W_0(-e^{-1-x})}{1+W_0(-e^{-1-x})}
   + \frac{W_{-1}(-e^{-1-x})}{1+W_{-1}(-e^{-1-x})}\right)\dd x.
 \end{equation}
-Third, on the negative side the two real branches $W_0, W_{-1}$ are conjugate at the cut argument $-e^{t-1}\in(-\infty,-1/e]$, so taking the real part strips the branch information and leaves a single universal form valid for \emph{all} $s>0$. It is obtained by a \emph{formal} rotation of the $x$-contour of \eqref{eq:Yo-branchsum} from $[0,\infty)$ to $(-\infty,0]$ through the upper half-plane (where the integrand is analytic, as $\Im(-e^{-1-x})>0$ for $0<\Im x<2\pi$, and $e^{-x/z}$ decays for $z<0$ once $\Re x<0$) and evaluating $z=-1/s$ on the upper lip. The rotation is formal: for $z<0$ the integral \eqref{eq:Yo-branchsum} over $[0,\infty)$ does not converge (its integrand grows like $e^{x/|z|}$), and for $z>0$ the rotated integral does not, so \eqref{eq:Yo-refix} is a numerically verified identity (see the companion verification script) rather than a consequence of \eqref{eq:Yo-branchsum} by Cauchy's theorem. Concretely, $1/\sqrt{2\pi z} = -\tfrac{i}{2\pi}\sqrt{2\pi s}$, so that the left-hand side is the sectorial value \eqref{eq:Y-negative}:
+Third, on the negative side the two real branches $W_0, W_{-1}$ are conjugate at the cut argument $-e^{t-1}\in(-\infty,-1/e]$, so taking the real part strips the branch information and leaves a single universal form valid for \emph{all} $s>0$. It is obtained by a \emph{formal} rotation of the $x$-contour of \eqref{eq:Yo-branchsum} from $[0,\infty)$ to $(-\infty,0]$ through the upper half-plane (where the integrand is analytic, as $\Im(-e^{-1-x})=e^{-1-\ReE x}\sin(\Im x)>0$ for $0<\Im x<\pi$, and $e^{-x/z}$ decays for $z<0$ once $\Re x<0$) and evaluating $z=-1/s$ on the upper lip. The rotation is formal: for $z<0$ the integral \eqref{eq:Yo-branchsum} over $[0,\infty)$ does not converge (its integrand grows like $e^{x/|z|}$), and for $z>0$ the rotated integral does not, so \eqref{eq:Yo-refix} is a numerically verified identity (see the companion verification script) rather than a consequence of \eqref{eq:Yo-branchsum} by Cauchy's theorem. Concretely, on the rotated contour $x=-t$, $\dd x=-\dd t$ (this orientation reversal is the source of the overall sign), $e^{-x/z}=e^{-st}$ and $1/\sqrt{2\pi z} = -\tfrac{i}{2\pi}\sqrt{2\pi s}$, so that the left-hand side is the sectorial value \eqref{eq:Y-negative}:
 \begin{equation}\label{eq:Yo-refix}
-  \Yo\!\left(-\frac1s\right) = -\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty} e^{-st}\,
+  \Yo\!\left(-\frac1s\right) = +\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty} e^{-st}\,
   \ReE\!\left[\frac{W_0(-e^{t-1})}{1+W_0(-e^{t-1})}\right]\dd t.
 \end{equation}
 The even/odd contrast is structural: the even sector closes through the anti-symmetrization $W_0 - W_{-1}$ (the generator, carrying the tree series; cf.\ the ProductLog branch remark \ref{rem:prodlog-branch} below), the odd sector through the symmetrization $\ReE\bigl(W_0(-e^{t-1})\bigr) = \tfrac12\bigl(W_0(-e^{t-1}) + W_{-1}(-e^{t-1})\bigr)$ (the two branches are conjugates at this cut argument) --- a counter-term with no tree series. The naive no-$\ReE$ form $-\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty}e^{-st}\frac{W(-e^{t-1})}{1+W(-e^{t-1})}\dd t$ is correct only for $0<s<1$ and only together with the Mellin counter-term $-\sin\pi(1-s)\int_0^{\infty}t^{-s-1}\frac{W(t/e)}{1+W(t/e)}\dd t$, which vanishes at integer $s$; the signed form \eqref{eq:Yo-signed} is the positive-side companion.
@@ -304,8 +304,8 @@ Since $\G$ is even in $p$, its functional inverse $p = \G^{-1}(z)$ is a series i
 \]
 and this master-inverse \emph{is} the even part of the branch decomposition: $\G^{-1}(z) \equiv \X(z) = \sum_k\frac{C[2k]}{1+2k}(2z)^{k+1/2}$, with $G_{\mathrm{e}}^{-1}(x) = -i\,\X(-x)/\pi$ (Corollary~\ref{cor:saddle-geinv}, with the branches $G_{\mathrm e}, G_{\mathrm o}$ of Theorem~\ref{thm:branch-parity}). Inverting $z = \G(p) = w f(w)$ with $w = p^2$, $f(w) = \sum_{n\ge0}b^{\mathrm{tree}}_{n+1}w^n$, $b^{\mathrm{tree}}_n = \frac{2^{2n}B_{2n}}{(2n)!}\bigl(1+\tfrac1{2n}\bigr)$, by Lagrange--B\"urmann gives the purely rational bridge
 \begin{equation}\label{eq:saddle-lb-bridge}
-  \sum_{m=1}^{K} m\,a_m\,[u^{K-m}]\,F(u)^K = 2^{K-1}\,C[2K-1],
-  \qquad a_m := \frac{2^{2m}B_{2m}}{(2m)!},\quad F := \frac1f,
+  \sum_{m=1}^{K} m\,\beta_m\,[u^{K-m}]\,F(u)^K = 2^{K-1}\,C[2K-1],
+  \qquad \beta_m := \frac{2^{2m}B_{2m}}{(2m)!},\quad F := \frac1f,
 \end{equation}
 involving no $\pi$ and no zeta values. Priority for the Bernoulli-reversion mechanism belongs to Brassesco--M\'endez \cite{BrassescoMendez2011} and Boyd \cite{Boyd1994}; the bridge \eqref{eq:saddle-lb-bridge} is the same Lagrange image, recorded here only because it connects the saddle data of this subsection to the odd coefficients $C[2m-1]$ of Definition~\ref{def:Cn}.
 \end{remark}
@@ -400,7 +400,7 @@ For $z > 0$, with $W_0$ the principal branch (the argument $e^{x-1} > 0$),
 \end{theorem}
 
 \begin{proof}
-The derivation parallels the proof of Theorem~\ref{thm:hyperU-Ye}, but it starts from the uncrossed Bose representation \eqref{eq:Yo-bose} of Proposition~\ref{prop:Yo-bose-ILT} (valid for $\ReE z > 0$) rather than from the divergent odd Nemes series, so no formal (Borel) resummation step is needed.
+The derivation parallels the proof of Theorem~\ref{thm:hyperU-Ye} (stated after this theorem; its step (2) identity, used below, relies only on Lemma~\ref{lem:ell-laplace}--\eqref{eq:ell-abel} and the Bose reflection \eqref{eq:bose-refl}, so there is no circularity), but it starts from the uncrossed Bose representation \eqref{eq:Yo-bose} of Proposition~\ref{prop:Yo-bose-ILT} (valid for $\ReE z > 0$) rather than from the divergent odd Nemes series, so no formal (Borel) resummation step is needed.
 (1)~\emph{Starting point.} Writing \eqref{eq:Yo-bose} at the argument $1/z$ (so that its variable $z$ becomes $1/z$ here) and simplifying $i \pm tz = \pm i(1 \mp itz)$ gives $\Yo(z) = \tfrac23\sqrt{2z/\pi} + J_+ + J_-$ with
 \[
   J_\pm = \frac{z^{3/2}}{2\pi i}\int_0^{\infty} e^{-2\pi t}\,
@@ -519,7 +519,7 @@ of the statement.
 \end{proof}
 
 \begin{remark}[Numerical stability, proven range, and the whole family]\label{rem:hyperU-family}
-Formula \eqref{eq:hyperU-contour} is an analytic identity, not a computational device: for complex $z$ it requires contour deformation, and even for $z>0$ its direct evaluation is less stable than the Lambert-$W$ and saddle representations \eqref{eq:saddle-ye}--\eqref{eq:saddle-laplace-go} of Section~\ref{sec:saddle}. The constant and sign in \eqref{eq:hyperU-Ye} are fixed by the derivation (the prefactor $\Gamma(\tfrac32)/(2\pi\sqrt{2\pi}) = \sqrt2/(8\pi)$ is exact) and confirmed numerically: the identity holds to relative error $\sim10^{-12}$ at $z \in \{1/2, 1, 4\}$ (\texttt{numerics/ch\_hyperU\_YeYo.py}). Both theorems are stated for real $z>0$, and a complex extension is \emph{not} immediate: the Bose representation \eqref{eq:bose-Ye} is proven for $\ReE s > 0$, so \eqref{eq:hyperU-Ye} extends at least to $\ReE z > 0$ by analytic continuation of both sides, whereas for $\ReE z < 0$ the derivation breaks (the damping factor $e^{-\pi t}$ is tied to $\ReE s > 0$); no Stokes-deviation correction appears in the real-$z$ identities as printed, and a full complex treatment would require the resurgence structure of $U$ near its Stokes lines \cite{Nemes2016}. Since $Y = \Ye + \Yo$, the full family carries both formulas by addition: the even one is the real part and the odd one the difference of the same pair of $U$-values at $(x \mp i\pi)/z$.
+Formula \eqref{eq:hyperU-contour} is an analytic identity, not a computational device: for complex $z$ it requires contour deformation, and even for $z>0$ its direct evaluation is less stable than the Lambert-$W$ and saddle representations \eqref{eq:saddle-ye}--\eqref{eq:saddle-laplace-go} of Section~\ref{sec:saddle}. The constant and sign in \eqref{eq:hyperU-Ye} are fixed by the derivation (the prefactor $\Gamma(\tfrac32)/(2\pi\sqrt{2\pi}) = \sqrt2/(8\pi)$ is exact) and confirmed numerically: the identity holds to relative error $\sim10^{-12}$ at $z \in \{1/2, 1, 4\}$ (\texttt{numerics/ch\_hyperU\_YeYo.py}). Both theorems are stated for real $z>0$, and a complex extension is \emph{not} immediate: the Bose representation \eqref{eq:bose-Ye} is proven for $\ReE s > 0$, so \eqref{eq:hyperU-Ye} should extend at least to $\ReE z > 0$ by analytic continuation of both sides (we do not control the $U$-arguments $(x\mp i\pi)/z$ off the real axis and leave this unchecked), whereas for $\ReE z < 0$ the derivation breaks (the damping factor $e^{-\pi t}$ is tied to $\ReE s > 0$); no Stokes-deviation correction appears in the real-$z$ identities as printed, and a full complex treatment would require the resurgence structure of $U$ near its Stokes lines \cite{Nemes2016}. Since $Y = \Ye + \Yo$, the full family carries both formulas by addition: the even one is the real part of $U(\tfrac32,\tfrac32,\cdot)$ and the odd one the difference of the conjugate pair of $U(1,1,\cdot)$-values, both taken at the same pair of arguments $(x \mp i\pi)/z$.
 \end{remark}
 
 % ---------------------------------------------------------------------------
@@ -636,7 +636,7 @@ while the boundary values $C[0]=1$ and $C[1]=\tfrac23$ lie outside $n\ge2$. More
 \end{theorem}
 
 \begin{proof}
-Write $f(t) := e^t - t - 1$ and $I_n := \frac{1}{2\pi i}\oint_{(0^+)} f(t)^{-(n+1)/2}\dd t$ with the local branch $f(t)^{1/2} = t(f(t)/t^2)^{1/2} \sim t/\sqrt{2}$. Substituting $u = 1 - e^t$ (so $-(u+\log(1-u)) = f(t)$ and $\dd u = -e^t\dd t$) into the Cauchy form of \eqref{eq:Cn-LB} gives $C[n] = \frac{2^{-(n+1)/2}}{2\pi i}\oint_{(0^+)} e^t f(t)^{-(n+1)/2}\dd t$. Writing $e^t = 1 + f'(t)$, the term $f'(t)f(t)^{-(n+1)/2} = -\frac{2}{n-1}\frac{\dd}{\dd t}f(t)^{-(n-1)/2}$ integrates to zero for every $n \ge 2$, leaving $C[n] = 2^{-(n+1)/2}I_n$. In the normalization $a_n^{\mathrm{N}} := \frac{2^{n/2}\Gamma((n+1)/2)}{\sqrt{\pi}}C[n]$ of Nemes~\cite[Thm.~1.2 and \S2.2]{Nemes2016}, deforming the remainder contour over the two adjacent saddles $t^{(\pm1)} = \pm 2\pi i$ (where $f(t^{(\pm1)}) = \mp 2\pi i$) yields, for every $n \ge 2$,
+Write $f(t) := e^t - t - 1$ and $I_n := \frac{1}{2\pi i}\oint_{(0^+)} f(t)^{-(n+1)/2}\dd t$ with the local branch $f(t)^{1/2} = t(f(t)/t^2)^{1/2} \sim t/\sqrt{2}$. Substituting $u = 1 - e^t$ (so $-(u+\log(1-u)) = f(t)$ and $\dd u = -e^t\dd t$) into the Cauchy form of \eqref{eq:Cn-LB} gives $C[n] = \frac{2^{-(n+1)/2}}{2\pi i}\oint_{(0^+)} e^t f(t)^{-(n+1)/2}\dd t$. Writing $e^t = 1 + f'(t)$, the term $f'(t)f(t)^{-(n+1)/2} = -\frac{2}{n-1}\frac{\dd}{\dd t}f(t)^{-(n-1)/2}$ integrates to zero for every $n \ge 2$, leaving $C[n] = 2^{-(n+1)/2}I_n$. In the normalization $a_n^{\mathrm{N}} := \frac{2^{n/2}\Gamma((n+1)/2)}{\sqrt{\pi}}C[n]$ of Nemes~\cite[Thm.~1.2 and \S2.2]{Nemes2016}, deforming the remainder contour over the two adjacent saddles $t^{(\pm1)} = \pm 2\pi i$ (where $f(t^{(\pm1)}) = \mp 2\pi i$; cf.\ the derivation of the integral representation \cite[Thm.~1.2]{Nemes2016}) yields, for every $n \ge 2$,
 \[
   a_n^{\mathrm{N}} = \frac{e^{-3n\pi i/4}}{2\pi i}\int_0^{\infty}y^{n/2-1}e^{-2\pi y}\gstar(iy)\dd y
   - \frac{e^{3n\pi i/4}}{2\pi i}\int_0^{\infty}y^{n/2-1}e^{-2\pi y}\gstar(-iy)\dd y.
@@ -744,7 +744,7 @@ Adding and subtracting yields \eqref{eq:L-rhos}. Since $-W_0(-e^{-1-x})/(1+W_0(-
 \begin{remark}[ProductLog branch densities and the full-sector kernel]\label{rem:prodlog-branch}
 Theorem~\ref{thm:bernstein} assembles the two real branch densities from their one-sided
 Laplace transforms \eqref{eq:L-rhos}; this remark records the pointwise $x$-variable form of the
-combination and the resulting full-sector kernel.  With the abbreviations $\mathsf R_\pm(x) := W_\pm(-e^{-1-x})/(1+W_\pm(-e^{-1-x}))$ as in
+combination and the resulting full-sector kernel.  With the abbreviations $W_\pm := W_{0},\,W_{-1}$ (the two real branches of Lambert $W$ on $[-1/e,0)$) and $\mathsf R_\pm(x) := W_\pm(-e^{-1-x})/(1+W_\pm(-e^{-1-x}))$ as in
 \eqref{eq:rho-def}, the
 chain rule gives $\dd_x W_\pm(-e^{-1-x}) = -\mathsf R_\pm(x)$ (the derivative $W' = W/(z(1+W))$
 in the argument, times $\dd z/\dd x = -z$ at $z = -e^{-1-x}$), whence \eqref{eq:rho-def}
@@ -858,7 +858,7 @@ Multiplying by $\frac{e^{-i\pi/4}}{4\pi^{3/2}}$, taking real parts, and applying
   = \frac{1}{\sqrt{2\pi}}\left(-\frac{1}{\pi}\ReE\int_0^{\infty}\frac{e^{-2\pi\xi}\gstar(-i\xi)}{k-i\xi}\dd\xi\right)
   = \frac{1}{\sqrt{2\pi}}\left(\frac{1}{\gstar(k)} - 1\right).
 \end{equation}
-Since $|M_k| \le C/k$ uniformly for $k \ge 1$ and $\sum |c_k|/k < \infty$, summing \eqref{eq:Mk-id} against $c_k$ via Fubini gives \eqref{eq:DF-master}.
+Since $|k-i\xi| \ge k$ and $|\gstar(-i\xi)| = |\Gamma(i\xi)|\,\xi^{1/2}e^{\pi\xi/2}/\sqrt{2\pi} \to 1$ as $\xi\to\infty$ (by $|\Gamma(i\xi)|^2 = \pi/(\xi\sinh\pi\xi)$, \cite[\S5.4]{DLMF}), the displayed formula gives $|M_k| \le C/k$ uniformly for $k \ge 1$, with $C := 2\sqrt2\int_0^\infty e^{-2\pi\xi}|\gstar(-i\xi)|\,\dd\xi < \infty$. Since $\sum |c_k|/k < \infty$, summing \eqref{eq:Mk-id} against $c_k$ via Fubini gives \eqref{eq:DF-master}.
 \end{proof}
 
 \begin{corollary}[ProductLog--$\Li_{1/2}$ identities and $\zst - \zeta$]\label{cor:DF-apps}

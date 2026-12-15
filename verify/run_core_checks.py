@@ -156,17 +156,17 @@ def re_wcut(u):
     return mp.re(w / (1 + w))
 
 def Yo_refix_RHS(s):
-    # -(i/pi) sqrt(2 pi s) Int_0^inf e^{-s u} Re[...] du   (boxed eq:Yo-refix)
+    # +(i/pi) sqrt(2 pi s) Int_0^inf e^{-s u} Re[...] du   (boxed eq:Yo-refix; upper lip z=-1/s+i0)
     s = mp.mpc(s)
     val = mp.quad(lambda u: exp(-s * u) * re_wcut(u),
                   [mp.mpf(0), mp.mpf('0.001'), mp.mpf('0.01'), mp.mpf('0.1'),
                    mp.mpf('0.5'), mp.mpf(1), mp.mpf(2), mp.mpf(5),
                    mp.mpf(10), mp.mpf(20), mp.mpf(50), mp.mpf(100), mp.inf])
-    return -II / pi * sqrt(2 * pi * s) * val
+    return +II / pi * sqrt(2 * pi * s) * val
 
 def Yo_refix_LHS(s):
-    # Yo(-1/s) via Y - Ye on the negative side
-    return Yo_of_z(-1 / mp.mpc(s))
+    # Yo(-1/s) via Y - Ye on the negative side, upper lip z = -1/s + i0
+    return Yo_of_z(-1 / mp.mpc(s) + 1j * mp.mpf('1e-9'))
 
 def eps_of(x):
     # eps = 1 + W_0 in (0,1):  -eps - log(1-eps) = x
@@ -921,6 +921,42 @@ def main():
             _badg += (_Gmax > _greedy_G(_m, _p)) + (_Gmax != _dp_max_G(_m, _p))
         ok(f"ch4 no-beater: exact-Fraction ground truth p={_p}, m<=12: zero beaters, DP agrees, v_p(term) identity holds",
            _badg == 0 and _fails == 0, f"bad={_badg} fails={_fails}")
+    print("\n--- ch4 exact denominators D_m (m<=60): von Staudt--Clausen onset census and first anomalous events ---")
+    _NM = 119
+    _Cs = [Fraction(0)] * (_NM + 1); _Cs[0] = Fraction(1)
+    for _n in range(1, _NM + 1):
+        _s = sum(_Cs[k] * _Cs[_n - k] / (k + 1) for k in range(1, _n))
+        _Cs[_n] = Fraction(_n + 1, _n + 2) * (_Cs[_n - 1] / _n - _s)
+    _Es = {m: ((-1) ** m) * _fact(m - 1) * (2 ** m) * _Cs[2 * m - 1] for m in range(2, 61)}
+    ok("ch4 Nemes recurrence: C[3] = -2/135, E(2) = -8/135, E(3) = -16/2835 (exact)",
+       _Cs[3] == Fraction(-2, 135) and _Es[2] == Fraction(-8, 135) and _Es[3] == Fraction(-16, 2835))
+    def _vpi(n, p):
+        v = 0
+        while n % p == 0: n //= p; v += 1
+        return v
+    def _vpfi(n, p):
+        v = 0
+        while n: n //= p; v += n
+        return v
+    def _greedy_G(m, p):
+        b = p - 2; N = 2 * m - 1; q, s = divmod(N, b)
+        gm = {b: q} if q else {}
+        if s: gm[s] = 1
+        r = sum(gm.values()); R = sum(c * _vpi(n + 2, p) for n, c in gm.items())
+        return R - (_vpfi(m + r - 1, p) - sum(_vpfi(c, p) for c in gm.values()))
+    _pr = [p for p in range(5, 114) if all(p % d for d in range(2, int(p ** 0.5) + 1))]
+    _bad_onset = [p for p in _pr if next(m for m in range(2, 61) if _vpi(_Es[m].denominator, p) > 0) != (p - 1) // 2]
+    ok("ch4 onset: every prime 5<=p<=113 first enters D_m at m=(p-1)/2 (m<=60)", not _bad_onset, f"bad={_bad_onset}")
+    _ev = []
+    for _p in (23, 29, 31):
+        for _m in range(2, 61):
+            _g = _greedy_G(_m, _p); _v = _vpi(_Es[_m].denominator, _p); _vn = _vpi(_Es[_m].numerator, _p)
+            if _v != _g or _vn: _ev.append((_p, _m, _g, _v, _vn))
+    ok("ch4 first anomalous events at p=23,29,31 (m<=60): (23,6) numerator event with G_max=0, (29,19),(31,22) denominator drops with delta=1, and nothing earlier",
+       sorted(_ev, key=lambda e: e[1])[:3] == [(23, 6, 0, 0, 1), (29, 19, 1, 0, 0), (31, 22, 1, 0, 0)], f"events={_ev}")
+    ok("ch4 the drops are isolated: no further event for p=23,29,31 in the nine values of m after each drop",
+       all(next(e[1] for e in _ev if e[0] == _p and e[1] > _ms) > _ms + 9 for _p, _ms in ((23, 6), (29, 19), (31, 22))),
+       f"events={_ev}")
     print("\n=== ALL CORE CHECKS PASSED ===")
 
 if __name__ == "__main__":
