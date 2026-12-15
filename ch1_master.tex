@@ -177,7 +177,7 @@ which is the Watson-type identity
   \int_0^1 e^{-z\,G_{\mathrm{e}}(t)}\dd t = \frac{e^{-z}\,z^{\,z-1}}{\Gamma(z)}.
 \end{equation}
 Multiplying by $\sqrt{2\pi z}$ gives
-$\Ye(-1/z) = \sqrt{2\pi}\,e^{-z}z^{\,z-1/2}/\Gamma(z) = 1/\gstar(z)$ by \eqref{eq:gstar} and $\Ye(-1/z) = 1/\gstar(z)$ ($\ReE z>0$), i.e.\ \eqref{eq:saddle-ye}. For the series \eqref{eq:Ge-series}: $\pi t\cot(\pi t) = 1 - 2\sum_{n\ge1}\zeta(2n)t^{2n}$ and $-\log\frac{\sin\pi t}{\pi t} = \sum_{n\ge1}\frac{\zeta(2n)}{n}t^{2n}$ for $|t|<1$; adding gives coefficient $(2 + \tfrac1n)\zeta(2n) = \tfrac{1+2n}{n}\zeta(2n)$. Consistency: as $z\to\infty$, $G_{\mathrm{e}}(t)\sim\frac{\pi^2}{2}t^2$ near $t=0$ dominates, so the integral is Gaussian, $\int_0^1 e^{-zG_{\mathrm{e}}}\dd t \sim \frac12\sqrt{\frac{\pi}{\pi^2 z/2}} = \frac{1}{\sqrt{2\pi z}}$, and \eqref{eq:saddle-ye} tends to $1$, matching $\gstar(z)\to1$.
+$\Ye(-1/z) = \sqrt{2\pi}\,e^{-z}z^{\,z-1/2}/\Gamma(z) = 1/\gstar(z)$ by \eqref{eq:gstar} and $\Ye(-1/z) = 1/\gstar(z)$ ($\ReE z>0$), i.e.\ \eqref{eq:saddle-ye}. For the series \eqref{eq:Ge-series}: $\pi t\cot(\pi t) = 1 - 2\sum_{n\ge1}\zeta(2n)t^{2n}$ and $-\log\frac{\sin\pi t}{\pi t} = \sum_{n\ge1}\frac{\zeta(2n)}{n}t^{2n}$ for $|t|<1$; adding gives coefficient $(2 + \tfrac1n)\zeta(2n) = \tfrac{1+2n}{n}\zeta(2n)$.
 \end{proof}
 
 \begin{corollary}[Inverse series of $G_{\mathrm{e}}$]\label{cor:saddle-geinv}
@@ -385,11 +385,7 @@ The map $p \mapsto -p(\coth p - 1)$ sends $p = iy_k$ to the value $w_k := -y_k\c
   W_0(-e^{-1-z})\,W_{-1}(-e^{-1-z})
   = \Bigl(\frac{\X(z)}{\sinh \X(z)}\Bigr)^{2}
   = e^{2\,(G_{\mathrm{o}}^{-1}(z) - z)}.
-\end{equation}
-\end{remark}
-
-\begin{remark}[The quadratrix of Hippias]\label{rem:saddle-quadratrix}
-The parametrization \eqref{eq:saddle-real-branches} is the classical quadratrix of Hippias read at the level of the Lambert $W$ equation: the map $t \mapsto \pi t\cot(\pi t)$ (the even phase variable of Theorem~\ref{thm:saddle-ye}) is the tractrix-type curve anciently used for circle quadrature. Attribution: Corless et al.\ (1996), \S4, eqs.~(4.4)--(4.5) and the remark on p.~344.
+\end{equation} The parametrization \eqref{eq:saddle-real-branches} is the classical quadratrix of Hippias read at the level of the Lambert $W$ equation: the map $t \mapsto \pi t\cot(\pi t)$, the even phase variable of Theorem~\ref{thm:saddle-ye}, is the tractrix-type curve anciently used for circle quadrature (Corless et al.\ \cite{Corless1996}, \S4, eqs.~(4.4)--(4.5)).
 \end{remark}
 
 \begin{theorem}[Hypergeometric-$U$ representation of $\Yo$]\label{thm:hyperU-contour}
@@ -444,13 +440,7 @@ using $E(1) = \Phi(1)/(2\pi i) = -\tfrac13$ (Theorem~\ref{thm:triple}(ii)). Henc
 and $U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr) = \overline{U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)}$, so $2i\,\Im J_1(z) = \int\ell(x)\bigl[U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr) - U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr)\bigr]\dd x$. This is \eqref{eq:hyperU-contour}.
 \end{proof}
 
-\begin{remark}[Numerical stability]\label{rem:saddle-hyperU}
-Formula \eqref{eq:hyperU-contour} is an analytic identity, not a computational device: for complex $z$ it requires contour deformation, and even for $z>0$ its direct evaluation is less stable than the Lambert-$W$ and saddle representations \eqref{eq:saddle-ye}--\eqref{eq:saddle-laplace-go} above.
-\end{remark}
-
-The odd representation \eqref{eq:hyperU-contour} has an even companion, obtained from the same Bose
-pairing in the \emph{uncrossed} configuration; it shares the odd case's argument convention
-$(x \mp i\pi)/z$, so no separate branch-safe scale is needed.
+The odd representation \eqref{eq:hyperU-contour} has an even companion with the same argument convention $(x \mp i\pi)/z$:
 
 \begin{theorem}[Hypergeometric-$U$ representation of $\Ye$]\label{thm:hyperU-Ye}
 For real $z>0$,
@@ -528,39 +518,8 @@ is \eqref{eq:hyperU-Ye}. The $u$-form \eqref{eq:hyperU-Ye-uform} follows by the 
 of the statement.
 \end{proof}
 
-\begin{remark}[Sign and scale convention]\label{rem:hyperU-Ye-sign}
-The constant and sign in \eqref{eq:hyperU-Ye} are fixed by the derivation above (prefactor
-$\Gamma(\tfrac32)/(2\pi\sqrt{2\pi}) = \sqrt2/(8\pi)$, exact); they were confirmed numerically: the
-identity $\Ye(z) = 1 + \frac{\sqrt2}{4\pi\sqrt z}\ReE J(z)$ holds to relative error $\sim10^{-12}$
-at $z \in \{1/2, 1, 4\}$ (\texttt{numerics/ch\_hyperU\_YeYo.py}). The argument convention
-$(x-i\pi)/z$ is shared with the odd representation \eqref{eq:hyperU-contour}; for real $z>0$ no
-separate scale is needed.
-\end{remark}
-
-\begin{remark}[Proven range and complex extension]\label{rem:hyperU-Ye-stokes}
-The theorem is stated for real $z>0$; a complex extension is \emph{not} immediate. The Bose
-representation \eqref{eq:bose-Ye} is proven for $\ReE s > 0$, i.e.\ $\ReE z > 0$, so the identity
-extends at least to that half-plane in the sense of analytic continuation of both sides; for
-$\ReE z < 0$ the derivation above breaks (the $t$-integral's damping factor $e^{-\pi t}$ is tied to
-$\ReE s > 0$). No Stokes-deviation correction of the form
-$e^{-2\pi|\Im z|/|\ReE z|}$ appears: the real-$z$ identity is exact as
-printed, and the complex case lies outside the proven range. A full treatment for complex $z$
-would require the resurgence structure of $U$ near its Stokes lines \cite{Nemes2016}.
-\end{remark}
-
-\begin{remark}[The whole family; a unified argument convention]\label{rem:hyperU-family}
-The full family splits as $Y = \Ye + \Yo$, and the two Hypergeometric-$U$ representations of the
-family are
-\[
-  \Yo(z) \text{ by } \eqref{eq:hyperU-contour}, \qquad
-  \Ye(z) \text{ by } \eqref{eq:hyperU-Ye}, \qquad
-  Y(z) = \Yo(z) + \Ye(z).
-\]
-The full $Y$ therefore carries the same pair of $U$-formulas by addition. In \eqref{eq:hyperU-Ye} the two conventions are \emph{unified}: the even representation is the real
-part of the conjugate pair evaluated at $(x \mp i\pi)/z$, exactly the arguments of the odd
-representation \eqref{eq:hyperU-contour}, which takes their difference. The distinction between the
-two formulas is thus only even/odd (real part vs.\ difference of the same pair of $U$-values), not a
-difference of argument convention.
+\begin{remark}[Numerical stability, proven range, and the whole family]\label{rem:hyperU-family}
+Formula \eqref{eq:hyperU-contour} is an analytic identity, not a computational device: for complex $z$ it requires contour deformation, and even for $z>0$ its direct evaluation is less stable than the Lambert-$W$ and saddle representations \eqref{eq:saddle-ye}--\eqref{eq:saddle-laplace-go} of Section~\ref{sec:saddle}. The constant and sign in \eqref{eq:hyperU-Ye} are fixed by the derivation (the prefactor $\Gamma(\tfrac32)/(2\pi\sqrt{2\pi}) = \sqrt2/(8\pi)$ is exact) and confirmed numerically: the identity holds to relative error $\sim10^{-12}$ at $z \in \{1/2, 1, 4\}$ (\texttt{numerics/ch\_hyperU\_YeYo.py}). Both theorems are stated for real $z>0$, and a complex extension is \emph{not} immediate: the Bose representation \eqref{eq:bose-Ye} is proven for $\ReE s > 0$, so \eqref{eq:hyperU-Ye} extends at least to $\ReE z > 0$ by analytic continuation of both sides, whereas for $\ReE z < 0$ the derivation breaks (the damping factor $e^{-\pi t}$ is tied to $\ReE s > 0$); no Stokes-deviation correction appears in the real-$z$ identities as printed, and a full complex treatment would require the resurgence structure of $U$ near its Stokes lines \cite{Nemes2016}. Since $Y = \Ye + \Yo$, the full family carries both formulas by addition: the even one is the real part and the odd one the difference of the same pair of $U$-values at $(x \mp i\pi)/z$.
 \end{remark}
 
 % ---------------------------------------------------------------------------
