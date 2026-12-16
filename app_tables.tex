@@ -15,13 +15,14 @@ Table~\ref{tab:dict} collects the principal Laplace, Mellin, and integral identi
 \toprule
 Object & Transform / Identity & Reference \\
 \midrule
-$\rhoeven(x) = 2\X'(x)$ & $\Lap[\rhoeven](s) = e^s s^{-s-1}\Gamma(s+1) = \sqrt{\tfrac{2\pi}{s}}\,\gstar(s)$ & Thm.~\ref{thm:bernstein} \\
-$\rhoadd(x) = 2(G_{\mathrm{o}}^{-1})'(x)$ & $\Lap[\rhoadd](s) = \sqrt{\tfrac{2\pi}{s}}\,\gstar(s)\bigl(2Q(1+s,s)-1\bigr) = \sqrt{\tfrac{2\pi}{s}}\,\Yo(1/s)$ & Thm.~\ref{thm:bernstein} \\
+$\rhoeven(x) = 2\X'(x)$ & $\Lap[\rhoeven](s) = e^s s^{-s-1}\Gamma(s+1) = \sqrt{\tfrac{2\pi}{s}}\,\gstar(s)$ ($\ReE s>0$) & Thm.~\ref{thm:bernstein} \\
+$\rhoadd(x) = 2(G_{\mathrm{o}}^{-1})'(x)$ & $\Lap[\rhoadd](s) = \sqrt{\tfrac{2\pi}{s}}\,\gstar(s)\bigl(2Q(1+s,s)-1\bigr) = \sqrt{\tfrac{2\pi}{s}}\,\Yo(1/s)$ ($\ReE s>0$) & Thm.~\ref{thm:bernstein} \\
 $\ell(x) = \frac{W_0(e^{x-1})}{1+W_0(e^{x-1})}$ & $\int_{-\infty}^\infty \ell(x)e^{-sx}\dd x = e^{-s}s^{s-1}\Gamma(1-s)$ ($0<\ReE s<1$) & Lem.~\ref{lem:ell-laplace} \\
-$-\rho_{-1}(x) = \frac{W_{-1}(-e^{-1-x})}{1+W_{-1}(-e^{-1-x})}$ & $\int_0^\infty (-\rho_{-1}(x))e^{-sx}\dd x = e^s s^{-s-1}\Gamma(1+s,s) = \sqrt{\tfrac{\pi}{2s}}\,Y(1/s)$ & Rem.~\ref{rem:W-1-obstruction} \\
-$D[F]$ ($F(w)=\sum c_k e^{-kw}$) & $\ReE\bigl[\tfrac{e^{-i\pi/4}}{4\pi^{3/2}}D[F]\bigr] = \tfrac{1}{\sqrt{2\pi}}\sum c_k\bigl(\tfrac{1}{\gstar(k)}-1\bigr)$ & Thm.~\ref{thm:master-DF} \\
+$\mathsf R_{-1}(x) = \frac{W_{-1}(-e^{-1-x})}{1+W_{-1}(-e^{-1-x})}$ & $\int_0^\infty \mathsf R_{-1}(x)e^{-sx}\dd x = e^s s^{-s-1}\Gamma(1+s,s) = \sqrt{\tfrac{\pi}{2s}}\,Y(1/s)$ ($\ReE s>0$) & Rem.~\ref{rem:W-1-obstruction} \\
+$\mathsf R_0(x) = \frac{W_0(-e^{-1-x})}{1+W_0(-e^{-1-x})} = -\rho_{W_0}(x)$ & $\int_0^\infty \rho_{W_0}(x)e^{-sx}\dd x = e^s s^{-s-1}\gamma(s+1,s)$ ($\ReE s>0$) & Rem.~\ref{rem:prodlog-branch}, Cor.~\ref{cor:DF-apps}(i) \\
+$D[F]$ ($c_k\in\R$, $\sum_k|c_k|/k<\infty$, $F(w)=\sum c_k e^{-kw}$) & $\ReE\bigl[\tfrac{e^{-i\pi/4}}{4\pi^{3/2}}D[F]\bigr] = \tfrac{1}{\sqrt{2\pi}}\sum c_k\bigl(\tfrac{1}{\gstar(k)}-1\bigr)$ & Thm.~\ref{thm:master-DF} \\
 $\rho(t) = \sum n a_n e^{-nt}$ & $\Mellin[\rho](s-\tfrac12) = \tfrac{\Gamma(s-1/2)}{\sqrt{2\pi}}\,\zst(s)$ ($\ReE s>1$) & Prop.~\ref{prop:zst-G} \\
-$g(x) = -6(G_{\mathrm{o}}^{-1})''(x)$ & $\Lap[g](s) = 6\bigl(\theta_s - \tfrac13\bigr)$, \quad $g^{(j)}(0) = 3(-1)^{j+1}E(j+2)$ & Thm.~\ref{thm:median-density} \\
+$g(x) = -6(G_{\mathrm{o}}^{-1})''(x)$ & $\Lap[g](s) = 6\bigl(\theta_s - \tfrac13\bigr)$ ($s>0$), \quad $g^{(j)}(0) = 3(-1)^{j+1}E(j+2)$ & Thm.~\ref{thm:median-density} \\
 \bottomrule
 \end{tabular}
 \caption{Summary of the core Laplace, Mellin, and double-integral identities.}
@@ -30,7 +31,7 @@ $g(x) = -6(G_{\mathrm{o}}^{-1})''(x)$ & $\Lap[g](s) = 6\bigl(\theta_s - \tfrac13
 
 \subsection{Exact rational tables}
 
-Table~\ref{tab:coeffs} lists the first exact rational values of the Nemes coefficients $C[n]$, inverse Stirling coefficients $d_j = (-1)^j(2j-1)!!\,C[2j]$, upper-branch tree moments $M_m = \zst(\tfrac32+m)/\sqrt{2\pi}$, and lower-branch spectral moments $E(m) = \tfrac{2}{\sqrt{2\pi}}\zst(\tfrac32-m)$ ($m\ge2$; the lone exception is $E(1)=-\tfrac13$, at which the closed form $E(m)=(-1)^m(m-1)!\,2^mC[2m-1]$ of Theorem~\ref{thm:triple}(ii) does not apply).
+Table~\ref{tab:coeffs} lists the first exact rational values of the Nemes coefficients $C[n]$, inverse Stirling coefficients $d_j = (-1)^j(2j-1)!!\,C[2j]$ (in the heading of the table, $[n^{-m}]\gstar(n)^{-1}$ is a shorthand for the $m$-th coefficient of the formal asymptotic expansion $1/\gstar(n)\sim\sum_{j\ge0}d_jn^{-j}$ as $n\to\infty$, Theorem~\ref{thm:dj-asym}; this Stirling-type series is divergent, so $[n^{-m}]$ is not the coefficient of a convergent power series in $n^{-1}$), upper-branch tree moments $M_m = \zst(\tfrac32+m)/\sqrt{2\pi}$, and lower-branch spectral moments $E(m) = \tfrac{2}{\sqrt{2\pi}}\zst(\tfrac32-m)$ ($m\ge2$; the lone exception is $E(1)=-\tfrac13$, at which the closed form $E(m)=(-1)^m(m-1)!\,2^mC[2m-1]$ of Theorem~\ref{thm:triple}(ii) does not apply).
 
 \begin{table}[ht]
 \centering
@@ -65,6 +66,6 @@ $5$ & $-\tfrac{281}{151559100}$ & $281$ & $12629925 = 3^8\cdot 5^2\cdot 7\cdot 1
 $6$ & $-\tfrac{5221}{29554024500}$ & $5221 = 23\cdot 227$ & $492567075 = 3^9\cdot 5^2\cdot 7\cdot 11\cdot 13$ & $9$ & $1$ \\
 \bottomrule
 \end{tabular}
-\caption{First odd Nemes coefficients, odd numerators $O_m$, and $3$-adic denominator valuations ($E(6) = -\tfrac{668288}{492567075}$). The last column is the common denominator of the coefficients of the Fuss--Catalan polynomial $P_m(d)$ of Observation~\ref{obs:FC-census}(ii). All entries of this table and the $C[2m]$, $d_m$ and $E(m)$ columns of Table~\ref{tab:coeffs} are verified in \texttt{verify/run\_core\_checks.py}.}
+\caption{First odd Nemes coefficients, odd numerators $O_m$, and $3$-adic denominator valuations ($E(6) = -\tfrac{668288}{492567075}$). The last column is the least common denominator of the coefficients of the Fuss--Catalan polynomial $P_m(d)$ of Observation~\ref{obs:FC-census}(ii). All entries of this table and the $C[2m]$, $d_m$ and $E(m)$ columns of Table~\ref{tab:coeffs} are verified in \texttt{verify/run\_core\_checks.py}.}
 \label{tab:odd}
 \end{table}

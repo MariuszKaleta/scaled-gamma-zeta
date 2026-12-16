@@ -219,7 +219,7 @@ the series and the integrals converging absolutely and locally uniformly in $x>-
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem:cut-sum}]
-Put $\nu := x+\tfrac32$ (so that $s-\tfrac32=-\nu$ at $s=-x$), let $\Log_0$ denote the principal logarithm, $h(w) := -w-\Log_0(1-w)$ (holomorphic on $\C\setminus[1,\infty)$), $u(t) := W_0(-e^{-1-t})$ and $\rho_0(t) := -u(t)/(1+u(t))$, so that $w=1+u(t)$ inverts $t=h(w)$ and $\dd w=\rho_0(t)\dd t$. The proof has four steps.
+Put $\nu := x+\tfrac32$ (so that $s-\tfrac32=-\nu$ at $s=-x$), let $\Log_0$ denote the principal logarithm, $h(w) := -w-\Log_0(1-w)$ (holomorphic on $\C\setminus[1,\infty)$), $u(t) := W_0(-e^{-1-t})$ and $\rho_{W_0}(t) := -u(t)/(1+u(t))$, so that $w=1+u(t)$ inverts $t=h(w)$ and $\dd w=\rho_{W_0}(t)\dd t$. The proof has four steps.
 
 \emph{(a) A Hankel loop and its collapse.}
 Fix $0<\delta<\tfrac12$ and $\eta := h(\delta)>0$. The function $h$ takes no value in $(0,\infty)$ on the open upper half-plane $\mathbb H$. Indeed, suppose $h(w)=t>0$ with $\ImE w>0$. From $\Log_0(1-w) = -w-t$ we get $|\ImE w|<\pi$. Writing $u := w-1$ we have $ue^u = -e^{-1-t}\in(-1/e,0)$. Put $\beta := \ImE u\in(0,\pi)$ and $\alpha := \arg u\in(0,\pi)$; reality and negativity of $ue^u$ force $\alpha+\beta=\pi$, hence $u = |u|(-\cos\beta+i\sin\beta)$, $\beta = |u|\sin\beta$ and $\ReE u = -\beta\cot\beta$, so that
@@ -242,12 +242,12 @@ Define, for $\nu\in\C$,
   \Phi(\nu) := e^{-2\pi i\nu}\int_\eta^{\infty} f\,\dd t \;-\; e^{2\pi i\nu}\int_\eta^{\infty} f\,\dd t \;+\; C_{\mathrm{arc}}(\delta)
   = \bigl(e^{-2\pi i\nu}-e^{2\pi i\nu}\bigr)\int_\eta^{\infty} f\,\dd t + C_{\mathrm{arc}}(\delta),
 \]
-where $f(t) := t^{-\nu}\rho_0(t)$ with the principal power ($t^{-\nu}=e^{-\nu\Log_0 t}$) and
+where $f(t) := t^{-\nu}\rho_{W_0}(t)$ with the principal power ($t^{-\nu}=e^{-\nu\Log_0 t}$) and
 \[
   C_{\mathrm{arc}}(\delta) := \int_{|w|=\delta}e^{-\nu\Lambda(w)}\dd w
   = i\delta\int_0^{2\pi} e^{-\nu\Lambda(\delta e^{i\phi})}\,e^{i\phi}\,\dd\phi .
 \]
-This is the integral of the branch $e^{-\nu\Lambda}$ over the closed contour consisting of the upper edge of $(\delta,1)$ traversed from $1$ to $\delta$, the circle $|w|=\delta$ counterclockwise and the lower edge of $(\delta,1)$ traversed from $\delta$ to $1$, closed by a small arc around $w=1$; on the edges $t=h(w)$ is real and positive and \eqref{eq:symm-branch} gives $e^{-\nu\Lambda}\dd w = e^{\pm2\pi i\nu}h(r)^{-\nu}\dd r = e^{\pm2\pi i\nu}f(t)\dd t$, while on the closing arc $|e^{-\nu\Lambda}| = |h|^{-\ReE\nu} = O(|\log|w-1||^{-\ReE\nu})\to0$ as the arc shrinks (the choice of branch there is immaterial, only $|h|$ enters). Both integrals defining $\Phi$ converge for every $\nu\in\C$ (on $[\eta,\infty)$, $\rho_0(t) = -u/(1+u)$ with $u = W_0(-e^{-1-t})\to0$ exponentially, $|u|\le e^{-1-\eta}$, so $|f(t)|\le 2e^{-1-\eta}t^{-\ReE\nu}$; the arc is compact and $|h|\asymp\delta^2$ on it) and depend holomorphically on $\nu$.
+This is the integral of the branch $e^{-\nu\Lambda}$ over the closed contour consisting of the upper edge of $(\delta,1)$ traversed from $1$ to $\delta$, the circle $|w|=\delta$ counterclockwise and the lower edge of $(\delta,1)$ traversed from $\delta$ to $1$, closed by a small arc around $w=1$; on the edges $t=h(w)$ is real and positive and \eqref{eq:symm-branch} gives $e^{-\nu\Lambda}\dd w = e^{\pm2\pi i\nu}h(r)^{-\nu}\dd r = e^{\pm2\pi i\nu}f(t)\dd t$, while on the closing arc $|e^{-\nu\Lambda}| = |h|^{-\ReE\nu} = O(|\log|w-1||^{-\ReE\nu})\to0$ as the arc shrinks (the choice of branch there is immaterial, only $|h|$ enters). Both integrals defining $\Phi$ converge for every $\nu\in\C$ (on $[\eta,\infty)$, $\rho_{W_0}(t) = -u/(1+u)$ with $u = W_0(-e^{-1-t})\to0$ exponentially, $|u|\le e^{-1-\eta}$, so $|f(t)|\le 2e^{-1-\eta}t^{-\ReE\nu}$; the arc is compact and $|h|\asymp\delta^2$ on it) and depend holomorphically on $\nu$.
 
 \emph{Collapse.} For $\ReE\nu<\tfrac12$, $\int_0^1 h(r)^{-\nu}\dd r$ converges at $r=0$ (there $h(r)\sim\tfrac12r^2$) and, by the monotone substitution $t=h(r)$, $r\in(0,1)$, $\int_\eta^\infty f\,\dd t = \int_\delta^1 h(r)^{-\nu}\dd r$. Moreover $|C_{\mathrm{arc}}(\delta)|\le 2\pi\delta\cdot\sup_{|w|=\delta}|h(w)|^{-\ReE\nu} = O(\delta^{1-2\ReE\nu})\to0$ as $\delta\to0$. Hence in this range $\Phi(\nu)$ does not depend on $\delta$ and
 \[
@@ -262,8 +262,8 @@ holds for all $s\in\C$ by analytic continuation (both sides are holomorphic off 
   \Phi(\nu) = 2i\sin(2\pi x)\,G(-x) = -\,2i\sqrt{2\pi}\,\frac{\sin(\pi x)}{\Gamma(x+\tfrac32)}\,\zst(-x).
 \end{equation}
 
-\emph{(b) The cuts of $\rho_0$ and the jump across them.}
-Since $z(t) := -e^{-1-t}$ lies on the cut $(-\infty,-1/e]$ of $W_0$ exactly when $\ImE t\in2\pi\Z$ and $\ReE t\le0$, $\rho_0$ is holomorphic on $\C\setminus\bigcup_{k\in\Z}L^{(k)}$, where $L^{(k)} := \{t : \ImE t = 2\pi k,\ \ReE t\le0\}$, and $\rho_0(t+2\pi i) = \rho_0(t)$. On $L^{(k)}$ we use the parametrisation
+\emph{(b) The cuts of $\rho_{W_0}$ and the jump across them.}
+Since $z(t) := -e^{-1-t}$ lies on the cut $(-\infty,-1/e]$ of $W_0$ exactly when $\ImE t\in2\pi\Z$ and $\ReE t\le0$, $\rho_{W_0}$ is holomorphic on $\C\setminus\bigcup_{k\in\Z}L^{(k)}$, where $L^{(k)} := \{t : \ImE t = 2\pi k,\ \ReE t\le0\}$, and $\rho_{W_0}(t+2\pi i) = \rho_{W_0}(t)$. On $L^{(k)}$ we use the parametrisation
 \[
   t = -r_{\mathrm{cut}}(\theta) + 2\pi ik,\qquad 0<\theta<\pi,
 \]
@@ -279,11 +279,11 @@ since $|u_\pm| = \theta/\sin\theta$, $\arg u_\pm = \mp(\pi-\theta)$, so $|u_\pm 
 \[
   u(t)\to u_+(\theta)\quad(\ImE t\to2\pi k^{+}), \qquad u(t)\to u_-(\theta)\quad(\ImE t\to2\pi k^{-}).
 \]
-Since $\rho_0 = -u/(1+u)$,
+Since $\rho_{W_0} = -u/(1+u)$,
 \[
-  \rho_0(u_+)-\rho_0(u_-) = \frac{u_--u_+}{(1+u_+)(1+u_-)} = \frac{-2i\theta}{(1-\theta\cot\theta)^2+\theta^2} = -\frac{2i}{r_{\mathrm{cut}}'(\theta)}
+  \rho_{W_0}(u_+)-\rho_{W_0}(u_-) = \frac{u_--u_+}{(1+u_+)(1+u_-)} = \frac{-2i\theta}{(1-\theta\cot\theta)^2+\theta^2} = -\frac{2i}{r_{\mathrm{cut}}'(\theta)}
 \]
-by \eqref{eq:rcut-derivative}. As $\dd t = -r_{\mathrm{cut}}'(\theta)\dd\theta$ on $L^{(k)}$, the jump of $f = t^{-\nu}\rho_0$ (the principal power $t^{-\nu}$ is continuous across $L^{(k)}$ for $k\ne0$) is
+by \eqref{eq:rcut-derivative}. As $\dd t = -r_{\mathrm{cut}}'(\theta)\dd\theta$ on $L^{(k)}$, the jump of $f = t^{-\nu}\rho_{W_0}$ (the principal power $t^{-\nu}$ is continuous across $L^{(k)}$ for $k\ne0$) is
 \begin{equation}\label{eq:jump}
   \bigl(f_{\mathrm{above}}-f_{\mathrm{below}}\bigr)\dd t = 2i\,t^{-\nu}\dd\theta
   \qquad\text{on } L^{(k)},\ k\ne0 .
@@ -304,7 +304,7 @@ For $0<\theta<\pi$ and $k\ge1$ the point $-r_{\mathrm{cut}}(\theta)+2\pi ik$ has
 \[
   J_k^{(X)}(\nu) := \int_0^{\theta_X}\bigl(r_{\mathrm{cut}}(\theta)+2\pi ik\bigr)^{-\nu}\dd\theta,
 \]
-we get $T_k(X) = -2i\,e^{-i\pi\nu}\,\overline{J_k^{(X)}(\nu)}$. Since $f$ is real on the real axis and $\rho_0(\bar t) = \overline{\rho_0(t)}$ by the Schwarz reflection principle, the lower edge $[\eta,X]$ carries the same integral $\int_\eta^X f\,\dd t$ as the upper edge. Writing $D_+^{(X)}$ for the path $+\infty\to X$ along the upper edge followed by $D_+$, so that $\int_{D_+^{(X)}} f\,\dd t = -\int_X^{\infty} f\,\dd t + \int_{D_+} f\,\dd t$, and inserting $\int_\eta^X f\,\dd t = -\int_{D_+}f\,\dd t - \sum_k T_k(X)$ into the definition of $\Phi$, we obtain the exact identity
+we get $T_k(X) = -2i\,e^{-i\pi\nu}\,\overline{J_k^{(X)}(\nu)}$. Since $f$ is real on the real axis and $\rho_{W_0}(\bar t) = \overline{\rho_{W_0}(t)}$ by the Schwarz reflection principle, the lower edge $[\eta,X]$ carries the same integral $\int_\eta^X f\,\dd t$ as the upper edge. Writing $D_+^{(X)}$ for the path $+\infty\to X$ along the upper edge followed by $D_+$, so that $\int_{D_+^{(X)}} f\,\dd t = -\int_X^{\infty} f\,\dd t + \int_{D_+} f\,\dd t$, and inserting $\int_\eta^X f\,\dd t = -\int_{D_+}f\,\dd t - \sum_k T_k(X)$ into the definition of $\Phi$, we obtain the exact identity
 \begin{equation}\label{eq:deformed}
   \Phi(\nu) = \Phi_{\mathrm{def}}(H,X) \;-\; 4i\,\ReE\Big[e^{-i\pi\nu}\sum_{k=1}^{K_H} J_k^{(X)}(\nu)\Big],
 \end{equation}
@@ -318,11 +318,11 @@ Let $H=X\to\infty$ through $H\in(2\Z+1)\pi$, and split $\int_{D_+^{(X)}}f\,\dd t
 \[
   N(X) := \int_{-X}^{-\eta}f\,\dd t \;\bigg|_{\text{upper bank of }L^{(0)}} \;+\; \int_{-\eta}^{\eta}f\,\dd t\;\bigg|_{\text{upper semicircle}} .
 \]
-\emph{The far pieces vanish.} On the right edge $\ReE t = X$ we have $|u(t)|\le2e^{-1-X}$ for $X$ large (as $|W_0(z)|\le2|z|$ for $|z|\le\tfrac12$), so $|\rho_0|\le4e^{-1-X}$ and $|f|\le4e^{-1-X}X^{-\ReE\nu}$; on the upper edge $\int_X^\infty|f|\dd t$ is $O(X^{-\ReE\nu}e^{-X})$. On the top $\ImE t = H=(2m+1)\pi$ we have $|t|\ge H$ and $|\rho_0(t)|\le M$, where
+\emph{The far pieces vanish.} On the right edge $\ReE t = X$ we have $|u(t)|\le2e^{-1-X}$ for $X$ large (as $|W_0(z)|\le2|z|$ for $|z|\le\tfrac12$), so $|\rho_{W_0}|\le4e^{-1-X}$ and $|f|\le4e^{-1-X}X^{-\ReE\nu}$; on the upper edge $\int_X^\infty|f|\dd t$ is $O(X^{-\ReE\nu}e^{-X})$. On the top $\ImE t = H=(2m+1)\pi$ we have $|t|\ge H$ and $|\rho_{W_0}(t)|\le M$, where
 \[
-  M := \sup\{|\rho_0(t)| : \tfrac\pi2\le\ImE t\le\tfrac{3\pi}{2}\}<\infty
+  M := \sup\{|\rho_{W_0}(t)| : \tfrac\pi2\le\ImE t\le\tfrac{3\pi}{2}\}<\infty
 \]
-($\rho_0$ is continuous and $2\pi i$-periodic on this closed strip, with limit $0$ as $\ReE t\to+\infty$ and $-1$ as $\ReE t\to-\infty$). On the left edge $\ReE t=-X$ we have $|t|\ge X$, $|\rho_0|\le M$ away from the cut points $-X+2\pi ik$ and $|\rho_0(t)|\le C_2|t-2\pi ik|^{-1/2}$ near them (since $1+u\asymp\sqrt{z(t)+1/e}\asymp\sqrt{t-2\pi ik}$ there), so the integral over the left edge is at most $MX^{-\ReE\nu}H+4C_2K_HX^{-\ReE\nu}$. Since $K_H\le H/2\pi$ and $H=X$, all far pieces are $O(X^{1-\ReE\nu})+O(X^{-\ReE\nu}e^{-X})\to0$.
+($\rho_{W_0}$ is continuous and $2\pi i$-periodic on this closed strip, with limit $0$ as $\ReE t\to+\infty$ and $-1$ as $\ReE t\to-\infty$). On the left edge $\ReE t=-X$ we have $|t|\ge X$, $|\rho_{W_0}|\le M$ away from the cut points $-X+2\pi ik$ and $|\rho_{W_0}(t)|\le C_2|t-2\pi ik|^{-1/2}$ near them (since $1+u\asymp\sqrt{z(t)+1/e}\asymp\sqrt{t-2\pi ik}$ there), so the integral over the left edge is at most $MX^{-\ReE\nu}H+4C_2K_HX^{-\ReE\nu}$. Since $K_H\le H/2\pi$ and $H=X$, all far pieces are $O(X^{1-\ReE\nu})+O(X^{-\ReE\nu}e^{-X})\to0$.
 
 \emph{The near pieces vanish.} We have $N(X)\to N(\infty) := \int_{-\infty}^{-\eta}f\,\dd t|_{\text{upper bank}}+\int_{-\eta}^{\eta}f\,\dd t|_{\text{semicircle}}$ (the integrand is $O(|t|^{-\ReE\nu})$ on the upper bank, and $\ReE\nu>1$). We claim that
 \[
@@ -364,7 +364,7 @@ $\zst(-x) = -\sqrt{2/\pi}\,\Gamma(\tfrac32+x)\cos(\pi x)\,G(-x)$, where $G(-x)$ 
   \qquad r_{\mathrm{cut}}(\theta) := G_{\mathrm{e}}(\theta/\pi) = 1 - \theta\cot\theta + \log\frac{\theta}{\sin\theta},
 \]
 with the even Watson function $G_{\mathrm{e}}$ of \eqref{eq:watson-ge},
-where $\theta \in (0,\pi)$ is the angular variable on the cut (the cut itself is the ray $t = -r_{\mathrm{cut}}(\theta)+2\pi ik$, $\theta\in(0,\pi)$, issuing from the branch point $t=2\pi ik$ of $\rho_0$ towards $-\infty$, and $r_{\mathrm{cut}}(\theta)+2\pi ik = -\overline{t}$; see the proof of Lemma~\ref{lem:cut-sum}), $r_{\mathrm{cut}}$ is real and increasing with $r_{\mathrm{cut}}(0^+) = 0$ (so $r_{\mathrm{cut}}(\theta) \sim \theta^2/2$ near the endpoint), and the dominant (Gaussian) endpoint of the $k$-th cut is $\theta = 0^+$, where $r_{\mathrm{cut}}(\theta) + 2\pi i k \to 2\pi i k$. Then $\zst(-x) = \dfrac{\Gamma(x+\tfrac32)}{\sqrt{2\pi}\,\sin(\pi x)}\,\ReE\bigl[e^{-i\pi x}\mathcal S(x)\bigr]$ by \eqref{eq:cut-sum}. The normalized object
+where $\theta \in (0,\pi)$ is the angular variable on the cut (the cut itself is the ray $t = -r_{\mathrm{cut}}(\theta)+2\pi ik$, $\theta\in(0,\pi)$, issuing from the branch point $t=2\pi ik$ of $\rho_{W_0}$ towards $-\infty$, and $r_{\mathrm{cut}}(\theta)+2\pi ik = -\overline{t}$; see the proof of Lemma~\ref{lem:cut-sum}), $r_{\mathrm{cut}}$ is real and increasing with $r_{\mathrm{cut}}(0^+) = 0$ (so $r_{\mathrm{cut}}(\theta) \sim \theta^2/2$ near the endpoint), and the dominant (Gaussian) endpoint of the $k$-th cut is $\theta = 0^+$, where $r_{\mathrm{cut}}(\theta) + 2\pi i k \to 2\pi i k$. Then $\zst(-x) = \dfrac{\Gamma(x+\tfrac32)}{\sqrt{2\pi}\,\sin(\pi x)}\,\ReE\bigl[e^{-i\pi x}\mathcal S(x)\bigr]$ by \eqref{eq:cut-sum}. The normalized object
 \[
   F(x) := \dfrac{(2\pi)^{x+1}}{\Gamma(x+1)}\sin(\pi x)\,\zst(-x)
 \]
@@ -768,7 +768,7 @@ Let $\Phi_{\mathrm{S}}(t) := F_H(2\pi i t)/\pi^2 = \sum_{n=1}^{\infty} a_n e^{-2
 \end{equation}
 and more precisely, with the explicit rational $x_0 := 0.881072985637164 = 220268246409291/(2.5\cdot10^{14})$ and the explicit integer $k_0$ of \eqref{eq:k0} below,
 \begin{equation}\label{eq:solenoid-disk}
-  \overline{D(0,\rho_0')} \subseteq \widehat{P}(S) = \overline{\Phi_{\mathrm{S}}(\R)}, \qquad \rho_0' \ge \frac{0.00379626716}{\sqrt{2\pi}} > 0.0015144914 > 0 .
+  \overline{D(0,r_{\mathrm{cert}})} \subseteq \widehat{P}(S) = \overline{\Phi_{\mathrm{S}}(\R)}, \qquad r_{\mathrm{cert}} \ge \frac{0.00379626716}{\sqrt{2\pi}} > 0.0015144914 > 0 .
 \end{equation}
 The zero set $\mathcal Z = \{\chi \in S : \widehat{P}(\chi) = 0\}$ is uncountable; it meets every fiber over $x \in [0,1)$ with $|x - x_0| < 4.5\times10^{-4}$ (and, by conjugation symmetry, over $|x - (1-x_0)| < 4.5\times10^{-4}$). In particular $P$ is \emph{not} an invertible element (unit) of the Wiener algebra $\ell^1(\Q_{\mathrm{d}})$.
 \end{theorem}
@@ -871,11 +871,11 @@ Two properties hold at every $j\ge55$. \emph{Drift outside the trap:} if $|\beta
 is certified in interval arithmetic (\texttt{mpmath.iv}): the head over the $70\,879$ integers $n\le3\cdot10^5$ with $P^+(n)\le251$, with $\omega_n = \sqrt{2\pi}\,n^{n-2}e^{-n}/(n-1)!$ evaluated exactly (integer $(n-1)!$) for $n\le5000$ and for $n>5000$ through the Stirling series of $\log\Gamma(n)$ with the Binet remainder bound $|\vartheta|\le|B_8|/(56n^7) = 1/(1680n^7)$, has modulus at most $1.1573\times10^{-9}$; the smooth tail is bounded by $\prod_{q\le251}(1-q^{-3/2})^{-1} - \sum_{n\le3\cdot10^5,\,P^+(n)\le251}n^{-3/2} \le 0.00037090$ using $\omega_n<n^{-3/2}$. The computation is reproduced in \texttt{verify/run\_core\_checks.py}, Section~16. Hence
 \[
 \begin{aligned}
-  \rho_0' &:= B_0 - |W_{54}(x_0,k_0)| \;\ge\; 0.00416716707651 - 0.000370899912 \\
+  r_{\mathrm{cert}} &:= B_0 - |W_{54}(x_0,k_0)| \;\ge\; 0.00416716707651 - 0.000370899912 \\
   &= 0.00379626716451 \;\ge\; 0.00379626716 > 0 .
 \end{aligned}
 \]
-For every $z$ with $|z| < \rho_0'$ we get $|W_{54}(x_0,k_0) - z| \le |W_{54}(x_0,k_0)| + |z| < B_0$, so $z\in\sqrt{2\pi}\,\widehat{P}(S')$ by \eqref{eq:trap} (which yields $\sqrt{2\pi}\,\widehat{P}(\chi_{x,\kappa}) = z$, since $\lim_j\widetilde W_j = \sqrt{2\pi}\,\widehat{P}(\chi_{x,\kappa}) - z$ by \eqref{eq:V-sum}). Hence the open disk $D(0,\rho_0'/\sqrt{2\pi})$ is contained in the compact (hence closed) set $\widehat{P}(S')$, so it contains its closure $\overline{D(0,\rho_0'/\sqrt{2\pi})}$, and $\rho_0'/\sqrt{2\pi} \ge 0.00379626716/\sqrt{2\pi} > 0.0015144914$, which is \eqref{eq:solenoid-disk} together with \eqref{eq:closure-eq}; in particular $0\in\widehat{P}(S') = \overline{\Phi_{\mathrm{S}}(\R)}$, and since $|\Phi_{\mathrm{S}}|$ is continuous on the compact set $S'$, \eqref{eq:solenoid-inf} follows. For the zero-bearing arc, $x\mapsto W_{54}(x,k_0)$ is Lipschitz with constant at most $\sum_{n\ge1}\omega_n\,2\pi/n < 2\pi\zeta(\tfrac52) = 8.4288\ldots$, so $|W_{54}(x,k_0)| < B_0$ whenever $|x - x_0| < 4.5\times10^{-4} < \rho_0'/(2\pi\zeta(\tfrac52)) = 4.504\times10^{-4}$; for each such $x$, \eqref{eq:trap} with $z = 0$ gives $\kappa(x)$ with $\widehat{P}(\chi_{x,\kappa(x)}) = 0$, and distinct $x$ give distinct points of $S'$ because $\chi\mapsto\chi(1) = e^{-2\pi i x}$ determines $x\in[0,1)$. The conjugation identity of Step~1 gives the symmetric arc around $1 - x_0$. Finally, by Wiener's theorem for the group algebra $\ell^1(\Q_{\mathrm d})$ of the discrete abelian group $\Q_{\mathrm d}$ (a semisimple commutative Banach algebra whose maximal ideal space is the dual group $S$ and whose Gelfand transform is the Fourier--Stieltjes transform $\sum_n a_n\chi(1/n)$): an element is invertible in $\ell^1(\Q_{\mathrm d})$ iff its Gelfand transform vanishes nowhere on $S$. By \eqref{eq:solenoid-disk} $\widehat{P}$ vanishes at some point of $S$, so $P$ is not a unit of $\ell^1(\Q_{\mathrm d})$.
+For every $z$ with $|z| < r_{\mathrm{cert}}$ we get $|W_{54}(x_0,k_0) - z| \le |W_{54}(x_0,k_0)| + |z| < B_0$, so $z\in\sqrt{2\pi}\,\widehat{P}(S')$ by \eqref{eq:trap} (which yields $\sqrt{2\pi}\,\widehat{P}(\chi_{x,\kappa}) = z$, since $\lim_j\widetilde W_j = \sqrt{2\pi}\,\widehat{P}(\chi_{x,\kappa}) - z$ by \eqref{eq:V-sum}). Hence the open disk $D(0,r_{\mathrm{cert}}/\sqrt{2\pi})$ is contained in the compact (hence closed) set $\widehat{P}(S')$, so it contains its closure $\overline{D(0,r_{\mathrm{cert}}/\sqrt{2\pi})}$, and $r_{\mathrm{cert}}/\sqrt{2\pi} \ge 0.00379626716/\sqrt{2\pi} > 0.0015144914$, which is \eqref{eq:solenoid-disk} together with \eqref{eq:closure-eq}; in particular $0\in\widehat{P}(S') = \overline{\Phi_{\mathrm{S}}(\R)}$, and since $|\Phi_{\mathrm{S}}|$ is continuous on the compact set $S'$, \eqref{eq:solenoid-inf} follows. For the zero-bearing arc, $x\mapsto W_{54}(x,k_0)$ is Lipschitz with constant at most $\sum_{n\ge1}\omega_n\,2\pi/n < 2\pi\zeta(\tfrac52) = 8.4288\ldots$, so $|W_{54}(x,k_0)| < B_0$ whenever $|x - x_0| < 4.5\times10^{-4} < r_{\mathrm{cert}}/(2\pi\zeta(\tfrac52)) = 4.504\times10^{-4}$; for each such $x$, \eqref{eq:trap} with $z = 0$ gives $\kappa(x)$ with $\widehat{P}(\chi_{x,\kappa(x)}) = 0$, and distinct $x$ give distinct points of $S'$ because $\chi\mapsto\chi(1) = e^{-2\pi i x}$ determines $x\in[0,1)$. The conjugation identity of Step~1 gives the symmetric arc around $1 - x_0$. Finally, by Wiener's theorem for the group algebra $\ell^1(\Q_{\mathrm d})$ of the discrete abelian group $\Q_{\mathrm d}$ (a semisimple commutative Banach algebra whose maximal ideal space is the dual group $S$ and whose Gelfand transform is the Fourier--Stieltjes transform $\sum_n a_n\chi(1/n)$): an element is invertible in $\ell^1(\Q_{\mathrm d})$ iff its Gelfand transform vanishes nowhere on $S$. By \eqref{eq:solenoid-disk} $\widehat{P}$ vanishes at some point of $S$, so $P$ is not a unit of $\ell^1(\Q_{\mathrm d})$.
 \end{proof}
 
 \begin{remark}[The two finite computations in the proof, and what is and is not proved]\label{rem:solenoid-status}

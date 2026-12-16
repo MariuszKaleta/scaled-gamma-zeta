@@ -131,9 +131,9 @@ Integrating $1 - \theta_s = s\int_0^\infty e^{-sx} H'(x)\dd x$ by parts gives $1
   = \frac23 x + \sum_{m\ge2} \frac{(-1)^m E(m)}{2\,m!}\,x^m
 \]
 differentiating $j+2$ times at $x=0$ yields $g^{(j)}(0) = -6 H^{(j+2)}(0) = 3(-1)^{j+1} E(j+2)$, giving (ii).
-For (iii), recall $\rhoadd = \mathsf R_0 + \mathsf R_{-1}$ with $\mathsf R_{-1}(x) = 1 + 1/\tau(x)$ and $\mathsf R_0(x) = 1 - \tfrac1{\varepsilon(x)} = -\rho_0(x)$, where $\rho_0(x) = \sum_{n\ge1} n a_n e^{-nx} \to 0$ exponentially and $\tau(x) \sim x + \log x$; hence
+For (iii), recall $\rhoadd = \mathsf R_0 + \mathsf R_{-1}$ with $\mathsf R_{-1}(x) = 1 + 1/\tau(x)$ and $\mathsf R_0(x) = 1 - \tfrac1{\varepsilon(x)} = -\rho_{W_0}(x)$, where $\rho_{W_0}(x) = \sum_{n\ge1} n a_n e^{-nx} \to 0$ exponentially and $\tau(x) \sim x + \log x$; hence
 \[
-  H'(x) = \tfrac12\rhoadd(x) = \tfrac12\bigl(-\rho_0(x) + 1 + 1/\tau(x)\bigr) = \tfrac12 + \tfrac{1}{2\tau(x)} + O(e^{-x}),
+  H'(x) = \tfrac12\rhoadd(x) = \tfrac12\bigl(-\rho_{W_0}(x) + 1 + 1/\tau(x)\bigr) = \tfrac12 + \tfrac{1}{2\tau(x)} + O(e^{-x}),
 \]
 so $\Prob(X > x) = 6\bigl(H'(x) - \tfrac12\bigr) = 3/\tau(x) + O(e^{-x}) \sim 3/x$; the asymptotic $g(x) \sim 3/x^2$ is read off \eqref{eq:g-hyperbolic} (with $\tau(x) \sim x$ and $\varepsilon(x) \to 1$), not obtained by differentiating the tail equivalence; and $\E[X] = \int_0^\infty \Prob(X>x)\dd x = \infty$. Finally, setting $j=2$ in \eqref{eq:g-derivs} gives $g''(0) = -3 E(4) = -3\cdot\tfrac{32}{8505} = -\tfrac{32}{2835} < 0$, violating $(-1)^2 g'' \ge 0$.
 \end{proof}
