@@ -357,16 +357,22 @@ $P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$ (proved in Proposition~\ref{p
 \end{enumerate}
 \end{numericalobservation}
 
-\begin{table}[ht]
-\centering
-\caption{Census ranges of Chapter~\ref{ch:padic}. A range is the extent to which a statement has been checked, not a bound of its validity; the methods are described at the references given. The Status column separates three kinds of rows: statements proved in the text (with the range the script re-checks), checks reproduced by \texttt{verify/run\_core\_checks.py} (which loads the census code of \texttt{numerics/ch\_p\_adic\_ext.py}) without a general proof, and censuses not reproduced by the script (see the Introduction).}
-\label{tab:ch4-census}
-\small
+{\small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{2.9cm}p{2.9cm}p{4.6cm}p{2.2cm}p{2.3cm}@{}}
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}p{2.9cm}p{2.9cm}p{4.6cm}p{2.2cm}p{2.3cm}@{}}
+\caption{Census ranges of Chapter~\ref{ch:padic}. A range is the extent to which a statement has been checked, not a bound of its validity; the methods are described at the references given. The Status column separates three kinds of rows: statements proved in the text (with the range the script re-checks), checks reproduced by \texttt{verify/run\_core\_checks.py} (which loads the census code of \texttt{numerics/ch\_p\_adic\_ext.py}) without a general proof, and censuses not reproduced by the script (see the Introduction).}
+\label{tab:ch4-census}\\
 \toprule
 Census & Range & Statement & Reference & Status \\
 \midrule
+\endfirsthead
+\toprule
+Census & Range & Statement & Reference & Status \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
 Onset of odd primes & every $5\le p\le113$ ($m\le60$) & $p \nmid D_m$ for $m<(p-1)/2$ and $v_p(D_{(p-1)/2})=1$; proved for all $p$ & Prop.~\ref{prop:onset} & Proved for all odd $p$ (Prop.\ref{prop:onset}); the script reproduces the check \\
 Anomalous events & $p\le113$, $m\le60$ & first events $\delta=1$ at $(p,m)=(23,6)$ (numerator), $(29,19)$, $(31,22)$ (denominator drops); first $p=23$ denominator drop at $m=27$ & after \eqref{eq:term-val} & Script ($p\le113$, $m\le60$); no general statement \\
 $p=5$ closed forms & $2\le m\le 5000$ & identity of the triplet, $B$- and greedy forms of $G_5^{\mathrm{gr}}(m)$, eq.~\eqref{eq:G5} & Obs.~\ref{obs:p5-clean} & Census only \\
@@ -386,8 +392,8 @@ $2$-adic denominator law (Fuss--Catalan) & no separate range recorded & trichoto
 Sporadic denominators & $m\le 800$ ($p\le 503$); exact $c_{1,m}$ levels $m\le 400$ & channels A and B; residue classes mod $p-2$ & Obs.~\ref{obs:FC-census}(iii) & Census only \\
 No odd numerator event & $5\le p\le 500$, $m\le 800$ & no $p \mid \num(C[2m-1])$ with $2m-1 \ge 2p+1$ & Problem~\ref{prob:frob-cartier} & Census only (open problem) \\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}
+}
 
 \begin{problem}[Frobenius/Cartier no-acceleration]\label{prob:frob-cartier}
 Under the Cartier/Dwork decomposition $A(u) = \sum_{v\ge0} p^{-v}\tfrac{2}{u^2}M_{p^v}(u)$, where $M_{p^v}(u) := \sum_{j\ge1,\;p\,\nmid\,j,\;p^v j\ge2}u^{p^v j}/j$, so that $p^{-v}\tfrac{2}{u^2}M_{p^v}(u) = \sum_{n\ge0,\;v_p(n+2)=v}\frac{2}{n+2}u^n$ collects exactly the terms of $A$ whose denominator has $p$-valuation $v$ (level $v$; level $0$ is $\tilde A_p$, cf.\ Observation~\ref{obs:p5-clean}, and for $p=5$ the level-$\ge1$ part is $\tfrac15(u^8A(u^5)+2u^3)$), put $S_0 := [u^{2m-1}]\tilde A_p(u)^{-m}$ ($p$-integral, though not always a $p$-unit) and $S_{\ge 1} := K_m - S_0$, so that $[u^{2m-1}]A(u)^{-m} = S_0 + S_{\ge 1}$, with the conventions $v_p(0) = +\infty$ for the separate levels and $v_p(x+y) \ge \min(v_p(x), v_p(y))$.
