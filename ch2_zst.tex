@@ -541,12 +541,12 @@ Let $\sigma_c$ and $\sigma_a$ denote the abscissae of convergence and of absolut
 \begin{enumerate}[label=(\roman*)]
 \item $\sigma_c\ge\Theta_*$ (hence $\sigma_c,\sigma_a\ge\sigma_0-r_0$ by Theorem~\ref{conj:bohr-zeros}).
 \item For every $\sigma>\Theta_*$ one has $1/\zst\in W_\sigma$ and $-\zst'/\zst\in W_\sigma$, and
-\begin{equation}\label{eq:Lambdaa-abs}
+\begin{align}\label{eq:Lambdaa-abs}
   \Bigl\|\frac1\zst\Bigr\|_\sigma \;\ge\; \frac{1}{m(\sigma)},\qquad
   m(\sigma):=\inf_{t\in\R}\bigl|\zst(\sigma+it)\bigr|=\min_{\boldsymbol\theta\in\mathbb T^{\infty}}\bigl|\Theta_\sigma(\boldsymbol\theta)\bigr|,
-  \qquad
+\\
   \sum_{n\ge1}\frac{|\Lambda_a(n)|}{n^{\sigma}}=\Bigl\|-\frac{\zst'}{\zst}\Bigr\|_\sigma\le\bigl(-\zeta'(\sigma)\bigr)\Bigl\|\frac1\zst\Bigr\|_\sigma<\infty .
-\end{equation}
+\end{align}
 Consequently $\sigma_a\le\Theta_*$, and
 \begin{equation}\label{eq:abscissae-equal}
   \sigma_c\bigl(-\zst'/\zst\bigr)=\sigma_a\bigl(-\zst'/\zst\bigr)=\Theta_* .
@@ -1049,9 +1049,10 @@ where the product runs over the zeros $\rho$ of $\zst$ (which are exactly the ze
   \rho(t) = \sum_{j\ge0}c_j\,t^{(j-1)/2} \qquad (0<t<a), \qquad \sum_{j\ge0}|c_j|\,a^{(j-1)/2} < \infty,
 \]
 for every fixed $a\in(0,2\pi)$ (the point $t=0$ is a branch point of order $2$: $z(t)+1/e = e^{-1}(1-e^{-t})$ has a simple zero at $t=0$, $z=-1/e$ is the quadratic branch point of $W$, so $W_0(z(t))$ is a Puiseux series in $\sqrt t$ with $W_0(z(t))+1\asymp\sqrt t$, and so is $\rho = -W_0(z)/(1+W_0(z))\asymp t^{-1/2}$). Split the Mellin integral of \eqref{eq:zst-G} at $t = a$. For $\ReE s>1$,
-\[
-  G(s) = L(s) + U(s), \qquad L(s) := \int_0^a t^{s-3/2}\rho(t)\dd t = \sum_{j\ge0}c_j\,\frac{a^{s-1+j/2}}{s-1+j/2}, \qquad U(s) := \int_a^{\infty}t^{s-3/2}\rho(t)\dd t,
-\]
+\begin{gather*}
+  G(s) = L(s) + U(s), \qquad U(s) := \int_a^{\infty}t^{s-3/2}\rho(t)\dd t,\\
+  L(s) := \int_0^a t^{s-3/2}\rho(t)\dd t = \sum_{j\ge0}c_j\,\frac{a^{s-1+j/2}}{s-1+j/2},
+\end{gather*}
 the interchange being justified by the uniform convergence of the series on $[\delta,a]$ for every $\delta>0$ and by the integrability at $t=0$ of $t^{s-3/2}\rho(t)=c_0t^{s-2}+O(t^{s-3/2})$ for $\ReE s>1$. The right-hand side for $L$ converges for every $s\notin\{1-j/2 : j\ge0\}$, and on the circle $|s| = k+\tfrac14$ ($k\in\N$) one has $|s-1+j/2|\ge\tfrac14$ for all $j$ (the numbers $1-j/2$ are integers or half-integers, so $|s-1+j/2|\ge\bigl||s|-|1-j/2|\bigr|\ge\tfrac14$), while $|a^{s-1+j/2}|\le a^{-r-1}a^{j/2}$ for $|s|=r$ and $a<1$; hence
 \[
   |L(s)| \;\le\; 4a^{-r-1}\sum_{j\ge0}|c_j|a^{j/2} \;\le\; e^{C_1r} \qquad (|s| = r = k+\tfrac14).
@@ -1221,7 +1222,7 @@ with $H(s)=-Cx_0^{b-s}/(s-b)+\varepsilon\bigl(\tfrac1sF(s)-\int_1^{x_0}A(x)x^{-s
 \end{proof}
 
 \begin{numericalobservation}[The defect $Q_\Pi$ on the range $x\le10^6$]\label{obs:Q-growth}
-(Figure~\ref{fig:pi-a}; \texttt{numerics/plot\_pi\_a.py}, $x\le10^6$.) Although $c^{(a)}_p\to\gstar(1)=1.0844\ldots$ (the jumps of $\Pi_a$ at primes exceed $1$ by $8\%$), the jumps $b_n$ at the other integers are small and mostly negative ($c^{(a)}_6=-0.0281\ldots$, $c^{(a)}_{12}=-0.0142\ldots$; but not always: $c^{(a)}_{30}=+0.0254\ldots$, $c^{(a)}_{42}=+0.0275\ldots$, $c^{(a)}_{60}=+0.0121\ldots$ are positive) and compensate to high order, so that $Q_\Pi$ stays small on this range. It is nevertheless unbounded (Theorem~\ref{thm:omega}): $\max_{x\le X}|Q_\Pi(x)|=1.45,\ 3.65,\ 9.5,\ 24.2$ for $X=10^3,10^4,10^5,10^6$, a growth by a factor $\approx2.6$ per decade, i.e.\ like $x^{0.41\ldots0.5}$ on this range. Four decades do not determine an exponent: a pure $x^{1/2}$ law would give a factor $3.16$ per decade and a pure $x^{1.0326}$ law a factor $\approx10.8$, while a superposition of oscillations coming from zeros of $\zst$ with real parts between $1$ and $\Theta_*$ (such oscillations must be present with $\Omega_\pm(x^b)$ for every $b<\Theta_*$, Theorem~\ref{thm:omega}) can mimic a smaller exponent on a finite range. Proposition~\ref{prop:pi-a}(iii) exhibits the poles of $-U_{\zst}'$ at the zeros of $\zeta$ in the critical strip, which would contribute at the scale of the error term in the prime number theorem; which zeros of $\zst$ dominate $Q_\Pi$ on a given range is not known, and no zero of $\zst$ with $\ReE\rho>1$ has been located numerically (Theorem~\ref{conj:bohr-zeros}), so the dominant oscillation of $Q_\Pi$ cannot at present be identified. In particular, the growth on $x\le10^6$ is not evidence for the scale of the classical prime number theorem error term, nor for $\Theta_*=\sigma_0$ (Open Problem~\ref{prob:Theta-exact}).
+Although $c^{(a)}_p\to\gstar(1)=1.0844\ldots$ (the jumps of $\Pi_a$ at primes exceed $1$ by $8\%$), the jumps $b_n$ at the other integers are small and mostly negative ($c^{(a)}_6=-0.0281\ldots$, $c^{(a)}_{12}=-0.0142\ldots$; but not always: $c^{(a)}_{30}=+0.0254\ldots$, $c^{(a)}_{42}=+0.0275\ldots$, $c^{(a)}_{60}=+0.0121\ldots$ are positive) and compensate to high order, so that $Q_\Pi$ stays small on this range. (Figure~\ref{fig:pi-a}; \texttt{numerics/plot\_pi\_a.py}, $x\le10^6$.) It is nevertheless unbounded (Theorem~\ref{thm:omega}): $\max_{x\le X}|Q_\Pi(x)|$ equal to $1.45$, $3.65$, $9.5$ and $24.2$ for $X=10^3$, $10^4$, $10^5$ and $10^6$, a growth by a factor $\approx2.6$ per decade, i.e.\ like $x^{0.41\ldots0.5}$ on this range. Four decades do not determine an exponent: a pure $x^{1/2}$ law would give a factor $3.16$ per decade and a pure $x^{1.0326}$ law a factor $\approx10.8$, while a superposition of oscillations coming from zeros of $\zst$ with real parts between $1$ and $\Theta_*$ (such oscillations must be present with $\Omega_\pm(x^b)$ for every $b<\Theta_*$, Theorem~\ref{thm:omega}) can mimic a smaller exponent on a finite range. Proposition~\ref{prop:pi-a}(iii) exhibits the poles of $-U_{\zst}'$ at the zeros of $\zeta$ in the critical strip, which would contribute at the scale of the error term in the prime number theorem; which zeros of $\zst$ dominate $Q_\Pi$ on a given range is not known, and no zero of $\zst$ with $\ReE\rho>1$ has been located numerically (Theorem~\ref{conj:bohr-zeros}), so the dominant oscillation of $Q_\Pi$ cannot at present be identified. In particular, the growth on $x\le10^6$ is not evidence for the scale of the classical prime number theorem error term, nor for $\Theta_*=\sigma_0$ (Open Problem~\ref{prob:Theta-exact}).
 \end{numericalobservation}
 
 \begin{problem}[Cumulant limit and sign structure of the coefficients $c^{(a)}_n$]\label{prob:cumulant}

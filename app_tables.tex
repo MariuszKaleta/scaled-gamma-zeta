@@ -6,26 +6,27 @@
 
 \subsection{Transform dictionary}
 
-Table~\ref{tab:dict} collects the principal Laplace, Mellin, and integral identities established in Chapters~1--3.
+Table~\ref{tab:dict} collects the principal Laplace, Mellin, and integral identities established in Chapters~1--3. The two rows $\mathsf R_0$ and $\mathsf R_{-1}$ refer to the branch composites $\mathsf R_\pm(x) := W_\pm(-e^{-1-x})/(1+W_\pm(-e^{-1-x}))$ of Remark~\ref{rem:prodlog-branch} (two different functions, one per real branch of Lambert $W$), and $\rho_{W_\pm} := -\mathsf R_\pm$ are their negatives as in Corollary~\ref{cor:DF-apps}(i) and Remark~\ref{rem:W-1-obstruction}.
 
 \begin{table}[ht]
-\centering
+\centering\small
+\setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
 \toprule
 Object & Transform / Identity & Reference \\
 \midrule
 $\rhoeven(x) = 2\X'(x)$ & $\Lap[\rhoeven](s) = e^s s^{-s-1}\Gamma(s+1) = \sqrt{\tfrac{2\pi}{s}}\,\gstar(s)$ ($\ReE s>0$) & Thm.~\ref{thm:bernstein} \\
 $\rhoadd(x) = 2(G_{\mathrm{o}}^{-1})'(x)$ & $\Lap[\rhoadd](s) = \sqrt{\tfrac{2\pi}{s}}\,\gstar(s)\bigl(2Q(1+s,s)-1\bigr) = \sqrt{\tfrac{2\pi}{s}}\,\Yo(1/s)$ ($\ReE s>0$) & Thm.~\ref{thm:bernstein} \\
 $\ell(x) = \frac{W_0(e^{x-1})}{1+W_0(e^{x-1})}$ & $\int_{-\infty}^\infty \ell(x)e^{-sx}\dd x = e^{-s}s^{s-1}\Gamma(1-s)$ ($0<\ReE s<1$) & Lem.~\ref{lem:ell-laplace} \\
-$\mathsf R_{-1}(x) = \frac{W_{-1}(-e^{-1-x})}{1+W_{-1}(-e^{-1-x})}$ & $\int_0^\infty \mathsf R_{-1}(x)e^{-sx}\dd x = e^s s^{-s-1}\Gamma(1+s,s) = \sqrt{\tfrac{\pi}{2s}}\,Y(1/s)$ ($\ReE s>0$) & Rem.~\ref{rem:W-1-obstruction} \\
-$\mathsf R_0(x) = \frac{W_0(-e^{-1-x})}{1+W_0(-e^{-1-x})} = -\rho_{W_0}(x)$ & $\int_0^\infty \rho_{W_0}(x)e^{-sx}\dd x = e^s s^{-s-1}\gamma(s+1,s)$ ($\ReE s>0$) & Rem.~\ref{rem:prodlog-branch}, Cor.~\ref{cor:DF-apps}(i) \\
-$D[F]$ ($c_k\in\R$, $\sum_k|c_k|/k<\infty$, $F(w)=\sum c_k e^{-kw}$) & $\ReE\bigl[\tfrac{e^{-i\pi/4}}{4\pi^{3/2}}D[F]\bigr] = \tfrac{1}{\sqrt{2\pi}}\sum c_k\bigl(\tfrac{1}{\gstar(k)}-1\bigr)$ & Thm.~\ref{thm:master-DF} \\
+$\mathsf R_{-1}(x) = -\rho_{W_{-1}}(x)$ & $\int_0^\infty \mathsf R_{-1}(x)e^{-sx}\dd x = e^s s^{-s-1}\Gamma(1+s,s) = \sqrt{\tfrac{\pi}{2s}}\,Y(1/s)$ ($\ReE s>0$) & Rem.~\ref{rem:W-1-obstruction} \\
+$\mathsf R_0(x) = -\rho_{W_0}(x)$ & $\int_0^\infty \rho_{W_0}(x)e^{-sx}\dd x = e^s s^{-s-1}\gamma(s+1,s)$ ($\ReE s>0$) & Rem.~\ref{rem:prodlog-branch}, Cor.~\ref{cor:DF-apps}(i) \\
+$D[F]$ ($F(w)=\sum c_k e^{-kw}$) & $\ReE\bigl[\tfrac{e^{-i\pi/4}}{4\pi^{3/2}}D[F]\bigr] = \tfrac{1}{\sqrt{2\pi}}\sum c_k\bigl(\tfrac{1}{\gstar(k)}-1\bigr)$ & Thm.~\ref{thm:master-DF} \\
 $\rho(t) = \sum n a_n e^{-nt}$ & $\Mellin[\rho](s-\tfrac12) = \tfrac{\Gamma(s-1/2)}{\sqrt{2\pi}}\,\zst(s)$ ($\ReE s>1$) & Prop.~\ref{prop:zst-G} \\
 $g(x) = -6(G_{\mathrm{o}}^{-1})''(x)$ & $\Lap[g](s) = 6\bigl(\theta_s - \tfrac13\bigr)$ ($s>0$), \quad $g^{(j)}(0) = 3(-1)^{j+1}E(j+2)$ & Thm.~\ref{thm:median-density} \\
 \bottomrule
 \end{tabular}
-\caption{Summary of the core Laplace, Mellin, and double-integral identities.}
+\caption{Summary of the core Laplace, Mellin, and double-integral identities. The row $D[F]$ is subject to the hypotheses of Theorem~\ref{thm:master-DF}: real coefficients $c_k\in\R$ with $\sum_k|c_k|/k<\infty$ (for complex $c_k$ only the real part of the left side is evaluated).}
 \label{tab:dict}
 \end{table}
 
