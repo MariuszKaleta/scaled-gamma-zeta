@@ -32,7 +32,7 @@ independent of $J$. Consequently:
 \item $\zst(s)$ extends to a meromorphic function on $\C$, with simple poles exclusively on the one-sided integer lattice $s = 1 - j$ ($j = 0,1,2,\dots$) of residue $\Res_{s=1-j}\zst(s) = d_j$.
 \item Near $s = 0$, $\zst(s) = -\tfrac{1}{12s} + c_{\zst,0} + O(s)$ with $c_{\zst,0} = \zeta(0) - \tfrac{\gamma}{12} + \sum_{n\ge1}\bigl(\tfrac{1}{\gstar(n)} - 1 + \tfrac{1}{12n}\bigr) = -0.5398928156574044\ldots$
 \item $\zst(s)$ satisfies \emph{no} Riemann-type functional equation $\zst(s) = \gamma(s)\zst(c-s)$ for any $c \in \C$ and any meromorphic factor $\gamma$ with finitely many poles, because its pole set $P := \{1-j : j \ge 0\}$ (every $d_j$ is non-zero by the asymptotic law \eqref{eq:dj-asym}) is unbounded below and bounded above, whereas the pole set $\{c-p : p\in P\}$ inherited by the right-hand side is bounded below and unbounded above; the two sets therefore differ at infinitely many points, which the finitely many poles and zeros of $\gamma$ cannot reconcile.
-\item $\zst(s)$ admits no Euler product over the primes: the coefficients of an Euler product are multiplicative ($a_{mn}=a_ma_n$ for coprime $m,n$), whereas $1/\gstar(n)$ is not (e.g.\ $1/\gstar(6) \ne \bigl(1/\gstar(2)\bigr)\bigl(1/\gstar(3)\bigr)$, the two sides being $0.986\ldots$ and $0.933\ldots$).
+\item $\zst(s)$ admits no Euler product over the primes: the coefficients $c_n$ of an Euler product are multiplicative ($c_{mn}=c_mc_n$ for coprime $m,n$), whereas the coefficients $1/\gstar(n)$ of $\zst$ are not (e.g.\ $1/\gstar(6) \ne \bigl(1/\gstar(2)\bigr)\bigl(1/\gstar(3)\bigr)$, the two sides being $0.986\ldots$ and $0.933\ldots$).
 \end{enumerate}
 \end{theorem}
 
@@ -55,7 +55,7 @@ For $\ReE s > 1$, integrating $\rho(t) = \sum_{n\ge1} n a_n e^{-nt}$ against $t^
 \end{proof}
 
 \begin{corollary}[Pure-integral representation of $\zeta(s)$ via Lambert $W$ and $\Li_s$]\label{cor:zeta-integral}
-Combining Proposition~\ref{prop:zst-G} with Corollary~\ref{cor:DF-apps}(iii) yields, for every real $s > \tfrac12$ (the integral over $w \in (0,1)$ converges exactly for $\ReE s > \tfrac12$, since $h(w) \sim \tfrac12 w^2$ at $0$; on $0 < \ReE s \le \tfrac12$ the first term is read through the meromorphic continuation of $\zst$ of Theorem~\ref{thm:zst-J}$\,$),
+Combining Proposition~\ref{prop:zst-G} with Corollary~\ref{cor:DF-apps}(iii) yields, for every real $s > 1$ (the integral over $w \in (0,1)$ converges exactly for $\ReE s > 1$, since $h(w) \sim \tfrac12 w^2$ at $0$; on $0 < \ReE s \le 1$, $s \ne 1$, the first term is read through its Hadamard form \eqref{eq:zst-hadamard} (Proposition~\ref{prop:gamstar-moments}), equivalently through the meromorphic continuation of $\zst$ of Theorem~\ref{thm:zst-J}$\,$),
 \begin{equation}\label{eq:zeta-integral}
 \begin{aligned}
   \zeta(s) &= \frac{\sqrt{2\pi}}{\Gamma(s - \tfrac12)}\int_0^1 \bigl(-w - \log(1-w)\bigr)^{s-3/2}\dd w\\
@@ -64,6 +64,34 @@ Combining Proposition~\ref{prop:zst-G} with Corollary~\ref{cor:DF-apps}(iii) yie
 \end{equation}
 where $\ell(x) = W_0(e^{x-1})/(1+W_0(e^{x-1}))$ and the second term equals $-R(s) = -\sum_{n\ge1} n^{-s}(1/\gstar(n)-1)$ (convergent on the entire half-plane $\ReE s > 0$, since $1/\gstar(n)-1 = O(1/n)$ and the Dirichlet series $\sum_{n\ge1}n^{-s}(1/\gstar(n)-1+\tfrac1{12n})$ converges absolutely for $\ReE s>-1$, compare the Bose--Stirling split of Proposition~\ref{prop:R-floor}). For $\ReE s > 1$ the identity is the algebraic split $\zst(s) = \zeta(s) + R(s)$ of the defining series \eqref{eq:zst-def}; since $\zeta$, $\zst$ (Theorem~\ref{thm:zst-J}) and $R$ are all meromorphic on $\ReE s > 0$, the identity extends to that half-plane by the identity theorem.
 \end{corollary}
+
+\begin{corollary}[Unpacked form of the difference: one integral, no $\ReE$]\label{cor:diff-unpacked}
+For $\ReE s > 0$,
+\begin{equation}\label{eq:diff-unpacked}
+  \zst(s) - \zeta(s) = -\frac{1}{2\pi}\int_0^{\infty} e^{-2\pi\xi}\Bigl[\gstar(-i\xi)\,S(s,\xi) + \gstar(i\xi)\,S(s,-\xi)\Bigr]\dd\xi,
+\end{equation}
+where
+\begin{equation}\label{eq:Stieltjes-S}
+  S(s,\xi) := \sum_{k\ge1}\frac{k^{-s}}{k - i\xi} = \int_0^{\infty} e^{i\xi u}\,\Li_s(e^{-u})\dd u ,
+\end{equation}
+the series and the integral being absolutely convergent (so $S(s,0)=\zeta(s+1)$ and $S(\bar s,-\xi)=\overline{S(s,\xi)}$ for real $\xi$). The factor $e^{-2\pi\xi}\gstar(\pm i\xi)$ does not depend on $s$: the whole $s$-dependence of the difference sits in the Stieltjes transform $S(s,\cdot)$ of the measure with masses $k^{-s}$ at the positive integers, where $R(s):=\zst(s)-\zeta(s)=\sum_{k\ge1}k^{-s}\bigl(\tfrac1{\gstar(k)}-1\bigr)$ is the defect studied in Section~\ref{sec:zst-zeros-complex}. For real $s$, \eqref{eq:diff-unpacked} reduces to the one-sided form
+\begin{equation}\label{eq:diff-unpacked-real}
+  R(s) = -\frac1\pi\,\ReE\int_0^{\infty} e^{-2\pi\xi}\,\gstar(-i\xi)\,S(s,\xi)\dd\xi .
+\end{equation}
+Unlike the second term of \eqref{eq:zeta-integral}, or the one-sided form of the Bose identity \eqref{eq:bose-inv}, both of which involve a real part that is legitimate only for real $s$ (for complex $s$ the real and imaginary parts of $\Li_s(e^{-w})$, resp.\ of $k^{-s}$, must be separated \emph{before} the real part is taken), \eqref{eq:diff-unpacked} contains no $\ReE$ and is a direct identity between functions meromorphic in $s$.
+\end{corollary}
+
+\begin{proof}
+Evaluate the bracketed form of the Bose identity \eqref{eq:bose-inv} at $s=k\in\N$,
+\[
+  \frac{1}{\gstar(k)}-1=-\frac{1}{2\pi}\int_0^{\infty}e^{-2\pi\xi}\Bigl[\frac{\gstar(-i\xi)}{k-i\xi}+\frac{\gstar(i\xi)}{k+i\xi}\Bigr]\dd\xi ,
+\]
+multiply by $k^{-s}$ and sum over $k$. By the Bose reflection \eqref{eq:bose-refl}, $|\gstar(\pm i\xi)|=(1-e^{-2\pi\xi})^{-1/2}$, so the sum-integral is majorized by
+\[
+  \sum_{k\ge1}k^{-\sigma}\cdot\frac1k\int_0^{\infty}e^{-2\pi\xi}\bigl(1-e^{-2\pi\xi}\bigr)^{-1/2}\dd\xi,\qquad \sigma:=\ReE s,
+\]
+which is finite for $\sigma>0$ (the integral is $O(\int_0^1\xi^{-1/2}\dd\xi)+O(\int_1^\infty e^{-2\pi\xi}\dd\xi)$). Hence Fubini's theorem gives \eqref{eq:diff-unpacked} with $S$ as the series, which converges absolutely since its terms are $O(k^{-\sigma-1})$. The integral form of $S$ follows from Fubini again, $\sum_k k^{-\sigma}\int_0^{\infty}e^{-ku}\dd u=\zeta(\sigma+1)<\infty$, and $S(s,0)=\zeta(s+1)$ is its case $\xi=0$. For real $s$ and real $\xi$, $S(s,-\xi)=\overline{S(s,\xi)}$ and $\gstar(i\xi)=\overline{\gstar(-i\xi)}$, which gives \eqref{eq:diff-unpacked-real}; the same two conjugations identify \eqref{eq:diff-unpacked-real} with the second form of \eqref{eq:bose-inv} summed against $k^{-s}$. Finally the integral \eqref{eq:diff-unpacked} converges at $\xi=0$, where $e^{-2\pi\xi}|\gstar(\pm i\xi)|\sim(2\pi\xi)^{-1/2}$ and $S(s,\xi)\to\zeta(s+1)$, and is exponentially damped at infinity, where $|S(s,\xi)|\le\zeta(\sigma+1)$.
+\end{proof}
 
 % ---------------------------------------------------------------------------
 \subsection{The meromorphic lift $E(s)$ and the triple unification}
@@ -114,8 +142,52 @@ Re-expanding $\zst(\tfrac32-m) = \sum_{j\ge0} d_j \zeta(\tfrac32-m+j)$ yields an
 \begin{equation}\label{eq:dj-asym}
   d_j = -\frac{j!}{(2\pi)^j}\left[\frac{\sin(\pi j/2)}{\pi j} + \frac{\cos(\pi j/2)}{6j(j-1)} + O(j^{-3})\right],
 \end{equation}
-so that $|d_j|(2\pi)^j/j!\sim1/(\pi j)$ for odd $j$ and $\sim1/(6j(j-1))$ for even $j$ (the leading logarithm has a purely imaginary coefficient, which vanishes on even $j$), and $\operatorname{sgn}d_j=(-1)^{\lfloor j/2\rfloor+1}$. Numerically, the bracket in \eqref{eq:dj-asym} is reproduced to a relative error of $2\cdot10^{-5}$ at $j=300$ and the sign law holds for all $j\le300$; the derivation is formal (the singular expansion of $\mathcal D$ near $t=2\pi i$ is obtained by formal Borel convolution), so \eqref{eq:dj-asym} is a numerically verified conjecture rather than a theorem.\footnote{Consistently, the Borel sum of $\sum_j d_jw^j$ differs from $1/\gstar(1/w)$ by a term of order $e^{-2\pi/w}$ (Stokes lines at $\arg w=\pm\pi/2$); this does not affect the Borel resummation of Theorem~\ref{thm:zst-J}, which sums $\sum_j d_j\zeta(s+j)$.}
+so that $|d_j|(2\pi)^j/j!\sim1/(\pi j)$ for odd $j$ and $\sim1/(6j(j-1))$ for even $j$ (the leading logarithm has a purely imaginary coefficient, which vanishes on even $j$), and $\operatorname{sgn}d_j=(-1)^{\lfloor j/2\rfloor+1}$. Numerically, the bracket in \eqref{eq:dj-asym} is reproduced to a relative error of $2\cdot10^{-5}$ at $j=300$ and the sign law holds for all $j\le300$. This derivation is formal (the singular expansion of $\mathcal D$ near $t=2\pi i$ is obtained by formal Borel convolution); \eqref{eq:dj-asym} itself is proved below (Theorem~\ref{thm:dj-asym}) through an exact moment formula for $d_j$ extracted from the Bose identity \eqref{eq:bose-inv}.\footnote{Consistently, the Borel sum of $\sum_j d_jw^j$ differs from $1/\gstar(1/w)$ by a term of order $e^{-2\pi/w}$ (Stokes lines at $\arg w=\pm\pi/2$); this does not affect the Borel resummation of Theorem~\ref{thm:zst-J}, which sums $\sum_j d_j\zeta(s+j)$.}
 \end{remark}
+
+\begin{proposition}[Moments of the Bose kernel]\label{prop:dj-moments}
+For every $j\ge1$,
+\begin{equation}\label{eq:dj-moments}
+  d_j = -\frac1\pi\,\ReE\Bigl[i^{\,j-1}\int_0^{\infty} e^{-2\pi\xi}\,\gstar(-i\xi)\,\xi^{\,j-1}\dd\xi\Bigr].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $K(\xi):=e^{-2\pi\xi}\gstar(-i\xi)$. By the Bose reflection \eqref{eq:bose-refl}, $|K(\xi)|=e^{-2\pi\xi}(1-e^{-2\pi\xi})^{-1/2}$, which is $O(\xi^{-1/2})$ at $0$ and $O(e^{-2\pi\xi})$ at $\infty$; hence $\Phi(t):=\int_0^{\infty}K(\xi)e^{i\xi t}\dd\xi$ is an entire function of $t$ with $\Phi^{(m)}(0)=i^mM_m$, where $M_m:=\int_0^{\infty}K(\xi)\xi^m\dd\xi$. Since $(k-i\xi)^{-1}=\int_0^{\infty}e^{-kt}e^{i\xi t}\dd t$ for $k>0$, Fubini's theorem turns the second form of the Bose identity \eqref{eq:bose-inv}, evaluated at $s=k$, into
+\[
+  \frac{1}{\gstar(k)}-1=-\frac1\pi\,\ReE\int_0^{\infty}e^{-kt}\Phi(t)\dd t .
+\]
+The integral is the Laplace transform of a smooth function that is $O(t^{-1/2})$ at infinity (the decay of a Fourier transform is set by the $\xi^{-1/2}$ singularity of $K$ at the origin), so Watson's lemma gives, as $k\to\infty$,
+\[
+  \int_0^{\infty}e^{-kt}\Phi(t)\dd t\;\sim\;\sum_{m\ge0}\frac{\Phi^{(m)}(0)}{k^{m+1}}=\sum_{m\ge0}i^mM_m\,k^{-m-1}.
+\]
+Hence $1/\gstar(k)\sim\sum_{m\ge0}\bigl(-\tfrac1\pi\ReE[i^mM_m]\bigr)k^{-m-1}$, and uniqueness of the asymptotic expansion of $1/\gstar(k)$, whose coefficients are the $d_{m+1}$, gives \eqref{eq:dj-moments}.
+\end{proof}
+
+\begin{theorem}[Asymptotics and sign law of the inverse-Stirling coefficients]\label{thm:dj-asym}
+As $j\to\infty$,
+\begin{equation}\label{eq:dj-asym-thm}
+  d_j = -\frac{j!}{(2\pi)^j}\left[\frac{\sin(\pi j/2)}{\pi j} + \frac{\cos(\pi j/2)}{6j(j-1)} + O(j^{-3})\right].
+\end{equation}
+In particular $|d_j|(2\pi)^j/j!\sim1/(\pi j)$ for odd $j$ and $\sim1/(6j(j-1))$ for even $j$, and $\sgn d_j=(-1)^{\lfloor j/2\rfloor+1}$ for all sufficiently large $j$ (hence for all $j\ge1$, by Theorem~\ref{thm:Cnbose}).
+\end{theorem}
+
+\begin{proof}
+Let $\gstar(z)\sim\sum_{l\ge0}s_lz^{-l}$ be the Stirling expansion of $\gstar$ itself, $s_0=1$, $s_1=\tfrac1{12}$, $s_2=\tfrac1{288}$, obtained by exponentiating the Stirling series of $\log\Gamma(z)$ \cite[\S5.11]{DLMF}; its remainder bounds hold uniformly for $|\arg z|\le\pi-\delta$ for every $\delta>0$, and on the imaginary axis $(\mp i\xi)^{-1}=\pm i\xi^{-1}$, $(\mp i\xi)^{-2}=-\xi^{-2}$. Hence, for $\xi\ge1$,
+\[
+  \gstar(-i\xi)=1+\frac{i}{12\xi}+O(\xi^{-2}),
+\]
+while for $0<\xi<1$ the Bose reflection \eqref{eq:bose-refl} gives $|\gstar(-i\xi)|=(1-e^{-2\pi\xi})^{-1/2}=O(\xi^{-1/2})$. Write $M_m=\int_0^{\infty}e^{-2\pi\xi}\gstar(-i\xi)\xi^m\dd\xi$. For $m\ge2$, split at $\xi=1$ and use $\int_0^{\infty}e^{-2\pi\xi}\xi^n\dd\xi=n!/(2\pi)^{n+1}$ ($n\ge0$) and $\int_0^{1}\xi^{m-1/2}\dd\xi=(m+\tfrac12)^{-1}$:
+\[
+  M_m=\frac{m!}{(2\pi)^{m+1}}+\frac{i}{12}\cdot\frac{(m-1)!}{(2\pi)^{m}}+O\Bigl(\frac{(m-2)!}{(2\pi)^{m-1}}\Bigr)+O\Bigl(\frac1m\Bigr)
+  =\frac{m!}{(2\pi)^{m+1}}\Bigl[1+\frac{i\pi}{6m}+O(m^{-2})\Bigr],
+\]
+the terms from $(0,1)$ being $O(1/m)$ and the remainder of $\gstar(-i\xi)-1-i/(12\xi)$ on $[1,\infty)$ being $O((m-2)!/(2\pi)^{m-1})$; both are negligible against $m!/(2\pi)^{m+1}$. Insert this into \eqref{eq:dj-moments} with $m=j-1$ and use $\ReE[i^{j-1}]=\sin(\pi j/2)$, $\ReE[i^{j}]=\cos(\pi j/2)$:
+\[
+  d_j=-\frac{(j-1)!}{\pi(2\pi)^j}\Bigl[\sin\frac{\pi j}{2}+\frac{\pi\cos(\pi j/2)}{6(j-1)}+O(j^{-2})\Bigr],
+\]
+which is \eqref{eq:dj-asym-thm}. For odd $j$ the first term dominates the others, for even $j$ the second term dominates the third, and $-\sgn\sin(\pi j/2)=(-1)^{(j+1)/2}$, $-\sgn\cos(\pi j/2)=(-1)^{j/2+1}$, which is $(-1)^{\lfloor j/2\rfloor+1}$ in both cases.
+\end{proof}
 
 % ---------------------------------------------------------------------------
 \subsection{Real zeros of $\zst(s)$ and the explicit formula for $\psi_a(x)$}
@@ -224,7 +296,7 @@ where the sum runs over all zeros $\rho$ of $\zst(s)$ (summed symmetrically in $
 \subsection{Complex zeros: the Liouville surrogate, the Bohr-zero conjecture, cluster-Rouch\'e, and $E(\tfrac14+it)\neq 0$}
 \label{sec:zst-zeros-complex}
 
-Write $\zst(s) = \zeta(s) + R(s)$, where $R(s) := \sum_{n=1}^\infty n^{-s}\bigl(\tfrac{1}{\gstar(n)} - 1\bigr)$ is holomorphic on $\ReE s > 0$. The proof status in this subsection is deliberately graded: Proposition~\ref{prop:R-floor} is proved, and Theorem~\ref{thm:E-nonvanishing} is proved modulo the single numerical evaluation of $\mathcal M_{5/4}(\lambda_{5/4}) = 0.2051\ldots$ in Lemma~\ref{lem:bohr-apollonius}(vi) (not certified in interval arithmetic) and modulo the finite grid check on $[0,2]$; Proposition~\ref{prop:Flambda-zero} is certified (interval arithmetic); the existence of Bohr zeros of $\zst$ itself (Conjecture~\ref{conj:bohr-zeros}) is \emph{not} proved, and the cluster-Rouch\'e statement (Observation~\ref{obs:cluster-rouche}) is numerical.
+Write $\zst(s) = \zeta(s) + R(s)$, where $R(s) := \sum_{n=1}^\infty n^{-s}\bigl(\tfrac{1}{\gstar(n)} - 1\bigr)$ is holomorphic on $\ReE s > 0$. The proof status in this subsection is deliberately graded: Proposition~\ref{prop:R-floor} is proved, and Theorem~\ref{thm:E-nonvanishing} is proved modulo the single numerical evaluation of $\mathcal M_{5/4}(\lambda_{5/4}) = 0.2059\ldots$ in Lemma~\ref{lem:bohr-apollonius}(vi) (not certified in interval arithmetic) and modulo the finite grid check on $[0,2]$; Proposition~\ref{prop:Flambda-zero} is certified (interval arithmetic); the existence of Bohr zeros of $\zst$ itself (Conjecture~\ref{conj:bohr-zeros}) is \emph{not} proved, and the cluster-Rouch\'e statement (Observation~\ref{obs:cluster-rouche}) is numerical.
 
 \begin{proposition}[The Liouville surrogate has a simple real zero]\label{prop:Flambda-zero}
 Let $\lambda(n)$ be Liouville's completely multiplicative function ($\lambda(p) = -1$) and define the Liouville twist
@@ -298,7 +370,7 @@ Let $\sigma>1$ satisfy $A_\sigma:=\sum_p\arcsin(p^{-\sigma})<\tfrac\pi2$ (as do 
 where $\lambda_\sigma=0$ if $\mathrm{P}(\sigma)\le1$, and otherwise $\lambda_\sigma>0$ is the unique positive root of $\Xi_\sigma(\lambda)=\arctan\lambda$, with $\Xi_\sigma(\lambda):=\sum_p\arcsin\!\bigl(\lambda p^{-\sigma}/\sqrt{1+\lambda^{2}}\bigr)$. In particular:
 \begin{enumerate}[label=(\roman*)]
 \item for $\sigma=\tfrac32$ one has $\mathrm{P}(\tfrac32)=0.8496\ldots<1$, so $\inf_t\ReE\zeta(\tfrac32-it)=\zeta(3)/\zeta(\tfrac32)=0.460139\ldots$, the value of the Euler product at $\theta_p\equiv\pi$;
-\item for $\sigma=\tfrac54$ one has $\mathrm{P}(\tfrac54)=1.3436\ldots>1$, $\lambda_{5/4}=3.82416\ldots$ and $\inf_t\ReE\zeta(\tfrac54-it)=0.2051\ldots$; here the configuration $\theta_p\equiv\pi$, at which the Euler product equals $\zeta(\tfrac52)/\zeta(\tfrac54)=0.2919\ldots$, is \emph{not} the minimiser.
+\item for $\sigma=\tfrac54$ one has $\mathrm{P}(\tfrac54)=1.3436\ldots>1$, $\lambda_{5/4}=3.82416\ldots$ and $\inf_t\ReE\zeta(\tfrac54-it)=0.2059\ldots$; here the configuration $\theta_p\equiv\pi$, at which the Euler product equals $\zeta(\tfrac52)/\zeta(\tfrac54)=0.2919\ldots$, is \emph{not} the minimiser.
 \end{enumerate}
 \end{lemma}
 
@@ -335,7 +407,7 @@ an interior point for every $p$, since $\lambda/\sqrt{1+\lambda^{2}}<1$.
 \]
 where $\Sigma_\sigma$ strictly decreases from $\Sigma_\sigma(0)=\mathrm{P}(\sigma)$ to $0$. If $\mathrm{P}(\sigma)\le1$ then $g_\sigma<0$ on $(0,\infty)$, $\mathcal H$ increases and the minimum is at $\lambda=0$, where the product is $\prod_p(1+x_p)^{-1}=\zeta(2\sigma)/\zeta(\sigma)$. If $\mathrm{P}(\sigma)>1$, then $g_\sigma$ increases on $(0,\tilde\lambda)$ and decreases on $(\tilde\lambda,\infty)$, where $\Sigma_\sigma(\tilde\lambda)=1$; since $g_\sigma(0)=0$ and $g_\sigma(\infty)=A_\sigma-\tfrac\pi2<0$, $g_\sigma$ has exactly one positive root $\lambda_\sigma$, $\mathcal H$ decreases for $\lambda<\lambda_\sigma$ and increases for $\lambda>\lambda_\sigma$, and $\min\mathcal G=\mathcal H(\lambda_\sigma)=\mathcal M_\sigma(\lambda_\sigma)$, with $\cos S=\cos(\arctan\lambda_\sigma)=(1+\lambda_\sigma^{2})^{-1/2}$ at the minimum.
 
-\emph{(vi) Evaluation for $\sigma=\tfrac54$.} All series converge absolutely. Truncating at $p\le3\cdot10^{6}$ and bounding the tail through $\mathrm{P}(\tfrac54)=1.34356457\ldots$ gives $\lambda_{5/4}=3.82416\ldots$ and $\mathcal M_{5/4}(\lambda_{5/4})=0.2051\ldots$ (convergence in the number of primes retained: $0.2493$ for $300$ primes, $0.2334$ for $1000$, $0.2243$ for $3000$, $0.2101$ for $2.2\cdot10^{5}$, $0.2051$ with the tail). A cruder but entirely explicit certificate, independent of this evaluation, follows from $\rho_-(s)\ge\frac{1}{1+r}\exp\!\bigl(\frac{s^{2}}{2r}\bigr)$ on $[0,\arcsin r]$ and Cauchy--Schwarz ($\sum_ps_p^{2}/x_p\ge S^{2}/\mathrm{P}(\sigma)$):
+\emph{(vi) Evaluation for $\sigma=\tfrac54$.} All series converge absolutely. Truncating at $p\le3\cdot10^{6}$ and bounding the tail through $\mathrm{P}(\tfrac54)=1.34356457\ldots$ gives $\lambda_{5/4}=3.82416\ldots$ and $\mathcal M_{5/4}(\lambda_{5/4})=0.2051\ldots$ (convergence in the number of primes retained: $0.2493$ for $300$ primes, $0.2334$ for $1000$, $0.2243$ for $3000$, $0.2101$ for $2.2\cdot10^{5}$, $0.2059$ with the tail). A cruder but entirely explicit certificate, independent of this evaluation, follows from $\rho_-(s)\ge\frac{1}{1+r}\exp\!\bigl(\frac{s^{2}}{2r}\bigr)$ on $[0,\arcsin r]$ and Cauchy--Schwarz ($\sum_ps_p^{2}/x_p\ge S^{2}/\mathrm{P}(\sigma)$):
 \[
   \mathcal G(\theta)\;\ge\;\frac{\zeta(\tfrac52)}{\zeta(\tfrac54)}\,\exp\Bigl(\frac{A_{5/4}^{2}}{2\,\mathrm{P}(\tfrac54)}\Bigr)\cos A_{5/4}\;=\;0.1214\ldots>0.117761\ldots
 \]
@@ -355,9 +427,9 @@ where $S_1(t) := R(\tfrac54 - it)$ satisfies $|S_1(t)| \le c_A := \zeta(\tfrac54
 
 By Lemma~\ref{lem:bohr-apollonius}(ii), $\ReE\zeta(\tfrac54-it)\ge\mathcal M_{5/4}(\lambda_{5/4})$, hence
 \[
-  \inf_{t\in\R}\ReE\zeta\!\left(\tfrac54 - it\right) \;\ge\; 0.2051 > c_A^{\mathrm{hi}} = 0.117761
+  \inf_{t\in\R}\ReE\zeta\!\left(\tfrac54 - it\right) \;\ge\; 0.2059 > c_A^{\mathrm{hi}} = 0.117761
 \]
-with positive margin $\delta := 0.0873 > 0$ (the pointwise bound $\ReE(1-re^{i\theta})^{-1}\ge(1+r)^{-1}$ alone does not suffice, and the value $\zeta(\tfrac52)/\zeta(\tfrac54)=0.2919\ldots$ of the Euler product at $\theta_p\equiv\pi$ is not the infimum; cf.\ Lemma~\ref{lem:bohr-apollonius}). Consequently $\sqrt{2\pi}\,\ReE E(\tfrac14+it) \ge \delta - M e^{-\pi|t|} > 0$ for all $|t| \ge T_0 := 2 > \tfrac{1}{\pi}\log(M/\delta) = 1.6665\ldots$ On the compact interval $[0, T_0]$ (grid step $0.005$; the minimum is attained at $t = T_0$), the Lipschitz bound $|E'(\tfrac14+it)| \le 45$ together with a finite grid certificate $\min_k |E(\tfrac14+it_k)| \ge 0.2781$ yields $|E(\tfrac14+it)| \ge 0.1656 > 0$ (the two numerical inputs are the value $\mathcal M_{5/4}(\lambda_{5/4})$ of Lemma~\ref{lem:bohr-apollonius}(vi) --- the entirely explicit certificate given there would leave a margin too small for $M e^{-\pi T_0}$ --- and the grid minimum, which the companion script reproduces at step $0.005$). By Schwarz symmetry $E(\tfrac14-it) = \overline{E(\tfrac14+it)}$, $E(\tfrac14+it) \neq 0$ for all $t \in \R$.
+with positive margin $\delta := 0.0881 > 0$ (the pointwise bound $\ReE(1-re^{i\theta})^{-1}\ge(1+r)^{-1}$ alone does not suffice, and the value $\zeta(\tfrac52)/\zeta(\tfrac54)=0.2919\ldots$ of the Euler product at $\theta_p\equiv\pi$ is not the infimum; cf.\ Lemma~\ref{lem:bohr-apollonius}). Consequently $\sqrt{2\pi}\,\ReE E(\tfrac14+it) \ge \delta - M e^{-\pi|t|} > 0$ for all $|t| \ge T_0 := 2 > \tfrac{1}{\pi}\log(M/\delta) = 1.6637\ldots$ On the compact interval $[0, T_0]$ (grid step $0.005$; the minimum is attained at $t = T_0$), the Lipschitz bound $|E'(\tfrac14+it)| \le 45$ together with a finite grid certificate $\min_k |E(\tfrac14+it_k)| \ge 0.2781$ yields $|E(\tfrac14+it)| \ge 0.1656 > 0$ (the two numerical inputs are the value $\mathcal M_{5/4}(\lambda_{5/4})$ of Lemma~\ref{lem:bohr-apollonius}(vi) --- the entirely explicit certificate given there would leave a margin too small for $M e^{-\pi T_0}$ --- and the grid minimum, which the companion script reproduces at step $0.005$). By Schwarz symmetry $E(\tfrac14-it) = \overline{E(\tfrac14+it)}$, $E(\tfrac14+it) \neq 0$ for all $t \in \R$.
 \end{proof}
 
 \begin{remark}[Scope of Theorem~\ref{thm:E-nonvanishing}]
@@ -414,7 +486,7 @@ Let $\Phi_{\mathrm{S}}(t) := F_H(2\pi i t)/\pi^2 = \sum_{n=1}^{\infty} a_n e^{-2
 \begin{equation}\label{eq:solenoid-inf}
   \inf_{t\in\R}\bigl|\Phi_{\mathrm{S}}(t)\bigr| = 0,
 \end{equation}
-and more precisely, with the explicit rational $x_0 := 0.881072985637164 = 220268246409291/2.5\cdot10^{14}$ and the explicit integer $k_0$ of \eqref{eq:k0} below,
+and more precisely, with the explicit rational $x_0 := 0.881072985637164 = 220268246409291/(2.5\cdot10^{14})$ and the explicit integer $k_0$ of \eqref{eq:k0} below,
 \begin{equation}\label{eq:solenoid-disk}
   \overline{D(0,\rho_0')} \subseteq \widehat{P}(S) = \overline{\Phi_{\mathrm{S}}(\R)}, \qquad \rho_0' \ge 0.00379626716 > 0 .
 \end{equation}
@@ -564,6 +636,80 @@ $\zst(1+w) = \frac1w+\sum_{i\le J}\frac{d_i}{w+i}+H_J(w)$, where $H_J(w) := \sum
 The Laurent series of $\zeta$ at $s=1$ has infinite radius and $\gamma_n/n!\to0$. For $\zst$ the pole lattice $\{1-j\}$ caps the radius at exactly $1$ and the constants become factorial, $\gamma_n^*\sim-n!/12$: the leading term is the contribution $\int_1^\infty(\log x)^n\bigl(-\tfrac1{12x}\bigr)\frac{\dd x}{x}=-\tfrac{n!}{12}$ of the residue $d_1$ in \eqref{eq:gamstar-series}, and the sub-leading terms $d_2\,2^{-n-1}$, $d_3\,3^{-n-1}$ in \eqref{eq:gamstar-gevrey} are the next residues. The lattice of poles is thus encoded in the high-order Stieltjes constants.
 \end{remark}
 
+\begin{proposition}[Star-Stieltjes constants from the moments of the density $\rho$]\label{prop:gamstar-moments}
+Let $\rho$ be the density of Proposition~\ref{prop:zst-G} and $r(t) := \rho(t) - (2t)^{-1/2} + \tfrac23 = O(\sqrt{t})$ as $t\to0$. For $k\ge0$ define the Hadamard finite part
+\begin{equation}\label{eq:Nk-def}
+  \mathcal{N}_k := \lim_{\delta\to0}\Bigl[\int_{\delta}^{\infty} t^{-1/2}(\log t)^k\,\rho(t)\dd t + \frac{(\log\delta)^{k+1}}{\sqrt{2}\,(k+1)}\Bigr]
+\end{equation}
+(the limit exists: the divergence of the integral comes from the leading term $(2t)^{-1/2}$ of $\rho$ alone, since $\rho = (2t)^{-1/2} - \tfrac23 + r$ and $\int_{\delta} t^{-1}(\log t)^k\dd t = \frac{(\log t)^{k+1}-(\log\delta)^{k+1}}{k+1}$). Let $e_j := [v^j]\,\Gamma(\tfrac32)/\Gamma(\tfrac32+v)$; thus $e_0 = 1$, $e_1 = \gamma + 2\log 2 - 2$, and in general $e_j$ is the complete Bell polynomial in the numbers $-\psi^{(j-1)}(\tfrac32)/j!$. Then for every $n\ge0$, with $\mathcal{N}_{-1} := 0$,
+\begin{equation}\label{eq:gamstar-moments}
+  \gamma_n^* = (-1)^n n!\Bigl[e_{n+1} + 2e_n + 2\sqrt{2}\sum_{m=0}^{n}e_m\Bigl(\frac{\mathcal{N}_{n-m}}{2\,(n-m)!} + \frac{\mathcal{N}_{n-m-1}}{(n-m-1)!}\Bigr)\Bigr].
+\end{equation}
+No classical Stieltjes constant appears in \eqref{eq:gamstar-moments}: by $\psi^{(j)}(\tfrac32) = (-1)^{j+1}j!\,\zeta(j+1,\tfrac32)$ for $j\ge1$, the $e_j$ are explicit in $\gamma$, $\log 2$ and $\zeta(2),\zeta(3),\dots$, while the moments \eqref{eq:Nk-def} are integrals against a density with $\rho(t) = O(e^{-t})$ as $t\to\infty$. In particular
+\begin{equation}\label{eq:gamstar0-closed}
+  \gamma_0^* = \gamma + 2\log 2 + \sqrt{2}\,\mathcal{N}_0 = 0.446510774695811106\ldots
+\end{equation}
+Numerically
+\[
+\begin{aligned}
+  \mathcal{N}_0 &= -1.072680457667256\ldots, & \mathcal{N}_1 &= 2.593982779976766\ldots,\\
+  \mathcal{N}_2 &= -10.367205511117\ldots, & \mathcal{N}_3 &= 63.30194802760\ldots,
+\end{aligned}
+\]
+and \eqref{eq:gamstar-moments} reproduces $\gamma_1^* = -0.150087099431559\ldots$, $\gamma_2^* = -0.174468821974213\ldots$, $\gamma_3^* = -0.496475318250976\ldots$ and $\gamma_4^* = -1.99493674390674\ldots$, in agreement with \eqref{eq:gamstar-series}.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a Hadamard form of Proposition~\ref{prop:zst-G}.} Fix $\varepsilon\in(0,1)$ and, for $\ReE s>1$, split the Mellin integral in \eqref{eq:zst-G} at $\varepsilon$, writing $\rho = r + (2t)^{-1/2} - \tfrac23$ on $(0,\varepsilon)$. The two elementary integrals are $\frac{1}{\sqrt2}\int_0^{\varepsilon} t^{s-2}\dd t = \frac{\varepsilon^{s-1}}{\sqrt2\,(s-1)}$ and $-\frac23\int_0^{\varepsilon} t^{s-3/2}\dd t = -\frac23\,\frac{\varepsilon^{s-1/2}}{s-\frac12}$. Hence, with
+\[
+  I_1(s) := \int_0^{\varepsilon} t^{s-3/2} r(t)\dd t, \qquad I_2(s) := \int_{\varepsilon}^{\infty} t^{s-3/2}\rho(t)\dd t,
+\]
+we have, for $\ReE s>1$,
+\begin{equation}\label{eq:zst-hadamard}
+  \zst(s) = \frac{\sqrt{2\pi}}{\Gamma(s+\tfrac12)}\Bigl[(s-\tfrac12)\Bigl(I_1(s)+I_2(s)+\frac{\varepsilon^{s-1}}{\sqrt2\,(s-1)}\Bigr) - \frac23\,\varepsilon^{s-1/2}\Bigr].
+\end{equation}
+Since $r(t) = O(\sqrt{t})$, $I_1$ converges for $\ReE s>0$, and $I_2$ is entire; the right-hand side of \eqref{eq:zst-hadamard} is therefore meromorphic on $\ReE s>0$, with a single pole at $s=1$ of residue $\frac{\sqrt{2\pi}}{\Gamma(3/2)}\cdot\frac12\cdot\frac{1}{\sqrt2} = 1$. By Theorem~\ref{thm:zst-J} and the identity theorem, \eqref{eq:zst-hadamard} holds for $\ReE s>0$, $s\ne1$, for every $\varepsilon\in(0,1)$; in particular it does not depend on $\varepsilon$. (At $s=\tfrac12$ the factor $s-\tfrac12$ removes the apparent singularity of $I_1+I_2+\frac{\varepsilon^{s-1}}{\sqrt2(s-1)}$ and \eqref{eq:zst-hadamard} gives $\zst(\tfrac12) = -\tfrac23\sqrt{2\pi}$, as in Theorem~\ref{thm:triple}.)
+
+\emph{Step 2: the generating function of the moments.} For $\ReE v>0$ put
+\begin{equation}\label{eq:Ngen}
+  N(v) := \sum_{k\ge0}\frac{\mathcal{N}_k}{k!}v^k = \lim_{\delta\to0}\Bigl[\int_{\delta}^{\infty} t^{v-1/2}\rho(t)\dd t + \frac{\delta^{v}-1}{\sqrt2\,v}\Bigr] = I_1(1+v)+I_2(1+v) + \frac{\varepsilon^{v}-1}{\sqrt2\,v} - \frac23\,\frac{\sqrt{\varepsilon}\,\varepsilon^{v}}{v+\tfrac12},
+\end{equation}
+the middle expression because $\frac{\delta^{v}-1}{\sqrt2\,v} = \frac{1}{\sqrt2}\sum_{j\ge1}\frac{(v\log\delta)^j}{j!}$ has $k$-th derivative $\frac{(\log\delta)^{k+1}}{\sqrt2\,(k+1)}$ at $v=0$, so that the $k$-th derivative of the bracket at $v=0$ tends to $\mathcal{N}_k$; and the last expression by integrating the splitting of Step~1 from $\delta$ to $\varepsilon$ instead of from $0$ to $\varepsilon$. Splitting off finitely many monomials of the Taylor series of $r$ in powers of $\sqrt{t}$ shows that the right-hand side of \eqref{eq:Ngen} is meromorphic in the disc $|v|<1$, hence it is the Taylor series of $N$ there. Since $\sqrt{2\pi}/\Gamma(\tfrac32+v) = 2\sqrt2\,E(v)$ with $E(v) := \Gamma(\tfrac32)/\Gamma(\tfrac32+v) = \sum_{j\ge0}e_j v^j$, and
+\[
+  (v+\tfrac12)\Bigl(I_1(1+v)+I_2(1+v)+\frac{\varepsilon^{v}}{\sqrt2\,v}\Bigr) - \frac23\sqrt{\varepsilon}\,\varepsilon^{v} = (v+\tfrac12)\Bigl(N(v)+\frac{1}{\sqrt2\,v}\Bigr),
+\]
+equation \eqref{eq:zst-hadamard} reads, in the punctured disc $0<|v|<1$,
+\begin{equation}\label{eq:zst-hadamard-v}
+  \zst(1+v) = 2\sqrt2\,E(v)\,(v+\tfrac12)\Bigl(N(v)+\frac{1}{\sqrt2\,v}\Bigr).
+\end{equation}
+
+\emph{Step 3: coefficients.} Writing $s_k := [v^k]\bigl((v+\tfrac12)N(v)\bigr) = \frac{\mathcal{N}_k}{2\,k!} + \frac{\mathcal{N}_{k-1}}{(k-1)!}$ (with $\mathcal{N}_{-1}=0$) and using $\frac{v+\tfrac12}{\sqrt2\,v} = \frac{1}{\sqrt2} + \frac{1}{2\sqrt2\,v}$, the coefficient of $v^n$ in \eqref{eq:zst-hadamard-v} equals $2\sqrt2\bigl(\sum_{m=0}^{n}e_m s_{n-m} + \frac{e_n}{\sqrt2} + \frac{e_{n+1}}{2\sqrt2}\bigr)$, which is the bracket in \eqref{eq:gamstar-moments}. By Theorem~\ref{thm:stieltjes-star}, $(-1)^n\gamma_n^*/n! = [v^n]\bigl(\zst(1+v)-1/v\bigr)$, and the pole of \eqref{eq:zst-hadamard-v} at $v=0$ is exactly $1/v$; hence \eqref{eq:gamstar-moments}. For $n=0$ the bracket equals $e_1 + 2e_0 + \sqrt2\,e_0\,\mathcal{N}_0 = \gamma + 2\log 2 + \sqrt2\,\mathcal{N}_0$, which is \eqref{eq:gamstar0-closed}.
+\end{proof}
+
+\begin{remark}[The density $\rho$ encodes the Nemes coefficients]\label{rem:rho-Cn}
+With $A$ as in Definition~\ref{def:Cn} and $u := \sqrt{2t}$, the density $\rho$ of Proposition~\ref{prop:zst-G} admits a convergent Taylor expansion at $u=0$,
+\begin{equation}\label{eq:rho-Cn}
+  \rho(t) = \frac{1}{u} - \frac23 + \sum_{k=1}^{\infty}(-1)^{k+1}C[k+1]\,u^k
+  = \frac{1}{u} - \frac23 + \frac{u}{12} + \frac{2u^2}{135} + \frac{u^3}{864} - \frac{u^4}{2835} - \frac{139\,u^5}{777600} + O(u^6).
+\end{equation}
+\end{remark}
+
+\begin{proof}
+Since $A(0)=1$, the map $w\mapsto w\sqrt{A(w)}$ is invertible near $0$; its inverse $w(u)$ is analytic with $w(u) = u+O(u^2)$, and $u = w\sqrt{A(w)}$ is equivalent to $2t = w^2A(w)$, i.e.\ $t = h(w)$, so $\rho(t(u)) = \frac{1}{w(u)}-1$. Hence $\rho(t) = \frac1u - \frac23 + \sum_{k\ge1}\alpha_k u^k$ with some $\alpha_k$ (the value $-\frac23$ of the constant term follows from $w = u - \frac{u^2}{3} + O(u^3)$, which gives $\frac1w = \frac1u + \frac13 + O(u)$). We identify the $\alpha_k$ through the values of $\zst$.
+
+\emph{Odd coefficients.} Fix $m\ge0$ and split $r(t) = \sum_{k\le2m+1}\alpha_k u^k + R(t)$ with $R(t) = O(t^{m+1})$, so that $\int_0^{\varepsilon} t^{s-3/2}R(t)\dd t$ converges for $\ReE s > \tfrac12 - m$; the monomial $\alpha_k u^k = \alpha_k 2^{k/2}t^{k/2}$ contributes $\alpha_k 2^{k/2}\frac{\varepsilon^{s+k/2-1/2}}{s+k/2-1/2}$, a pole at $s = \tfrac12 - \tfrac{k}{2}$. Hence \eqref{eq:zst-hadamard} is meromorphic near $s=-m$ and its pole there is produced by $k = 2m+1$ alone:
+\[
+  \Res_{s=-m}\zst(s) = \frac{\sqrt{2\pi}}{\Gamma(\tfrac12-m)}\cdot\Bigl(-m-\frac12\Bigr)\cdot\alpha_{2m+1}\,2^{m+1/2} = (-1)^{m+1}\frac{(2m+1)!}{2^m\,m!}\,\alpha_{2m+1},
+\]
+using $\Gamma(\tfrac12-m) = \frac{(-4)^m m!\sqrt{\pi}}{(2m)!}$. By Theorem~\ref{thm:zst-J}(ii) the residue equals $d_{m+1} = (-1)^{m+1}(2m+1)!!\,C[2m+2]$, and $(2m+1)!/(2^m m!) = (2m+1)!!$; hence $\alpha_{2m+1} = C[2m+2]$.
+
+\emph{Even coefficients.} Fix $m\ge2$ and $s_0 := \tfrac32-m$. The bracket in \eqref{eq:zst-hadamard} has a simple pole at $s_0$, produced by $k = 2m-2$ alone, of residue $(s_0-\tfrac12)\,\alpha_{2m-2}\,2^{m-1} = (1-m)\,2^{m-1}\,\alpha_{2m-2}$, while $\frac{1}{\Gamma(s+\tfrac12)} = \frac{1}{\Gamma(2-m+\delta)} = (-1)^{m-2}(m-2)!\,\delta + O(\delta^2)$ has a simple zero there. Hence
+\[
+  \zst\Bigl(\frac32-m\Bigr) = \sqrt{2\pi}\,(-1)^{m-2}(m-2)!\,(1-m)\,2^{m-1}\,\alpha_{2m-2},
+\]
+and comparison with Theorem~\ref{thm:triple}, $\zst(\tfrac32-m) = \frac{\sqrt{2\pi}}{2}\,E(m)$ and $E(m) = (-1)^m(m-1)!\,2^m\,C[2m-1]$, gives $\alpha_{2m-2} = -C[2m-1]$. (For $m=1$ there is no pole, the factor $s-\tfrac12$ removes the apparent singularity, and \eqref{eq:zst-hadamard} gives $\zst(\tfrac12) = -\tfrac23\sqrt{2\pi} = -\sqrt{2\pi}\,C[1]$, as in Theorem~\ref{thm:triple}.)
+\end{proof}
+
 \begin{proposition}[Pole ladder]\label{prop:pole-ladder}
 For $j\ge0$ and $u := s-(1-j)$, in $|u|<1$,
 \begin{equation}\label{eq:pole-ladder}
@@ -597,7 +743,7 @@ The function $\xi_*(s) := \zst(s)/\Gamma(s-1)$ is entire (the simple zeros of $1
 \begin{equation}\label{eq:xi-star}
   \xi_*(1-j) = \lim_{s\to1-j}\frac{\zst(s)}{\Gamma(s-1)} = (-1)^j\,j!\,d_j\qquad(j\ge0),
 \end{equation}
-because $1/\Gamma(s-1)\sim(-1)^j j!\,(s-1+j)$ near $s=1-j$. Two classical constructions fail here. First, the Mittag--Leffler series of $\zst$ over its poles diverges: $|d_j|$ grows factorially, $\log|d_j|=\log\bigl(j!\,(2\pi)^{-j}\bigr)+O(\log j)$ (Remark~\ref{rem:formal-halfzeta}; numerically $|d_j|(2\pi)^j/j!=1.9\cdot10^{-3},\,1.9\cdot10^{-4}$ for $j=10,30$, see Example~\ref{ex:analogs-values}), so the terms $d_j/(s-1+j)$ do not even tend to zero; the lattice $\{1-j\}$ is a Gevrey-$1$ object and the only convergent sums over it are the Stieltjes series of Theorem~\ref{thm:stieltjes-star} with the weights $i^{-n-1}$ (equivalently, the finite-$J$ ladder of Theorem~\ref{thm:zst-J}, whose remainders $e_J$ are not summable in $J$). Second, $\xi_*$ is entire, and \emph{if} it were of order at most $1$ (which would require polynomial bounds on $\zst$ as $|s| \to \infty$ in all directions, not only in vertical strips; such bounds are not available to the left, where the finite-$J$ ladder involves the factorially growing $d_j$), Hadamard's theorem would give, formally, a genus-$1$ product $\xi_*(s)=e^{a+bs}\prod_{\rho}(1-s/\rho)e^{s/\rho}$ over the zeros $\rho$ of $\zst$; but as the zeros of $\zst$ are not known (Conjecture~\ref{conj:bohr-zeros}) this is a tautology rather than a representation, and there is no symmetry to pair the factors: for $\xi$ the functional equation pairs $\rho$ with $1-\rho$ and the Euler product factors $\xi$ over the primes, whereas $\zst$ has neither (Theorem~\ref{thm:zst-J}(iii)--(iv)).
+because $1/\Gamma(s-1)\sim(-1)^j j!\,(s-1+j)$ near $s=1-j$. Two classical constructions fail here. First, the Mittag--Leffler series of $\zst$ over its poles diverges: $|d_j|$ grows factorially, $\log|d_j|=\log\bigl(j!\,(2\pi)^{-j}\bigr)+O(\log j)$ (Theorem~\ref{thm:dj-asym}; numerically $|d_j|(2\pi)^j/j!=1.9\cdot10^{-3},\,1.9\cdot10^{-4}$ for $j=10,30$, see Example~\ref{ex:analogs-values}), so the terms $d_j/(s-1+j)$ do not even tend to zero; the lattice $\{1-j\}$ is a Gevrey-$1$ object and the only convergent sums over it are the Stieltjes series of Theorem~\ref{thm:stieltjes-star} with the weights $i^{-n-1}$ (equivalently, the finite-$J$ ladder of Theorem~\ref{thm:zst-J}, whose remainders $e_J$ are not summable in $J$). Second, $\xi_*$ is entire, and \emph{if} it were of order at most $1$ (which would require polynomial bounds on $\zst$ as $|s| \to \infty$ in all directions, not only in vertical strips; such bounds are not available to the left, where the finite-$J$ ladder involves the factorially growing $d_j$), Hadamard's theorem would give, formally, a genus-$1$ product $\xi_*(s)=e^{a+bs}\prod_{\rho}(1-s/\rho)e^{s/\rho}$ over the zeros $\rho$ of $\zst$; but as the zeros of $\zst$ are not known (Conjecture~\ref{conj:bohr-zeros}) this is a tautology rather than a representation, and there is no symmetry to pair the factors: for $\xi$ the functional equation pairs $\rho$ with $1-\rho$ and the Euler product factors $\xi$ over the primes, whereas $\zst$ has neither (Theorem~\ref{thm:zst-J}(iii)--(iv)).
 \end{remark}
 
 \begin{proposition}[Reflection through the functional equation of $\zeta$: an exact defect]\label{prop:defect-FE}

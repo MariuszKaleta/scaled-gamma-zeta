@@ -530,16 +530,16 @@ def main():
     crude14 = zlb * mp.exp(A14 ** 2 / (2 * R14)) * mp.cos(A14)
     ok("lem:bohr-apollonius: explicit certificate (zeta(5/2)/zeta(5/4)) exp(A^2/2R) cos A (p <= 1e4) = 0.1375... > c_A^hi",
        abs(crude14 - mp.mpf("0.1375")) < mp.mpf("1e-3") and crude14 > mp.mpf("0.117761"), mp.nstr(crude14, 10))
-    delta = mp.mpf("0.2051") - mp.mpf("0.117761")
-    ok("thm:E-nonvanishing: delta = 0.2051 - c_A^hi = 0.087339 > 0.0873 (text)", delta > mp.mpf("0.0873"))
+    delta = mp.mpf("0.2059") - mp.mpf("0.117761")
+    ok("thm:E-nonvanishing: delta = 0.2059 - c_A^hi = 0.088139 > 0.0881 (text; M_{5/4}(lambda_{5/4}) = 0.2058611828...)", delta > mp.mpf("0.0881"))
     M14 = mp.re(2 * (mp.fsum([mp.quad(lambda r: r ** (-mp.mpf(5) / 4) * gstar(r) * abs(sin(pi * r)), [k, k + mp.mpf("0.5"), k + 1])
                          for k in range(0, 200)])
                + (2 / pi) * 4 * mp.mpf(200) ** (-mp.mpf(1) / 4)))   # analytic tail (2/pi) Int_200^inf r^{-5/4}
     ok("thm:E-nonvanishing: M = 2 Int r^{-5/4} gamma*(r) |sin(pi r)| dr = 16.4042...",
        abs(M14 - mp.mpf("16.4042")) < mp.mpf("2e-3"), f"M={mp.nstr(M14, 8)}")
     T0 = log(M14 / delta) / pi
-    ok("thm:E-nonvanishing: T_0 = 2 > log(M/delta)/pi = 1.6665...",
-       abs(T0 - mp.mpf("1.6665")) < mp.mpf("1e-3") and T0 < 2, f"{mp.nstr(T0, 7)}")
+    ok("thm:E-nonvanishing: T_0 = 2 > log(M/delta)/pi = 1.6637...",
+       abs(T0 - mp.mpf("1.6637")) < mp.mpf("1e-3") and T0 < 2, f"{mp.nstr(T0, 7)}")
     ok("thm:E-nonvanishing: delta - M e^{-pi T_0} > 0 at T_0 = 2", delta - M14 * exp(-2 * pi) > 0)
 
     # 15. ch3 (PF_2 / obs:pf3-Q): with rho = (1-w)/w, w = 1 + W_0(-e^{-1-t}), t = e^p, L(p) = log rho:
@@ -750,6 +750,55 @@ def main():
         ok(f"ch2 analogs thm:stieltjes-star: gamma*_{n} = {t} (text)", abs(g - mp.mpf(t)) < mp.mpf("1e-15") * abs(g),
            mp.nstr(g, 21))
 
+    # --- prop:gamstar-moments / rem:rho-Cn (Hadamard form, moments of rho, Taylor series of rho) ---
+    def _rho_far(tt):
+        w = mp.lambertw(-mp.exp(-1 - tt))
+        return -w / (1 + w)
+
+    def _rho_ser(u):
+        return 1 / u - mp.mpf(2) / 3 + u / 12 + 2 * u * u / 135 + u ** 3 / 864 - u ** 4 / 2835 - mp.mpf(139) * u ** 5 / 777600
+
+    def _rho(tt):
+        u = mp.sqrt(2 * tt)
+        return _rho_ser(u) if u < mp.mpf("0.05") else _rho_far(tt)
+
+    _rs = [abs(_rho_far(u * u / 2) - _rho_ser(u)) / u ** 6 for u in (mp.mpf("0.03"), mp.mpf("0.01"), mp.mpf("0.003"))]
+    ok("ch2 rem:rho-Cn: rho(t) = 1/u - 2/3 + u/12 + 2u^2/135 + u^3/864 - u^4/2835 - 139u^5/777600 + O(u^6)",
+       all(r < mp.mpf("5e-5") for r in _rs) and max(_rs) - min(_rs) < mp.mpf("1e-6"), f"resid/u^6={mp.nstr(_rs[1], 5)}")
+    _eu = mp.mpf(1) / 8
+    _eps = _eu ** 2 / 2
+
+    def _Ngen(v):
+        A = mp.sqrt(2) * 2 ** (-v) * _eu ** (2 * v) / (2 * v) - (2 * mp.sqrt(2) / 3) * 2 ** (-v) * _eu ** (2 * v + 1) / (2 * v + 1)
+        Rr = mp.quad(lambda u: mp.sqrt(2) * (u * u / 2) ** v * (_rho(u * u / 2) - 1 / u + mp.mpf(2) / 3), [0, _eu / 16, _eu / 4, _eu])
+        # geometric nodes: tanh-sinh on the coarse list [eps, 1/8, ...] is only accurate to ~1e-10 for the t^{-1/2} behaviour at eps
+        I2 = mp.quad(lambda tt: tt ** (v - mp.mpf(1) / 2) * _rho(tt), [_eps * 2 ** k for k in range(0, 14)] + [mp.inf])
+        return A + Rr + I2 - 1 / (mp.sqrt(2) * v)
+
+    def _zs(s, N=3000):
+        # sum to N + Euler-Maclaurin at the junction + quadrature to X = 1000N + analytic tail (1/Gamma*(x) = 1 - 1/(12x) + O(x^-2))
+        fN = N ** (-s) / gstar(N)
+        X = mp.mpf(1000 * N)
+        return (mp.fsum([n ** (-s) / gstar(n) for n in range(1, N + 1)]) - fN / 2 + s * fN / (12 * N)
+                + mp.quad(lambda x: x ** (-s) / gstar(x), [N, 2 * N, 5 * N, 20 * N, 100 * N, 1000 * N])
+                + X ** (1 - s) / (s - 1) - X ** (-s) / (12 * s))
+
+    def _Ev(v):
+        return mp.gamma(mp.mpf(3) / 2) / mp.gamma(mp.mpf(3) / 2 + v)
+
+    _hd = []
+    for v in (mp.mpf("0.1"), mp.mpf("0.3")):
+        _hd.append(_zs(1 + v) - 2 * mp.sqrt(2) * _Ev(v) * (v + mp.mpf(1) / 2) * (_Ngen(v) + 1 / (mp.sqrt(2) * v)))
+    ok("ch2 prop:gamstar-moments (eq:zst-hadamard-v): zeta*(1+v) = 2sqrt2 E(v)(v+1/2)(N(v)+1/(sqrt2 v)) at v=0.1,0.3",
+       all(abs(d) < mp.mpf("1e-6") for d in _hd), f"diffs={[mp.nstr(d, 3) for d in _hd]}")
+    with mp.extraprec(20):
+        _Nk = [mp.diff(_Ngen, mp.mpf(10) ** -20, k) for k in range(4)]
+    _Ntxt = ["-1.072680457667256", "2.593982779976766", "-10.367205511117", "63.30194802760"]
+    ok("ch2 prop:gamstar-moments (eq:Nk-def): N_k = d^k/dv^k N(v)|_{v=0}, k=0..3 = -1.07268..., 2.59398..., -10.3672..., 63.3019... (text)",
+       all(abs(a - mp.mpf(b)) < mp.mpf("1e-10") * max(1, abs(mp.mpf(b))) for a, b in zip(_Nk, _Ntxt)), [mp.nstr(a, 14) for a in _Nk])
+    ok("ch2 prop:gamstar-moments (eq:gamstar0-closed): gamma + 2log2 + sqrt2 N_0 = 0.446510774695811...",
+       abs(mp.euler + 2 * mp.log(2) + mp.sqrt(2) * mp.mpf("-1.072680457667256") - mp.mpf("0.4465107746958111")) < mp.mpf("1e-12"))
+
     def _kap(n):
         return (dd[1] * (-1) ** n * mp.stieltjes(n) + mp.diff(mp.zeta, 0, n)
                 + mp.fsum(((-mp.log(k)) ** n) * _e(3, k) for k in range(1, N17 + 1))
@@ -881,8 +930,8 @@ def main():
     for _p, _cnt in ((7, 48), (19, 98)):
         _multi = sum(1 for _m in range(2, 121) if len(_cx.cohort_scan(_m, _p)[2]) > 1)
         ok(f"ch4 rem:greedy-general: {_cnt}/119 multi-element max-G cohorts at p={_p}, m=2..120", _multi == _cnt, f"{_multi}/119")
-    _p5multi = [(_m, len(_cx.cohort_scan(_m, 5)[2])) for _m in range(2, 41) if len(_cx.cohort_scan(_m, 5)[2]) != 1]
-    ok("ch4 rem:greedy-general: max-G cohort at p=5 is a singleton for every m=2..40", not _p5multi, f"non-singleton={_p5multi}")
+    _p5multi = [(_m, len(_cx.cohort_scan(_m, 5)[2])) for _m in range(2, 61) if len(_cx.cohort_scan(_m, 5)[2]) != 1]
+    ok("ch4 rem:greedy-general / tab:ch4-census: max-G cohort at p=5 is a singleton for every m=2..60", not _p5multi, f"non-singleton={_p5multi}")
     _alltie = {}
     for _p, _m in ((7, 2), (11, 4), (13, 5), (17, 6), (17, 7)):
         _alltie[(_p, _m)] = len(_cx.cohort_scan(_m, _p)[2])
@@ -1073,6 +1122,68 @@ def main():
        _okB, f"min(|F'|-lb)={mp.nstr(_worst, 4)}")
     _okC = all(mp.sign(_F_cut(m)) == mp.sign(mp.diff(_F_cut, m)) == -mp.sign(mp.sin(3 * mp.pi * m / 2)) for m in (5, 7, 9, 11, 13))
     ok("ch2 (S5): sgn F(m) = sgn F'(m) = -sgn sin(3 pi m / 2) at the odd integers m = 5, 7, 9, 11, 13", _okC)
+    print("\n--- ch2 cor:diff-unpacked / prop:dj-moments / thm:dj-asym: Re-free single-integral form of the defect R(s), Bose-kernel moments of d_j ---")
+    def _Gstar(x):
+        return mgamma(x) * x ** (mp.mpf(1) / 2 - x) * exp(x) / SQ2PI
+    def _Sst(s, xi, N=400):
+        # S(s, xi) = sum_k k^-s/(k - i xi) = int_0^inf e^{i xi u} Li_s(e^{-u}) du (eq:Stieltjes-S);
+        # tail sum_{k>N} k^-s/(k - i xi) = sum_{m<=5} (i xi)^m zeta(s+1+m, N+1)/m!
+        head = mp.fsum([k ** (-s) / (k - 1j * xi) for k in range(1, N + 1)])
+        z = 1j * xi
+        tail = mp.fsum([z ** m / factorial(m) * mpmz(s + 1 + m, N + 1) for m in range(6)])
+        return head + tail
+    def _R_int(s):
+        # eq:diff-unpacked, no Re: xi = u^2 removes the xi^{-1/2} singularity of G*(-i xi) at xi = 0
+        f = lambda u: 2 * u * exp(-2 * pi * u * u) * (_Gstar(-1j * u * u) * _Sst(s, u * u) + _Gstar(1j * u * u) * _Sst(s, -u * u))
+        return -mp.quad(f, [0, mp.mpf("0.3"), mp.mpf("0.7"), mp.mpf("1.5"), 3, mp.inf]) / (2 * pi)
+    def _R_ser(s, N=3000):
+        # R(s) = sum_k k^-s (1/G*(k) - 1); tail sum_{k>N} = sum_{j<=3} d_j zeta(s+j, N+1), d_1 = -1/12, d_2 = 1/288, d_3 = 2085/777600
+        head = mp.fsum([k ** (-s) * (1 / _Gstar(k) - 1) for k in range(1, N + 1)])
+        return head - mpmz(s + 1, N + 1) / 12 + mpmz(s + 2, N + 1) / 288 + mp.mpf(2085) / 777600 * mpmz(s + 3, N + 1)
+    _errs = []
+    for _s, _ref in [(mp.mpf(1) / 2, -mp.mpf(2) / 3 * SQ2PI - mpmz(mp.mpf(1) / 2)),          # zeta*(1/2) = -2/3 sqrt(2pi), thm:triple(ii)
+                     (mp.mpf(3) / 2, SQ2PI - mpmz(mp.mpf(3) / 2)),                            # zeta*(3/2) = sqrt(2pi) M_0 = sqrt(2pi), thm:triple(i)
+                     (mp.mpf(1) / 2 + mp.mpf("14.1347251417346939066") * 1j, None),           # rho_1
+                     (mp.mpf(1) / 4 + 7j, None)]:
+        _a = _R_int(_s)
+        _b = _R_ser(_s) if _ref is None else _ref
+        _errs.append(abs(_a - _b) / abs(_b))
+    ok("ch2 cor:diff-unpacked: eq:diff-unpacked (no Re, complex s) equals -2/3 sqrt(2pi) - zeta(1/2) at s = 1/2 and sqrt(2pi) - zeta(3/2) at s = 3/2, and the series R(s) at s = rho_1 and 1/4 + 7i (rel err < 1e-8)",
+       all(_e < mp.mpf("1e-8") for _e in _errs), f"rel errs {[mp.nstr(_e, 2) for _e in _errs]}")
+    def _Kb(xi):
+        return exp(-2 * pi * xi) * _Gstar(-1j * xi)
+    def _Mmom(m):
+        return mp.quad(lambda t: _Kb(t) * t ** m, [0, mp.mpf("0.3"), mp.mpf("0.7"), mp.mpf("1.5"), 3, mp.inf])
+    def _d_mom(j):
+        # eq:dj-moments
+        return -(1 / pi) * mp.re(1j ** (j - 1) * _Mmom(j - 1))
+    _exact = [-mp.mpf(1) / 12, mp.mpf(1) / 288, mp.mpf(2085) / 777600]
+    _e3 = [abs(_d_mom(_j + 1) - _exact[_j]) / abs(_exact[_j]) for _j in range(3)]
+    # independent Stirling coefficients d_4..d_6: Richardson extrapolation of k^j (1/G*(k) - 1 - sum_{i<j} d_i k^-i) at higher precision
+    _dps0 = mp.mp.dps
+    mp.mp.dps = 60
+    _Gh = lambda x: mgamma(x) * x ** (mp.mpf(1) / 2 - x) * exp(x) / sqrt(2 * pi)
+    _ds = list(_exact)
+    for _j in range(4, 7):
+        _ks = [mp.mpf(2) ** _e for _e in range(5, 13)]
+        _T = [_k ** _j * (1 / _Gh(_k) - 1 - mp.fsum([_ds[_i - 1] / _k ** _i for _i in range(1, _j)])) for _k in _ks]
+        for _it in range(len(_T) - 1):
+            _T = [(2 ** (_it + 1) * _T[_i + 1] - _T[_i]) / (2 ** (_it + 1) - 1) for _i in range(len(_T) - 1)]
+        _ds.append(_T[0])
+    mp.mp.dps = _dps0
+    _e46 = [abs(_d_mom(_j) - _ds[_j - 1]) / abs(_ds[_j - 1]) for _j in range(4, 7)]
+    ok("ch2 prop:dj-moments: d_j = -(1/pi) Re[i^{j-1} int e^{-2pi xi} G*(-i xi) xi^{j-1} dxi] reproduces d_1 = -1/12, d_2 = 1/288, d_3 = 2085/777600 (= -15 C[6]) and the extrapolated d_4..d_6 (rel err < 1e-9)",
+       all(_e < mp.mpf("1e-9") for _e in _e3 + _e46), f"{[mp.nstr(_e, 2) for _e in _e3]} {[mp.nstr(_e, 2) for _e in _e46]}")
+    def _lead(j):
+        _c = cos(pi * j / 2)
+        return -(mp.factorial(j) / (2 * pi) ** j) * (sin(pi * j / 2) / (pi * j) + (0 if abs(_c) < mp.mpf("1e-20") else _c / (6 * j * (j - 1))))
+    _dj = {_j: _d_mom(_j) for _j in range(9, 15)}
+    _rat = {_j: _dj[_j] / _lead(_j) for _j in _dj}
+    ok("ch2 thm:dj-asym: d_j / [-j!/(2pi)^j (sin(pi j/2)/(pi j) + cos(pi j/2)/(6 j(j-1)))] is within 3e-2 of 1 and converges along each parity for 9 <= j <= 14; sgn d_j = (-1)^{floor(j/2)+1}",
+       all(abs(_rat[_j] - 1) < mp.mpf("0.03") for _j in _rat)
+       and all(abs(_rat[_j + 2] - 1) < abs(_rat[_j] - 1) for _j in (9, 10, 11, 12))
+       and all(mp.sign(_dj[_j]) == (-1) ** (_j // 2 + 1) for _j in _dj),
+       f"ratios {[mp.nstr(_rat[_j], 6) for _j in sorted(_rat)]}, |d_10|(2pi)^10/10! = {mp.nstr(abs(_dj[10]) * (2 * pi) ** 10 / mp.factorial(10), 4)}")
     print("\n=== ALL CORE CHECKS PASSED ===")
 
 if __name__ == "__main__":

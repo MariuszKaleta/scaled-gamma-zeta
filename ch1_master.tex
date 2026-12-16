@@ -486,10 +486,10 @@ For $z > 0$, with $W_0$ the principal branch (the argument $e^{x-1} > 0$),
 
 \begin{proof}
 The derivation parallels the proof of Theorem~\ref{thm:hyperU-Ye}, using its step (2) identity, but it starts from the uncrossed Bose representation \eqref{eq:Yo-bose} of Proposition~\ref{prop:Yo-bose-ILT} (valid for $\ReE z > 0$) rather than from the divergent odd Nemes series, so no formal (Borel) resummation step is needed.
-(1)~\emph{Starting point.} Writing \eqref{eq:Yo-bose} at the argument $1/z$ (so that its variable $z$ becomes $1/z$ here) and simplifying $i \pm tz = \pm i(1 \mp itz)$ gives $\Yo(z) = \tfrac23\sqrt{2z/\pi} + J_+ + J_-$ with
+(1)~\emph{Starting point.} Writing \eqref{eq:Yo-bose} at the argument $1/z$ (so that its variable $z$ becomes $1/z$ here) and simplifying $i \pm tz = i(1 \mp itz)$ gives $\Yo(z) = \tfrac23\sqrt{2z/\pi} + J_+ + J_-$ with
 \[
   J_\pm = \frac{z^{3/2}}{2\pi i}\int_0^{\infty} e^{-2\pi t}\,
-  \frac{\mp i\,e^{\pm i\pi/4}\,\sqrt t\;\gstar(\pm it)}{1 \mp i t z}\,\dd t .
+  \frac{-i\,e^{\pm i\pi/4}\,\sqrt t\;\gstar(\pm it)}{1 \mp i t z}\,\dd t .
 \]
 For real $z>0$ one has $\gstar(-it) = \overline{\gstar(it)}$, hence $J_- = \overline{J_+}$ and $\Yo(z) - \tfrac23\sqrt{2z/\pi} = 2\,\ReE J_+$.
 (2)~\emph{Bose reflection and Lambert-$W$ injection.} By \eqref{eq:bose-refl}, $e^{-2\pi t}\gstar(it) = \gstar(-it)^{-1}/(e^{2\pi t}-1)$. Taking the complex conjugate of the identity of step (2) in the proof of Theorem~\ref{thm:hyperU-Ye} gives
@@ -620,7 +620,7 @@ which coincides with the Sokhotski--Plemelj jump of $\mathcal V(w)$ across $i\R_
 \end{proof}
 
 \begin{remark}[Uncrossed pairing caveat]\label{rem:uncrossed}
-In \eqref{eq:bose-Ye}, the pairing $(s+it)\leftrightarrow\gstar(it)$ is \emph{uncrossed}. Crossing it to $(s+it)\leftrightarrow\gstar(-it)$ replaces $(e^{2\pi t}-1)^{-1}$ by $e^{-2\pi t}$ and produces a different function (error $5.0\times 10^{-3}$ at $s=1$, growing with $1/s$).
+In \eqref{eq:bose-Ye}, the pairing $(s+it)\leftrightarrow\gstar(it)$ is \emph{uncrossed}. The crossed pairing $(s+it)\leftrightarrow\gstar(-it)$ with the weight $(e^{2\pi t}-1)^{-1}$ is the same formula: by \eqref{eq:bose-refl} it equals the second form of \eqref{eq:bose-Ye}, with the weight $e^{-2\pi t}$. What does produce a different function is the crossed pairing \emph{without} the reciprocal, i.e.\ keeping $\gstar(it)$ at $s+it$ while replacing $(e^{2\pi t}-1)^{-1}$ by $e^{-2\pi t}$: $1+\tfrac1\pi\ReE\int_0^\infty e^{-2\pi t}\gstar(it)(s+it)^{-1}\dd t$ differs from $\gstar(s)$ by $6.6\times10^{-3}$ at $s=1$ (relative error $6\times10^{-3}$), and the error grows like $1/s$.
 \end{remark}
 
 \begin{theorem}[{Unified Bose integral for every $C[n]$, parity specializations, and period-$8$ sign law}]\label{thm:Cnbose}

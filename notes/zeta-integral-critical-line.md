@@ -9,6 +9,8 @@ Kod Wolframa poniżej **nie był uruchamiany** (brak Mathematica na tej maszynie
 
 ## 1. Dziedzina wzoru jak jest zapisany (erratum)
 
+> **Status:** erratum poprawione w `ch2_zst.tex` (linia 58: próg `Re s > 1/2` → `Re s > 1`, z odwołaniem do formy Hadamarda `eq:zst-hadamard`). Poniższy tekst zostawiam jako uzasadnienie.
+
 | człon wzoru | zbieżność bezwzględna |
 |---|---|
 | `∫₀¹ h(w)^{s−3/2} dw` = `∫₀^∞ t^{s−3/2} ρ(t) dt` | **Re s > 1** |
@@ -67,6 +69,14 @@ D(c) = −2√2·e^(iπ/4)·∫₀^∞ e^(−2πξ)·Γ*(−iξ)·W_c(ξ) dξ,  
 Dla `a_k = Re k^(−s)` w całce podwójnej występuje `F = Re Li_s(e^(−w))`, dla `b_k = Im k^(−s)` — `F = Im Li_s(e^(−w))`.
 Tak robi `route3` w `numerics/ch_critline_checks.py`. Naiwne `Re T(c)` z zespoloną wagą myli się o `5·10⁻³` w ρ₁; wersja rozcięta zgadza się z `R(ρ₁)` do `1.85·10⁻¹³`.
 
+**Uwaga (po włączeniu do monografii):** rozcięcie wagi nie jest już potrzebne. Corollary `cor:diff-unpacked` (eq. `eq:diff-unpacked`) daje postać bez `Re`, ważną wprost dla zespolonego `s` (Re s > 0):
+
+```
+R(s) = −(1/2π)·∫₀^∞ e^(−2πξ)·[ Γ*(−iξ)·S(s,ξ) + Γ*(iξ)·S(s,−ξ) ] dξ,      S(s,ξ) = Σ_k k^(−s)/(k − iξ) = ∫₀^∞ e^(iξu)·Li_s(e^(−u)) du.
+```
+
+Dla rzeczywistego `s` redukuje się do `R(s) = −(1/π)·Re ∫₀^∞ e^(−2πξ)·Γ*(−iξ)·S(s,ξ) dξ`. Sprawdzana w `verify/run_core_checks.py` (s = ½, 3/2 przeciw wartościom dokładnym z `thm:triple`, ρ₁ i ¼+7i przeciw szeregowi; błąd względny ≤ 3·10⁻⁹).
+
 ### (c) Uwaga numeryczna: precyzja rośnie z τ
 
 Na prostej krytycznej `|Γ(iτ)| ≈ √(2/τ)·e^(−πτ/2)`, więc `𝒢(1/2 + iτ) = ζ*(s)·Γ(s−1/2)/√(2π)` ma rząd `e^(−πτ/2)`,
@@ -78,7 +88,7 @@ Dodatkowo: `r(t)` przy małych `t` licz szeregiem (bo `ProductLog` traci cyfry p
 
 ## 3. Wolfram Language — kod do skopiowania
 
-Bloki zależą od siebie: 3.1 zawsze najpierw, potem 3.2–3.5 w dowolnej kolejności (3.5 korzysta z 3.3 i 3.4).
+Bloki zależą od siebie: 3.1 zawsze najpierw, potem 3.2–3.5 w dowolnej kolejności (3.5 korzysta z 3.3 i 3.4); blok 3.6 (sekcja 5.2) również wymaga 3.1.
 
 ### 3.1 Definicje (uruchomić jako pierwsze)
 
@@ -264,10 +274,103 @@ Skrypty mpmath użyte do tej tabeli (katalog tymczasowy, poza repozytorium):
 
 ---
 
-## 5. Podsumowanie
+## 5. Stałe Stieltjesa–gwiazdki (Tw. 2.25) z momentów gęstości ρ — reprezentacja bez klasycznych γ_n
+
+> **Status:** dopisane do pracy jako Proposition `prop:gamstar-moments` (z dowodem; krok 1 = forma Hadamarda `eq:zst-hadamard` ważna dla Re s > 0, s ≠ 1) oraz Remark `rem:rho-Cn` (rozwinięcie ρ w potęgi `u = √(2t)` ma współczynniki `(−1)^{k+1}C[k+1]` — gęstość ρ koduje współczynniki Nemesa), w `ch2_zst.tex` zaraz po uwadze „Contrast with ζ". Kompilacja `tectonic main.tex` czysta.
+
+### 5.1 Wzór
+
+Reprezentacja (100) z monografii, `γ_n^* = γ_n + Σ_{k≥2} (log k)^n/k·(1/Γ*(k) − 1)`, ma dwie wady obliczeniowe: wymaga klasycznych stałych Stieltjesa `γ_n` (trudnych do wyznaczenia przy dużym n) i szeregu o wyrazach `~ −(log k)^n/(12k²)` (ogon po K wyrazach `~ (log K)^n·n!/(12K)`). Rozwinięcie Laurenta można wykonać **pod znakiem całki Mellina** z sekcji 2(a); wtedy klasyczne `γ_n` znikają całkowicie.
+
+Oznaczenia (ε-wolna część skończona Hadamarda momentów ρ):
+
+```
+𝒩_k := f.p. ∫₀^∞ t^(−1/2) (log t)^k ρ(t) dt  :=  lim_{δ→0} [ ∫_δ^∞ t^(−1/2)(log t)^k ρ(t) dt + (log δ)^(k+1) / (√2 (k+1)) ]
+e_j  := [u^j] Γ(3/2)/Γ(3/2 + u)        (e_0 = 1,  e_1 = γ + 2 log 2 − 2,  e_j = wielomian Bella z −ψ^(k−1)(3/2)/k!)
+```
+
+Twierdzenie (zweryfikowane numerycznie, patrz 5.3): dla n ≥ 0
+
+```
+γ_n^* = (−1)^n n! · [ e_{n+1} + 2 e_n + 2√2 · Σ_{m=0}^{n} e_m · ( 𝒩_{n−m} / (2 (n−m)!) + 𝒩_{n−m−1} / (n−m−1)!) ],      𝒩_{−1} := 0
+```
+
+równoważnie, jako rozwinięcie Laurenta jawnej funkcji:
+
+```
+ζ*(1+u) = 2√2 · Γ(3/2)/Γ(3/2+u) · (u + 1/2) · [ 1/(√2 u) + Σ_{k≥0} 𝒩_k u^k / k! ]
+```
+
+(bo `(u+½)/(√2 u)` daje biegun `1/u` z residuum 1 — stąd `1/(s−1)` w (99)).
+
+Własności:
+- **Nie ma w tym klasycznych stałych Stieltjesa.** Jedyne stałe „z zewnątrz" to `ψ^(k−1)(3/2)`, które są jawne: `ψ(3/2) = 2 − γ − 2 log 2`, `ψ^(k)(3/2) = (−1)^(k+1) k! ζ(k+1, 3/2)` — czyli γ, log 2 i wartości ζ(2), ζ(3), ….
+- Momenty `𝒩_k` to całki o **wykładniczo zbieżnych** integrandach (ρ(t) ~ e^(−1−t) w ∞; po odjęciu `(2t)^(−1/2) − 2/3` integranda jest ograniczona w 0), więc są tańsze niż szereg (100).
+- Przypadek n = 0 ma zamkniętą postać: **`γ_0^* = γ + 2 log 2 + √2·𝒩_0`** = 0.44651077469581110646…
+- Most do kodu 3.3 (momenty z rozcięciem w ε, `M_k` = `I₁, I₂` z 2(a) dla `(log t)^k`):
+  `𝒩_k/k! = M_k/k! + (log ε)^(k+1)/(√2 (k+1)!) − (2/3)√ε·[u^k] ε^u/(u+½)`. Wynik jest niezależny od ε (sprawdzone dla ε = 0.5, 0.3).
+
+### 5.2 Wolfram Language
+
+```mathematica
+(* 3.6 Stałe Stieltjesa–gwiazdki z momentów ρ  (wymaga bloku 3.1: rho, rReg) *)
+Mom[k_, eps_, wp_] := NIntegrate[t^(-1/2) Log[t]^k rReg[t], {t, 0, eps/4, eps}, WorkingPrecision -> wp] +
+   NIntegrate[t^(-1/2) Log[t]^k rho[t], {t, eps, 1, 2, 4, 8, 16, 32, Infinity}, WorkingPrecision -> wp];
+(* NU[k] = 𝒩_k/k!,  𝒩_k = część skończona Hadamarda ∫₀^∞ t^(-1/2)(log t)^k ρ(t) dt *)
+NU[k_, eps_: 1/2, wp_: 40] := Module[{le = Log[N[eps, wp]]},
+   Mom[k, eps, wp]/k! + le^(k + 1)/(Sqrt[2] (k + 1)!) -
+    (2/3) Sqrt[eps] SeriesCoefficient[eps^u/(u + 1/2), {u, 0, k}]];
+gamStar[n_, eps_: 1/2, wp_: 40] := Module[{e, S},
+   e = Table[SeriesCoefficient[Gamma[3/2]/Gamma[3/2 + u], {u, 0, k}], {k, 0, n + 1}];
+   S = Table[If[k == 0, 1/Sqrt[2], 0] + NU[k, eps, wp]/2 + If[k >= 1, NU[k - 1, eps, wp], 0], {k, 0, n}];
+   (-1)^n n! (e[[n + 2]] + 2 Sqrt[2] Sum[e[[m + 1]] S[[n - m + 1]], {m, 0, n}])];
+Table[gamStar[n], {n, 0, 6}]
+```
+
+Niezależny wzorzec (100) liczony bez akceleracji: głowa do K + ogon przez rozwinięcie asymptotyczne `1/Γ*(k) − 1 = Σ_j q_j k^(−j)`, `q_j` z `exp(−x/12 + x³/360 − x⁵/1260 + x⁷/1680)` (wykorzystuje `∫_K^∞ (log t)^n t^(−a) dt = K^(1−a) Σ_{i=0}^n n!/(n−i)! (log K)^(n−i)/(a−1)^(i+1)`):
+
+```mathematica
+refGam[n_, K_: 200000] := Module[{q},
+   q = CoefficientList[Normal@Series[Exp[-x/12 + x^3/360 - x^5/1260 + x^7/1680], {x, 0, 6}], x];
+   StieltjesGamma[n] + Sum[Log[k]^n (1/Gstar[k] - 1)/k, {k, 2, K}] +
+    Sum[q[[j + 1]] K^(-j) Sum[n!/(n - i)! Log[K]^(n - i)/j^(i + 1), {i, 0, n}], {j, 1, 6}]];
+Table[refGam[n] - gamStar[n], {n, 0, 6}]     (* oczekiwane ~1e-10 … 1e-6 *)
+```
+
+### 5.3 Weryfikacja (mpmath, dps 40)
+
+- ε-niezależność (ε = 0.5 vs 0.3): zgodność γ_0^*…γ_6^* do 10⁻³⁵ … 10⁻²⁹.
+- Wzorzec (100) brutem (K = 200000 + ogon asymptotyczny) vs wzór z momentów: 1.3·10⁻¹¹ (n = 0), 1.3·10⁻¹¹ (n = 1), 1.6·10⁻¹⁰ (n = 2), 1.9·10⁻⁹ (n = 3), 2.3·10⁻⁸ (n = 4), 2.8·10⁻⁷ (n = 5), 3.5·10⁻⁶ (n = 6) — to dokładność ogona, nie wzoru.
+- Uwaga numeryczna: `nsum` z mpmath **daje błędne wyniki** zarówno dla tego szeregu (n ≥ 1), jak i dla szeregu Dirichleta `ζ*(1.1) = Σ n^(−1.1)/Γ*(n)` (zbieżność zbyt wolna dla akceleracji); dlatego wzorzec liczony brutem. W Mathematica analogicznie nie polegać na `NSum` z domyślnymi opcjami — użyć `refGam` powyżej.
+- Definicja graniczna `𝒩_k` (δ = 10⁻²⁰) zgadza się z mostem z ε = 0.5 do 1.3·10⁻¹⁰ (k = 0) … 3·10⁻⁵ (k = 4) — zgodnie z błędem obcięcia O(δ·(log δ)^k).
+- `γ_n^*/n! + 1/12` maleje jak `1/(288·2^(n+1))` — zgodnie ze zdaniem o zbieżności w Tw. 2.25; pochodzi z rozwinięcia `1/Γ*(k) − 1` wstawionego do (100), więc obie reprezentacje są spójne.
+
+| n | γ_n^* | γ_n^*/n! + 1/12 | 1/(288·2^(n+1)) |
+|---|---|---|---|
+| 0 | 0.446510774695811106 | — | — |
+| 1 | −0.150087099431559 | −0.066754 | 8.68·10⁻⁴ |
+| 2 | −0.174468821974213 | −3.90·10⁻³ | 4.34·10⁻⁴ |
+| 3 | −0.496475318250976 | 5.87·10⁻⁴ | 2.17·10⁻⁴ |
+| 4 | −1.99493674390674 | 2.11·10⁻⁴ | 1.09·10⁻⁴ |
+| 5 | −9.99233256020831 | 6.39·10⁻⁵ | 5.43·10⁻⁵ |
+| 6 | −59.9798505738701 | 2.80·10⁻⁵ | 2.71·10⁻⁵ |
+| 7 | −419.930117255650 | 1.39·10⁻⁵ | 1.36·10⁻⁵ |
+| 8 | −3359.72145216073 | 6.91·10⁻⁶ | 6.78·10⁻⁶ |
+| 10 | −302393.792781554 | 1.69·10⁻⁶ | 1.70·10⁻⁶ |
+
+(OSTATNIA kolumna to tylko asymptotyka `n → ∞`; dla małych n poprawki Eulera–Maclaurina w `Σ_{k≥2}` są jeszcze widoczne — stąd np. n = 1, 2 odbiegają.)
+
+Momenty `𝒩_k/k!` (most z ε = 0.5): −1.072680457667, 2.593982779977, −5.183602755559, 10.5503246713, −21.2093342430, …
+
+Skrypty (katalog tymczasowy): `...\Temp\opencode\stieltjes_star.py` (wzór + wzorzec), `...\stieltjes_ref.py` (sprawdzenie przez szereg Dirichleta i brut).
+
+---
+
+## 6. Podsumowanie
 
 - Wzór `eq:zeta-integral` jest ważny dla **Re s > 1** (w tekście jest błędny próg ½).
 - Na prostej krytycznej (i dla każdego Re s > 0, s ≠ 1) działa po dwóch poprawkach:
   1. pierwszy człon jako część skończona Hadamarda `G_ε(s)` (sekcja 2a),
   2. w całce podwójnej waga `k^(−s)` rozcięta na `Re` i `Im` (sekcja 2b).
 - Numerycznie wymagana precyzja rośnie z τ jak `35 + 0.75·τ` cyfr.
+- Stałe Stieltjesa–gwiazdki `γ_n^*` wyrażają się bez klasycznych `γ_n`: przez momenty `𝒩_k` gęstości ρ (część skończona Hadamarda) i `ψ^(k)(3/2)` — sekcja 5.
