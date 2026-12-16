@@ -31,12 +31,12 @@ Write $N = 2m-1$ and let $V(n_1,\dots,n_r) := v_3\binom{m+r-1}{r} - \sum_{i=1}^r
 \end{align*}
 \emph{Lemma A (deficit floor).} $f(e) \ge \tfrac56 e$ for every $e \ge 1$: for $1 \le e \le 5$ this is a direct check, and for $e \ge 6$, $v_3(e+3) \le \log_3(e+3)$ while $\phi(e) = \tfrac e6 + 1 - \log_3(e+3)$ is increasing with $\phi(6) = 0$. Hence $D \ge \tfrac56 k_3$.
 
-\emph{Lemma B (uniform binomial bound).} First the exact identity $\Delta(m,k_3) = v_3\binom{3m-2}{k_3} - v_3\binom{2m-1}{k_3}$: since $r = 2m-1-k_3$, one has $\binom{m+r-1}{r} = \binom{3m-2-k_3}{m-1}$, and the quotient $\binom{3m-2}{m-1}\big/\binom{3m-2-k_3}{m-1} = \prod_{j=1}^{k_3}\frac{3m-1-j}{2m-j} = \binom{3m-2}{k_3}\big/\binom{2m-1}{k_3}$. Now with $N = 3m-2 \equiv 1 \pmod 3$, $M = 2m-1$, and the linear coupling $3M = 2N+1$, the indicator expansion $v_3(\cdot) = \sum_{a\ge1}\mathbf 1[3^a \mid \cdot]$ gives
+\emph{Lemma B (uniform binomial bound).} First the exact identity $\Delta(m,k_3) = v_3\binom{3m-2}{k_3} - v_3\binom{2m-1}{k_3}$: since $r = 2m-1-k_3$, one has $\binom{m+r-1}{r} = \binom{3m-2-k_3}{m-1}$, and the quotient $\binom{3m-2}{m-1}\big/\binom{3m-2-k_3}{m-1} = \prod_{j=1}^{k_3}\frac{3m-1-j}{2m-j} = \binom{3m-2}{k_3}\big/\binom{2m-1}{k_3}$. Now with $N_3 := 3m-2 \equiv 1 \pmod 3$, $M_3 := 2m-1$, and the linear coupling $3M_3 = 2N_3+1$, the indicator expansion $v_3(\cdot) = \sum_{a\ge1}\mathbf 1[3^a \mid \cdot]$ gives
 \[
   \Delta(m,k_3) = \sum_{a\ge1} T_a, \qquad
-  T_a = \mathbf 1\bigl[N \bmod 3^a < k_3 \bmod 3^a\bigr] - \mathbf 1\bigl[M \bmod 3^a < k_3 \bmod 3^a\bigr] \in \{-1,0,1\}.
+  T_a = \mathbf 1\bigl[N_3 \bmod 3^a < k_3 \bmod 3^a\bigr] - \mathbf 1\bigl[M_3 \bmod 3^a < k_3 \bmod 3^a\bigr] \in \{-1,0,1\}.
 \]
-With $A_0 = \lfloor\log_3 k_3\rfloor + 1$: the low part ($a \le A_0 - 1$) has at most $\lfloor\log_3 k_3\rfloor$ nonzero terms, each $\le 1$; the high part ($a \ge A_0$, where $k_3 \bmod 3^a = k_3$) satisfies $\sum_{a \ge A_0} T_a \le 1$: the window of the $A_0$ lowest digits can flip at most once. Indeed $T_a = 1$ for some $a \ge A_0$ forces $N \bmod 3^a = n_0 < k_3$, where $n_0 := N \bmod 3^{A_0}$ (as $k_3 < 3^{A_0}$, all digits of $N$ at positions $A_0,\dots,a-1$ vanish), and writing $N = n_0 + 3^a\nu$, the coupling $3M = 2N+1$ gives $M = \tfrac{2n_0+1}{3} + 2\cdot 3^{a-1}\nu$ with $\tfrac{2n_0+1}{3} \in \Z$ and $\tfrac{2n_0+1}{3} < \tfrac{2k_3}{3} < k_3$; hence $M \bmod 3^a < k_3$, i.e.\ $T_a = 0$, unless $\nu \not\equiv 0 \pmod 3$. But if $T_b = 1$ held for some $b > a$ as well, then $N \bmod 3^b = n_0$ too, so $\nu = 3^{b-a}\nu'$ with $\nu' \in \Z$, a contradiction. Hence $\Delta(m,k_3) \le \lfloor\log_3 k_3\rfloor + 1$ \emph{uniformly in $m$}.
+With $A_0 = \lfloor\log_3 k_3\rfloor + 1$: the low part ($a \le A_0 - 1$) has at most $\lfloor\log_3 k_3\rfloor$ nonzero terms, each $\le 1$; the high part ($a \ge A_0$, where $k_3 \bmod 3^a = k_3$) satisfies $\sum_{a \ge A_0} T_a \le 1$: the window of the $A_0$ lowest digits can flip at most once. Indeed $T_a = 1$ for some $a \ge A_0$ forces $N_3 \bmod 3^a = n_0 < k_3$, where $n_0 := N_3 \bmod 3^{A_0}$ (as $k_3 < 3^{A_0}$, all digits of $N_3$ at positions $A_0,\dots,a-1$ vanish), and writing $N_3 = n_0 + 3^a\nu$, the coupling $3M_3 = 2N_3+1$ gives $M_3 = \tfrac{2n_0+1}{3} + 2\cdot 3^{a-1}\nu$ with $\tfrac{2n_0+1}{3} \in \Z$ and $\tfrac{2n_0+1}{3} < \tfrac{2k_3}{3} < k_3$; hence $M_3 \bmod 3^a < k_3$, i.e.\ $T_a = 0$, unless $\nu \not\equiv 0 \pmod 3$. But if $T_b = 1$ held for some $b > a$ as well, then $N_3 \bmod 3^b = n_0$ too, so $\nu = 3^{b-a}\nu'$ with $\nu' \in \Z$, a contradiction. Hence $\Delta(m,k_3) \le \lfloor\log_3 k_3\rfloor + 1$ \emph{uniformly in $m$}.
 
 \emph{Assembly.} For $k_3 \ge 2$: $D - \Delta \ge \tfrac56 k_3 - \lfloor\log_3 k_3\rfloor - 1 > 0$ (at $k_3=2$: $\tfrac23 > 0$; for $k_3 \ge 3$, $\log_3 k_3 \le \tfrac{k_3}{3}$ gives $\ge \tfrac{k_3}{2} - 1 > 0$). For $k_3 = 1$: $\Delta(m,1) = v_3(3m-2) - v_3(2m-1) = -v_3(2m-1) \le 0$ (as $3m-2 \equiv 1 \pmod 3$) while $D \ge 2$. Thus $V - V_* > 0$ for every non-greedy composition: the greedy monomial is the \emph{unique} minimizer, so it dominates the coefficient sum with no cancellation and $v_3\bigl([u^{2m-1}]A(u)^{-m}\bigr) = V_*$. Finally, $v_3(\den E(m)) = -v_3(C[2m-1]) - v_3((m-1)!) = -V_* - v_3((m-1)!)$ (a positive number: $-V_* - v_3((m-1)!) = 2m-1 - v_3\binom{3m-2}{m-1} - v_3((m-1)!) = 2m-1 - v_3((3m-2)!) + v_3((2m-1)!) \ge 2m-1 - \tfrac{3m-2}{2} = \tfrac m2 > 0$, by Legendre's formula $v_3(n!) = \tfrac{n-s_3(n)}{2} \le \tfrac n2$), and Legendre's formula $v_3((m-1)!) = \frac{m-1-s_3(m-1)}{2}$, $v_3((2m-1)!) = \frac{2m-1-s_3(2m-1)}{2}$, together with the digit identity $s_3(3m-2) = s_3(m-1) + 1$ (appending a unit digit to $3(m-1)$), yields \eqref{eq:v3-exact}.
 \end{proof}
@@ -53,7 +53,7 @@ be the sum of the terms of $[u^{2m-1}]A(u)^{-m}$ indexed by the orderings of $\m
 \[
   G_p(\mathcal{M}) := R_p(\mathcal{M}) - P_p(\mathcal{M}),
 \]
-so that, by $v_p\binom{m+r-1}{r} = v_p((m+r-1)!) - v_p((m-1)!) - v_p(r!)$ and the fact that $2$ is a $p$-unit,
+so that, by $v_p\binom{m+r-1}{r} = v_p((m+r-1)!) - v_p((m-1)!) - v_p(r!)$ and the fact that $2$ is a $p$-unit (odd $p$; for $p=2$ the factor $2^r$ is not a unit and contributes the additional valuation $r$, see the proof of Theorem~\ref{thm:Om-bridge}),
 \begin{equation}\label{eq:term-val}
   v_p\bigl(T(\mathcal{M})\bigr) = -\,v_p\bigl((m-1)!\bigr) - G_p(\mathcal{M}).
 \end{equation}
@@ -75,9 +75,9 @@ so a \emph{competitor} of greedy (any multiset $\mathcal{M} \ne \text{greedy}$) 
 For every prime $p \ge 5$: $p \nmid D_m$ for $2 \le m < (p-1)/2$, and $v_p\bigl(D_{(p-1)/2}\bigr) = 1$ with $p \nmid \num_{(p-1)/2}$.
 \end{proposition}
 \begin{proof}
-Let $m < (p-1)/2$. Every part of every multiset satisfies $n_i \le 2m-1 \le p-4$, so $v_p(n_i+2) = 0$, $R_p(\mathcal{M}) = 0$ for all $\mathcal{M}$, and \eqref{eq:term-val} gives $v_p(T(\mathcal{M})) = -v_p((m-1)!) - G_p(\mathcal{M}) = P_p(\mathcal{M}) \ge 0$ (as $m-1 < p$ and $G_p = -P_p \le 0$); for the singleton multiset $\{2m-1\}$ ($r=1$, $P_p = v_p(m!) = 0$ since $m < p$) the term is a $p$-unit, so the sum $[u^{2m-1}]A(u)^{-m}$ is not divisible by $p$ and, since $p \nmid (m-1)!\,2^m$, $p \nmid D_m$. At $m = (p-1)/2$ one has $N = p-2$, and the only multiset with $R_p > 0$ is the singleton $\{p-2\}$ ($r = 1$, $P_p = v_p(m!) = 0$ since $m < p$), whose term has valuation $-v_p((m-1)!) - 1 = -1$ by \eqref{eq:term-val}, while all other terms have valuation $\ge 0$; hence $v_p\bigl([u^{2m-1}]A(u)^{-m}\bigr) = -1$, $v_p(D_m) = 1$ and $p \nmid \num_m$.
+Let $m < (p-1)/2$. Every part of every multiset satisfies $n_i \le 2m-1 \le p-4$, so $v_p(n_i+2) = 0$, $R_p(\mathcal{M}) = 0$ for all $\mathcal{M}$, and \eqref{eq:term-val} gives $v_p(T(\mathcal{M})) = -v_p((m-1)!) - G_p(\mathcal{M}) = P_p(\mathcal{M}) \ge 0$ (as $m-1 < p$ and $G_p = -P_p \le 0$); so every summand is $p$-integral, hence so is their sum $[u^{2m-1}]A(u)^{-m}$ (no conclusion about the sum being a $p$-unit is needed or available here: a $p$-unit among the summands, such as the singleton $\{2m-1\}$, does not make the sum a unit, and indeed at $p=23$, $m=6$ the cancellation inside the max-$G$ cohort gives $v_{23}\bigl(E(6)\bigr) = 1$, i.e.\ $23 \mid \num_6 = -668288$, see below). Since $p \nmid (m-1)!\,2^m$, $p \nmid D_m$. At $m = (p-1)/2$ one has $N = p-2$, and the only multiset with $R_p > 0$ is the singleton $\{p-2\}$ ($r = 1$, $P_p = v_p(m!) = 0$ since $m < p$), whose term has valuation $-v_p((m-1)!) - 1 = -1$ by \eqref{eq:term-val}, while all other terms have valuation $\ge 0$; the unique summand of lowest valuation then determines that of the sum, so $v_p\bigl([u^{2m-1}]A(u)^{-m}\bigr) = -1$, $v_p(D_m) = 1$ and $p \nmid \num_m$.
 \end{proof}
-The census (exact denominators $D_m$ for every $p \le 113$, i.e.\ all $p$ with $(p-1)/2 \le 60$, the range of Table~\ref{tab:ch4-census}) agrees with Proposition~\ref{prop:onset} throughout. However, unlike $p=3$, for $p \ge 5$ multiple multisets can tie for the maximal value $G_{\max} := \max_{\mathcal{M}} G_p(\mathcal{M})$, and sign cancellation inside this max-$G$ cohort can lower $v_p(D_m)$. Since $v_p(E(m)) = v_p((m-1)!) + v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr)$ and $v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr) \ge \min_{\mathcal{M}} v_p(T(\mathcal{M})) = -v_p((m-1)!) - G_{\max}$ by \eqref{eq:term-val}, one has $v_p(E(m)) = -G_{\max} + \delta$ with $\delta \ge 0$ the exact order of vanishing of the normalized cohort sum $\sum_{G_p(\mathcal{M}) = G_{\max}} T(\mathcal{M})\,p^{\,v_p((m-1)!) + G_{\max}}$; hence
+The census (exact denominators $D_m$ for every $p \le 113$, i.e.\ all $p$ with $(p-1)/2 \le 60$, the range of Table~\ref{tab:ch4-census}) agrees with Proposition~\ref{prop:onset} throughout. However, unlike $p=3$, for $p \ge 5$ multiple multisets can tie for the maximal value $G_{\max} := \max_{\mathcal{M}} G_p(\mathcal{M})$, and sign cancellation inside this max-$G$ cohort can lower $v_p(D_m)$. Since $v_p(E(m)) = v_p((m-1)!) + v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr)$ and $v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr) \ge \min_{\mathcal{M}} v_p(T(\mathcal{M})) = -v_p((m-1)!) - G_{\max}$ by \eqref{eq:term-val}, one has $v_p(E(m)) = -G_{\max} + \delta$ with $\delta := v_p\bigl(p^{\,v_p((m-1)!) + G_{\max}}\sum_{\mathcal{M}} T(\mathcal{M})\bigr) \ge 0$ the exact order of vanishing of the normalized sum (the layers with $G_p(\mathcal{M}) < G_{\max}$ enter it with valuation $\ge 1$; consequently only the reduction modulo $p$ depends on the max-$G$ cohort alone: $\delta = 0$ iff the normalized cohort sum is a $p$-unit, whereas for $\delta \ge 1$ a lower layer starting at valuation $1$ may contribute to the normalized sum and alter $\delta$, so $\delta$ is in general the order of vanishing of the complete normalized sum, not of the cohort alone); hence
 \[
   v_p(D_m) = \max\bigl(0,\, G_{\max} - \delta\bigr), \qquad
   v_p\bigl(\num(E(m))\bigr) = \max\bigl(0,\, \delta - G_{\max}\bigr),
@@ -90,16 +90,20 @@ At the other end of the odd-prime scale, the drop mechanism is \emph{structurall
 For $p=5$, exact integer computation yields the closed form
 \begin{equation}\label{eq:G5}
 \begin{aligned}
-  v_5\bigl(\den E(m)\bigr) &= G_5(m) = t + v_5\bigl((2t-1)!\bigr) - v_5\bigl((t-1)!\bigr)\\
+  v_5\bigl(\den E(m)\bigr) &= G_5^{\mathrm{gr}}(m) = t + v_5\bigl((2t-1)!\bigr) - v_5\bigl((t-1)!\bigr)\\
   &= \frac{5t + s_5(t-1) - s_5(2t-1)}{4}, \qquad t = \Bigl\lfloor\frac{m+1}{3}\Bigr\rfloor,
 \end{aligned}
 \end{equation}
-with $s_5(\cdot)$ the base-$5$ digit sum (Legendre) and $G_5(m) := G_5(\text{greedy})$ the greedy valuation. The closed form is verified as an identity between the triplet (Legendre) form, the $B$-form $q - v_5(B!) + v_5(q!)$ with $B := m+q-1$ (equal to $q - P_5(\text{greedy})$ in the notation introduced above, i.e.\ to $G_5 = G_5(\text{greedy})$) and the direct greedy valuation, and the identification $v_5(\den E(m)) = G_5(m)$ is verified against the Nemes recurrence, over the ranges of Table~\ref{tab:ch4-census} (\texttt{numerics/ch\_p\_adic\_ext.py}; direct cohort census in \texttt{numerics/ch\_p5\_noaccel.py}). No numerator event ($5 \mid \num(C[2m-1])$ or $5 \mid O_m$) occurs at $p=5$ in the verified range, so no drop can be compensated there. The greedy max-$G$ cohort is a \emph{singleton} throughout the verified range (the greedy partition $\{3^q\}$, $\{1,3^q\}$, or $\{2,3^q\}$, $N=2m-1=3q+s$, $0\le s\le2$, is the strictly unique maximizer of $G(\mathcal M)$; patch enumeration with pruning $k \le C_g$). The supporting inequalities that certify greedy dominance from the Cartier/Dwork equation $A(u) = \tilde A_5(u) + \tfrac15\bigl(u^8 A(u^5) + 2u^3\bigr)$, where $\tilde A_5(u) := \sum_{5\,\nmid\,n+2}\frac{2}{n+2}u^n$ is the $5$-integral part of $A(u)$ (collecting the terms with $5 \nmid n+2$; the remaining terms $n = 5j-2$, $j \ge 1$, are exactly the displayed image of $A(u^5)$), hold with $B = m+q-1$, $X=\lfloor B/5\rfloor$, $Y=\lfloor (B-(q-r))/5\rfloor$ ($r$ the number of parts of a competitor multiset $\mathcal{M}$, $1 \le r < q$), and the factorial embedding $v_5(X!)-v_5(Y!)\le v_5(q!)-v_5(r!)$, over the ranges of Table~\ref{tab:ch4-census}. Full details: \texttt{numerics/ch\_p5\_noaccel.py}, \texttt{numerics/ch\_p\_adic\_ext.py}.
+with $s_5(\cdot)$ the base-$5$ digit sum (Legendre) and $G_5^{\mathrm{gr}}(m) := G_5(\text{greedy})$ the greedy valuation. The closed form is verified as an identity between the triplet (Legendre) form, the $B$-form $q - v_5(B!) + v_5(q!)$ with $B := m+q-1$ (equal to $q - P_5(\text{greedy})$ in the notation introduced above, i.e.\ to $G_5 = G_5(\text{greedy})$) and the direct greedy valuation, and the identification $v_5(\den E(m)) = G_5^{\mathrm{gr}}(m)$ is verified against the Nemes recurrence, over the ranges of Table~\ref{tab:ch4-census} (\texttt{numerics/ch\_p\_adic\_ext.py}; direct cohort census in \texttt{numerics/ch\_p5\_noaccel.py}). No numerator event ($5 \mid \num(C[2m-1])$ or $5 \mid O_m$) occurs at $p=5$ in the verified range, so no drop can be compensated there. The greedy max-$G$ cohort is a \emph{singleton} throughout the verified range (the greedy partition $\{3^q\}$, $\{1,3^q\}$, or $\{2,3^q\}$, $N=2m-1=3q+s$, $0\le s\le2$, is the strictly unique maximizer of $G(\mathcal M)$; patch enumeration with pruning $k \le C_g$). The supporting inequalities that certify greedy dominance from the Cartier/Dwork equation $A(u) = \tilde A_5(u) + \tfrac15\bigl(u^8 A(u^5) + 2u^3\bigr)$, where $\tilde A_5(u) := \sum_{5\,\nmid\,n+2}\frac{2}{n+2}u^n$ is the $5$-integral part of $A(u)$ (collecting the terms with $5 \nmid n+2$; the remaining terms $n = 5j-2$, $j \ge 1$, are exactly the displayed image of $A(u^5)$), hold with $B = m+q-1$, $X=\lfloor B/5\rfloor$, $Y=\lfloor (B-(q-r))/5\rfloor$ ($r$ the number of parts of a competitor multiset $\mathcal{M}$, $1 \le r < q$), and the factorial embedding $v_5(X!)-v_5(Y!)\le v_5(q!)-v_5(r!)$, over the ranges of Table~\ref{tab:ch4-census}. Full details: \texttt{numerics/ch\_p5\_noaccel.py}, \texttt{numerics/ch\_p\_adic\_ext.py}.
 \end{numericalobservation}
 
 \begin{conjecture}[$p=5$ is fully clean]\label{conj:p5-clean}
 For $p=5$ the max-$G$ cohort is a singleton for \emph{every} $m\ge2$; consequently $\delta=0$ at every $m$, the closed form \eqref{eq:G5} holds for all $m \ge 2$, and the coupling inequalities above hold for all $m \ge 2$, $1 \le r < q$.
 \end{conjecture}
+
+\begin{remark}[Multi-element cohorts before the denominator onset]\label{rem:p13-cohort}
+A multi-element max-$G$ cohort does not by itself produce a denominator drop, and the first break of a full tie need not coincide with the onset of Proposition~\ref{prop:onset}. At $p=13$, $m=5$ ($N=9$, before the onset $m=6$) the layer $G=0$ already has $29$ members (including the singleton $\{9\}$) and the only member of the layer $G=-1$ is $\{1^9\}$ ($r=9$, $P_{13}=v_{13}(13!)=1$); nevertheless $E(5)=\tfrac{17984}{12629925}$ has $v_{13}\bigl(E(5)\bigr)=0$: the normalized sum of the leading layer is a $13$-unit ($\delta=0$), so $13$ divides neither $D_5$ nor $\num_5$. What must be decided separately for each $m$ is therefore (a) whether all leading-layer members have $G_{\max}=0$ or $G_{\max}\ge1$ and (b) whether the normalized leading sum vanishes modulo $p$; only (b) with (a) gives a numerator event, and (a) without (b) a denominator event.
+\end{remark}
 
 This is consistent with the independence census of Section~\ref{sec:four-families}: $5$ is
 Kummer-regular, Nemes-regular, and exclusively-Choi. By contrast, at $p\ge23$ the drop
@@ -169,8 +173,12 @@ Across the census range of Table~\ref{tab:ch4-census} ($98$ odd primes) the four
 \subsection{The numerator sequence $O_m$, the Fuss--Catalan family $P_m(d)$, and sporadic primes}
 \label{sec:Om-FC}
 
-\begin{theorem}[Odd denominator and $2$-adic divisibility of the numerator]\label{thm:Om-bridge}
-For every integer $m \ge 2$ the reduced denominator $D_m$ of $E(m)$ is odd, and $2^{v_2((m-1)!)+2} \mid \num_m$; equivalently $v_2(E(m)) \ge v_2((m-1)!) + 2$.
+\begin{theorem}[Odd denominator and the exact $2$-adic valuation of the numerator]\label{thm:Om-bridge}
+For every integer $m \ge 2$ the reduced denominator $D_m$ of $E(m)$ is odd and
+\begin{equation}\label{eq:v2-exact}
+  v_2\bigl(E(m)\bigr) = v_2(\num_m) = m + 1,
+\end{equation}
+so that $O_m := |\num_m|/2^{m+1}$ is an odd integer coprime to $D_m$. In particular $2^{v_2((m-1)!)+2} \mid \num_m$, with the strict excess $v_2(\num_m) - \bigl(v_2((m-1)!)+2\bigr) = s_2(m-1) \ge 0$ over the divisibility produced by the multiset estimate below.
 \end{theorem}
 
 \begin{proof}
@@ -191,18 +199,43 @@ with equality exactly for the \emph{greedy} multiset $\mathcal{M}_g := \{1^1, 2^
 \[
   E(m) = (-1)^{m+1}\,2^{m}f\,2^{v}\cdot 2^{2-m}\frac{j}{w} = (-1)^{m+1}\,2^{v+2}\,\frac{f j}{w}.
 \]
-Since $w$ is odd, the reduced denominator $D_m$ divides $w$ and is odd, and $v_2(\num_m) = v_2(E(m)) \ge v+2$.
+Since $w$ is odd, the reduced denominator $D_m$ divides $w$ and is odd.
+
+\emph{Exact valuation.} We now prove \eqref{eq:v2-exact}, which the multiset estimate cannot give (it would require a no-cancellation statement among the summands $T(\mathcal M)$; Example~\ref{ex:m2} displays all three of them at $m=2$). Let $\Z_{(2)}$ be the ring of rationals with odd denominator and write a formal series with zero constant term as $f = \sum_{n\ge1}f_nx^n/n!$ (exponential coefficients $f_n\in\Z_{(2)}$). Reduction of the $f_n$ modulo $2$ is compatible with composition $f\circ g$: the exponential coefficients of $f\circ g$ are integer polynomials (partial Bell polynomials) in those of $f$ and $g$. It is also compatible with compositional inversion when $g_1$ is a unit of $\Z_{(2)}$: the exponential coefficients of $g^{[-1]}$ are then determined recursively by the identity $g\circ g^{[-1]}(x) = x$, each step dividing by $g_1$ only. All congruences below are between exponential coefficients modulo $2$.
+
+By Definition~\ref{def:master-action}, with $\beta_n := 2^{2n}B_{2n}/(2n)!$,
+\[
+  q(p) = \sum_{n\ge1}\beta_np^{2n}, \qquad \G(p) = \sum_{n\ge1}\beta_n\Bigl(1+\frac{1}{2n}\Bigr)p^{2n},
+\]
+so $\beta_1 = \tfrac13$ and $\beta_n\in\Z_{(2)}$ for all $n$. Put $Q_0(r) := q(\sqrt r)$, $S(r) := 2\G(\sqrt r)$ and $P(x) := H(x/2)$, where $H = G_{\mathrm{o}}^{-1}$ is the series of Theorem~\ref{thm:median-density} (its displayed expansion $H(x) = \sum_{m\ge1}\frac{2^{m-1}C[2m-1]}{m}x^m$ agrees with \eqref{eq:W-puiseux}). Since $G_{\mathrm{o}}^{-1}(z) = q(\X(z))$ with $\X = \G^{-1}$ (Theorem~\ref{thm:branch-parity}),
+\begin{equation}\label{eq:P-Q0S}
+  P(x) = Q_0\bigl(S^{-1}(x)\bigr).
+\end{equation}
+By von Staudt--Clausen $v_2(B_{2n}) = -1$, hence $v_2(\beta_n) = 2n - 1 - v_2((2n)!) = s_2(n) - 1$ by Legendre's formula, and $v_2(n!\,\beta_n) = n - 1$. Therefore the exponential coefficient of $Q_0$ is odd exactly at $n = 1$ and even for $n\ge2$,
+\begin{equation}\label{eq:Q0-mod2}
+  Q_0(r) \equiv r \pmod 2,
+\end{equation}
+while the exponential coefficient of $S$ at order $n$ equals $2\bigl(1+\tfrac{1}{2n}\bigr)\beta_nn!$ and has valuation $n - 1 - v_2(2n) = n - 2 - v_2(n)$, which is $0$ for $n = 1, 2$ and positive for $n \ge 3$. Hence
+\begin{equation}\label{eq:S-mod2}
+  S(r) \equiv r + \frac{r^2}{2!} \pmod 2.
+\end{equation}
+Let $R(x) := e^x - 1 = \sum_{n\ge1}x^n/n!$. Since $R + \tfrac12R^2 = \tfrac12\bigl(e^{2x}-1\bigr) = \sum_{n\ge1}2^{n-1}x^n/n! \equiv x \pmod 2$, \eqref{eq:S-mod2} gives $S\circ R \equiv R + \tfrac12R^2 \equiv x$, so $S^{-1} \equiv R \pmod 2$ by the compatibility of inversion, and \eqref{eq:P-Q0S} and \eqref{eq:Q0-mod2} give
+\[
+  P(x) \equiv S^{-1}(x) \equiv e^x - 1 \pmod 2,
+\]
+that is, $P^{(n)}(0)$ is odd for every $n\ge1$. Since $P^{(m)}(0) = 2^{-m}H^{(m)}(0)$ and $E(m) = 2(-1)^mH^{(m)}(0)$ for $m\ge2$ (Theorem~\ref{thm:median-density}(ii)), $E(m) = (-1)^m2^{m+1}P^{(m)}(0)$ has valuation exactly $m+1$.
 \end{proof}
-\begin{remark}
-For the greedy multiset itself $r = m$ and $s_2(2m-1) = s_2(m-1)+1$, so by \eqref{eq:T2-val} its summand has valuation exactly $(2-m) + s_2(m-1) = 1 - v_2((m-1)!)$; the greedy summand is the unique minimizer of $c(\mathcal{M})$, but not necessarily of $c+\kappa$, so the exact value of $v_2(K_m)$ requires a no-cancellation statement that is only verified numerically (Observation~\ref{obs:Om-bridge}; Example~\ref{ex:m2} displays all three summands explicitly at $m=2$).
+
+\begin{remark}[The greedy summand alone is not enough]
+For the greedy multiset itself $r = m$ and $s_2(2m-1) = s_2(m-1)+1$, so by \eqref{eq:T2-val} its summand has valuation exactly $(2-m) + s_2(m-1) = 1 - v_2((m-1)!)$, which would predict $v_2(E(m)) = m+1-s_2(m-1)$ if it were the unique minimizer of $c+\kappa$; it is the unique minimizer of $c(\mathcal{M})$ but not necessarily of $c+\kappa$, so the exact law \eqref{eq:v2-exact} is proved above by a different route (the exponential generating functions modulo $2$), not by a no-cancellation statement among the summands $T(\mathcal M)$. Example~\ref{ex:m2} displays all three summands explicitly at $m=2$.
 \end{remark}
 
 \begin{numericalobservation}[Numerator structure and OEIS bridge]\label{obs:Om-bridge}
-The divisibility of Theorem~\ref{thm:Om-bridge} is not sharp ($v_2((m-1)!)+2 = m+1-s_2(m-1) < m+1$) and the sign is regular: exact rational arithmetic gives, over the range of Table~\ref{tab:ch4-census},
+By Theorem~\ref{thm:Om-bridge} the divisibility $v_2(\num_m) = m+1$ is sharp (the greedy-multiset estimate alone would give only $m+1-s_2(m-1)$), and the sign is regular: exact rational arithmetic gives, over the range of Table~\ref{tab:ch4-census},
 \[
   v_2(\num_m) = m+1 \quad\text{and}\quad \sgn(\num_m) = (-1)^{\lfloor m/2\rfloor},
 \]
-so that $O_m := |\num_m|/2^{m+1}$ is an odd integer with $\gcd(O_m, D_m) = 1$ throughout this range. Whenever these two laws hold (in particular in the verified range), the definition of $E(m)$ gives the exact identity
+so that $\gcd(O_m, D_m) = 1$ throughout this range (the oddness of $O_m$ is now unconditional by Theorem~\ref{thm:Om-bridge}; only the sign law remains numerical). Whenever the sign law holds (in particular in the verified range), the definition of $E(m)$ gives the exact identity
 \begin{equation}\label{eq:Om-bridge}
   C[2m-1] = (-1)^{m+\lfloor m/2\rfloor}\,\frac{2\,O_m}{(m-1)!\,D_m},
 \end{equation}
@@ -224,7 +257,7 @@ Over the range of Table~\ref{tab:ch4-census} (exact integer arithmetic), $\gcd(O
 \end{numericalobservation}
 
 \begin{conjecture}[Non-D-finiteness of $O_m$]\label{conj:Om-nonDfinite}
-The sequence $O_m$ is not D-finite (satisfies no finite-order holonomic recurrence). The heuristic support is that the Borel transform of $A(u)$ has the infinite pole lattice $\pm 2\pi i m$; a rigorous proof (e.g.\ via asymptotic expansion with infinitely many singularities of the generating function) is open.
+The sequence $O_m$ is not D-finite (satisfies no finite-order holonomic recurrence). The heuristic support is the lattice of logarithmic singularities $1 \pm 2\pi i k$ ($k \in \Z$) of $h(w) = -w - \Log(1-w)$, which governs the inverse branch $H = G_{\mathrm{o}}^{-1}$ and hence the Taylor coefficients $E(m)$ of which $O_m$ is the numerator. A Borel-transform argument is not available directly: the Borel transform $\sum_{n \ge 0} \frac{2t^n}{(n+2)\,n!}$ of $A(u)$ is entire, and singularities of the inverse function do not pass automatically to the reduced numerators $O_m$. A rigorous proof (e.g.\ via asymptotic expansion with infinitely many singularities of the generating function) is open.
 \end{conjecture}
 
 To separate universal algebraic phenomena from $\gstar$-specific phenomena, deform the master-action phase $h(w) = -w-\log(1-w)$ to the one-parameter \emph{Fuss--Catalan family} ($d \in \Z_{\ge 2} \cup \{\infty\}$):
@@ -258,6 +291,34 @@ Writing $u := \log(1+z)$, so that $z = e^u - 1$ and $\dd z = e^u\dd u$, the last
 \end{enumerate}
 \end{proposition}
 
+\begin{proposition}[Palindromicity of $P_m(d)$]\label{prop:palindromic}
+With $P_m(d)\in\Q[d]$ defined by $E^{(d)}(m) = \frac{(d+1)\,P_m(d)}{D_m\,d^{m-1}(d-1)^m}$ as in Proposition~\ref{prop:FC-core}(i), for every integer $m\ge2$ and every $d\ne0$,
+\begin{equation}\label{eq:palindromic}
+  P_m(d) = d^{\,2m-2}\,P_m(1/d).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $t_d(w) = w^{2}A_d(w)$ with $A_d(w) = \sum_{k\ge0}\frac{1-d^{-1-k}}{k+2}w^k$ and $L_m(d) := [w^{2m-1}]A_d(w)^{-m}$, so that $E^{(d)}(m) = (-1)^{m+1}(m-1)!\,L_m(d)$ (a polynomial identity in $d$ and $d^{-1}$ over $\Q$, as the series product shows). Multiplying numerator and denominator of each coefficient by $d^{1+k}$ gives
+\[
+  A_d(w) = \sum_{k\ge0}\frac{d^{1+k}-1}{k+2}\,d^{-1-k}w^k = -d^{-1}A_{1/d}(w/d),
+\]
+hence $A_d(w)^{-m} = (-1)^{m}d^{m}A_{1/d}(w/d)^{-m}$ and, extracting the coefficient of $w^{2m-1}$,
+\[
+  L_m(d) = (-1)^{m}d^{m}\,d^{-(2m-1)}L_m(1/d) = (-1)^{m}d^{\,1-m}L_m(1/d).
+\]
+Now
+\[
+  P_m(1/d) = E^{(1/d)}(m)\,D_m\,d^{\,1-m}\Bigl(\frac{1-d}{d}\Bigr)^{m}\frac{d}{d+1},
+\]
+so that, using $(1-d)/d = -(d-1)/d$,
+\[
+  \frac{P_m(d)}{P_m(1/d)} = \frac{L_m(d)}{L_m(1/d)}\cdot d^{(m-1)-(1-m)}\cdot(-1)^{m}d^{m}\cdot\frac{1}{d}
+  = (-1)^{m}d^{1-m}\cdot d^{2m-2}\cdot(-1)^{m}d^{m-1} = d^{2m-2},
+\]
+which is \eqref{eq:palindromic}. (If $L_m(1/d)=0$ for some $d$, the first display shows $L_m(d)=0$ as well and \eqref{eq:palindromic} holds at that $d$ by continuity.) Hence $P_m$ is palindromic of degree $2m-2$: $P_m(d)=\sum_{j=0}^{2m-2}c_jd^{j}$ with $c_j=c_{2m-2-j}$.
+\end{proof}
+
 \begin{numericalobservation}[Fuss--Catalan dichotomy: the $d=2$ collapse, polynomial numerator, and sporadic denominators]\label{obs:FC-census}
 Apart from the collapse (i), which is now proved, the following refinements of Proposition~\ref{prop:FC-core} are verified numerically (exact integer arithmetic through the ranges of Table~\ref{tab:ch4-census}) but not proved:
 \begin{enumerate}[label=(\roman*)]
@@ -266,7 +327,7 @@ Apart from the collapse (i), which is now proved, the following refinements of P
 \[
   E^{(d)}(m) = \frac{(d+1)\,P_m(d)}{D_m\,d^{m-1}(d-1)^m},
 \]
-$P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$, with $2$-adic denominator valuation law
+$P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$ (proved in Proposition~\ref{prop:palindromic}), with $2$-adic denominator valuation law
 \[
   v_2\bigl(\den E^{(d)}(m)\bigr) = \begin{cases}
     \max\bigl(0,\,(m-1)v_2(d)-(m+1)\bigr), & d \text{ even},\\
@@ -292,10 +353,10 @@ $P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$, with $2$-adic denominator va
 \toprule
 Census & Range & Statement & Reference \\
 \midrule
-Onset of odd primes (script) & every odd $p\le113$ ($m\le60$) & $p \nmid D_m$ for $m<(p-1)/2$ and $v_p(D_{(p-1)/2})=1$; proved for all $p$ & Prop.~\ref{prop:onset} \\
+Onset of odd primes (script) & every $5\le p\le113$ ($m\le60$) & $p \nmid D_m$ for $m<(p-1)/2$ and $v_p(D_{(p-1)/2})=1$; proved for all $p$ & Prop.~\ref{prop:onset} \\
 Anomalous events (script) & $p\le113$, $m\le60$ & first events $\delta=1$ at $(p,m)=(23,6)$ (numerator), $(29,19)$, $(31,22)$ (denominator drops); first $p=23$ denominator drop at $m=27$ & after \eqref{eq:term-val} \\
-$p=5$ closed forms & $2\le m\le 5000$ & identity of the triplet, $B$- and greedy forms of $G_5(m)$, eq.~\eqref{eq:G5} & Obs.~\ref{obs:p5-clean} \\
-$p=5$ valuation & $m\le 60$ & $v_5(\den E(m)) = G_5(m)$ against the Nemes recurrence; no $5 \mid \num(C[2m-1])$, no $5 \mid O_m$ & Obs.~\ref{obs:p5-clean} \\
+$p=5$ closed forms & $2\le m\le 5000$ & identity of the triplet, $B$- and greedy forms of $G_5^{\mathrm{gr}}(m)$, eq.~\eqref{eq:G5} & Obs.~\ref{obs:p5-clean} \\
+$p=5$ valuation & $m\le 60$ & $v_5(\den E(m)) = G_5^{\mathrm{gr}}(m)$ against the Nemes recurrence; no $5 \mid \num(C[2m-1])$, no $5 \mid O_m$ & Obs.~\ref{obs:p5-clean} \\
 $p=5$ cohort & $m\le 60$ & the greedy max-$G$ cohort is a singleton & Obs.~\ref{obs:p5-clean}, Conj.~\ref{conj:p5-clean} \\
 $p=5$ coupling bounds & $m\le 200$, $1\le r<q$ & $2X\le q$, $2Y+2\ge r+1$; factorial embedding $v_5(X!)-v_5(Y!) \le v_5(q!)-v_5(r!)$ & Obs.~\ref{obs:p5-clean} \\
 Greedy identity, $p\in\{7,11,13,17,19\}$ & $2\le m\le 300$ & $v_p(\den E(m)) = G_p(\text{greedy})$; zero numerator events & Rem.~\ref{rem:greedy-general} \\
@@ -309,11 +370,16 @@ Catalan collapse $d=2$ & $m\le 200$ (census); $m\le10$ in the script & $E^{(2)}(
 Palindromic numerator & $m\le 60$ & $P_m(d)$ palindromic of degree $2m-2$ & Obs.~\ref{obs:FC-census}(ii) \\
 $2$-adic denominator law (Fuss--Catalan) & no separate range recorded & trichotomy in $d \bmod 4$ for $v_2(\den E^{(d)}(m))$ & Obs.~\ref{obs:FC-census}(ii) \\
 Sporadic denominators & $m\le 800$ ($p\le 503$); exact $c_{1,m}$ levels $m\le 400$ & channels A and B; residue classes mod $p-2$ & Obs.~\ref{obs:FC-census}(iii) \\
-No odd numerator event & $p\le 500$ & no $p \mid \num(C[2m-1])$ with $2m-1 \ge 2p+1$ & Problem~\ref{prob:frob-cartier} \\
+No odd numerator event & $5\le p\le 500$, $m\le 800$ & no $p \mid \num(C[2m-1])$ with $2m-1 \ge 2p+1$ & Problem~\ref{prob:frob-cartier} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{problem}[Frobenius/Cartier no-acceleration]\label{prob:frob-cartier}
-Under the Cartier/Dwork decomposition $A(u) = \sum_{v\ge0} p^{-v}\tfrac{2}{u^2}M_{p^v}(u)$, where $M_{p^v}(u) := \sum_{j\ge1,\;p\,\nmid\,j}u^{p^v j}/j$, so that $p^{-v}\tfrac{2}{u^2}M_{p^v}(u) = \sum_{n\ge0,\;v_p(n+2)=v}\frac{2}{n+2}u^n$ collects exactly the terms of $A$ whose denominator has $p$-valuation $v$ (level $v$; level $0$ is $\tilde A_p$, cf.\ Observation~\ref{obs:p5-clean}, and for $p=5$ the level-$\ge1$ part is $\tfrac15(u^8A(u^5)+2u^3)$), write $[u^{2m-1}]A(u)^{-m} = S_0 + S_{\ge 1}$ into its level-$0$ ($p$-integral, though not always a $p$-unit) and higher-level parts. Does $S_{\ge 1}$ satisfy uniform no-cancellation for all odd primes $p$ and all $m \ge p+1$ (so that no odd numerator event $p \mid \num(C[2m-1])$ occurs with $2m-1 \ge 2p+1$, verified over the range of Table~\ref{tab:ch4-census})? A positive answer simultaneously proves $\min\mathrm{pf}(O_m) \to \infty$, the all-$m$ sporadic-prime law, and channel-B periodicity.
+Under the Cartier/Dwork decomposition $A(u) = \sum_{v\ge0} p^{-v}\tfrac{2}{u^2}M_{p^v}(u)$, where $M_{p^v}(u) := \sum_{j\ge1,\;p\,\nmid\,j,\;p^v j\ge2}u^{p^v j}/j$, so that $p^{-v}\tfrac{2}{u^2}M_{p^v}(u) = \sum_{n\ge0,\;v_p(n+2)=v}\frac{2}{n+2}u^n$ collects exactly the terms of $A$ whose denominator has $p$-valuation $v$ (level $v$; level $0$ is $\tilde A_p$, cf.\ Observation~\ref{obs:p5-clean}, and for $p=5$ the level-$\ge1$ part is $\tfrac15(u^8A(u^5)+2u^3)$), put $S_0 := [u^{2m-1}]\tilde A_p(u)^{-m}$ ($p$-integral, though not always a $p$-unit) and $S_{\ge 1} := K_m - S_0$, so that $[u^{2m-1}]A(u)^{-m} = S_0 + S_{\ge 1}$, with the conventions $v_p(0) = +\infty$ for the separate levels and $v_p(x+y) \ge \min(v_p(x), v_p(y))$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Level domination.} Does $v_p(S_{\ge 1}) < v_p(S_0)$ hold for all odd primes $p$ and all $m \ge p+1$ (verified over the range of Table~\ref{tab:ch4-census})? It \emph{implies} $v_p(K_m) = v_p(S_{\ge 1})$ but is not equivalent to it: at equal valuations $v_p(S_{\ge 1}) = v_p(S_0)$ the sum $K_m$ may still fail to cancel (or may cancel to any order), so domination is sufficient, not necessary. By itself the inequality does not even give $v_p(K_m) \le 0$ when $v_p(S_0) > 0$; the numerator of $C[2m-1]$ is free of $p$ only under the stronger requirement $v_p(K_m) \le 0$, and the numerator of $E(m)$ (equivalently $O_m$) under $v_p(K_m) + v_p((m-1)!) \le 0$.
+\item \emph{No odd numerator events.} Does $p \nmid \num\bigl(C[2m-1]\bigr)$ (equivalently $v_p(K_m) \le 0$), and the stronger $p \nmid \num(E(m))$ (equivalently $v_p(K_m) + v_p((m-1)!) \le 0$), hold for every odd prime $p$ and every $m\ge2$ with $2m-1 \ge 2p+1$? A positive answer gives $\min\mathrm{pf}(O_m) \to \infty$ (with the convention $\min\mathrm{pf}(1) = +\infty$, needed if $O_m = 1$) and the all-$m$ sporadic-prime law.
+\item \emph{Channel-B structure.} Does the residue-class pattern $m \equiv m^* \pmod{p-2}$ of the denominator events, observed in the census (Observation~\ref{obs:FC-census}(iii)), persist for all $m$? Neither level domination nor the absence of numerator events implies it, and it is not implied by the $2$-adic law of Theorem~\ref{thm:Om-bridge}.
+\end{enumerate}
 \end{problem}

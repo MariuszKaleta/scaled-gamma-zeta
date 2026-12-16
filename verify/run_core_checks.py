@@ -530,8 +530,8 @@ def main():
     crude14 = zlb * mp.exp(A14 ** 2 / (2 * R14)) * mp.cos(A14)
     ok("lem:bohr-apollonius: explicit certificate (zeta(5/2)/zeta(5/4)) exp(A^2/2R) cos A (p <= 1e4) = 0.1375... > c_A^hi",
        abs(crude14 - mp.mpf("0.1375")) < mp.mpf("1e-3") and crude14 > mp.mpf("0.117761"), mp.nstr(crude14, 10))
-    delta = mp.mpf("0.2059") - mp.mpf("0.117761")
-    ok("thm:E-nonvanishing: delta = 0.2059 - c_A^hi = 0.088139 > 0.0881 (text; M_{5/4}(lambda_{5/4}) = 0.2058611828...)", delta > mp.mpf("0.0881"))
+    delta = mp.mpf("0.2058") - mp.mpf("0.117761")
+    ok("thm:E-nonvanishing: delta = 0.2058 - c_A^hi = 0.088039 > 0.0880 (text; M_{5/4}(lambda_{5/4}) = 0.2058611828... > 0.2058)", delta > mp.mpf("0.0880") and mp.mpf("0.2058611828") > mp.mpf("0.2058"))
     M14 = mp.re(2 * (mp.fsum([mp.quad(lambda r: r ** (-mp.mpf(5) / 4) * gstar(r) * abs(sin(pi * r)), [k, k + mp.mpf("0.5"), k + 1])
                          for k in range(0, 200)])
                + (2 / pi) * 4 * mp.mpf(200) ** (-mp.mpf(1) / 4)))   # analytic tail (2/pi) Int_200^inf r^{-5/4}
@@ -672,7 +672,7 @@ def main():
         else:
             L = -threehalf * iv.log(n) - (iv.mpf(1) / (12 * n) - iv.mpf(1) / (360 * n ** 3) + iv.mpf(1) / (1260 * n ** 5))
             err = iv.mpf(1) / (1680 * n ** 7)
-            wI = iv.exp(iv.mpf([float((L - err).a), float((L + err).b)]))
+            wI = iv.exp(iv.mpf([(L - err).a, (L + err).b]))
         re_s += wI * iv.cos(ang)
         im_s -= wI * iv.sin(ang)
     absW = iv.sqrt(re_s ** 2 + im_s ** 2)
@@ -681,6 +681,8 @@ def main():
        float(absW.b) < 1.1573e-9 and float(re_s.b - re_s.a) < 1e-20, f"|W| <= {float(absW.b):.12g}")
     ok("conj:solenoid: rho0' = B0 - |W_head| - tail >= 0.0037962 > 0, rho0'/B0 >= 0.910",
        float(rho.a) > 0.0037962 and float((rho / B0).a) > 0.910, f"rho0' >= {float(rho.a):.12g}")
+    ok("thm:solenoid: rho0'/sqrt(2 pi) = 0.0015144914... (rescaled radius for \widehat P, text)",
+       abs(float(rho.a) / _math.sqrt(2 * _math.pi) - 0.0015144914) < 1e-9, f"rho0'/sqrt(2 pi) >= {float(rho.a) / _math.sqrt(2 * _math.pi):.12g}")
     iv.dps = 15
     ok("thm:solenoid: head <= 1.1573e-9, smooth tail <= 0.000370898754, head + tail <= 0.000370899912 (text), so rho0' >= B0 - 0.000370899912 >= 0.00379626716",
        float(absW.b) < 1.1573e-9 and float(tail.b) < 0.000370898754 and float(absW.b) + float(tail.b) < 0.000370899912
@@ -704,12 +706,12 @@ def main():
     # tail domination (eq:tail-dom) for 257 <= p <= 20000: primes q <= 1e5 only give a lower bound of the tail
     import bisect as _bis
     pmin = [q for q in range(2, 100001) if isp[q]]
-    suf = [0.0] * (len(pmin) + 1)
+    suf = [mp.mpf(0)] * (len(pmin) + 1)
     for i in range(len(pmin) - 1, -1, -1):
-        suf[i] = suf[i + 1] + pmin[i] ** (-1.5)
-    worst = min((suf[_bis.bisect_right(pmin, q)] * q ** 1.5, q) for q in pmin if 257 <= q <= 20000)
+        suf[i] = suf[i + 1] + mp.mpf(pmin[i]) ** mp.mpf("-1.5")
+    worst = min((suf[_bis.bisect_right(pmin, q)] * mp.mpf(q) ** mp.mpf("1.5"), q) for q in pmin if 257 <= q <= 20000)
     ok("thm:solenoid: min_{257<=p<=20000} p^{3/2} sum_{p<q<=1e5} q^{-3/2} >= 67.81 at p=257 > 2K/c1 (text)",
-       worst[0] > 67.81 and worst[1] == 257 and worst[0] > float(thr.b), f"min = {worst[0]:.4f} at p={worst[1]}")
+       worst[0] > 67.81 and worst[1] == 257 and worst[0] > float(thr.b), f"min = {mp.nstr(worst[0], 8)} at p={worst[1]}")
     hh = lambda t: t * mp.log(4) / (3 * mp.log(2 * t)) - mp.sqrt(2 * t) - 1
     hp = mp.log(40000) / 200
     cA = (mp.log(4) / 3) * (1 - 1 / mp.log(40000))
@@ -1097,12 +1099,12 @@ def main():
         zh = 2 ** (-n) * (1 + 2 / (n - 1))
         zhp = 2 ** (-n) * (mp.log(2) + 2 * (mp.log(2) / (n - 1) + 1 / (n - 1) ** 2))
         b = 4 * pi * mp.sqrt(x + 1) / ((x + mp.mpf("0.5")) * (x - mp.mpf("0.5")))
-        return (b * _A2 * (3 * pi / 2 + 1 / (2 * (x + 1)) + 1 / (x + 0.5) + 1 / (x - 0.5))
+        return (b * _A2 * (3 * pi / 2 + 1 / (2 * x + 1) + 1 / (x + 0.5) + 1 / (x - 0.5))
                 + b * _A2l + mp.sqrt(x + 1) * ((3 * pi / 2 + 1 / (2 * (x + 1)) + _Cl / pi) * zh + zhp))
     _grid = [mp.mpf(4) + mp.mpf(i) / 24 for i in range(0, 24 * 21 + 1)]
     _vals = [(_x, _F_cut(_x)) for _x in _grid]
-    ok("ch2 (S4): R_hi(4) < 0.1569, R_1,hi(4) < 1.0039, R_hi(5) < 0.0965, R_1,hi(5) < 0.616, 5 R_hi(5) < 0.4825; R_hi, x R_hi, R_1,hi decreasing on [4, 25]",
-       _Rhi(4) < mp.mpf("0.1569") and _R1hi(4) < mp.mpf("1.0039") and _Rhi(5) < mp.mpf("0.0965") and _R1hi(5) < mp.mpf("0.616")
+    ok("ch2 (S4): R_hi(4) < 0.1569, R_1,hi(4) < 1.006, R_hi(5) < 0.0965, R_1,hi(5) < 0.617, 5 R_hi(5) < 0.4825; R_hi, x R_hi, R_1,hi decreasing on [4, 25]",
+       _Rhi(4) < mp.mpf("0.1569") and _R1hi(4) < mp.mpf("1.006") and _Rhi(5) < mp.mpf("0.0965") and _R1hi(5) < mp.mpf("0.617")
        and 5 * _Rhi(5) < mp.mpf("0.4825")
        and all(_Rhi(_grid[i + 1]) <= _Rhi(_grid[i]) and _grid[i + 1] * _Rhi(_grid[i + 1]) <= _grid[i] * _Rhi(_grid[i]) and _R1hi(_grid[i + 1]) <= _R1hi(_grid[i]) for i in range(len(_grid) - 1)),
        f"Rhi(4)={mp.nstr(_Rhi(4), 6)} R1hi(4)={mp.nstr(_R1hi(4), 6)} Rhi(5)={mp.nstr(_Rhi(5), 6)} R1hi(5)={mp.nstr(_R1hi(5), 6)}")
@@ -1122,6 +1124,85 @@ def main():
        _okB, f"min(|F'|-lb)={mp.nstr(_worst, 4)}")
     _okC = all(mp.sign(_F_cut(m)) == mp.sign(mp.diff(_F_cut, m)) == -mp.sign(mp.sin(3 * mp.pi * m / 2)) for m in (5, 7, 9, 11, 13))
     ok("ch2 (S5): sgn F(m) = sgn F'(m) = -sgn sin(3 pi m / 2) at the odd integers m = 5, 7, 9, 11, 13", _okC)
+    # Independent check of Lemma lem:cut-sum (eq:cut-sum): zst(-x) from the finite-J
+    # representation (eq:zst-J) versus the full Hankel cut sum over the cuts k <= K
+    # (_S_cut(x, k) is already 2i*J_k, so S = sum_k _S_cut(x, k)), with the tail
+    # |sum_{k>K} J_k| <= pi * (2 pi)^-nu * K^(1-nu)/(nu-1).
+    _Jd = 40
+    _gam = [mp.mpf(1)] + [mp.mpf(0)] * _Jd
+    for _r in range(1, _Jd + 1):
+        _tot = mp.fsum([mp.bernoulli(_j + 2) / (_j + 2) * _gam[_r - 1 - _j] for _j in range(0, _r)])
+        _gam[_r] = _tot / _r
+    _dco = [(-1) ** _j * _gam[_j] for _j in range(_Jd + 1)]
+    def _zst_negJ(_x, _N=60):
+        _head = mp.fsum([mp.mpf(_n) ** _x / gstar(_n) for _n in range(1, _N + 1)])
+        _tail = mp.fsum([_dco[_j] * mp.zeta(_j - _x, _N + 1) for _j in range(0, _Jd + 1)])
+        return _head + _tail
+    _badcs = []
+    for _xs, _K in (("0.4", 300), ("2.3", 60), ("5.7", 60)):
+        _x = mp.mpf(_xs); _nu = _x + mp.mpf(3) / 2
+        _ref = _zst_negJ(_x)
+        _Sfull = mp.fsum([_S_cut(_x, _k) for _k in range(1, _K + 1)])
+        _ap = mp.gamma(_nu) / (mp.sqrt(2 * pi) * mp.sin(pi * _x)) * mp.re(mp.exp(-1j * pi * _x) * _Sfull)
+        _tb = 2 * mp.gamma(_nu) / (mp.sqrt(2 * pi) * abs(mp.sin(pi * _x))) * pi * (2 * pi) ** (-_nu) * mp.mpf(_K) ** (1 - _nu) / (_nu - 1)
+        if not (abs(_ap - _ref) <= _tb): _badcs.append((_xs, mp.nstr(abs(_ap - _ref), 3), mp.nstr(_tb, 3)))
+    ok("ch2 lem:cut-sum: zst(-x) (eq:zst-J) equals the full cut sum (cuts k<=K) within the tail bound at x = 0.4, 2.3, 5.7",
+       not _badcs, f"bad={_badcs}")
+    # ch2 prop:abscissae (group algebra l^1(Q_{>0})): the inverse of a(sigma) = sum w_n n^-sigma delta_n
+    # is supported on N (divisor recursion c_1 = 1/w_1, c_n = -(1/w_1) sum_{d|n,d<n} w_{n/d} c_d);
+    # check Z * Zinv = 1 on the half-plane and on the torus (Gelfand transform at random phases),
+    # and the sign facts of rem:wiener-strict (c_2 < 0 < c_8, closed form of a_8-2a_2a_4+a_2^3).
+    _WiN = 3000
+    _ww = [mp.mpf(0)] * (_WiN + 1)
+    for _n in range(1, _WiN + 1): _ww[_n] = 1 / mp.re(gstar(_n))
+    _w1 = _ww[1]
+    _cc = [mp.mpf(0)] * (_WiN + 1)
+    _cc[1] = 1 / _w1
+    for _n in range(2, _WiN + 1):
+        _s = mp.mpf(0)
+        _d = 1
+        while _d * _d <= _n:
+            if _n % _d == 0:
+                if _d < _n: _s += _ww[_n // _d] * _cc[_d]
+                _d2 = _n // _d
+                if _d2 != _d and _d2 < _n: _s += _ww[_n // _d2] * _cc[_d2]
+            _d += 1
+        _cc[_n] = -_s / _w1
+    def _Zt(sig, t):
+        return mp.fsum([_ww[_n] * mp.exp(-1j * t * mp.log(_n)) * mp.power(_n, -sig) for _n in range(1, _WiN + 1)])
+    def _Zinvt(sig, t):
+        return mp.fsum([_cc[_n] * mp.exp(-1j * t * mp.log(_n)) * mp.power(_n, -sig) for _n in range(1, _WiN + 1)])
+    _badw = []
+    for _sig in (mp.mpf("2.5"), mp.mpf("3")):
+        for _t in (mp.mpf("0"), mp.mpf("14"), mp.mpf("-3.3")):
+            if not (abs(_Zt(_sig, _t) * _Zinvt(_sig, _t) - 1) < mp.mpf("1e-5")): _badw.append((_sig, _t))
+    # general character phases (chi(p) = e^{-i theta_p}) at three primes: Z_chi * Zinv_chi = 1
+    def _Zchi(sig, phases):
+        _tot = mp.mpc(0)
+        for _n in range(1, _WiN + 1):
+            _m = _n; _ph = mp.mpf(0)
+            for _p, _th in phases.items():
+                while _m % _p == 0:
+                    _m //= _p; _ph += _th
+            _tot += _ww[_n] * mp.exp(-1j * _ph) * mp.power(_n, -sig)
+        return _tot
+    def _Zinvchi(sig, phases):
+        _tot = mp.mpc(0)
+        for _n in range(1, _WiN + 1):
+            _m = _n; _ph = mp.mpf(0)
+            for _p, _th in phases.items():
+                while _m % _p == 0:
+                    _m //= _p; _ph += _th
+            _tot += _cc[_n] * mp.exp(-1j * _ph) * mp.power(_n, -sig)
+        return _tot
+    _ph = {2: mp.mpf("0.7"), 3: mp.mpf("-1.3"), 5: mp.mpf("2.2")}
+    _badw2 = abs(_Zchi(mp.mpf("2.5"), _ph) * _Zinvchi(mp.mpf("2.5"), _ph) - 1) > mp.mpf("1e-5")
+    _a2, _a4, _a8 = _ww[2] / _w1, _ww[4] / _w1, _ww[8] / _w1
+    _val = _a8 - 2 * _a2 * _a4 + _a2 ** 3
+    _cf = mp.sqrt(2) * mp.e ** (-7) * (mp.mpf(262144) / 315 - mp.mpf(256) / 3 * mp.e ** 3 + 16 * mp.e ** 4)
+    ok("ch2 prop:abscissae: inverse of zst supported on N (Z*Zinv = 1 on Re s >= 2.5 and on the torus), c_2 < 0 < c_8, a_8-2a_2a_4+a_2^3 closed form < 0",
+       not _badw and not _badw2 and abs(_val - _cf) < mp.mpf("1e-20") and mp.re(_val) < 0 and mp.sign(mp.re(_cc[2])) < 0 < mp.sign(mp.re(_cc[8])),
+       f"bad={_badw} bad2={_badw2} val={mp.nstr(_val, 12)}")
     print("\n--- ch2 cor:diff-unpacked / prop:dj-moments / thm:dj-asym: Re-free single-integral form of the defect R(s), Bose-kernel moments of d_j ---")
     def _Gstar(x):
         return mgamma(x) * x ** (mp.mpf(1) / 2 - x) * exp(x) / SQ2PI
@@ -1184,6 +1265,137 @@ def main():
        and all(abs(_rat[_j + 2] - 1) < abs(_rat[_j] - 1) for _j in (9, 10, 11, 12))
        and all(mp.sign(_dj[_j]) == (-1) ** (_j // 2 + 1) for _j in _dj),
        f"ratios {[mp.nstr(_rat[_j], 6) for _j in sorted(_rat)]}, |d_10|(2pi)^10/10! = {mp.nstr(abs(_dj[10]) * (2 * pi) ** 10 / mp.factorial(10), 4)}")
+    print("\n--- Round 18: new results (thm conj:bohr-zeros, prop:abscissae, thm conj:g-positive, prop:yo-constants, prop:palindromic, prob:cumulant) ---")
+    # (A) Bohr-zero transfer: the constant r_0 and the Rouché budget
+    _eps0 = mp.mpf("1.032619478355876") - 1
+    _r0 = mp.mpf("1.453045") * _eps0 ** 3 / 500
+    ok("thm conj:bohr-zeros: r_0 = F_lambda'(sigma_0) eps^3/500 < 1.01e-7 (eps = sigma_0 - 1 > 0.03261947)", _eps0 > mp.mpf("0.03261947") and _r0 < mp.mpf("1.01e-7") and 119 * 2000 < 250000, f"r_0={mp.nstr(_r0, 5)}")
+    ok("thm conj:bohr-zeros: |zeta_star(s)| <= zeta(Re s) bookkeeping: zeta(1.03261948) <= 2/eps", mp.zeta(1 + _eps0) <= 2 / _eps0)
+    # prop:abscissae (iii): -zeta'(sigma) <= 2/(sigma-1)^2 on (1, 2]
+    ok("prop:abscissae: -zeta'(sigma) <= zeta(sigma)/(sigma-1) <= 2/(sigma-1)^2 for sigma in (1,2]", all(-mp.zeta(mp.diff(mp.zeta, x)) if False else -mp.diff(mp.zeta, x) <= 2 / (x - 1) ** 2 for x in (mp.mpf("1.05"), mp.mpf("1.5"), mp.mpf("1.9"))))
+    ok("prop:abscissae: m(sigma) > 0 for sigma >= 7/4: 2 - zeta(7/4) - (zeta(11/4)-1)/12 > 0.015", 2 - mp.zeta(mp.mpf(7) / 4) - (mp.zeta(mp.mpf(11) / 4) - 1) / 12 > mp.mpf("0.015"))
+    # (D) positivity of g: sinh(2y) + sinh y - 3y cosh y has nonnegative coefficients, positive for j >= 2
+    _coefs = [2 ** (2 * j + 1) + 1 - 3 * (2 * j + 1) for j in range(0, 12)]
+    ok("thm conj:g-positive: coefficients 2^(2j+1)+1-3(2j+1) vanish for j=0,1 and are positive for j>=2 (j<=11)", _coefs[0] == 0 and _coefs[1] == 0 and all(c > 0 for c in _coefs[2:]), f"{_coefs[:6]}")
+    with mp.workdps(30):
+        _badg = []
+        for _p in (mp.mpf("0.05"), mp.mpf("0.3"), mp.mpf("1"), mp.mpf("3"), mp.mpf("8")):
+            _q = _p / mp.tanh(_p) - 1
+            _tau = _p + _q; _e = _p - _q
+            _G = 3 * ((1 + _tau) / _tau ** 3 - (1 - _e) / _e ** 3)
+            _y = 2 * _p / 3
+            _H = mp.sinh(2 * _y) + mp.sinh(_y) - 3 * _y * mp.cosh(_y)
+            _A = mp.sinh(_p) * mp.cosh(_p / 3) - _p * mp.cosh(2 * _p / 3)
+            _M = _p * mp.sinh(_p / 3) * mp.sinh(_p) - (_p * mp.cosh(_p) - mp.sinh(_p)) * mp.cosh(_p / 3)
+            if not (_G > 0 and _H > 0 and abs(_H - 2 * _A) < mp.mpf("1e-20") * (1 + abs(_H)) and abs(_A - _M) < mp.mpf("1e-20") * (1 + abs(_A)) and abs((1 + _tau) / (1 - _e) - mp.exp(2 * _p)) < mp.mpf("1e-20") * mp.exp(2 * _p) and _q / _p < mp.tanh(_p / 3)):
+                _badg.append(mp.nstr(_p, 4))
+        ok("thm conj:g-positive: g = 3((1+tau)/tau^3-(1-eps)/eps^3) > 0, (1+tau)/(1-eps) = e^{2p}, q/p < tanh(p/3), sinh(2y)+sinh y-3y cosh y = 2(sinh p cosh(p/3) - p cosh(2p/3)) at p in {0.05,0.3,1,3,8}", not _badg, f"bad={_badg}")
+    # (E) closed forms of C and q and the zero asymptotic
+    _B = 4 / (3 * mp.sqrt(2 * mp.pi))
+    ok("prop:yo-constants: C = 2/(3 pi sqrt(2 pi)) = 0.08465818..., q = (1/2pi) log(3 sqrt(2 pi)/4) = 0.100467586087517758..., B/(2 pi) = C, Im part constant = q",
+       abs(_B / (2 * mp.pi) - mp.mpf("0.08465818124565462")) < mp.mpf("1e-16") and abs(mp.log(3 * mp.sqrt(2 * mp.pi) / 4) / (2 * mp.pi) - mp.mpf("0.100467586087517758")) < mp.mpf("1e-17")
+       and abs(-mp.log(_B) / (2 * mp.pi) - mp.log(3 * mp.sqrt(2 * mp.pi) / 4) / (2 * mp.pi)) < mp.mpf("1e-40"))
+    with mp.workdps(40):
+        _badz = []
+        for _n in (10, 50, 100):
+            _s0 = -_n - mp.mpf(1) / 4 + mp.mpf(1) / 30 + 1j * (mp.log(_n) / (4 * mp.pi) - mp.log(_B) / (2 * mp.pi))
+            _r = mp.findroot(lambda t: 1 - 2 * mp.gammainc(1 + t, t, mp.inf, regularized=True), _s0)
+            _pred = -_n - mp.mpf(1) / 4 + _B / (2 * mp.pi * mp.sqrt(_n)) + 1j * (mp.log(_n) / (4 * mp.pi) - mp.log(_B) / (2 * mp.pi))
+            if not (abs(_r - _pred) <= 3 * mp.log(_n) / _n and mp.sign(mp.im(_r)) > 0):
+                _badz.append((_n, mp.nstr(_r - _pred, 5)))
+        ok("prop:yo-constants: zeros s_n (Im > 0) for n = 10, 50, 100 satisfy |s_n - (-n-1/4+B/(2 pi sqrt n) + i(log n/(4 pi) - log B/(2 pi)))| <= 3 log n/n", not _badz, f"bad={_badz}")
+    def _res(A, m):
+        n = 2 * m - 1
+        A = A[:n + 1]
+        Bv = [Fraction(0)] * (n + 1)
+        Bv[0] = 1 / A[0]
+        for k in range(1, n + 1):
+            Bv[k] = -(sum(A[i] * Bv[k - i] for i in range(1, k + 1))) / A[0]
+        P = [Fraction(1)] + [Fraction(0)] * n
+        for _ in range(m):
+            P = [sum(P[i] * Bv[k - i] for i in range(k + 1)) for k in range(n + 1)]
+        return P[n]
+    # (F) palindromicity of P_m(d)
+    def _fact(n):
+        r = 1
+        for i in range(2, n + 1):
+            r *= i
+        return r
+    _badp = []
+    for _m in (2, 3, 4):
+        _Em = (-1) ** (_m + 1) * _fact(_m - 1) * _res([Fraction(2, k + 2) for k in range(2 * _m)], _m)
+        _Dm = _Em.denominator
+        for _d in (2, 3, 5):
+            _Ed = (-1) ** (_m + 1) * _fact(_m - 1) * _res([(1 - Fraction(_d) ** (-1 - k)) / (k + 2) for k in range(2 * _m)], _m)
+            _Pd = _Ed * _Dm * Fraction(_d) ** (_m - 1) * (_d - 1) ** _m / (_d + 1)
+            _Edi = (-1) ** (_m + 1) * _fact(_m - 1) * _res([(1 - Fraction(_d) ** (1 + k)) / (k + 2) for k in range(2 * _m)], _m)
+            _Pdi = _Edi * _Dm * Fraction(1, _d) ** (_m - 1) * (Fraction(1, _d) - 1) ** _m / (Fraction(1, _d) + 1)
+            if _Pd != Fraction(_d) ** (2 * _m - 2) * _Pdi:
+                _badp.append((_m, _d))
+    ok("prop:palindromic: P_m(d) = d^(2m-2) P_m(1/d) exactly for m = 2..4, d = 2,3,5 (rational arithmetic)", not _badp, f"bad={_badp}")
+    # ch4 prob:frob-cartier: level-0 part S_0 = [u^{2m-1}] A_p~^{-m}, S_{>=1} = K_m - S_0, v_p(S_{>=1}) < v_p(S_0)
+    def _vpfr(fr, p):
+        v = 0
+        num, den = abs(fr.numerator), fr.denominator
+        while num % p == 0:
+            num //= p; v += 1
+        while den % p == 0:
+            den //= p; v -= 1
+        return v
+    _badlv = []
+    for _p in (5, 7):
+        for _m in range(_p + 1, _p + 6):
+            _n = 2 * _m - 1
+            _Af = [Fraction(2, k + 2) for k in range(_n + 1)]
+            _A0 = [a if (k + 2) % _p else Fraction(0) for k, a in enumerate(_Af)]
+            _K = _res(_Af, _m)
+            _S0 = _res(_A0, _m)
+            _S1 = _K - _S0
+            if not (_vpfr(_S1, _p) < _vpfr(_S0, _p) and _vpfr(_K, _p) == _vpfr(_S1, _p) and _vpfr(_S0, _p) >= 0):
+                _badlv.append((_p, _m, _vpfr(_S0, _p), _vpfr(_S1, _p)))
+    ok("ch4 prob:frob-cartier: v_p(S_{>=1}) < v_p(S_0) and v_p(K_m) = v_p(S_{>=1}) for p = 5, 7 and p+1 <= m <= p+5 (exact rational arithmetic)", not _badlv, f"bad={_badlv}")
+    # tab:ch4-census 'No odd numerator event': no 5 <= p <= 500 with 2m-1 >= 2p+1 divides num(C[2m-1]) for m <= 300
+    _C = _cx.build_C(599)
+    _ps = [q for q in range(5, 501) if all(q % r for r in range(2, int(q ** 0.5) + 1))]
+    _badne = [(p, m) for m in range(2, 301) for p in _ps if 2 * m - 1 >= 2 * p + 1 and abs(_C[2 * m - 1].numerator) % p == 0]
+    ok("tab:ch4-census: no odd numerator event: no 5 <= p <= 500 with 2m-1 >= 2p+1 divides num(C[2m-1]), 2 <= m <= 300 (exact Nemes recurrence)", not _badne, f"bad={_badne[:5]}")
+    # prob:cumulant: signs of c_n and the Stirling limits vs EGF log(1+A(e^z-1))
+    def _gs(n):
+        return mp.gamma(n) / (mp.sqrt(2 * mp.pi) * mp.mpf(n) ** (n - mp.mpf(1) / 2) * mp.exp(-n))
+    _A1 = _gs(1)
+    _w = {n: _A1 / _gs(n) for n in range(2, 61)}
+    def _c(n, K=8):
+        tot = mp.mpf(0)
+        for k in range(1, K + 1):
+            acc = mp.mpf(0)
+            stack = [(n, k, mp.mpf(1))]
+            while stack:
+                rem, left, prod = stack.pop()
+                if left == 1:
+                    acc += prod * _w[rem]
+                    continue
+                for a in range(2, rem + 1):
+                    if rem % a == 0 and rem // a >= 2:
+                        stack.append((rem // a, left - 1, prod * _w[a]))
+            tot += (-1) ** (k + 1) * acc / k
+        return tot
+    ok("prob:cumulant: c_6 < 0, c_12 < 0 but c_30 > 0, c_42 > 0, c_60 > 0 (no sign law off the primes)", _c(6) < 0 and _c(12) < 0 and _c(30) > 0 and _c(42) > 0 and _c(60) > 0,
+       f"c6={mp.nstr(_c(6), 8)} c30={mp.nstr(_c(30), 8)} c42={mp.nstr(_c(42), 8)}")
+    with mp.workdps(30):
+        _okcum = all(abs(sum((-1) ** (k + 1) * mp.factorial(k - 1) * mp.stirling2(r, k) * _A1 ** k for k in range(1, r + 1)) - mp.diff(lambda z: mp.log(1 + _A1 * (mp.exp(z) - 1)), 0, r)) < mp.mpf("1e-18") * (1 + abs(_A1) ** r) for r in range(1, 8))
+        _sgn = [mp.sign(sum((-1) ** (k + 1) * mp.factorial(k - 1) * mp.stirling2(r, k) * _A1 ** k for k in range(1, r + 1))) for r in range(1, 10)]
+    ok("prob:cumulant: sum_k (-1)^(k+1)(k-1)! {r brace k} A^k = [z^r] log(1+A(e^z-1)) r! for r <= 7, and alternates in sign for r <= 9", _okcum and _sgn == [(-1) ** (r + 1) for r in range(1, 10)], f"signs={_sgn}")
+    # prop:zst-G limiting interpretation: lim Gamma(3/2-s') cos(pi s') at s = 3/2+m equals -pi/m!
+    with mp.workdps(40):
+        _badl = []
+        for _m in (0, 1, 2):
+            _s = mp.mpf(3) / 2 + _m; _e = mp.mpf("1e-20")
+            _v = mp.gamma(mp.mpf(3) / 2 - (_s + _e)) * mp.cos(mp.pi * (_s + _e))
+            if abs(_v + mp.pi / mp.factorial(_m)) > mp.mpf("1e-15"):
+                _badl.append(_m)
+        ok("prop:zst-G: lim_{s'->3/2+m} Gamma(3/2-s') cos(pi s') = -pi/m! for m = 0,1,2 (so zeta_star(3/2+m) = sqrt(2 pi) G(3/2+m)/m!)", not _badl, f"bad={_badl}")
+    # thm:psia(i): Wiener-algebra Neumann bound at c = 3/2
+    ok("thm:psia(i): zeta(5/2) zeta(3/2)/(12 zeta(3)) = 0.2429... < 1", abs(mp.zeta(mp.mpf(5) / 2) * mp.zeta(mp.mpf(3) / 2) / (12 * mp.zeta(3)) - mp.mpf("0.2429")) < mp.mpf("1e-4") and mp.zeta(mp.mpf(5) / 2) * mp.zeta(mp.mpf(3) / 2) / (12 * mp.zeta(3)) < 1)
     print("\n=== ALL CORE CHECKS PASSED ===")
 
 if __name__ == "__main__":

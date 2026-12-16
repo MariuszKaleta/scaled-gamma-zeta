@@ -55,7 +55,7 @@ which follows directly from $\Gamma(i\xi)\Gamma(-i\xi) = \pi/(\xi\sinh\pi\xi)$ a
 \end{definition}
 
 % ---------------------------------------------------------------------------
-\subsection{The master action, branch parity split, and Cauchy product for $C[2k]$}
+\subsection{Watson's two branches, branch parity split, and O'Sullivan's recursion for $C[2k]$}
 \label{sec:master-action}
 
 \begin{definition}[Master action]\label{def:master-action}
@@ -68,7 +68,11 @@ Define $q(p) := p\coth p - 1$ and the \emph{master action}
 Note that $\G'(p) = \frac{q(p)}{p} + q'(p)$ and $\G$ is strictly increasing on $(0,\infty)$ with $\G(0)=0$. On the imaginary axis $p = i\pi t$ ($|t|<1$), $G_{\mathrm{e}}(t) := -\G(i\pi t) = 1 - \pi t\cot(\pi t) - \log\bigl(\tfrac{\sin\pi t}{\pi t}\bigr)$ is the classical even phase of Laplace's method for $1/\Gamma$.
 \end{definition}
 
-Let $W_0$ and $W_{-1}$ be the two real branches of the Lambert $W$ function on $[-e^{-1},0)$. For $z > 0$, set $W_0(-e^{-1-z}) = -1 + \varepsilon(z)$ ($\varepsilon \in (0,1)$) and $W_{-1}(-e^{-1-z}) = -1 - \tau(z)$ ($\tau > 0$), so that
+Let $W_0$ and $W_{-1}$ be the two real branches of the Lambert $W$ function on $[-e^{-1},0)$. Following Watson \cite{Watson1929} (the branch form is Volkmer's \cite{Volkmer2008}), write
+\begin{equation}\label{eq:Uu-def}
+  U(z) := -W_{-1}(-e^{-1-z}) > 1, \qquad u(z) := -W_0(-e^{-1-z}) \in (0,1) \qquad (z > 0),
+\end{equation}
+so that $U$ and $u$ are the two real solutions $v$ of $e^{-z} = v\,e^{1-v}$ (the branch $v>1$ and the branch $0<v<1$), and $U + U' = U\,U'$, $u + u' = u\,u'$ on $(0,\infty)$. For $z > 0$, set $u(z) = 1 - \varepsilon(z)$ ($\varepsilon \in (0,1)$) and $U(z) = 1 + \tau(z)$ ($\tau > 0$), so that
 \begin{equation}\label{eq:eps-tau}
   -\varepsilon - \log(1-\varepsilon) = z, \qquad \tau - \log(1+\tau) = z.
 \end{equation}
@@ -81,7 +85,7 @@ For $z > 0$, let $\X(z) := \G^{-1}(z) > 0$ be the unique positive solution of $\
   \X(z) &= \frac{W_0(-e^{-1-z}) - W_{-1}(-e^{-1-z})}{2} = \frac{\varepsilon(z)+\tau(z)}{2}, \notag\\
   G_{\mathrm{o}}^{-1}(z) &= -\frac{W_0(-e^{-1-z}) + W_{-1}(-e^{-1-z}) + 2}{2} = \frac{\tau(z)-\varepsilon(z)}{2}.
 \end{align}
-Equivalently, $W_0(-e^{-1-z}) = -1 + \X(z) - G_{\mathrm{o}}^{-1}(z)$ and $W_{-1}(-e^{-1-z}) = -1 - \X(z) - G_{\mathrm{o}}^{-1}(z)$.
+Equivalently, $u(z) = 1 - \X(z) + G_{\mathrm{o}}^{-1}(z)$ and $U(z) = 1 + \X(z) + G_{\mathrm{o}}^{-1}(z)$.
 \item \emph{Puiseux expansion in Nemes coefficients} (convergent for $|z| < 2\pi$):
 \begin{equation}\label{eq:W-puiseux}
   \X(z) = \sum_{k=0}^{\infty}\frac{C[2k]}{2k+1}\,(2z)^{k+1/2},
@@ -105,7 +109,13 @@ proving (i). For (ii), $w = 1 + W_0(-e^{-1-z})$ solves $-w - \log(1-w) = z$, i.e
 \end{proof}
 
 \begin{remark}[Credit for the coefficient split]\label{rem:branch-parity-credit}
-The coefficient-level content of \eqref{eq:W-puiseux} is prior art. O'Sullivan \cite[Prop.~4.1]{OSullivan2022} shows that the Stirling coefficients $\alpha_r$ and Ramanujan's $\rho_r$ are, up to the normalising factors $(2r+1)!!/2^{(2r+1)/2}$ and $-(2r+2)!!/2^{(2r+2)/2}$, the coefficients of $t^{r+1/2}$ and of $t^{r+1}$ in Watson's function $U(t) = \sum_j c_j\,t^{j/2}$ \cite{Watson1929}, and thereby proves the relation $\psi_r = (-1)^{r+1}\rho_r$ conjectured in \cite{OSullivan2023}. By \eqref{eq:branch-parity}, $U(z) = -W_{-1}(-e^{-1-z}) = 1 + \X(z) + G_{\mathrm{o}}^{-1}(z)$ (the branch form of $U$ is Volkmer's \cite{Volkmer2008}), so the two coefficient families of O'Sullivan are precisely the two Puiseux halves of \eqref{eq:W-puiseux}, and on the master action $U(\G(p)) = p\,(1+\coth p)$. What is new here is the uniformization itself: the change of variable $w_\pm = -p(\coth p \mp 1)$, the master action $\G$, the two-sheet (anti)symmetrization \eqref{eq:branch-parity}, and the $Y$-family built on it.
+The coefficient-level content of \eqref{eq:W-puiseux} is prior art. O'Sullivan \cite[Prop.~4.1]{OSullivan2022} shows that the Stirling coefficients $\alpha_r$ and Ramanujan's $\rho_r$ are, up to the normalising factors $(2r+1)!!/2^{(2r+1)/2}$ and $-(2r+2)!!/2^{(2r+2)/2}$, the coefficients of $t^{r+1/2}$ and of $t^{r+1}$ in Watson's function $U(t) = \sum_j c_j\,t^{j/2}$ \cite{Watson1929}, and thereby proves the relation $\psi_r = (-1)^{r+1}\rho_r$ conjectured in \cite{OSullivan2023}. By \eqref{eq:Uu-def}, $U(z) = 1 + \X(z) + G_{\mathrm{o}}^{-1}(z)$, so the two coefficient families of O'Sullivan are precisely the two Puiseux halves of \eqref{eq:W-puiseux}, and on the master action $U(\G(p)) = p\,(1+\coth p)$. Likewise, the recursion for $C[2k]$ in Corollary~\ref{cor:cauchy-even} is O'Sullivan's recursion $\sum_{x+y=n} x\,c_xc_y = n\,c_n + 2c_{n-2}$ \cite[(4.1)]{OSullivan2023} in the Nemes normalisation, i.e.\ Watson's equation $U+U' = UU'$ read off coefficients; it is stated as a corollary for reference and is not claimed as new.
+
+\emph{Notation dictionary.} With $f$, $g$, $h$ denoting the functions of O'Sullivan \cite[Appendix~A]{OSullivan2023},
+\begin{equation}\label{eq:notation-dictionary}
+  f = \tfrac12(U-u) = \X, \qquad g = \tfrac12(U+u) = 1 + G_{\mathrm{o}}^{-1}, \qquad h = U' - u' = 2\X',
+\end{equation}
+so his Laplace transforms of $U$, $u$, $g$, $h$ \cite[(A.7), (A.16), (A.17)]{OSullivan2023} are the transforms of $1\pm\X+G_{\mathrm{o}}^{-1}$, $1+G_{\mathrm{o}}^{-1}$ and $2\X'$; the identities of Section~\ref{sec:saddle} are equivalent to his (A.7) and (A.15)--(A.17) after the substitution $U = 1+\X+G_{\mathrm{o}}^{-1}$, $u = 1-\X+G_{\mathrm{o}}^{-1}$. The change of variable $w_\pm = -p(\coth p\mp 1)$ and the master action $\G$ are a hyperbolic rewriting of the classical parametrisation $t = v-1-\log v$ of Laplace's method (used in this form by O'Sullivan \cite[\S A.1, A.3]{OSullivan2023}); the phase $G_{\mathrm{e}}$ is the classical phase for $1/\Gamma$ (Definition~\ref{def:master-action}). What is used below is the role of $\G$ as a common variable for the $Y$-family, not the parametrisation itself. The symbol $U(t)$ is reserved throughout for Watson's function; the Tricomi function $U(a,b,w)$ of DLMF~\S13.2 is written $\mathcal{U}(a,b,w)$.
 \end{remark}
 
 \begin{corollary}[Master Cauchy product for the even Nemes coefficients]\label{cor:cauchy-even}
@@ -113,6 +123,7 @@ For every integer $k \ge 0$,
 \begin{equation}\label{eq:cauchy-even}
   C[2k] = (1+2k)\left(k + \frac32\right)\sum_{i=0}^{k}\frac{C[2i+1]\,C[2(k-i)]}{(1+i)\bigl(1+2(k-i)\bigr)}.
 \end{equation}
+Equivalently, \eqref{eq:cauchy-even} is Watson's equation $U + U' = U\,U'$ read off coefficients: with $c_j$ the coefficients of $U(t) = \sum_j c_j\,t^{j/2}$ (so $c_{2k+1} = \frac{C[2k]}{2k+1}\,2^{k+1/2}$ and $c_{2k+2} = \frac{C[2k+1]}{2(k+1)}\,2^{k+1}$ by \eqref{eq:W-puiseux}), it is O'Sullivan's recursion $\sum_{x+y=n} x\,c_xc_y = n\,c_n + 2c_{n-2}$ \cite[(4.1)]{OSullivan2023} written in the Nemes normalisation; it is recorded here for reference and is not claimed as new.
 \end{corollary}
 
 \begin{proof}
@@ -388,24 +399,24 @@ The map $p \mapsto -p(\coth p - 1)$ sends $p = iy_k$ to the value $w_k := -y_k\c
 \end{equation} The parametrization \eqref{eq:saddle-real-branches} is the classical quadratrix of Hippias read at the level of the Lambert $W$ equation: the map $t \mapsto \pi t\cot(\pi t)$, the even phase variable of Theorem~\ref{thm:saddle-ye}, is (a rescaling of) the quadratrix of Hippias, the curve anciently used for circle quadrature (Corless et al.\ \cite{Corless1996}, \S4, eqs.~(4.4)--(4.5)).
 \end{remark}
 
-\begin{theorem}[Hypergeometric-$U$ representation of $\Ye$]\label{thm:hyperU-Ye}
+\begin{theorem}[Hypergeometric-$\mathcal{U}$ representation of $\Ye$]\label{thm:hyperU-Ye}
 For real $z>0$,
 \begin{equation}\label{eq:hyperU-Ye}
   \Ye(z) = 1 + \frac{\sqrt2}{4\pi\sqrt z}\,\ReE J(z),
   \qquad
   J(z) := \int_{-\infty}^{\infty}\ell(x)\,
-  U\!\left(\tfrac32,\tfrac32,\frac{x-i\pi}{z}\right)\dd x,
+  \mathcal{U}\!\left(\tfrac32,\tfrac32,\frac{x-i\pi}{z}\right)\dd x,
 \end{equation}
 where $\ell(x) = W_0(e^{x-1})/(1+W_0(e^{x-1}))$ is the kernel \eqref{eq:ell-def} and
-$U(a,a,w) = e^w\Gamma(1-a,w)$ for equal first two arguments (DLMF \S13.6.10); in general $U(a,b,w)$ is the
+$\mathcal{U}(a,a,w) = e^w\Gamma(1-a,w)$ for equal first two arguments (DLMF \S13.6.10); in general $\mathcal{U}(a,b,w)$ is the
 confluent hypergeometric function of the second kind on its
 principal branch \cite{DLMF}. The integral converges absolutely: as $x\to+\infty$, $\ell(x)\to1$
-and $U(\tfrac32,\tfrac32,w)\sim w^{-3/2}$, so the integrand is $O(x^{-3/2})$; as $x\to-\infty$,
-$\ell(x)\sim e^{x-1}$ decays exponentially while $U$ stays bounded. Under the Lagrange substitution
+and $\mathcal{U}(\tfrac32,\tfrac32,w)\sim w^{-3/2}$, so the integrand is $O(x^{-3/2})$; as $x\to-\infty$,
+$\ell(x)\sim e^{x-1}$ decays exponentially while $\mathcal{U}$ stays bounded. Under the Lagrange substitution
 $u = W_0(e^{x-1})$, i.e.\ $x = 1+u+\log u$ with $\ell(x)\dd x = \dd u$ (the same substitution as in
 the proof of Lemma~\ref{lem:ell-laplace}), it becomes the single convergent integral
 \begin{equation}\label{eq:hyperU-Ye-uform}
-  J(z) = \int_0^\infty U\!\left(\tfrac32,\tfrac32,\frac{1+u+\log u-i\pi}{z}\right)\dd u,
+  J(z) = \int_0^\infty \mathcal{U}\!\left(\tfrac32,\tfrac32,\frac{1+u+\log u-i\pi}{z}\right)\dd u,
 \end{equation}
 with integrand $\sim z^{3/2}(\log (1/u))^{-3/2}$ as $u\to0^+$ and $\sim z^{3/2}u^{-3/2}$ as
 $u\to\infty$. Sanity check: $\ReE J(1) = 0.750292313081\ldots$, so that \eqref{eq:hyperU-Ye}
@@ -459,10 +470,10 @@ with the $x$-integral outside (a formal notation for this limit, the bracket dec
 (4)~\emph{$t$-integration and Tricomi conversion.} With $u = zt$ and
 $w = (\pi+ix)/z$ (so $\ReE w = \pi/z > 0$ for every real $x$), the inner integral becomes
 $z^{-1/2}\int_0^\infty u^{1/2}e^{-uw}/(u-i)\,\dd u$, and the standard identity
-$\int_0^\infty \frac{u^{a-1}e^{-uw}}{u+\beta}\dd u = \Gamma(a)\beta^{a-1}U(a,a,\beta w)$
+$\int_0^\infty \frac{u^{a-1}e^{-uw}}{u+\beta}\dd u = \Gamma(a)\beta^{a-1}\mathcal{U}(a,a,\beta w)$
 \cite[\S13.4.4]{DLMF} at $a=\tfrac32$, $\beta=-i$ evaluates it as
-$\Gamma(\tfrac32)(-i)^{1/2}\,U\bigl(\tfrac32,\tfrac32,-iw\bigr)
-= \Gamma(\tfrac32)(-i)^{1/2}\,U\bigl(\tfrac32,\tfrac32,(x-i\pi)/z\bigr)$.
+$\Gamma(\tfrac32)(-i)^{1/2}\,\mathcal{U}\bigl(\tfrac32,\tfrac32,-iw\bigr)
+= \Gamma(\tfrac32)(-i)^{1/2}\,\mathcal{U}\bigl(\tfrac32,\tfrac32,(x-i\pi)/z\bigr)$.
 (5)~\emph{Combination.} The phases cancel: $e^{-i\pi/4}\cdot(-i)^{1/2} = -i$, which cancels the
 $1/i$ of the prefactor, leaving $I_+ = \Gamma(\tfrac32)\,J(z)\,\big/\,(2\pi\sqrt{2\pi}\sqrt z)$.
 Since $\Gamma(\tfrac32) = \sqrt\pi/2$ and $\sqrt\pi/\sqrt{2\pi} = 1/\sqrt2$, this is
@@ -473,13 +484,13 @@ of the statement.
 
 The even representation \eqref{eq:hyperU-Ye} has an odd companion with the same argument convention $(x \mp i\pi)/z$:
 
-\begin{theorem}[Hypergeometric-$U$ representation of $\Yo$]\label{thm:hyperU-contour}
+\begin{theorem}[Hypergeometric-$\mathcal{U}$ representation of $\Yo$]\label{thm:hyperU-contour}
 For $z > 0$, with $W_0$ the principal branch (the argument $e^{x-1} > 0$),
 \begin{equation}\label{eq:hyperU-contour}
   \Yo(z) = \sqrt{\frac{1}{2\pi}}\,\sqrt z
   + \frac{1}{2\pi i}\int_{-\infty}^{\infty}
   \frac{-1}{\sqrt{2\pi z}}
-  \left(U\!\left(1,1,\frac{x+i\pi}{z}\right) - U\!\left(1,1,\frac{x-i\pi}{z}\right)\right)
+  \left(\mathcal{U}\!\left(1,1,\frac{x+i\pi}{z}\right) - \mathcal{U}\!\left(1,1,\frac{x-i\pi}{z}\right)\right)
    \frac{W_0(e^{x-1})}{1+W_0(e^{x-1})}\,\dd x.
 \end{equation}
 \end{theorem}
@@ -502,31 +513,34 @@ $\gstar(-it)^{-1} = -\tfrac{2}{\sqrt{2\pi}}\sinh(\pi t)\,t^{1/2}e^{i\pi/4}f_1(-t
   \int_0^{\infty}\frac{t\,e^{-at}}{t+i/z}\,\dd t
   = \frac1a - \frac{i}{z}\int_0^{\infty}\frac{e^{-at}}{t+i/z}\,\dd t
   = \frac1a - \frac{i}{z}\,e^{w}\Gamma(0,w)
-  = \frac1a - \frac{i}{z}\,U(1,1,w),
+  = \frac1a - \frac{i}{z}\,\mathcal{U}(1,1,w),
 \]
-using $\int_0^{\infty}e^{-at}(t+b)^{-1}\dd t = e^{ab}\Gamma(0,ab)$ for $\ReE a>0$, $|\arg b|<\pi$, and $U(1,1,w) = e^{w}\Gamma(0,w)$ (DLMF \cite[\S13.6.10]{DLMF}). Since $U(1,1,w) = w^{-1}\bigl(1 + O(w^{-1})\bigr)$ as $|w|\to\infty$ in $|\arg w|<\pi$ (from $\Gamma(0,w)\sim e^{-w}/w\,(1+O(w^{-1}))$, DLMF \cite[\S8.11]{DLMF}) and $(i/z)\,w^{-1} = 1/a$, the bracket below is $O\bigl((1+x^2)^{-1}\bigr)$; as $\ell\in(0,1)$ and $\ell(x)\le W_0(e^{x-1})\le e^{x-1}$, one has $|\ell(x)e^{-\varepsilon x}| \le \mathbf 1_{x\ge0} + e^{3x/4}$ for $0<\varepsilon<\tfrac14$, so dominated convergence as $\varepsilon\to0^+$ gives
+using $\int_0^{\infty}e^{-at}(t+b)^{-1}\dd t = e^{ab}\Gamma(0,ab)$ for $\ReE a>0$, $|\arg b|<\pi$, and $\mathcal{U}(1,1,w) = e^{w}\Gamma(0,w)$ (DLMF \cite[\S13.6.10]{DLMF}). Since $\mathcal{U}(1,1,w) = w^{-1}\bigl(1 + O(w^{-1})\bigr)$ as $|w|\to\infty$ in $|\arg w|<\pi$ (from $\Gamma(0,w)\sim e^{-w}/w\,(1+O(w^{-1}))$, DLMF \cite[\S8.11]{DLMF}) and $(i/z)\,w^{-1} = 1/a$, the bracket below is $O\bigl((1+x^2)^{-1}\bigr)$; as $\ell\in(0,1)$ and $\ell(x)\le W_0(e^{x-1})\le e^{x-1}$, one has $|\ell(x)e^{-\varepsilon x}| \le \mathbf 1_{x\ge0} + e^{3x/4}$ for $0<\varepsilon<\tfrac14$, so dominated convergence as $\varepsilon\to0^+$ gives
 \[
-  J_+ = -\frac{\sqrt z}{2\pi\sqrt{2\pi}}\int_{-\infty}^{\infty} \ell(x)\left[\frac{1}{\pi - ix} - \frac{i}{z}\,U\!\left(1,1,\frac{x+i\pi}{z}\right)\right]\dd x .
+  J_+ = -\frac{\sqrt z}{2\pi\sqrt{2\pi}}\int_{-\infty}^{\infty} \ell(x)\left[\frac{1}{\pi - ix} - \frac{i}{z}\,\mathcal{U}\!\left(1,1,\frac{x+i\pi}{z}\right)\right]\dd x .
 \]
 (4)~\emph{The constant.} The real part $\ReE\int\ell(x)(\pi-ix)^{-1}\dd x = \pi\int\ell(x)(\pi^2+x^2)^{-1}\dd x$ is absolutely convergent. Under $x = 1+u+\log u$ one has $\ell(x)\dd x = \dd u$ (Lemma~\ref{lem:ell-laplace}), and by the definition \eqref{eq:E-def} of $\Phi$,
 \[
   \pi\int_0^{\infty}\frac{\dd u}{(1+u+\log u)^2+\pi^2}
   = \frac{i}{2}\,\Phi(1) = \frac{i}{2}\cdot 2\pi i\,E(1) = -\pi\,E(1) = \frac{\pi}{3},
 \]
-using $E(1) = \Phi(1)/(2\pi i) = -\tfrac13$ (Theorem~\ref{thm:triple}(ii), whose proof does not use the hypergeometric identities of this section, so there is no circularity). Hence, with $J_1(z) := \int_{-\infty}^{\infty}\ell(x)\,U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)\dd x$,
+using $E(1) = \Phi(1)/(2\pi i) = -\tfrac13$ (Theorem~\ref{thm:triple}(ii), whose proof does not use the hypergeometric identities of this section, so there is no circularity). Hence
 \[
-  2\,\ReE J_+ = -\frac{\sqrt z}{\pi\sqrt{2\pi}}\left[\frac{\pi}{3} + \frac{\ImE J_1(z)}{z}\right].
+  2\,\ReE J_+ = -\frac{\sqrt z}{\pi\sqrt{2\pi}}\left[\frac{\pi}{3} + \frac{J_1(z)}{z}\right],
+  \qquad
+  J_1(z) := \int_{-\infty}^{\infty}\ell(x)\,\ImE\,\mathcal{U}\!\Bigl(1,1,\frac{x+i\pi}{z}\Bigr)\dd x ,
 \]
+where the integrand is $O_z(x^{-2})$ as $x\to+\infty$ ($\mathcal U(1,1,w)\sim w^{-1}$ and $w^{-1}=z(x-i\pi)/(x^2+\pi^2)$, so the real part $\sim z/x$ of $\mathcal U$ is not integrable while the imaginary part is $O(x^{-2})$), hence $J_1(z)$ is absolutely convergent.
 (5)~\emph{Combination.} Since $\tfrac23\sqrt{2/\pi} = \tfrac43/\sqrt{2\pi}$,
 \[
-  \Yo(z) = \frac43\sqrt{\frac{z}{2\pi}} - \frac13\sqrt{\frac{z}{2\pi}} - \frac{\ImE J_1(z)}{\pi\sqrt{2\pi z}}
-  = \sqrt{\frac{z}{2\pi}} + \frac{1}{2\pi i}\cdot\frac{-1}{\sqrt{2\pi z}}\cdot 2i\,\ImE J_1(z),
+  \Yo(z) = \frac43\sqrt{\frac{z}{2\pi}} - \frac13\sqrt{\frac{z}{2\pi}} - \frac{J_1(z)}{\pi\sqrt{2\pi z}}
+  = \sqrt{\frac{z}{2\pi}} + \frac{1}{2\pi i}\cdot\frac{-1}{\sqrt{2\pi z}}\cdot 2i\,J_1(z),
 \]
-and $U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr) = \overline{U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)}$, so $2i\,\ImE J_1(z) = \int\ell(x)\bigl[U\bigl(1,1,\tfrac{x+i\pi}{z}\bigr) - U\bigl(1,1,\tfrac{x-i\pi}{z}\bigr)\bigr]\dd x$. This is \eqref{eq:hyperU-contour}.
+and $\mathcal{U}\bigl(1,1,\tfrac{x-i\pi}{z}\bigr) = \overline{\mathcal{U}\bigl(1,1,\tfrac{x+i\pi}{z}\bigr)}$, so $2i\,J_1(z) = \int\ell(x)\bigl[\mathcal{U}\bigl(1,1,\tfrac{x+i\pi}{z}\bigr) - \mathcal{U}\bigl(1,1,\tfrac{x-i\pi}{z}\bigr)\bigr]\dd x$, a convergent integral whose integrand is $O_z(x^{-2})$. This is \eqref{eq:hyperU-contour}.
 \end{proof}
 
 \begin{remark}[Numerical stability, proven range, and the whole family]\label{rem:hyperU-family}
-Formula \eqref{eq:hyperU-contour} is an analytic identity, not a computational device: for complex $z$ it requires contour deformation, and even for $z>0$ its direct evaluation is less stable than the Lambert-$W$ and saddle representations \eqref{eq:saddle-ye}--\eqref{eq:saddle-laplace-go} of Section~\ref{sec:saddle}. The constant and sign in \eqref{eq:hyperU-Ye} are fixed by the derivation (the prefactor $\Gamma(\tfrac32)/(2\pi\sqrt{2\pi}) = \sqrt2/(8\pi)$ is exact) and confirmed numerically: the identity holds to relative error $\sim10^{-12}$ at $z \in \{1/2, 1, 4\}$ (\texttt{numerics/ch\_hyperU\_YeYo.py}). Both theorems are stated for real $z>0$, and a complex extension is \emph{not} immediate: the Bose representation \eqref{eq:bose-Ye} is proven for $\ReE s > 0$, so \eqref{eq:hyperU-Ye} should extend at least to $\ReE z > 0$ by analytic continuation of both sides (we do not control the $U$-arguments $(x\mp i\pi)/z$ off the real axis and leave this unchecked), whereas for $\ReE z < 0$ the derivation breaks (the damping factor $e^{-\pi t}$ is tied to $\ReE s > 0$); no Stokes-deviation correction appears in the real-$z$ identities as printed, and a full complex treatment would require the resurgence structure of $U$ near its Stokes lines \cite{Nemes2016}. Since $Y = \Ye + \Yo$, the full family carries both formulas by addition: the even one is the real part of $U(\tfrac32,\tfrac32,\cdot)$ and the odd one the difference of the conjugate pair of $U(1,1,\cdot)$-values, both taken at the same pair of arguments $(x \mp i\pi)/z$.
+Formula \eqref{eq:hyperU-contour} is an analytic identity, not a computational device: for complex $z$ it requires contour deformation, and even for $z>0$ its direct evaluation is less stable than the Lambert-$W$ and saddle representations \eqref{eq:saddle-ye}--\eqref{eq:saddle-laplace-go} of Section~\ref{sec:saddle}. The constant and sign in \eqref{eq:hyperU-Ye} are fixed by the derivation (the prefactor $\Gamma(\tfrac32)/(2\pi\sqrt{2\pi}) = \sqrt2/(8\pi)$ is exact) and confirmed numerically: the identity holds to relative error $\sim10^{-12}$ at $z \in \{1/2, 1, 4\}$ (\texttt{numerics/ch\_hyperU\_YeYo.py}). Both theorems are stated for real $z>0$, and a complex extension is \emph{not} immediate: the Bose representation \eqref{eq:bose-Ye} is proven for $\ReE s > 0$, so \eqref{eq:hyperU-Ye} should extend at least to $\ReE z > 0$ by analytic continuation of both sides (we do not control the $\mathcal{U}$-arguments $(x\mp i\pi)/z$ off the real axis and leave this unchecked), whereas for $\ReE z < 0$ the derivation breaks (the damping factor $e^{-\pi t}$ is tied to $\ReE s > 0$); no Stokes-deviation correction appears in the real-$z$ identities as printed, and a full complex treatment would require the resurgence structure of $\mathcal{U}$ near its Stokes lines \cite{Nemes2016}. Since $Y = \Ye + \Yo$, the full family carries both formulas by addition: the even one is the real part of $\mathcal{U}(\tfrac32,\tfrac32,\cdot)$ and the odd one the difference of the conjugate pair of $\mathcal{U}(1,1,\cdot)$-values, both taken at the same pair of arguments $(x \mp i\pi)/z$.
 \end{remark}
 
 % ---------------------------------------------------------------------------
@@ -584,7 +598,7 @@ Define $C_0(s) := \frac{e^s}{\sqrt{2\pi}\,s^{s+1/2}}$ for $\ReE s > 0$. Then the
   Y(1/s) = 2C_0(s)\,\Gamma(1+s,s),\quad
   \Yo(1/s) = C_0(s)\bigl(\Gamma(1+s,s)-\gamma(1+s,s)\bigr),
 \end{equation}
-together with the lower-gamma twin $\Ye(1/s) - \Yo(1/s) = 2C_0(s)\,\gamma(1+s,s) = 2\gstar(s)P(1+s,s)$. Consequently, $\Yo(1/s)$ admits the signed integral representation
+together with the lower-gamma twin $\Ye(1/s) - \Yo(1/s) = 2C_0(s)\,\gamma(1+s,s) = 2\gstar(s)P(1+s,s)$. Consequently, for real $s>0$, $\Yo(1/s)$ admits the signed integral representation
 \begin{equation}\label{eq:Yo-signed}
   \Yo(1/s) = \frac{e^s}{\sqrt{2\pi}\,s^{s+1/2}}\int_0^{\infty} t^s e^{-t}\sgn(t-s)\dd t,
 \end{equation}
@@ -592,7 +606,7 @@ every reciprocal factors cleanly through $1/\gstar(s)$ as $1/Y(1/s) = \frac{1}{2
 \end{theorem}
 
 \begin{proof}
-Equations \eqref{eq:C0-tetra} and \eqref{eq:Yo-signed} follow immediately from \eqref{eq:gstar}--\eqref{eq:Y-exact} and $\Gamma(1+s,s)-\gamma(1+s,s) = \int_0^\infty t^s e^{-t}\sgn(t-s)\dd t$. At $s=-n$, $Q(1-n,-n)=0$ gives $2Q-1 = -1$, and $\Res_{s=-n}\gstar(s) = \frac{i}{2\pi\gstar(n)}$, from $\Res_{s=-n}\Gamma(s) = (-1)^n/n!$ and $(-n)^{n+\frac12} = (-1)^n i\,n^{n+\frac12}$ on the upper lip.
+Equations \eqref{eq:C0-tetra} and \eqref{eq:Yo-signed} follow immediately from \eqref{eq:gstar}--\eqref{eq:Y-exact} and, for real $s>0$, $\Gamma(1+s,s)-\gamma(1+s,s) = \int_0^\infty t^s e^{-t}\sgn(t-s)\dd t$. At $s=-n$, $Q(1-n,-n)=0$ gives $2Q-1 = -1$, and $\Res_{s=-n}\gstar(s) = \frac{i}{2\pi\gstar(n)}$, from $\Res_{s=-n}\Gamma(s) = (-1)^n/n!$ and $(-n)^{n+\frac12} = (-1)^n i\,n^{n+\frac12}$ on the upper lip.
 \end{proof}
 
 \begin{theorem}[Uncrossed Bose resurgence representation {\cite{Nemes2016}}]\label{thm:bose-uncrossed}
@@ -620,7 +634,7 @@ which coincides with the Sokhotski--Plemelj jump of $\mathcal V(w)$ across $i\R_
 \end{proof}
 
 \begin{remark}[Uncrossed pairing caveat]\label{rem:uncrossed}
-In \eqref{eq:bose-Ye}, the pairing $(s+it)\leftrightarrow\gstar(it)$ is \emph{uncrossed}. The crossed pairing $(s+it)\leftrightarrow\gstar(-it)$ with the weight $(e^{2\pi t}-1)^{-1}$ is the same formula: by \eqref{eq:bose-refl} it equals the second form of \eqref{eq:bose-Ye}, with the weight $e^{-2\pi t}$. What does produce a different function is the crossed pairing \emph{without} the reciprocal, i.e.\ keeping $\gstar(it)$ at $s+it$ while replacing $(e^{2\pi t}-1)^{-1}$ by $e^{-2\pi t}$: $1+\tfrac1\pi\ReE\int_0^\infty e^{-2\pi t}\gstar(it)(s+it)^{-1}\dd t$ differs from $\gstar(s)$ by $6.6\times10^{-3}$ at $s=1$ (relative error $6\times10^{-3}$), and the error grows like $1/s$.
+In \eqref{eq:bose-Ye}, the pairing $(s+it)\leftrightarrow\gstar(it)$ is \emph{uncrossed}. The crossed pairing $(s+it)\leftrightarrow\gstar(-it)$ with the weight $(e^{2\pi t}-1)^{-1}$ is the same formula: by \eqref{eq:bose-refl} it equals the second form of \eqref{eq:bose-Ye}, with the weight $e^{-2\pi t}$. What does produce a different function is the crossed pairing \emph{without} the reciprocal, i.e.\ keeping $\gstar(it)$ at $s+it$ while replacing $(e^{2\pi t}-1)^{-1}$ by $e^{-2\pi t}$: $1+\tfrac1\pi\ReE\int_0^\infty e^{-2\pi t}\gstar(it)(s+it)^{-1}\dd t$ differs from $\gstar(s)$ by $6.6\times10^{-3}$ at $s=1$ (relative error $6\times10^{-3}$), and the error is exactly $2-1/\gstar(s)-\gstar(s) = -\frac{1}{144s^2}+O(s^{-3})$ (the $1/s$ terms cancel).
 \end{remark}
 
 \begin{theorem}[{Unified Bose integral for every $C[n]$, parity specializations, and period-$8$ sign law}]\label{thm:Cnbose}
@@ -722,36 +736,38 @@ so that $F_o(w) = w^{1/2}\Yo(1/w) - c_0$ for $\ReE w>0$ (as $Y = \Ye + \Yo$, \eq
   Y(-1/s+i0^+) + Y(-1/s-i0^-) = \frac{2}{\gstar(s)} \qquad (s>0),
 \end{equation}
 i.e.\ the sectorial odd value $\Yo(-1/s) = Y(-1/s+i0^+) - 1/\gstar(s)$ is purely imaginary (this is the identity behind \eqref{eq:Yo-refix}, Remark~\ref{rem:Y-int-Yo}).
-\emph{Proof of \eqref{eq:Yo-lips}.} Put $w = -s+i0^{+}$ ($s>0$), so that $w^{s-1/2} = -i\,e^{i\pi s}s^{s-1/2}$, $w^{w}e^{-w} = e^{s-i\pi s}s^{-s}$ and $e^{w} = e^{-s}$. Fix an integer $k\ge0$ with $k>s-1$. Iterating the recurrence $\Gamma(a+1,x) = a\Gamma(a,x) + x^{a}e^{-x}$ of the upper incomplete gamma function $k$ times, from $a=w$ down to $a=1+w-k$,
+\emph{Proof of \eqref{eq:Yo-lips}.} Put $w = -s+i0^{+}$ ($s>0$), so that $w^{-w-1/2} = (-i)\,e^{i\pi s}s^{s-1/2}$, $w^{w}e^{-w} = e^{s-i\pi s}s^{-s}$ and $e^{w} = e^{-s}$. Fix an integer $k\ge0$ with $k>s-1$. The recurrence must be iterated \emph{upwards} in $a$ (the downward iteration would require $\ReE(1+w-k)>0$, impossible for $s\ge1$): iterating $\Gamma(a,x) = \bigl(\Gamma(a+1,x) - x^{a}e^{-x}\bigr)/a$ of the upper incomplete gamma function $k$ times, from $a=1+w$ up to $a=1+w+k$,
 \begin{multline*}
-  \Gamma(1+w,w) = (w)_k\,\Gamma(1+w-k,w) + k\,w^{w}e^{-w}, \qquad (w)_k := w(w-1)\cdots(w-k+1),\\
-  \Gamma(1+w-k,w) = \Gamma(1+w-k) - \gamma(1+w-k,w),
+  \Gamma(1+w,w) = \frac{\Gamma(1+w+k,w)}{(1+w)_k} - e^{-w}\sum_{j=0}^{k-1}\frac{w^{\,1+w+j}}{(1+w)_{j+1}}, \qquad (1+w)_m := (1+w)(2+w)\cdots(m+w),\\
+  \Gamma(1+w+k,w) = \Gamma(1+w+k) - \gamma(1+w+k,w),
 \end{multline*}
-the second identity by $\ReE(1+w-k) = 1-s-k>0$. Deforming the path of the lower incomplete gamma function along the upper lip and letting $w\to-s+i0^{+}$ gives $\gamma(1+w-k,w) = -e^{-i\pi(s+k)}I_k$ with $I_k := \int_0^{s}u^{-s-k}e^{u}\dd u$ real. Hence, with $(s)_k := s(s+1)\cdots(s+k-1)$, so that $(w)_k\to(-1)^k(s)_k$,
+the second identity by $\ReE(1+w+k) = 1-s+k>0$. Deforming the path of the lower incomplete gamma function along the upper lip and letting $w\to-s+i0^{+}$ gives $\gamma(1+w+k,w) = -e^{i\pi(k-s)}I_k$ with $I_k := \int_0^{s}u^{k-s}e^{u}\dd u$ real. Hence, for non-integral $s$, using $\Gamma(1-s+k) = (1-s)_k\,\Gamma(1-s)$ and $e^{-w}w^{1+w+j}\to-(-1)^{j}e^{s-i\pi s}s^{1-s+j}$, with $(1-s)_m := (1-s)(2-s)\cdots(m-s)$,
+\[\begin{aligned}
+  Y(-1/s+i0^{+}) &= \sqrt{2/\pi}\,e^{-s}s^{s-1/2}\,(-i)\Bigl[e^{i\pi s}\,\Gamma(1-s) + \Theta_k(s)\Bigr],\\
+  \Theta_k(s) &:= \frac{(-1)^{k}I_k}{(1-s)_k} + e^{s}\sum_{j=0}^{k-1}\frac{(-1)^{j}s^{\,1-s+j}}{(1-s)_{j+1}} .
+\end{aligned}\]
+The term $\Theta_k(s)$ is real, while $\ReE\bigl[(-i)e^{i\pi s}\Gamma(1-s)\bigr] = \Gamma(1-s)\sin(\pi s) = \pi/\Gamma(s)$; hence
 \[
-  Y(-1/s+i0^{+}) = \sqrt{2/\pi}\,e^{-s}s^{s-1/2}\,(-i)\,e^{i\pi s}\Bigl[(-1)^k(s)_k\bigl(\Gamma(1-s-k) + e^{-i\pi(s+k)}I_k\bigr) + k\,e^{s-i\pi s}s^{-s}\Bigr].
+  \ReE Y(-1/s+i0^{+}) = \sqrt{2/\pi}\,e^{-s}s^{s-1/2}\,\Gamma(1-s)\sin(\pi s) = \sqrt{2\pi}\,e^{-s}s^{s-1/2}/\Gamma(s) = 1/\gstar(s),
 \]
-Multiplied by $(-i)e^{i\pi s}$, the $I_k$-term becomes $-i(s)_k I_k$ and the last term $-ik\,e^{s}s^{-s}$, both purely imaginary, while $\Gamma(1-s) = (-1)^k(s)_k\,\Gamma(1-s-k)$ together with $\Gamma(1-s)\sin(\pi s) = \pi/\Gamma(s)$ gives
-\[
-  \ReE Y(-1/s+i0^{+}) = \sqrt{2/\pi}\,e^{-s}s^{s-1/2}\,\Gamma(1-s)\sin(\pi s) = \sqrt{2\pi}\,e^{-s}s^{s-1/2}/\Gamma(s) = 1/\gstar(s) \qquad (s>0).
-\]
+first for non-integral $s>0$, and at $s=1,2,\dots$ by continuity of both sides in $s$ (the left-hand side is real-analytic in $s$ by \eqref{eq:Y-negative}).
 Since $Y(1/w)$ is real for $w>0$, Schwarz reflection gives $Y(-1/s-i0^{-}) = \overline{Y(-1/s+i0^{+})}$, and adding the two conjugate lips gives \eqref{eq:Yo-lips}.
 
 Since $(-s+i0^+)^{1/2} = i\sqrt{s}$ and $(-s-i0^-)^{1/2} = -i\sqrt{s}$, \eqref{eq:Yo-lips} gives $F_o(-s+i0^+) = F_o(-s-i0^-)$: $F_o$ extends continuously across $(-\infty,0)$, and is then holomorphic on $\C\setminus\bigl(i\R_{>0}\cup(-i\R_{>0})\bigr)$.
 (b)~\emph{Jumps.} $Y(1/w)$ being continuous across $i\R$, the jump of $F_o$ comes from the counter-terms alone. For $\xi>0$, by the Bose reflection formula $\gstar(it)\gstar(-it) = (1-e^{-2\pi t})^{-1}$ (\eqref{eq:bose-refl}, Definition~\ref{def:Yfamily}),
 \[
-  F_o(i\xi+i0^+) - F_o(i\xi-i0^+) = (i\xi)^{1/2}\Bigl[\frac{1}{\gstar(-i\xi)} - \gstar(i\xi)\Bigr]
-  = -(i\xi)^{1/2}e^{-2\pi\xi}\gstar(i\xi),
+  \lim_{\substack{w\to i\xi\\ \ReE w>0}}F_o(w) - \lim_{\substack{w\to i\xi\\ \ReE w<0}}F_o(w) = (i\xi)^{1/2}\Bigl[\frac{1}{\gstar(-i\xi)} - \gstar(i\xi)\Bigr]
+  = -(i\xi)^{1/2}e^{-2\pi\xi}\gstar(i\xi)
 \]
-the sign $+$ denoting the side $\ReE w>0$; by Schwarz reflection ($F_o(\bar w) = \overline{F_o(w)}$) the jump across $-i\R_{>0}$ is the conjugate.
-(c)~\emph{Decay.} By \eqref{eq:Yo-asym}, $w^{1/2}\Yo(1/w) = c_0 - \tfrac{4}{135}\sqrt{2/\pi}\,w^{-1} + O(w^{-2})$ as $w\to\infty$, $|\arg w|<\pi$; on $\ReE w<0$ the same holds for $F_o$ by continuity across $(-\infty,0)$. Hence $F_o(w) = O(|w|^{-1})$.
-Now let $g(it) := (it)^{1/2}e^{-2\pi t}\gstar(it)$ for $t>0$ and form the Cauchy transform of the jump distribution along the imaginary axis (oriented upwards, so that the $+$ side is $\ReE w<0$),
+(the limits taken transverse to the cut), i.e.\ the left-hand jump (side $\ReE w<0$ minus side $\ReE w>0$) equals $g(i\xi) := (i\xi)^{1/2}e^{-2\pi\xi}\gstar(i\xi)$; by Schwarz reflection ($F_o(\bar w) = \overline{F_o(w)}$) the jump across $-i\R_{>0}$ is the conjugate.
+(c)~\emph{Decay.} By \eqref{eq:Yo-asym}, $w^{1/2}\Yo(1/w) = c_0 - \tfrac{4}{135}\sqrt{2/\pi}\,w^{-1} + O(w^{-2})$ as $w\to\infty$, $|\arg w|<\pi$, which covers the closed right half-plane and both lips of $(-\infty,0)$, to which $F_o$ extends continuously by (a). On the imaginary axis, $F_o(i\xi\pm0) = (i\xi)^{1/2}\bigl(Y(\mp i/\xi) - \gstar(\pm i\xi)\bigr) - c_0$ with $Y(\mp i/\xi) - \gstar(\pm i\xi) = 2\gstar(\pm i\xi)\bigl(Q(1\pm i\xi,\pm i\xi)-\tfrac12\bigr) = O(\xi^{-1})$ by the saddle-point expansion of $Q$ \cite[\S8.12]{DLMF}, so $F_o(i\xi\pm0) = O(\xi^{-1})$ as well. The maximum principle applied to $F_o$ in each of the two quadrants $\pi/2<\pm\arg w<\pi$ (boundary values $O(|w|^{-1})$ on both bounding rays) gives $F_o(w) = O(|w|^{-1})$ for $\ReE w<0$. Hence $F_o(w) = O(|w|^{-1})$ on $\C\setminus i\R$.
+Now form the Cauchy transform of the jump distribution $g$ along the imaginary axis (oriented upwards, so that its left-hand side, the $+$ side of Sokhotski--Plemelj, is $\ReE w<0$),
 \[
   G(w) := \frac{1}{2\pi i}\int_0^{\infty}\Bigl[\frac{i\,g(it)}{it-w} + \frac{i\,\overline{g(it)}}{-it-w}\Bigr]\dd t ,
 \]
 which converges absolutely ($g(it) = O(t^{-1/2}e^{-\pi t})$ as $t\downarrow0$ and $O(t^{1/2}e^{-2\pi t})$ as $t\to\infty$), is holomorphic off $i\R$, satisfies $G(w) = O(|w|^{-1})$, and has, by Sokhotski--Plemelj, exactly the jumps computed in (b). Therefore $F_o - G$ is entire and tends to $0$ at infinity, so $F_o \equiv G$ by Liouville's theorem. Finally $(it)^{1/2} = e^{i\pi/4}\sqrt{t}$, $\overline{g(it)} = e^{-i\pi/4}\sqrt{t}\,e^{-2\pi t}\gstar(-it)$, and for $w=z$ one has $i/(it-z) = 1/(iz+t)$ and $i/(-it-z) = 1/(iz-t)$, which turns $G(z)$ (for $\ReE z>0$) into
 \begin{multline*}
-  G(z) = \frac{1}{2\pi i}\int_0^{\infty}e^{-2\pi t}\Bigl[\frac{e^{i\pi/4}\sqrt{t}\,\gstar(it)}{iz+t} - \frac{e^{-i\pi/4}\sqrt{t}\,\gstar(-it)}{iz-t}\Bigr]\dd t \\
+  G(z) = \frac{1}{2\pi i}\int_0^{\infty}e^{-2\pi t}\Bigl[\frac{e^{i\pi/4}\sqrt{t}\,\gstar(it)}{iz+t} + \frac{e^{-i\pi/4}\sqrt{t}\,\gstar(-it)}{iz-t}\Bigr]\dd t \\
   = \frac{1}{2\pi i}\int_0^{\infty}e^{-2\pi t}\Bigl[\frac{e^{i\pi/4}\sqrt{t}\,\gstar(it)}{z(i+t/z)} - \frac{e^{3i\pi/4}\sqrt{t}\,\gstar(-it)}{z(i-t/z)}\Bigr]\dd t
 \end{multline*}
 (using $e^{-i\pi/4} = -e^{3i\pi/4}$ and $iz\pm t = z(i\pm t/z)$), and $F_o(z) = G(z)$ is \eqref{eq:Yo-bose}.
