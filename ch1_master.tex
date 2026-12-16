@@ -672,9 +672,9 @@ Write $f(t) := e^t - t - 1$ and $I_n := \frac{1}{2\pi i}\oint_{(0^+)} f(t)^{-(n+
 For the phase bound $0 < \theta(y) < \tfrac{\pi}{4}$, Stieltjes's sawtooth representation $\log\gstar(z) = \int_0^\infty \mathsf Q_0(t)(z+t)^{-2}\dd t$ with $\mathsf Q_0(t) = \tfrac12\{t\}(1-\{t\}) \in [0,\tfrac18]$ gives at $z = iy$ ($y>0$):
 \[
   \theta(y) = \int_0^{\infty}\frac{2yt}{(t^2+y^2)^2}\mathsf Q_0(t)\dd t
-  < \frac12\arctan\frac1y + \frac y2\log\frac{y^2}{y^2+1} + \frac{y}{8(y^2+1)} =: g(y),
+  < \frac12\arctan\frac1y + \frac y2\log\frac{y^2}{y^2+1} + \frac{y}{8(y^2+1)} =: g_\theta(y),
 \]
-by integrating $\mathsf Q_0(t)=\tfrac12(t-t^2)$ exactly on $[0,1]$ and bounding $\mathsf Q_0(t)\le\tfrac18$ on $[1,\infty)$. Setting $u := (y^2+1)^{-1}\in(0,1)$ and using $\log(1-u) < -u-\tfrac12 u^2$ gives $g'(y) = \tfrac12\log(1-u)+\tfrac38 u+\tfrac14 u^2 < -\tfrac18 u < 0$, so $g$ decreases strictly from $g(0^+) = \tfrac{\pi}{4}$. Since the integrand of $\theta(y)$ is positive, $0 < \theta(y) < g(y) < \tfrac{\pi}{4}$ on $(0,\infty)$, from which the constant-sign and period-$8$ assertions follow immediately.
+by integrating $\mathsf Q_0(t)=\tfrac12(t-t^2)$ exactly on $[0,1]$ and bounding $\mathsf Q_0(t)\le\tfrac18$ on $[1,\infty)$. Setting $u := (y^2+1)^{-1}\in(0,1)$ and using $\log(1-u) < -u-\tfrac12 u^2$ gives $g_\theta'(y) = \tfrac12\log(1-u)+\tfrac38 u+\tfrac14 u^2 < -\tfrac18 u < 0$, so $g_\theta$ decreases strictly from $g_\theta(0^+) = \tfrac{\pi}{4}$. Since the integrand of $\theta(y)$ is positive, $0 < \theta(y) < g_\theta(y) < \tfrac{\pi}{4}$ on $(0,\infty)$, from which the constant-sign and period-$8$ assertions follow immediately.
 \end{proof}
 
 \begin{remark}[Two-term uncrossed real splittings of \eqref{eq:Cn-even-bose}--\eqref{eq:Cn-odd-bose}]\label{rem:Cnbose-twoterm}
