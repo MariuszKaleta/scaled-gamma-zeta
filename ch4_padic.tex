@@ -8,7 +8,7 @@
 \subsection{The exact $3$-adic valuation theorem and the Kummer carry bound}
 \label{sec:v3-kummer}
 
-Let $D_m := \den(E(m))$ and $\num_m := \num(E(m))$ denote the reduced denominator and numerator of the rational spectral moment $E(m) = (-1)^m(m-1)!2^m C[2m-1]$ ($m \ge 2$). By Lagrange--B\"urmann extraction \eqref{eq:Cn-LB} and \eqref{eq:triple}, $[u^{2m-1}]A(u)^{-m} = -C[2m-1]$, so $E(m) = (-1)^{m+1}(m-1)!\,2^m\,[u^{2m-1}]A(u)^{-m}$ with $A(u) = \sum_{n\ge0}\frac{2}{n+2}u^n$. Expanding $A(u)^{-m}$ as a sum over compositions $(n_1,\dots,n_r)$ of $2m-1$ gives for each composition the $p$-adic valuation $v_p\!\binom{m+r-1}{r} - \sum_{i=1}^{r} v_p(n_i+2)$ (left unnamed here; the symbol $V_p$ of Chapter~\ref{ch:zst} denotes a block of the solenoid and is not used in this chapter).
+Let $D_m := \den(E(m))$ and $\num_m := \num(E(m))$ denote the reduced denominator and numerator of the rational spectral moment $E(m) = (-1)^m(m-1)!2^m C[2m-1]$ ($m \ge 2$). By Lagrange--B\"urmann extraction \eqref{eq:Cn-LB} and \eqref{eq:triple}, $[u^{2m-1}]A(u)^{-m} = -C[2m-1]$, so $E(m) = (-1)^{m+1}(m-1)!\,2^m\,[u^{2m-1}]A(u)^{-m}$ with $A(u) = \sum_{n\ge0}\frac{2}{n+2}u^n$. For orientation: $C[n]$ are the Nemes coefficients of Definition~\ref{def:Cn}, the normalisation is that of Theorem~\ref{thm:triple}(ii), $E(m) = \tfrac{2}{\sqrt{2\pi}}\,\zst(\tfrac32-m) = (-1)^{m+1}\Gamma(m)\,\Res_{u=0}(u+\log(1-u))^{-m}$, and the sign law $\sgn E(m) = (-1)^{\lfloor m/2\rfloor}$ used below is Theorem~\ref{thm:triple}(iii). Expanding $A(u)^{-m}$ as a sum over compositions $(n_1,\dots,n_r)$ of $2m-1$ gives for each composition the $p$-adic valuation $v_p\!\binom{m+r-1}{r} - \sum_{i=1}^{r} v_p(n_i+2)$ (left unnamed here; the symbol $V_p$ of Chapter~\ref{ch:zst} denotes a block of the solenoid and is not used in this chapter).
 Here and below $v_p(x)$ is the $p$-adic valuation: the exponent of $p$ in $x\in\Q^{\times}$, extended by $v_p(a/b)=v_p(a)-v_p(b)$.
 For $p = 3$, this valuation is completely solved in closed form:
 
@@ -72,7 +72,7 @@ so a \emph{competitor} of greedy (any multiset $\mathcal{M} \ne \text{greedy}$) 
 For every prime $p \ge 5$: $p \nmid D_m$ for $2 \le m < (p-1)/2$, and $v_p\bigl(D_{(p-1)/2}\bigr) = 1$ with $p \nmid \num_{(p-1)/2}$.
 \end{proposition}
 \begin{proof}
-Let $m < (p-1)/2$. Every part of every multiset satisfies $n_i \le 2m-1 \le p-4$, so $v_p(n_i+2) = 0$, $R_p(\mathcal{M}) = 0$ for all $\mathcal{M}$, and \eqref{eq:term-val} gives $v_p(T(\mathcal{M})) = -v_p((m-1)!) - G_p(\mathcal{M}) = P_p(\mathcal{M}) \ge 0$ (as $m-1 < p$ and $G_p = -P_p \le 0$); so every summand is $p$-integral, hence so is their sum $[u^{2m-1}]A(u)^{-m}$ (no conclusion about the sum being a $p$-unit is needed or available here: a $p$-unit among the summands, such as the singleton $\{2m-1\}$, does not make the sum a unit, and indeed at $p=23$, $m=6$ the cancellation inside the max-$G$ cohort gives $v_{23}\bigl(E(6)\bigr) = 1$, i.e.\ $23 \mid \num_6 = -668288$, see below). Since $p \nmid (m-1)!\,2^m$, $p \nmid D_m$. At $m = (p-1)/2$ one has $N = p-2$, and the only multiset with $R_p > 0$ is the singleton $\{p-2\}$ ($r = 1$, $P_p = v_p(m!) = 0$ since $m < p$), whose term has valuation $-v_p((m-1)!) - 1 = -1$ by \eqref{eq:term-val}, while all other terms have valuation $\ge 0$; the unique summand of lowest valuation then determines that of the sum, so $v_p\bigl([u^{2m-1}]A(u)^{-m}\bigr) = -1$, $v_p(D_m) = 1$ and $p \nmid \num_m$.
+Let $m < (p-1)/2$. Every part of every multiset satisfies $n_i \le 2m-1 \le p-4$, so $v_p(n_i+2) = 0$, $R_p(\mathcal{M}) = 0$ for all $\mathcal{M}$, and \eqref{eq:term-val} gives $v_p(T(\mathcal{M})) = -v_p((m-1)!) - G_p(\mathcal{M}) = P_p(\mathcal{M}) \ge 0$ (as $m-1 < p$ and $G_p = -P_p \le 0$); so every summand is $p$-integral, hence so is their sum $[u^{2m-1}]A(u)^{-m}$ (no conclusion about the sum being a $p$-unit is needed or available here: a $p$-unit among the summands, such as the singleton $\{2m-1\}$, does not make the sum a unit, and indeed at $p=23$, $m=6$ the cancellation inside the max-$G$ cohort gives $v_{23}\bigl(E(6)\bigr) = 1$, i.e.\ $23 \mid \num_6 = -668288$, see Example~\ref{ex:p23}). Since $p \nmid (m-1)!\,2^m$, $p \nmid D_m$. At $m = (p-1)/2$ one has $N = p-2$, and the only multiset with $R_p > 0$ is the singleton $\{p-2\}$ ($r = 1$, $P_p = v_p(m!) = 0$ since $m < p$), whose term has valuation $-v_p((m-1)!) - 1 = -1$ by \eqref{eq:term-val}, while all other terms have valuation $\ge 0$; the unique summand of lowest valuation then determines that of the sum, so $v_p\bigl([u^{2m-1}]A(u)^{-m}\bigr) = -1$, $v_p(D_m) = 1$ and $p \nmid \num_m$.
 \end{proof}
 The census (exact denominators $D_m$ for every $p \le 113$, i.e.\ all $p$ with $(p-1)/2 \le 60$, the range of Table~\ref{tab:ch4-census}) agrees with Proposition~\ref{prop:onset} throughout. However, unlike $p=3$, for $p \ge 5$ multiple multisets can tie for the maximal value $G_{\max} := \max_{\mathcal{M}} G_p(\mathcal{M})$, and sign cancellation inside this max-$G$ cohort can lower $v_p(D_m)$. Since $v_p(E(m)) = v_p((m-1)!) + v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr)$ and $v_p\bigl(\sum_{\mathcal{M}} T(\mathcal{M})\bigr) \ge \min_{\mathcal{M}} v_p(T(\mathcal{M})) = -v_p((m-1)!) - G_{\max}$ by \eqref{eq:term-val}, one has $v_p(E(m)) = -G_{\max} + \delta$ with $\delta := v_p\bigl(p^{\,v_p((m-1)!) + G_{\max}}\sum_{\mathcal{M}} T(\mathcal{M})\bigr) \ge 0$ the exact order of vanishing of the normalized sum (the layers with $G_p(\mathcal{M}) < G_{\max}$ enter it with valuation $\ge 1$; consequently only the reduction modulo $p$ depends on the max-$G$ cohort alone: $\delta = 0$ iff the normalized cohort sum is a $p$-unit, whereas for $\delta \ge 1$ a lower layer starting at valuation $1$ may contribute to the normalized sum and alter $\delta$, so $\delta$ is in general the order of vanishing of the complete normalized sum, not of the cohort alone); hence
 \[
@@ -80,6 +80,22 @@ The census (exact denominators $D_m$ for every $p \le 113$, i.e.\ all $p$ with $
   v_p\bigl(\num(E(m))\bigr) = \max\bigl(0,\, \delta - G_{\max}\bigr),
 \]
 with $\delta = 0$ iff that normalized sum is a $p$-unit (no cancellation), and $\delta \ge 1$ requires at least two members in the max-$G$ cohort (their signs as rational numbers are irrelevant to the cancellation, which is a congruence modulo $p$). Writing $m^*$ for the $m$ of the first event at a given $p$, the first anomalous events ($\delta = 1$) occur at $p=23$ ($m^*=6$, $G_{\max}=0$, cohort of $56$ members with signs $27/29$; as $G_{\max}=0$ here, the factor $23$ shows up in the numerator, $23 \mid \num(E(6))$, rather than being missing from the denominator; the first \emph{denominator} drop at $p=23$ is at $m=27$, $G_{\max}=1$, in the residue class $m \equiv 6 \pmod{21}$), $p=29$ ($m^*=19$, $G_{\max}=1$), and $p=31$ ($m^*=22$, $G_{\max}=1$); greedy attains $G_{\max}$ in each case (with $C_p(\text{greedy})=0$), and in the census the next nine $m$ after each drop again carry $\delta = 0$ (the events recur only in the residue classes $m \equiv m^* \pmod{p-2}$, the Channel-B pattern of Observation~\ref{obs:FC-census}(iii) below).
+
+\begin{example}[$p=23$: the numerator event at $m=6$ and the first denominator drop at $m=27$]\label{ex:p23}
+At the first irregular prime the layer structure can be computed completely. At $m=6$ ($N=11<21$, so $q=0$) every part satisfies $n\le 11$, hence $R_{23}(\mathcal{M})=0$, and $r\le 11$ gives $m+r-1\le 16<23$, hence $P_{23}(\mathcal{M})=0$: all $56$ multisets of $11$ ($29$ with $r$ odd, $27$ with $r$ even) lie in the single layer $G=0=G_{\max}$, each with $v_{23}(T(\mathcal{M}))=0$. The normalized sum $\sum_{\mathcal{M}}T(\mathcal{M})=[u^{11}]A(u)^{-6}$ nevertheless has $v_{23}=1$ ($\delta=1$), so $v_{23}(E(6))=1$: $E(6)=-\tfrac{668288}{492567075}$ with $\num_6=-23\cdot 29056$ and $23\nmid D_6$, the factor $23$ appearing in the numerator. At $m=27$ ($N=53=2\cdot 21+11$, $q=2$; $v_{23}(26!)=1$) greedy is $\{21,21,11\}$ with $R_{23}=2$, $P_{23}=v_{23}(28!)=1$, $C_{23}(\text{greedy})=0$ and $G_{\max}=1$, and the layers are
+\[
+\begin{array}{c|r|r|l}
+G_p(\mathcal{M}) & \#\mathcal{M} & r\ \text{odd}/r\ \text{even} & (k,C_{23})\ \text{by}\ \eqref{eq:G-gap}\\
+\hline
+1 & 56 & 29/27 & (0,0)\\
+0 & 7980 & 4027/3953 & (1,0)\\
+-1 & 274295 & 139810/134485 & (1,1)\ \text{or}\ (2,0)\\
+-2 & 47600 & 21162/26438 & (2,1)
+\end{array}
+\]
+(exact enumeration of all $329931$ multisets of $53$). The normalized leading sum has $v_{23}=1$ ($\delta=1$), while the complete normalized sum has $v_{23}=-1$, so $v_{23}(E(27))=0$: $23\nmid D_{27}$ although greedy has $G_{\max}=1$ -- the first denominator drop, in the residue class $m\equiv 6\pmod{21}$ noted above. The leading layer of $m=27$ is the leading layer of $m=6$ with the two fillers $21,21$ adjoined, which is why both have $56$ members with the same sign balance; the layer $G=0$ ($k=1$: a single part with $v_{23}(n+2)=1$ and no carry) is the first lower layer able to enter the normalized sum at valuation $1$.
+\end{example}
+
 
 At the other end of the odd-prime scale, the drop mechanism is \emph{structurally absent}:
 
@@ -343,31 +359,32 @@ $P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$ (proved in Proposition~\ref{p
 
 \begin{table}[ht]
 \centering
-\caption{Census ranges of Chapter~\ref{ch:padic}. A range is the extent to which a statement has been checked, not a bound of its validity; the methods are described at the references given. The rows marked ``script'' are reproduced by \texttt{verify/run\_core\_checks.py} (which loads the census code of \texttt{numerics/ch\_p\_adic\_ext.py}); the other censuses are not (see the Introduction).}
+\caption{Census ranges of Chapter~\ref{ch:padic}. A range is the extent to which a statement has been checked, not a bound of its validity; the methods are described at the references given. The Status column separates three kinds of rows: statements proved in the text (with the range the script re-checks), checks reproduced by \texttt{verify/run\_core\_checks.py} (which loads the census code of \texttt{numerics/ch\_p\_adic\_ext.py}) without a general proof, and censuses not reproduced by the script (see the Introduction).}
 \label{tab:ch4-census}
 \small
-\begin{tabular}{@{}p{3.2cm}p{3.4cm}p{5.6cm}p{2.4cm}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.9cm}p{2.9cm}p{4.6cm}p{2.2cm}p{2.3cm}@{}}
 \toprule
-Census & Range & Statement & Reference \\
+Census & Range & Statement & Reference & Status \\
 \midrule
-Onset of odd primes (script) & every $5\le p\le113$ ($m\le60$) & $p \nmid D_m$ for $m<(p-1)/2$ and $v_p(D_{(p-1)/2})=1$; proved for all $p$ & Prop.~\ref{prop:onset} \\
-Anomalous events (script) & $p\le113$, $m\le60$ & first events $\delta=1$ at $(p,m)=(23,6)$ (numerator), $(29,19)$, $(31,22)$ (denominator drops); first $p=23$ denominator drop at $m=27$ & after \eqref{eq:term-val} \\
-$p=5$ closed forms & $2\le m\le 5000$ & identity of the triplet, $B$- and greedy forms of $G_5^{\mathrm{gr}}(m)$, eq.~\eqref{eq:G5} & Obs.~\ref{obs:p5-clean} \\
-$p=5$ valuation & $m\le 60$ & $v_5(\den E(m)) = G_5^{\mathrm{gr}}(m)$ against the Nemes recurrence; no $5 \mid \num(C[2m-1])$, no $5 \mid O_m$ & Obs.~\ref{obs:p5-clean} \\
-$p=5$ cohort & $m\le 60$ & the greedy max-$G$ cohort is a singleton & Obs.~\ref{obs:p5-clean}, Conj.~\ref{conj:p5-clean} \\
-$p=5$ coupling bounds & $m\le 200$, $1\le r<q$ & $2X\le q$, $2Y+2\ge r+1$; factorial embedding $v_5(X!)-v_5(Y!) \le v_5(q!)-v_5(r!)$ & Obs.~\ref{obs:p5-clean} \\
-Greedy identity, $p\in\{7,11,13,17,19\}$ & $2\le m\le 300$ & $v_p(\den E(m)) = G_p(\text{greedy})$; zero numerator events & Rem.~\ref{rem:greedy-general} \\
-Cohort census (script: $p=7,19$) & $2\le m\le 120$ & greedy is a max-$G$ maximizer (zero violations); $48/119$ ($p=7$) and $98/119$ ($p=19$) multi-cohort; all-tie criterion of the remark & Rem.~\ref{rem:greedy-general} \\
-No-beater inequality & $2\le m\le 300$, $p\in\{7,11,13,17,19\}$ & $C_p(\text{greedy}) \le k + C_p(\mathcal M)$ for every competitor $\mathcal M$ & Rem.~\ref{rem:greedy-general} \\
-Four irregularity families & $p\le 523$ ($98$ odd primes); Choi predicate by modular $(v,u)$-adic reversion through $K=360$ & pairwise distinct; incidence counts, exclusively-Choi primes, pairwise and triple intersections & Obs.~\ref{obs:four-families} \\
-Nemes-irregular density & $p\le 10^4$ & density $0.621 \to 1-e^{-1}$; drop multiplicities $\mathrm{Poisson}(1)|_{\ge1}$ & Obs.~\ref{obs:four-families} \\
-Numerator law & $2\le m\le 300$ & $v_2(\num_m) = m+1$, $\sgn(\num_m) = (-1)^{\lfloor m/2\rfloor}$, $\gcd(O_m,D_m) = 1$ & Obs.~\ref{obs:Om-bridge} \\
-Coprimality & $m\le 80$ & $\gcd(O_m,(m-1)!) = 1$ & Obs.~\ref{obs:Om-coprime} \\
-Catalan collapse $d=2$ & $m\le 200$ (census); $m\le10$ in the script & $E^{(2)}(m) = (-1)^m 4$ (proved for all $m$) & Prop.~\ref{prop:FC-core}(iii), Obs.~\ref{obs:FC-census}(i) \\
-Palindromic numerator & $m\le 60$ & $P_m(d)$ palindromic of degree $2m-2$ & Obs.~\ref{obs:FC-census}(ii) \\
-$2$-adic denominator law (Fuss--Catalan) & no separate range recorded & trichotomy in $d \bmod 4$ for $v_2(\den E^{(d)}(m))$ & Obs.~\ref{obs:FC-census}(ii) \\
-Sporadic denominators & $m\le 800$ ($p\le 503$); exact $c_{1,m}$ levels $m\le 400$ & channels A and B; residue classes mod $p-2$ & Obs.~\ref{obs:FC-census}(iii) \\
-No odd numerator event & $5\le p\le 500$, $m\le 800$ & no $p \mid \num(C[2m-1])$ with $2m-1 \ge 2p+1$ & Problem~\ref{prob:frob-cartier} \\
+Onset of odd primes & every $5\le p\le113$ ($m\le60$) & $p \nmid D_m$ for $m<(p-1)/2$ and $v_p(D_{(p-1)/2})=1$; proved for all $p$ & Prop.~\ref{prop:onset} & Proved for all odd $p$ (Prop.\ref{prop:onset}); the script reproduces the check \\
+Anomalous events & $p\le113$, $m\le60$ & first events $\delta=1$ at $(p,m)=(23,6)$ (numerator), $(29,19)$, $(31,22)$ (denominator drops); first $p=23$ denominator drop at $m=27$ & after \eqref{eq:term-val} & Script ($p\le113$, $m\le60$); no general statement \\
+$p=5$ closed forms & $2\le m\le 5000$ & identity of the triplet, $B$- and greedy forms of $G_5^{\mathrm{gr}}(m)$, eq.~\eqref{eq:G5} & Obs.~\ref{obs:p5-clean} & Census only \\
+$p=5$ valuation & $m\le 60$ & $v_5(\den E(m)) = G_5^{\mathrm{gr}}(m)$ against the Nemes recurrence; no $5 \mid \num(C[2m-1])$, no $5 \mid O_m$ & Obs.~\ref{obs:p5-clean} & Census only \\
+$p=5$ cohort & $m\le 60$ & the greedy max-$G$ cohort is a singleton & Obs.~\ref{obs:p5-clean}, Conj.~\ref{conj:p5-clean} & Script ($m\le60$) \\
+$p=5$ coupling bounds & $m\le 200$, $1\le r<q$ & $2X\le q$, $2Y+2\ge r+1$; factorial embedding $v_5(X!)-v_5(Y!) \le v_5(q!)-v_5(r!)$ & Obs.~\ref{obs:p5-clean} & Census only \\
+Greedy identity, $p\in\{7,11,13,17,19\}$ & $2\le m\le 300$ & $v_p(\den E(m)) = G_p(\text{greedy})$; zero numerator events & Rem.~\ref{rem:greedy-general} & Script: exact ground truth for $m\le12$; census to $m\le300$ \\
+Cohort census, $p\in\{7,19\}$ & $2\le m\le 120$ & greedy is a max-$G$ maximizer (zero violations); $48/119$ ($p=7$) and $98/119$ ($p=19$) multi-cohort; all-tie criterion of the remark & Rem.~\ref{rem:greedy-general} & Script ($m\le120$) \\
+No-beater inequality & $2\le m\le 300$, $p\in\{7,11,13,17,19\}$ & $C_p(\text{greedy}) \le k + C_p(\mathcal M)$ for every competitor $\mathcal M$ & Rem.~\ref{rem:greedy-general} & Script: exact ground truth for $m\le12$; census to $m\le300$ \\
+Four irregularity families & $p\le 523$ ($98$ odd primes); Choi predicate by modular $(v,u)$-adic reversion through $K=360$ & pairwise distinct; incidence counts, exclusively-Choi primes, pairwise and triple intersections & Obs.~\ref{obs:four-families} & Census only \\
+Nemes-irregular density & $p\le 10^4$ & density $0.621 \to 1-e^{-1}$; drop multiplicities $\mathrm{Poisson}(1)|_{\ge1}$ & Obs.~\ref{obs:four-families} & Census only \\
+Numerator law & $2\le m\le 300$ & $v_2(\num_m) = m+1$, $\sgn(\num_m) = (-1)^{\lfloor m/2\rfloor}$, $\gcd(O_m,D_m) = 1$ & Obs.~\ref{obs:Om-bridge} & Proved (Thm.\ref{thm:Om-bridge}); the script reproduces $m\le12$ \\
+Coprimality & $m\le 80$ & $\gcd(O_m,(m-1)!) = 1$ & Obs.~\ref{obs:Om-coprime} & Census only \\
+Catalan collapse $d=2$ & $m\le 200$ (census); $m\le10$ in the script & $E^{(2)}(m) = (-1)^m 4$ (proved for all $m$) & Prop.~\ref{prop:FC-core}(iii), Obs.~\ref{obs:FC-census}(i) & Proved for all $m$ (Prop.\ref{prop:FC-core}(iii)); script $m\le10$ \\
+Palindromic numerator & $m\le 60$ & $P_m(d)$ palindromic of degree $2m-2$ & Obs.~\ref{obs:FC-census}(ii) & Script: $m\le4$, $d\in\{2,3,5\}$; census to $m\le60$ \\
+$2$-adic denominator law (Fuss--Catalan) & no separate range recorded & trichotomy in $d \bmod 4$ for $v_2(\den E^{(d)}(m))$ & Obs.~\ref{obs:FC-census}(ii) & Census; range not recorded \\
+Sporadic denominators & $m\le 800$ ($p\le 503$); exact $c_{1,m}$ levels $m\le 400$ & channels A and B; residue classes mod $p-2$ & Obs.~\ref{obs:FC-census}(iii) & Census only \\
+No odd numerator event & $5\le p\le 500$, $m\le 800$ & no $p \mid \num(C[2m-1])$ with $2m-1 \ge 2p+1$ & Problem~\ref{prob:frob-cartier} & Census only (open problem) \\
 \bottomrule
 \end{tabular}
 \end{table}
