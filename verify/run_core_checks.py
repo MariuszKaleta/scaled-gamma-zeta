@@ -488,11 +488,13 @@ def main():
         return 1 / (2 * exp(1)) + 1j * mp.quad(f, [0, 1, 3]) - mp.quad(lambda x: phi(s, x), [0, 1])
 
     s14 = mp.mpf(1) / 4
-    grid = [abs(E_ram(s14 + 1j * mp.mpf(k) / 100)) for k in range(0, 201)]
+    grid = [abs(E_ram(s14 + 1j * mp.mpf(k) / 200)) for k in range(0, 401)]
     kmin = grid.index(min(grid))
-    ok("thm:E-nonvanishing grid: min_{t in [0,2], step 0.01} |E(1/4+it)| >= 0.2781",
-       min(grid) >= mp.mpf("0.2781"), f"min={mp.nstr(min(grid), 7)} at t={mp.nstr(mp.mpf(kmin) / 100, 5)}")
-    ok("thm:E-nonvanishing grid: minimum attained at the end point t = T_0 = 2", kmin == 200)
+    ok("thm:E-nonvanishing grid: min_{t in [0,2], step 0.005} |E(1/4+it)| >= 0.2781",
+       min(grid) >= mp.mpf("0.2781"), f"min={mp.nstr(min(grid), 7)} at t={mp.nstr(mp.mpf(kmin) / 200, 5)}")
+    ok("thm:E-nonvanishing grid certificate: min - 45*(0.005/2) >= 0.1656 (Lipschitz constant 45, grid step 0.005)",
+       min(grid) - 45 * mp.mpf("0.0025") >= mp.mpf("0.1656"), f"value={mp.nstr(min(grid) - 45 * mp.mpf('0.0025'), 7)}")
+    ok("thm:E-nonvanishing grid: minimum attained at the end point t = T_0 = 2", kmin == 400)
     lip = max(abs(mp.diff(lambda tt: E_ram(s14 + 1j * tt), mp.mpf(k) / 25)) for k in range(0, 51))
     ok("thm:E-nonvanishing Lipschitz: max_{[0,2]} |d/dt E(1/4+it)| <= 45", lip <= 45, f"max={mp.nstr(lip, 6)}")
     # second form of eq:E-ramanujan: E(s) = zst(3/2 - s)/sqrt(2 pi) - Int_0^inf phi_s(x) dx
@@ -879,6 +881,18 @@ def main():
     for _p, _cnt in ((7, 48), (19, 98)):
         _multi = sum(1 for _m in range(2, 121) if len(_cx.cohort_scan(_m, _p)[2]) > 1)
         ok(f"ch4 rem:greedy-general: {_cnt}/119 multi-element max-G cohorts at p={_p}, m=2..120", _multi == _cnt, f"{_multi}/119")
+    _sizes = {}
+    for _p, _ms in ((7, range(2, 8)), (11, range(2, 8)), (13, range(2, 7))):
+        _sizes[_p] = tuple(len(_cx.cohort_scan(_m, _p)[2]) for _m in _ms)
+    ok("ch4 rem:greedy-general: max-G cohort sizes at m=2.. (p=7: 3,1,2,1,1,3; p=11: 3,7,15,1,2,4; p=13: 3,7,15,29,1)",
+       _sizes == {7: (3, 1, 2, 1, 1, 3), 11: (3, 7, 15, 1, 2, 4), 13: (3, 7, 15, 29, 1)}, f"{_sizes}")
+    _alltie = {}
+    for _p, _m in ((7, 2), (11, 4), (13, 5), (17, 6), (17, 7)):
+        _alltie[(_p, _m)] = len(_cx.cohort_scan(_m, _p)[2])
+    _pn = {2: 3, 4: 15, 5: 30, 6: 56, 7: 101}
+    ok("ch4 rem:greedy-general: cohort = p(2m-1) (all tie) iff p > max(2m+1,3m-2); boundary cases (p,m)=(13,5): 29 = p(9)-1 (only {1^9} has G=-1), (17,7): 97 = p(13)-4 (multisets with r>=11 parts)",
+       _alltie == {(7, 2): 3, (11, 4): 15, (13, 5): 29, (17, 6): 56, (17, 7): 97}
+       and all((len(_cx.cohort_scan(_m, _p)[2]) == _pn[_m]) == (_p > max(2 * _m + 1, 3 * _m - 2)) for (_p, _m) in _alltie), f"{_alltie}")
 
     def _vp(n, p):
         v = 0
@@ -942,7 +956,7 @@ def main():
             _badg += (_Gmax > _greedy_G(_m, _p)) + (_Gmax != _dp_max_G(_m, _p))
         ok(f"ch4 no-beater: exact-Fraction ground truth p={_p}, m<=12: zero beaters, DP agrees, v_p(term) identity holds",
            _badg == 0 and _fails == 0, f"bad={_badg} fails={_fails}")
-    print("\n--- ch4 exact denominators D_m (m<=60): von Staudt--Clausen onset census and first anomalous events ---")
+    print("\n--- ch4 exact denominators D_m (m<=60): onset census (Prop. prop:onset) and first anomalous events ---")
     _NM = 119
     _Cs = [Fraction(0)] * (_NM + 1); _Cs[0] = Fraction(1)
     for _n in range(1, _NM + 1):
@@ -955,6 +969,17 @@ def main():
         v = 0
         while n % p == 0: n //= p; v += 1
         return v
+    _tabC = {3: Fraction(-2, 135), 5: Fraction(1, 2835), 7: Fraction(1, 25515), 9: Fraction(-281, 151559100), 11: Fraction(-5221, 29554024500)}
+    _tabC2 = {0: Fraction(1), 2: Fraction(1, 12), 4: Fraction(1, 864), 6: Fraction(-139, 777600), 8: Fraction(-571, 261273600), 10: Fraction(163879, 197522841600)}
+    _tabO = {2: 1, 3: 1, 4: 1, 5: 281, 6: 5221}
+    _tabD = {2: 135, 3: 2835, 4: 8505, 5: 12629925, 6: 492567075}
+    _tabv3 = {2: 3, 3: 4, 4: 5, 5: 8, 6: 9}
+    _tabE = {2: Fraction(-8, 135), 3: Fraction(-16, 2835), 4: Fraction(32, 8505), 5: Fraction(17984, 12629925), 6: Fraction(-668288, 492567075)}
+    ok("appendix tab:odd (all entries) and tab:coeffs columns C[2m], E(m): exact values C[2m-1], O_m, D_m, v_3(D_m) for m<=6",
+       all(_Cs[n] == v for n, v in _tabC.items()) and all(_Cs[n] == v for n, v in _tabC2.items())
+       and all(_Es[m] == _tabE[m] and _Es[m].denominator == _tabD[m] and _vpi(_Es[m].denominator, 3) == _tabv3[m]
+              and abs(_Es[m].numerator) == _tabO[m] * 2 ** (m + 1) for m in range(2, 7)),
+       f"E6={_Es[6]} O6={abs(_Es[6].numerator) // 2 ** 7 if abs(_Es[6].numerator) % 2 ** 7 == 0 else '?'}")
     def _vpfi(n, p):
         v = 0
         while n: n //= p; v += n
@@ -968,6 +993,14 @@ def main():
     _pr = [p for p in range(5, 114) if all(p % d for d in range(2, int(p ** 0.5) + 1))]
     _bad_onset = [p for p in _pr if next(m for m in range(2, 61) if _vpi(_Es[m].denominator, p) > 0) != (p - 1) // 2]
     ok("ch4 onset: every prime 5<=p<=113 first enters D_m at m=(p-1)/2 (m<=60)", not _bad_onset, f"bad={_bad_onset}")
+    _bad_onset2 = [p for p in _pr if _vpi(_Es[(p - 1) // 2].denominator, p) != 1 or _vpi(_Es[(p - 1) // 2].numerator, p) != 0]
+    ok("ch4 onset (Prop. prop:onset): v_p(D_{(p-1)/2}) = 1 and p does not divide num_{(p-1)/2} for every odd p<=113",
+       not _bad_onset2, f"bad={_bad_onset2}")
+    _e27 = (27, 23)
+    ok("ch4 first denominator drop at p=23: G_greedy(27) = 1, v_23(D_27) = 0, and delta=0 for m=28..36",
+       _greedy_G(27, 23) == 1 and _vpi(_Es[27].denominator, 23) == 0
+       and all(_vpi(_Es[m].denominator, 23) == _greedy_G(m, 23) and not _vpi(_Es[m].numerator, 23) for m in range(28, 37)),
+       f"G={_greedy_G(27, 23)} v={_vpi(_Es[27].denominator, 23)}")
     _ev = []
     for _p in (23, 29, 31):
         for _m in range(2, 61):

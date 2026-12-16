@@ -28,7 +28,7 @@ Consequently, although the canonical Weierstrass product
 \[
   \Phi_{\mathrm{W}}(s) := e^{-2s}\prod_{n \ge 1}\bigl[(1-s/s_n)e^{s/s_n}\,(1-s/\overline{s_n})e^{s/\overline{s_n}}\bigr]
 \]
-(pairing each $s_n$ with $\overline{s_n}$, legitimate since $\varphi(\overline{s}) = \overline{\varphi(s)}$; each factor $(1-s/s_n)e^{s/s_n}$ has value $1$ and derivative $-1/s_n+1/s_n=0$ at $s=0$, so $\Phi_{\mathrm{W}}(0)=1$ and $\Phi_{\mathrm{W}}'(0)=-2$) converges, \emph{granting the zero structure of (ii)}, to an entire function of order~$1$ with the same zeros and $1$-jet ($\varphi(0)=1$, $\varphi'(0)=-2$), $\Phi_{\mathrm{W}}(s) \neq \varphi(s)$: the logarithmic defect $-2s^2\log s$ prevents any classical Hadamard product representation of $\Yo$.
+(pairing each $s_n$ with $\overline{s_n}$, legitimate since $\varphi(\overline{s}) = \overline{\varphi(s)}$; each factor $(1-s/s_n)e^{s/s_n}$ has value $1$ and derivative $-1/s_n+1/s_n=0$ at $s=0$, so, with the $-2$ coming entirely from the prefactor $e^{-2s}$, $\Phi_{\mathrm{W}}(0)=1$ and $\Phi_{\mathrm{W}}'(0)=-2$) converges, \emph{granting the zero structure of (ii)}, to an entire function of order~$1$ with the same zeros and $1$-jet ($\varphi(0)=1$, $\varphi'(0)=-2$), $\Phi_{\mathrm{W}}(s) \neq \varphi(s)$: the logarithmic defect $-2s^2\log s$ prevents any classical Hadamard product representation of $\Yo$.
 \end{enumerate}
 \end{theorem}
 
@@ -61,7 +61,7 @@ Let $N$ be the total progeny of a critical Galton--Watson branching process with
 \begin{equation}\label{eq:borel-law}
   \Prob(N = n) = \frac{n^{n-1}e^{-n}}{n!} = a_n = \frac{1}{\sqrt{2\pi}\,n^{3/2}\gstar(n)} \qquad (n \ge 1),
 \end{equation}
-so the upper-branch rational moments of Theorem~\ref{thm:triple}(i) are $M_m = \E[N^{-m}]$ and $\zst(s) = \sqrt{2\pi}\,\E[N^{3/2-s}]$.
+so the upper-branch rational moments of Theorem~\ref{thm:triple}(i) are $M_m = \E[N^{-m}]$ and $\zst(s) = \sqrt{2\pi}\,\E[N^{3/2-s}]$ for $\ReE s>1$ (the expectation diverges for $\ReE s\le1$; elsewhere the identity is understood by analytic continuation).
 
 \begin{theorem}[Cubic Abel equation and the Borel--Tanner hierarchy]\label{thm:riccati}
 Let $L(t) := \E[e^{-tN}] = -W_0(-e^{-1-t})$ ($t > 0$) be the Laplace transform of $N$, and let $\rho(t) := -L'(t) = \E[N e^{-tN}] = L(t)/(1-L(t))$. Then:
@@ -86,7 +86,7 @@ Now let $\theta_s$ ($s > 0$) be the continuous Ramanujan parameter defined by
   = \sqrt{\frac{\pi s}{2}}\,\Yo(1/s)
   = s\int_0^{\infty} e^{-sx}\bigl(G_{\mathrm{o}}^{-1}\bigr)'(x)\dd x,
 \end{equation}
-here the equalities are exact algebra, not interpolations: the second uses $\gstar(s) = \Gamma(1+s)e^s/(\sqrt{2\pi}\,s^{s+1/2})$ together with $\Yo(1/s) = \gstar(s)\bigl(2Q(1+s,s)-1\bigr)$, so that $\sqrt{\pi s/2}\,\Yo(1/s) = e^s s^{-s}\Gamma(1+s)\bigl(Q(1+s,s)-\tfrac12\bigr) = e^s s^{-s}\Gamma(1+s)\bigl(\tfrac12 - P(1+s,s)\bigr)$; the third uses $\mathcal{L}[\rho_{\mathrm{odd}}](s) = \tfrac2s(1-\theta_s)$ with $\rho_{\mathrm{odd}} = 2\bigl(G_{\mathrm{o}}^{-1}\bigr)'$. At integers $s = n \in \N$ this agrees with Ramanujan's $\theta_n$ in $e^n/2 = \sum_{k=0}^{n-1} n^k/k! + \frac{n^n}{n!}\theta_n$, namely $1 - \theta_n = \frac{n!}{n^n}e^n\bigl(Q(n+1,n) - \tfrac12\bigr)$, with $\theta_0 = \tfrac12$ and $\theta_s \to \tfrac13$ as $s\to\infty$ \cite{Ramanujan1911,FGKP1995,AdellJodra2008,Volkmer2008,Koumandos2013,Bakan2016}.
+here the equalities are exact algebra, not interpolations: the second uses $\gstar(s) = \Gamma(1+s)e^s/(\sqrt{2\pi}\,s^{s+1/2})$ together with $\Yo(1/s) = \gstar(s)\bigl(2Q(1+s,s)-1\bigr)$, so that $\sqrt{\pi s/2}\,\Yo(1/s) = e^s s^{-s}\Gamma(1+s)\bigl(Q(1+s,s)-\tfrac12\bigr) = e^s s^{-s}\Gamma(1+s)\bigl(\tfrac12 - P(1+s,s)\bigr)$; the third uses $\mathcal{L}[\rhoadd](s) = \tfrac2s(1-\theta_s)$ with $\rhoadd = 2\bigl(G_{\mathrm{o}}^{-1}\bigr)'$. At integers $s = n \in \N$ this agrees with Ramanujan's $\theta_n$ in $e^n/2 = \sum_{k=0}^{n-1} n^k/k! + \frac{n^n}{n!}\theta_n$, namely $1 - \theta_n = \frac{n!}{n^n}e^n\bigl(Q(n+1,n) - \tfrac12\bigr)$, with $\theta_0 = \tfrac12$ and $\theta_s \to \tfrac13$ as $s\to\infty$ \cite{Ramanujan1911,FGKP1995,AdellJodra2008,Volkmer2008,Koumandos2013,Bakan2016}.
 
 \begin{theorem}[Continuous median-defect density $g = -6H''$]\label{thm:median-density}
 Put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so $H(0) = 0$, $H'(0) = \tfrac23$, and $H'(\infty) = \tfrac12$. Define $g(x) := -6 H''(x)$. Then $g$ is continuous on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
