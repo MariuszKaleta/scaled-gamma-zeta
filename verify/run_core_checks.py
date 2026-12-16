@@ -1198,6 +1198,45 @@ def main():
         if not (abs(_ap - _ref) <= _tb): _badcs.append((_xs, mp.nstr(abs(_ap - _ref), 3), mp.nstr(_tb, 3)))
     ok("ch2 lem:cut-sum: zst(-x) (eq:zst-J) equals the full cut sum (cuts k<=K) within the tail bound at x = 0.4, 2.3, 5.7",
        not _badcs, f"bad={_badcs}")
+    # ch2 obs:gap-census (census of the first four gaps n = 1..4, x in (0,4)): sign changes of
+    # zst(-x) on a grid of step 1/100 (grid points at half-integers of the step, brackets containing
+    # an integer pole skipped), each sign change refined by bisection to full precision; the six
+    # zeros are compared with the stated values (15 decimals) and the derivative is checked to be
+    # nonzero (simple zeros); the short spacings of the gaps n = 1 and n = 3 are compared.
+    _step = mp.mpf(1) / 100
+    _gp = [mp.mpf(1) / 200 + _i * _step for _i in range(0, 400)]
+    _gv = [_zst_negJ(_x) for _x in _gp]
+    _roots = []
+    for _i in range(len(_gp) - 1):
+        _a, _b = _gp[_i], _gp[_i + 1]
+        if any(_a < _m < _b for _m in (1, 2, 3)):
+            continue
+        if mp.sign(_gv[_i]) != mp.sign(_gv[_i + 1]):
+            _fa = _gv[_i]
+            for _ in range(200):
+                _c = (_a + _b) / 2
+                _fc = _zst_negJ(_c)
+                if mp.sign(_fc) == mp.sign(_fa):
+                    _a, _fa = _c, _fc
+                else:
+                    _b = _c
+                if _b - _a < mp.mpf(10) ** (-38):
+                    break
+            _roots.append((_a + _b) / 2)
+    _stated = [mp.mpf(_v) for _v in ("0.223335099793383", "0.920236787044144", "1.60580614615893",
+                                     "2.28521784492338", "2.96088696736283", "3.63412688486187")]
+    _n_ok = len(_roots) == 6
+    _dev = max([abs(_r - _st) for _r, _st in zip(_roots, _stated)] or [mp.inf])
+    _der = min([abs(mp.diff(_zst_negJ, _r)) for _r in _roots] or [mp.inf])
+    _ok = _n_ok and _dev < mp.mpf("5e-15") and _der > mp.mpf("1e-3") \
+        and abs((_roots[1] - _roots[0]) - mp.mpf("0.6969")) < mp.mpf("5e-5") \
+        and abs((_roots[4] - _roots[3]) - mp.mpf("0.6757")) < mp.mpf("5e-5") \
+        and _roots[0] < _roots[1] < 1 < _roots[2] < 2 < _roots[3] < _roots[4] < 3 < _roots[5] < 4
+    ok("ch2 obs:gap-census: exactly six sign changes of zst(-x) on (0,4) (grid 1/100), at the stated x (15 decimals), "
+       "with nonzero derivative; gaps n=1,3 hold two zeros each, n=2,4 one each; Delta_short(1)=0.6969..., Delta_short(3)=0.6757...",
+       _ok, f"n={len(_roots)} maxdev={mp.nstr(_dev, 3)} min|zst'|={mp.nstr(_der, 3)} "
+             f"D1={mp.nstr(_roots[1] - _roots[0], 8) if len(_roots) == 6 else '-'} "
+             f"D3={mp.nstr(_roots[4] - _roots[3], 8) if len(_roots) == 6 else '-'}")
     # ch2 prop:abscissae (group algebra l^1(Q_{>0})): the inverse of a(sigma) = sum w_n n^-sigma delta_n
     # is supported on N (divisor recursion c_1 = 1/w_1, c_n = -(1/w_1) sum_{d|n,d<n} w_{n/d} c_d);
     # check Z * Zinv = 1 on the half-plane and on the torus (Gelfand transform at random phases),
