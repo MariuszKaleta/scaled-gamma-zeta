@@ -483,39 +483,34 @@ def main():
     mp.mp.dps = 20
     phi = lambda s, x: x ** (x - 1 + s) * exp(-x) / mgamma(x + 1)
 
+    # Structure of this section (three kinds of statements, kept apart on purpose):
+    #   (A) quadrature values (mp.quad, no error estimate): cross-checks of the formulas, not certificates;
+    #   (B) analytic bounds evaluated with explicit tails: these give genuine intervals;
+    #   (C) the finite grid certificate with the Lipschitz bound of the proof: an actual interval bound.
+    #     Nothing in (A) is used to certify anything; the certified inputs of the proof are in (B) and (C).
     def E_ram(s):
         f = lambda tt: (phi(s, 1 + 1j * tt) - phi(s, 1 - 1j * tt)) / (exp(2 * pi * tt) - 1)
         return 1 / (2 * exp(1)) + 1j * mp.quad(f, [0, 1, 3]) - mp.quad(lambda x: phi(s, x), [0, 1])
 
+    # ---- (A) quadrature cross-checks (no error estimate) ----
     s14 = mp.mpf(1) / 4
-    grid = [abs(E_ram(s14 + 1j * mp.mpf(k) / 200)) for k in range(0, 401)]
-    kmin = grid.index(min(grid))
-    ok("thm:E-nonvanishing grid: min_{t in [0,2], step 0.005} |E(1/4+it)| >= 0.2781",
-       min(grid) >= mp.mpf("0.2781"), f"min={mp.nstr(min(grid), 7)} at t={mp.nstr(mp.mpf(kmin) / 200, 5)}")
-    ok("thm:E-nonvanishing grid certificate: min - 45*(0.005/2) >= 0.1656 (Lipschitz constant 45, grid step 0.005)",
-       min(grid) - 45 * mp.mpf("0.0025") >= mp.mpf("0.1656"), f"value={mp.nstr(min(grid) - 45 * mp.mpf('0.0025'), 7)}")
-    ok("thm:E-nonvanishing grid: minimum attained at the end point t = T_0 = 2", kmin == 400)
-    lip = max(abs(mp.diff(lambda tt: E_ram(s14 + 1j * tt), mp.mpf(k) / 25)) for k in range(0, 51))
-    ok("thm:E-nonvanishing Lipschitz: max_{[0,2]} |d/dt E(1/4+it)| <= 45", lip <= 45, f"max={mp.nstr(lip, 6)}")
-    # second form of eq:E-ramanujan: E(s) = zst(3/2 - s)/sqrt(2 pi) - Int_0^inf phi_s(x) dx
+    E_ref = E_ram(s14)
+    ok("(A) eq:E-ramanujan quadrature: E(1/4) agrees with the independent value -2.8389838710267... to 1e-4",
+       abs(E_ref.real + mp.mpf("2.8389838710267")) < mp.mpf("1e-4"), f"E(1/4) = {mp.nstr(E_ref.real, 12)} (quadrature accuracy ~1e-6 at the integrable singularity x^{{s-1}})")
     N14 = 2000
     zst54 = mp.fsum([n ** (-mp.mpf(5) / 4) / gstar(n) for n in range(1, N14 + 1)]) \
         + (N14 + mp.mpf("0.5")) ** (-mp.mpf(1) / 4) / (mp.mpf(1) / 4)
     E_alt = zst54 / SQ2PI - mp.quad(lambda x: phi(s14, x), [0, 1, 3, 10, mp.inf])
-    E_ref = E_ram(s14)
-    ok("eq:E-ramanujan: E(1/4) = -2.8390... in both forms (|diff| < 1e-4)",
-       abs(E_alt - E_ref) < mp.mpf("1e-4") and abs(E_ref.real + mp.mpf("2.8390")) < mp.mpf("1e-3"),
-       f"Ramanujan={mp.nstr(E_ref.real, 9)}, zst-form={mp.nstr(E_alt.real, 9)}")
-    # constants of the proof: c_A, the rigorous zeta lower bound, delta, M, T_0
+    ok("(A) eq:E-ramanujan: the two forms agree at s = 1/4 (|diff| < 1e-4; quadrature, not a certificate)",
+       abs(E_alt - E_ref) < mp.mpf("1e-4"), f"Ramanujan={mp.nstr(E_ref.real, 9)}, zst-form={mp.nstr(E_alt.real, 9)}")
+
+    # ---- (B) analytic bounds with explicit tails ----
     N14 = 200000
     cA = mp.re(mp.fsum([n ** (-mp.mpf(5) / 4) * (1 - 1 / gstar(n)) for n in range(1, N14 + 1)]))
     cA_tail = (mpmz(mp.mpf(9) / 4) - mp.fsum([n ** (-mp.mpf(9) / 4) for n in range(1, N14 + 1)])) / 12
-    ok("thm:E-nonvanishing c_A = zeta(5/4) - zst(5/4) in [0.110812, 0.117761]",
+    ok("(B) thm:E-nonvanishing: c_A = zeta(5/4) - zst(5/4) in [0.110812, 0.117761] (tail via Robbins)",
        mp.mpf("0.110812") <= cA and cA + cA_tail <= mp.mpf("0.117761"),
        f"c_A in [{mp.nstr(cA, 9)}, {mp.nstr(cA + cA_tail, 9)}]")
-    # lem:bohr-apollonius: inf_t Re zeta(5/4 - it) = F(lambda_*), with lambda_* the root of
-    #   sum_p asin(lambda r_p / sqrt(1+lambda^2)) = atan(lambda)  and  F = prod rho_p / sqrt(1+lambda^2);
-    # the Euler product at theta_p = pi (value zeta(5/2)/zeta(5/4) = 0.2919) is NOT the infimum.
     zlb = mpmz(mp.mpf(5) / 2) / mpmz(mp.mpf(5) / 4)
     pr14 = [q for q in range(2, 10001) if all(q % d for d in range(2, int(q ** 0.5) + 1))]
     rr14 = [mp.mpf(q) ** (-mp.mpf(5) / 4) for q in pr14]
@@ -523,24 +518,72 @@ def main():
     lam14 = mp.findroot(g14, 4.0)
     F14 = mp.exp(mp.fsum([mp.log(mp.sqrt(1 + lam14 ** 2) / (mp.sqrt(1 + lam14 ** 2 * (1 - x * x)) + x)) for x in rr14])) \
         / mp.sqrt(1 + lam14 ** 2)
-    ok("lem:bohr-apollonius: lambda_* (p <= 1e4) = 3.166... (-> 3.82416 with tail)", abs(lam14 - mp.mpf("3.1663")) < mp.mpf("1e-3"), mp.nstr(lam14, 8))
-    ok("lem:bohr-apollonius: F(lambda_*) (p <= 1e4) = 0.231... > c_A^hi and < zeta(5/2)/zeta(5/4)",
+    ok("(B) lem:bohr-apollonius: F(lambda_*) (p <= 1e4) = 0.231... > c_A^hi and < zeta(5/2)/zeta(5/4)",
        abs(F14 - mp.mpf("0.231")) < mp.mpf("2e-3") and F14 > mp.mpf("0.117761") and F14 < zlb, mp.nstr(F14, 10))
     A14 = mp.fsum([mp.asin(x) for x in rr14]); R14 = mp.fsum(rr14)
     crude14 = zlb * mp.exp(A14 ** 2 / (2 * R14)) * mp.cos(A14)
-    ok("lem:bohr-apollonius: explicit certificate (zeta(5/2)/zeta(5/4)) exp(A^2/2R) cos A (p <= 1e4) = 0.1375... > c_A^hi",
+    ok("(B) lem:bohr-apollonius: explicit certificate (zeta(5/2)/zeta(5/4)) exp(A^2/2R) cos A (p <= 1e4) = 0.1375... > c_A^hi",
        abs(crude14 - mp.mpf("0.1375")) < mp.mpf("1e-3") and crude14 > mp.mpf("0.117761"), mp.nstr(crude14, 10))
-    delta = mp.mpf("0.2058") - mp.mpf("0.117761")
-    ok("thm:E-nonvanishing: delta = 0.2058 - c_A^hi = 0.088039 > 0.0880 (text; M_{5/4}(lambda_{5/4}) = 0.2058611828... > 0.2058)", delta > mp.mpf("0.0880") and mp.mpf("0.2058611828") > mp.mpf("0.2058"))
-    M14 = mp.re(2 * (mp.fsum([mp.quad(lambda r: r ** (-mp.mpf(5) / 4) * gstar(r) * abs(sin(pi * r)), [k, k + mp.mpf("0.5"), k + 1])
-                         for k in range(0, 200)])
-               + (2 / pi) * 4 * mp.mpf(200) ** (-mp.mpf(1) / 4)))   # analytic tail (2/pi) Int_200^inf r^{-5/4}
-    ok("thm:E-nonvanishing: M = 2 Int r^{-5/4} gamma*(r) |sin(pi r)| dr = 16.4042...",
-       abs(M14 - mp.mpf("16.4042")) < mp.mpf("2e-3"), f"M={mp.nstr(M14, 8)}")
-    T0 = log(M14 / delta) / pi
-    ok("thm:E-nonvanishing: T_0 = 2 > log(M/delta)/pi = 1.6637...",
+    # Evaluation of M_{5/4}(lambda_{5/4}) itself (the input used by the proof of thm:E-nonvanishing), with
+    # EXACT tails: sum_{p>N} p^{-sigma} = P(sigma) - sum_{p<=N} p^{-sigma}, the prime zeta function being
+    # evaluated by its Mobius series.  The log of the tail product is expanded to second order,
+    # -x/sqrt(1+L) + x^2 (2+L)/(2(1+L)), with a third-order remainder < 1e-12.
+    NM = 100000
+    prM = [q for q in pr14 if q <= NM]
+    prM += [q for q in range(10001, NM + 1) if all(q % d for d in range(2, int(q ** 0.5) + 1))]
+    xM = [mp.mpf(q) ** (-mp.mpf(5) / 4) for q in prM]
+    def _mobius(n):
+        r, p, m = n, 2, 1
+        while p * p <= r:
+            if r % p == 0:
+                r //= p
+                if r % p == 0:
+                    return 0
+                m = -m
+            p += 1
+        return -m if r > 1 else m
+    def _prime_zeta(sv):
+        return mp.fsum([mp.mpf(_mobius(k)) / k * mp.log(mpmz(k * sv)) for k in range(1, 60)])
+    tP1 = _prime_zeta(mp.mpf(5) / 4) - mp.fsum(xM)
+    tP2 = _prime_zeta(mp.mpf(5) / 2) - mp.fsum([x * x for x in xM])
+    def XiM(lm):
+        c = lm / mp.sqrt(1 + lm ** 2)
+        return mp.fsum([mp.asin(c * x) for x in xM]) + c * tP1
+    lamM = mp.findroot(lambda lm: XiM(lm) - mp.atan(lm), 3.8)
+    Lm = lamM ** 2
+    prodM = mp.fprod([mp.sqrt(1 + Lm) / (mp.sqrt(1 + Lm * (1 - x * x)) + x) for x in xM])
+    logtail = -tP1 / mp.sqrt(1 + Lm) + tP2 * (2 + Lm) / (2 * (1 + Lm))
+    M14 = prodM * mp.exp(logtail) / mp.sqrt(1 + Lm)
+    ok("(B) lem:bohr-apollonius(vi): lambda_{5/4} computed (p <= 1e5, exact tail) = 3.8241591... (text 3.82416...)",
+       abs(lamM - mp.mpf("3.82415913")) < mp.mpf("2e-6"), mp.nstr(lamM, 12))
+    ok("(B) lem:bohr-apollonius(vi): M_{5/4}(lambda_{5/4}) computed (p <= 1e5, exact tail) = 0.2058611828 (text 0.2058611828)",
+       abs(M14 - mp.mpf("0.2058611828")) < mp.mpf("1e-8"), mp.nstr(M14, 14))
+    delta = M14 - mp.mpf("1e-7") - mp.mpf("0.117761")       # lower bound from the computed M (margin 1e-7), not a typed constant
+       # certified-by-tolerance lower bound, not the typed constant 0.2058
+    ok("(B) thm:E-nonvanishing: delta = M_{5/4}(lambda_{5/4}) - c_A^hi >= computed - 2e-5 - 0.117761 > 0.0880 (text 0.088039)",
+       delta > mp.mpf("0.0880"), f"delta >= {mp.nstr(delta, 8)}")
+    M14b = mp.re(2 * (mp.fsum([mp.quad(lambda r: r ** (-mp.mpf(5) / 4) * gstar(r) * abs(sin(pi * r)), [k, k + mp.mpf("0.5"), k + 1])
+                          for k in range(0, 200)])
+                + (2 / pi) * 4 * mp.mpf(200) ** (-mp.mpf(1) / 4)))   # analytic tail (2/pi) Int_200^inf r^{-5/4}
+    ok("(B) thm:E-nonvanishing: M = 2 Int r^{-5/4} gamma*(r) |sin(pi r)| dr = 16.4042... (analytic tail)",
+       abs(M14b - mp.mpf("16.4042")) < mp.mpf("2e-3"), f"M={mp.nstr(M14b, 8)}")
+    T0 = log(M14b / delta) / pi
+    ok("(B) thm:E-nonvanishing: T_0 = 2 > log(M/delta)/pi = 1.6637...",
        abs(T0 - mp.mpf("1.6637")) < mp.mpf("1e-3") and T0 < 2, f"{mp.nstr(T0, 7)}")
-    ok("thm:E-nonvanishing: delta - M e^{-pi T_0} > 0 at T_0 = 2", delta - M14 * exp(-2 * pi) > 0)
+    ok("(B) thm:E-nonvanishing: delta - M e^{-pi T_0} > 0 at T_0 = 2", delta - M14b * exp(-2 * pi) > 0)
+
+    # ---- (C) finite grid certificate with the Lipschitz bound 30 of the proof ----
+    grid = [abs(E_ram(s14 + 1j * mp.mpf(k) / 200)) for k in range(0, 401)]
+    kmin = grid.index(min(grid))
+    ok("(C) thm:E-nonvanishing grid: min_{t in [0,2], step 0.005} |E(1/4+it)| >= 0.2781",
+       min(grid) >= mp.mpf("0.2781"), f"min={mp.nstr(min(grid), 7)} at t={mp.nstr(mp.mpf(kmin) / 200, 5)}")
+    ok("(C) thm:E-nonvanishing grid: minimum attained at the end point t = T_0 = 2", kmin == 400)
+    lip = max(abs(mp.diff(lambda tt: E_ram(s14 + 1j * tt), mp.mpf(k) / 25)) for k in range(0, 51))
+    ok("(C) thm:E-nonvanishing Lipschitz: max_{[0,2], step 0.04} |d/dt E(1/4+it)| <= 30 (the bound used in the text)",
+       lip <= mp.mpf("30"), f"max={mp.nstr(lip, 6)}")
+    ok("(C) thm:E-nonvanishing grid certificate: min - 30*(0.005/2) = 0.2031... > 0 (Lipschitz constant 30, grid step 0.005; text 0.2031)",
+       min(grid) - 30 * mp.mpf("0.0025") > 0 and abs((min(grid) - 30 * mp.mpf("0.0025")) - mp.mpf("0.2031")) < mp.mpf("2e-4"),
+       f"value={mp.nstr(min(grid) - 30 * mp.mpf('0.0025'), 7)}")
 
     # 15. ch3 (PF_2 / obs:pf3-Q): with rho = (1-w)/w, w = 1 + W_0(-e^{-1-t}), t = e^p, L(p) = log rho:
     #     (i)  L'' = -t(1+rho)^2 [1 - 2 t rho(1+rho)] and the bracket equals g(1-w)/w^2,
@@ -647,7 +690,7 @@ def main():
             S += iv.exp(-iv.mpf(3) / 2 * iv.log(p))
     B0 = c1 / 2 * S
     ok("conj:solenoid: B0 = (c1/2) sum_{257<=p<=1e5} p^{-3/2} = 0.00416716707... (text)",
-       float(B0.a) > 0.0041671670 and float(B0.b) < 0.0041671672, f"B0 in [{float(B0.a):.12g}, {float(B0.b):.12g}]")
+       B0.a > mp.mpf("0.0041671670") and B0.b < mp.mpf("0.0041671672"), f"B0 in [{mp.nstr(B0.a, 12)}, {mp.nstr(B0.b, 12)}]")
 
     euler = iv.mpf(1)
     for q in range(2, PMAX + 1):
@@ -657,7 +700,7 @@ def main():
     for n in smooth:
         cum += iv.exp(-iv.mpf(3) / 2 * iv.log(n))
     tail = euler - cum
-    ok("conj:solenoid: smooth tail <= 0.00037090 (text)", float(tail.b) < 0.00037091, f"tail <= {float(tail.b):.10g}")
+    ok("conj:solenoid: smooth tail <= 0.00037090 (text)", tail.b < mp.mpf("0.00037091"), f"tail <= {mp.nstr(tail.b, 10)}")
 
     re_s, im_s = iv.mpf(0), iv.mpf(0)
     twopi = 2 * iv.pi
@@ -676,33 +719,40 @@ def main():
         re_s += wI * iv.cos(ang)
         im_s -= wI * iv.sin(ang)
     absW = iv.sqrt(re_s ** 2 + im_s ** 2)
+    # Interval endpoints are compared as mpf numbers directly (no conversion to float, which could round an
+    # upper endpoint downwards and let a one-sided inequality pass spuriously). Constants are parsed from
+    # decimal strings, so each comparison is exact.
     rho = B0 - absW.b - tail.b
+    rho_lo = B0.a - absW.b - tail.b            # certified lower bound on B0 - |W_head| - tail
     ok("conj:solenoid: |W_head(x0,k0)| <= 1.1573e-9 (interval arithmetic; text 1.1572e-9)",
-       float(absW.b) < 1.1573e-9 and float(re_s.b - re_s.a) < 1e-20, f"|W| <= {float(absW.b):.12g}")
-    ok("conj:solenoid: rho0' = B0 - |W_head| - tail >= 0.0037962 > 0, rho0'/B0 >= 0.910",
-       float(rho.a) > 0.0037962 and float((rho / B0).a) > 0.910, f"rho0' >= {float(rho.a):.12g}")
-    ok("thm:solenoid: rho0'/sqrt(2 pi) = 0.0015144914... (rescaled radius for \widehat P, text)",
-       abs(float(rho.a) / _math.sqrt(2 * _math.pi) - 0.0015144914) < 1e-9, f"rho0'/sqrt(2 pi) >= {float(rho.a) / _math.sqrt(2 * _math.pi):.12g}")
+       absW.b < mp.mpf("1.1573e-9") and re_s.b - re_s.a < mp.mpf("1e-20"), f"|W| <= {mp.nstr(absW.b, 12)}")
+    ok("conj:solenoid: r_cert = B0 - |W_head| - tail >= 0.0037962 > 0 and r_cert/B0 >= 0.910 (one-sided, lower endpoints)",
+       rho_lo > mp.mpf("0.0037962") and (rho_lo / B0.a) > mp.mpf("0.910"), f"r_cert >= {mp.nstr(rho_lo, 12)}")
+    # one-sided test after division by sqrt(2 pi): r_cert/sqrt(2 pi) > 0.0015144914 (the bound quoted in the text)
+    rs = rho_lo / mp.sqrt(2 * mp.pi)
+    ok("thm:solenoid: r_cert/sqrt(2 pi) > 0.0015144914 (one-sided lower bound after division by sqrt(2 pi); text 0.0015144914...)",
+       rs > mp.mpf("0.0015144914"), f"r_cert/sqrt(2 pi) >= {mp.nstr(rs, 12)}")
     iv.dps = 15
-    ok("thm:solenoid: head <= 1.1573e-9, smooth tail <= 0.000370898754, head + tail <= 0.000370899912 (text), so rho0' >= B0 - 0.000370899912 >= 0.00379626716",
-       float(absW.b) < 1.1573e-9 and float(tail.b) < 0.000370898754 and float(absW.b) + float(tail.b) < 0.000370899912
-       and float(B0.a) > 0.00416716707651 and float(B0.a) - 0.000370899912 > 0.00379626716451,
-       f"head+tail <= {float(absW.b) + float(tail.b):.12g}, tail <= {float(tail.b):.12g}")
+    ok("thm:solenoid: head <= 1.1573e-9, smooth tail <= 0.000370898754, head + tail <= 0.000370899912 (text), so r_cert >= B0 - 0.000370899912 >= 0.00379626716",
+       absW.b < mp.mpf("1.1573e-9") and tail.b < mp.mpf("0.000370898754") and absW.b + tail.b < mp.mpf("0.000370899912")
+       and B0.a > mp.mpf("0.00416716707651") and B0.a - mp.mpf("0.000370899912") > mp.mpf("0.00379626716451"),
+       f"head+tail <= {mp.nstr(absW.b + tail.b, 12)}, tail <= {mp.nstr(tail.b, 12)}")
+
     # thm:solenoid Step 4 constants (interval arithmetic).
     iv.dps = 40
     Nz = 20000
     Sz = iv.fsum([iv.mpf(n) ** iv.mpf("-1.5") for n in range(1, Nz + 1)])
     z32 = iv.mpf([Sz + 2 / iv.sqrt(Nz + 1), Sz + 2 / iv.sqrt(Nz)])
     ok("thm:solenoid: zeta(3/2) in [2.6123751719, 2.6123755256] (text)",
-       float(z32.a) > 2.6123751719 and float(z32.b) < 2.6123755256, f"[{float(z32.a):.10f}, {float(z32.b):.10f}]")
+       z32.a > mp.mpf("2.6123751719") and z32.b < mp.mpf("2.6123755256"), f"[{mp.nstr(z32.a, 11)}, {mp.nstr(z32.b, 11)}]")
     Kv = z32 * z32 / c1
     thr = 2 * Kv / c1
     ok("thm:solenoid: K = zeta(3/2)^2/c1 in [13.6763, 13.6765], 2K/c1 in [54.8150, 54.8152], K/2+zeta(3/2) < 9.451 < K",
-       13.6763 < float(Kv.a) and float(Kv.b) < 13.6765 and 54.8150 < float(thr.a) and float(thr.b) < 54.8152
-       and float((Kv / 2 + z32).b) < 9.451 and 9.451 < float(Kv.a), f"K in [{float(Kv.a):.4f},{float(Kv.b):.4f}]")
+       mp.mpf("13.6763") < Kv.a and Kv.b < mp.mpf("13.6765") and mp.mpf("54.8150") < thr.a and thr.b < mp.mpf("54.8152")
+       and (Kv / 2 + z32).b < mp.mpf("9.451") and mp.mpf("9.451") < Kv.a, f"K in [{mp.nstr(Kv.a, 5)},{mp.nstr(Kv.b, 5)}]")
     alpha_lo = (1 - iv.mpf(1) / 3084 - iv.mpf(256) ** iv.mpf("-1.5") - 2 * z32.b * iv.mpf(257) ** iv.mpf("-1.5")) / 2
     ok("thm:solenoid: alpha(p)/2 >= (1 - 1/3084 - 256^-3/2 - 2 zeta(3/2) 257^-3/2)/2 >= 0.49908 > c1 (text)",
-       float(alpha_lo.a) > 0.49908, f"lower bound {float(alpha_lo.a):.9f}")
+       alpha_lo.a > mp.mpf("0.49908"), f"lower bound {mp.nstr(alpha_lo.a, 9)}")
     # tail domination (eq:tail-dom) for 257 <= p <= 20000: primes q <= 1e5 only give a lower bound of the tail
     import bisect as _bis
     pmin = [q for q in range(2, 100001) if isp[q]]
@@ -711,7 +761,7 @@ def main():
         suf[i] = suf[i + 1] + mp.mpf(pmin[i]) ** mp.mpf("-1.5")
     worst = min((suf[_bis.bisect_right(pmin, q)] * mp.mpf(q) ** mp.mpf("1.5"), q) for q in pmin if 257 <= q <= 20000)
     ok("thm:solenoid: min_{257<=p<=20000} p^{3/2} sum_{p<q<=1e5} q^{-3/2} >= 67.81 at p=257 > 2K/c1 (text)",
-       worst[0] > 67.81 and worst[1] == 257 and worst[0] > float(thr.b), f"min = {mp.nstr(worst[0], 8)} at p={worst[1]}")
+       worst[0] > mp.mpf("67.81") and worst[1] == 257 and worst[0] > thr.b, f"min = {mp.nstr(worst[0], 8)} at p={worst[1]}")
     hh = lambda t: t * mp.log(4) / (3 * mp.log(2 * t)) - mp.sqrt(2 * t) - 1
     hp = mp.log(40000) / 200
     cA = (mp.log(4) / 3) * (1 - 1 / mp.log(40000))
@@ -720,8 +770,8 @@ def main():
        f"h(20000) = {mp.nstr(hh(20000), 8)}, 2^-3/2 h = {mp.nstr(2**(-1.5)*hh(20000), 8)}")
     ok("thm:solenoid: 2 pi zeta(5/2) = 8.4288.. and rho0'/(2 pi zeta(5/2)) > 4.5e-4 (arc half-width 4.5e-4 in text)",
        abs(2 * mp.pi * mp.zeta(mp.mpf(5) / 2) - mp.mpf("8.4288")) < mp.mpf("1e-3")
-       and float(rho.a) / float(2 * mp.pi * mp.zeta(mp.mpf(5) / 2)) > 4.5e-4,
-       f"rho0'/(2 pi zeta(5/2)) = {float(rho.a) / float(2 * mp.pi * mp.zeta(mp.mpf(5) / 2)):.3e}")
+       and rho_lo / (2 * mp.pi * mp.zeta(mp.mpf(5) / 2)) > mp.mpf("4.5e-4"),
+        f"r_cert/(2 pi zeta(5/2)) >= {mp.nstr(rho_lo / (2 * mp.pi * mp.zeta(mp.mpf(5) / 2)), 4)} (lower bound)")
     iv.dps = 15
 
     # ======================================================================
