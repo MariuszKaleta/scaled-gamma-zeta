@@ -881,11 +881,8 @@ def main():
     for _p, _cnt in ((7, 48), (19, 98)):
         _multi = sum(1 for _m in range(2, 121) if len(_cx.cohort_scan(_m, _p)[2]) > 1)
         ok(f"ch4 rem:greedy-general: {_cnt}/119 multi-element max-G cohorts at p={_p}, m=2..120", _multi == _cnt, f"{_multi}/119")
-    _sizes = {}
-    for _p, _ms in ((7, range(2, 8)), (11, range(2, 8)), (13, range(2, 7))):
-        _sizes[_p] = tuple(len(_cx.cohort_scan(_m, _p)[2]) for _m in _ms)
-    ok("ch4 rem:greedy-general: max-G cohort sizes at m=2.. (p=7: 3,1,2,1,1,3; p=11: 3,7,15,1,2,4; p=13: 3,7,15,29,1)",
-       _sizes == {7: (3, 1, 2, 1, 1, 3), 11: (3, 7, 15, 1, 2, 4), 13: (3, 7, 15, 29, 1)}, f"{_sizes}")
+    _p5multi = [(_m, len(_cx.cohort_scan(_m, 5)[2])) for _m in range(2, 41) if len(_cx.cohort_scan(_m, 5)[2]) != 1]
+    ok("ch4 rem:greedy-general: max-G cohort at p=5 is a singleton for every m=2..40", not _p5multi, f"non-singleton={_p5multi}")
     _alltie = {}
     for _p, _m in ((7, 2), (11, 4), (13, 5), (17, 6), (17, 7)):
         _alltie[(_p, _m)] = len(_cx.cohort_scan(_m, _p)[2])

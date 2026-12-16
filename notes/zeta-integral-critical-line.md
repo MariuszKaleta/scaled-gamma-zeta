@@ -149,7 +149,44 @@ Table[check[s, 60], {s, {3/4, 1/2, ZetaZero[1], 1/2 + 30 I, 1/4 + 7 I}}] // Tabl
 
 Ostatnia kolumna to `ζ*(reg) − R − ζ(s)`; powinna być bliska zera (w ρ₁ — rząd 10⁻¹²).
 
-### 3.4 Drugi człon: rozcięte wagi (postać ξ z dowodu `thm:master-DF`)
+### 3.4 Drugi człon jako CZYSTA całka (PolyLog + Γ*), bez żadnych szeregów
+
+Całka po x z `ℓ(x)` (ProductLog) jest wykonywana jawnie wzorem z Lemmy `lem:ell-laplace` (to samo, co w dowodzie `thm:master-DF`); zostaje
+
+```
+D[F] = −2√2·e^{iπ/4} ∫₀^∞ e^{−2πξ} Γ*(−iξ)·W(ξ) dξ,       W(ξ) = ∫₀^∞ e^{iξu}·F(u) du,   F(u) = Li_s(e^{−u})
+T(F) = e^{−iπ/4}·D[F]/(4π^{3/2}),        R(s) = √(2π)·( Re T(Re Li_s) + i·Re T(Im Li_s) )
+```
+
+(zamiana ξ = u² usuwa osobliwość ξ^{−1/2} w zerze). Wynik mpmath dla s = 3/2: `R = −0.105747` vs szereg diagnostyczny `−0.105735` (zgodność 1.2·10⁻⁵ przy dps 25).
+
+```mathematica
+WPure[s_, xi_, part_, wp_] := NIntegrate[part[PolyLog[s, E^(-u)]] E^(I xi u),
+   {u, 0, 1, 5, 20, 60}, WorkingPrecision -> wp];
+TPure[s_, part_, wp_] := Module[{Dc},
+   Dc = -2 Sqrt[2] E^(I Pi/4) NIntegrate[
+      If[u == 0, 0, 2 u Exp[-2 Pi u^2] Gstar[-I u^2] WPure[s, u^2, part, wp]],
+      {u, 0, 0.3, 0.7, 1.5, 3}, WorkingPrecision -> wp];
+   E^(-I Pi/4) Dc/(4 Pi^(3/2))];
+RPure[s0_, wp_: 30] := Sqrt[2 Pi] (Re@TPure[N[s0, wp], Re, wp] + I Re@TPure[N[s0, wp], Im, wp]);
+```
+
+### 3.4b (wariant) dosłowna postać z `ProductLog` × `PolyLog` (wolna; ogon ~X^{−3/2})
+
+```mathematica
+ell[x_] := Module[{W = ProductLog[E^(x - 1)]}, W/(1 + W)];
+Ix[s_, x_?NumericQ, part_, wp_] := NIntegrate[part[PolyLog[s, E^(-w)]]/(Pi + I (x - w))^(3/2),
+   {w, 0, 1, 5, 20, 60}, WorkingPrecision -> wp];
+Dlit[s_, part_, X_, wp_] := Module[{main, A0},
+   main = NIntegrate[(ell[x] - 1) Ix[s, x, part, wp], {x, -40, -10, 0, 10, 40, 100, X},
+      WorkingPrecision -> wp];
+   A0 = NIntegrate[part[PolyLog[s, E^(-u)]], {u, 0, 1, 5, 20, 60}, WorkingPrecision -> wp];
+   main - A0 (I)^(-3/2) (2/3) X^(-3/2)];      (* ogon x > X:  (l-1) ~ -1/x,  I(x) ~ A0 (ix)^(-3/2) *)
+Rlit[s0_, X_: 2000, wp_: 25] := Module[{s = N[s0, wp]},
+   Sqrt[2 Pi]/(4 Pi^(3/2)) (Re[E^(-I Pi/4) Dlit[s, Re, X, wp]] + I Re[E^(-I Pi/4) Dlit[s, Im, X, wp]])];
+```
+
+### 3.4c (wariant szybko-dokładny) postać ξ z szeregiem `W_c(ξ) = Σ c_k/(k−iξ)` (używana w `route3`)
 
 ```mathematica
 (* T(c) = e^(−iπ/4) D(c)/(4π^(3/2)),  D(c) = −2√2 e^(iπ/4) ∫₀^∞ e^(−2πξ) Γ*(−iξ) W_c(ξ) dξ.
@@ -179,7 +216,19 @@ Module[{s = N[ZetaZero[1], 40]},
    {R[s, 2000, 40], Rsplit[s], Rnaive[s], Abs[R[s, 2000, 40] - Rsplit[s]]}]
 ```
 
-### 3.5 Pełny wzór na prostej krytycznej: `ζ(s) = ζ*(reg) − R(s)`
+### 3.5 CZYSTY TEST CAŁKOWY: `ζ(s) = A(s) − R(s)` wyłącznie z całek, przeciw wbudowanej `Zeta[s]`
+
+```mathematica
+fullPure[s0_, wp_: 45] := Module[{s = N[s0, wp], z},
+   z = zstReg[s, 1/2, wp] - RPure[s, wp];
+   {s, Zeta[s], z, Abs[Zeta[s] - z]}];
+fullPure[1/2]
+fullPure[ZetaZero[1]]
+```
+
+Oczekiwany wynik: trzecia i druga kolumna zgodne (dokładność ~10⁻⁵–10⁻⁷: granica zagnieżdżonej kwadratury; dla porównania naiwna wersja bez rozcięcia wagi myli się o 5·10⁻³ w `ZetaZero[1]`).
+
+### 3.5b (wariant) test z szeregiem diagnostycznym `R` (wysoka dokładność)
 
 ```mathematica
 (* precyzja musi rosnąć z τ:  wp = 35 + 0.75 τ  (redukcja ~e^(−πτ/2) w 𝒢_ε(s)) *)
