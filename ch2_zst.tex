@@ -31,7 +31,7 @@ independent of $J$. Consequently:
 \begin{enumerate}[label=(\roman*)]
 \item $\zst(s)$ extends to a meromorphic function on $\C$, with simple poles exclusively on the one-sided integer lattice $s = 1 - j$ ($j = 0,1,2,\dots$) of residue $\Res_{s=1-j}\zst(s) = d_j$.
 \item Near $s = 0$, $\zst(s) = -\tfrac{1}{12s} + c_{\zst,0} + O(s)$ with $c_{\zst,0} = \zeta(0) - \tfrac{\gamma}{12} + \sum_{n\ge1}\bigl(\tfrac{1}{\gstar(n)} - 1 + \tfrac{1}{12n}\bigr) = -0.5398928156574044\ldots$
-\item $\zst(s)$ satisfies \emph{no} Riemann-type functional equation $\zst(s) = \gamma(s)\zst(c-s)$ for any $c \in \C$ and any meromorphic factor $\gamma$ with finitely many poles, because its pole set $P := \{1-j : j \ge 0\}$ (every $d_j$ is non-zero by the asymptotic law \eqref{eq:dj-asym}) is unbounded below and bounded above, whereas the pole set $\{c-p : p\in P\}$ inherited by the right-hand side is bounded below and unbounded above; the two sets therefore differ at infinitely many points, which the finitely many poles and zeros of $\gamma$ cannot reconcile.
+\item $\zst(s)$ satisfies \emph{no} Riemann-type functional equation $\zst(s) = \gamma(s)\zst(c-s)$ for any $c \in \C$ and any meromorphic factor $\gamma$ with finitely many poles, because its pole set $P := \{1-j : j \ge 0\}$ (every $d_j$ is non-zero by the asymptotic law \eqref{eq:dj-asym}) is unbounded below and bounded above, whereas the right-hand side inherits the pole set $\{c-p : p\in P\} = \{c-1+j : j\ge0\}$ of $\zst(c-s)$, which is bounded below and unbounded above. The intersection $P\cap(c-P)$ is finite for every $c$: it is empty unless $c = 2-k$ for some integer $k\ge0$, in which case it is $\{1-j : 0\le j\le k\}$. Since $\gamma$ has only finitely many poles, it can supply poles at only finitely many points (its zeros can only remove poles), so all but finitely many points of $P$ would have to be poles of $\zst(c-s)$, i.e.\ to lie in $c-P$; as $P\cap(c-P)$ is finite, this is impossible.
 \item $\zst(s)$ admits no Euler product over the primes: the coefficients $c_n$ of an Euler product are multiplicative ($c_{mn}=c_mc_n$ for coprime $m,n$), whereas the coefficients $1/\gstar(n)$ of $\zst$ are not (e.g.\ $1/\gstar(6) \ne \bigl(1/\gstar(2)\bigr)\bigl(1/\gstar(3)\bigr)$, the two sides being $0.986\ldots$ and $0.933\ldots$).
 \end{enumerate}
 \end{theorem}
@@ -407,7 +407,7 @@ an interior point for every $p$, since $\lambda/\sqrt{1+\lambda^{2}}<1$.
 \]
 where $\Sigma_\sigma$ strictly decreases from $\Sigma_\sigma(0)=\mathrm{P}(\sigma)$ to $0$. If $\mathrm{P}(\sigma)\le1$ then $g_\sigma<0$ on $(0,\infty)$, $\mathcal H$ increases and the minimum is at $\lambda=0$, where the product is $\prod_p(1+x_p)^{-1}=\zeta(2\sigma)/\zeta(\sigma)$. If $\mathrm{P}(\sigma)>1$, then $g_\sigma$ increases on $(0,\tilde\lambda)$ and decreases on $(\tilde\lambda,\infty)$, where $\Sigma_\sigma(\tilde\lambda)=1$; since $g_\sigma(0)=0$ and $g_\sigma(\infty)=A_\sigma-\tfrac\pi2<0$, $g_\sigma$ has exactly one positive root $\lambda_\sigma$, $\mathcal H$ decreases for $\lambda<\lambda_\sigma$ and increases for $\lambda>\lambda_\sigma$, and $\min\mathcal G=\mathcal H(\lambda_\sigma)=\mathcal M_\sigma(\lambda_\sigma)$, with $\cos S=\cos(\arctan\lambda_\sigma)=(1+\lambda_\sigma^{2})^{-1/2}$ at the minimum.
 
-\emph{(vi) Evaluation for $\sigma=\tfrac54$.} All series converge absolutely. Truncating at $p\le3\cdot10^{6}$ and bounding the tail through $\mathrm{P}(\tfrac54)=1.34356457\ldots$ gives $\lambda_{5/4}=3.82416\ldots$ and $\mathcal M_{5/4}(\lambda_{5/4})=0.2051\ldots$ (convergence in the number of primes retained: $0.2493$ for $300$ primes, $0.2334$ for $1000$, $0.2243$ for $3000$, $0.2101$ for $2.2\cdot10^{5}$, $0.2059$ with the tail). A cruder but entirely explicit certificate, independent of this evaluation, follows from $\rho_-(s)\ge\frac{1}{1+r}\exp\!\bigl(\frac{s^{2}}{2r}\bigr)$ on $[0,\arcsin r]$ and Cauchy--Schwarz ($\sum_ps_p^{2}/x_p\ge S^{2}/\mathrm{P}(\sigma)$):
+\emph{(vi) Evaluation for $\sigma=\tfrac54$.} All series converge absolutely. Truncating at $p\le3\cdot10^{6}$ and bounding the tail through $\mathrm{P}(\tfrac54)=1.34356457\ldots$ gives $\lambda_{5/4}=3.82416\ldots$ and $\mathcal M_{5/4}(\lambda_{5/4})=0.2059\ldots$ (convergence in the number of primes retained: $0.2493$ for $300$ primes, $0.2334$ for $1000$, $0.2243$ for $3000$, $0.2101$ for $2.2\cdot10^{5}$, $0.2059$ with the tail). A cruder but entirely explicit certificate, independent of this evaluation, follows from $\rho_-(s)\ge\frac{1}{1+r}\exp\!\bigl(\frac{s^{2}}{2r}\bigr)$ on $[0,\arcsin r]$ and Cauchy--Schwarz ($\sum_ps_p^{2}/x_p\ge S^{2}/\mathrm{P}(\sigma)$):
 \[
   \mathcal G(\theta)\;\ge\;\frac{\zeta(\tfrac52)}{\zeta(\tfrac54)}\,\exp\Bigl(\frac{A_{5/4}^{2}}{2\,\mathrm{P}(\tfrac54)}\Bigr)\cos A_{5/4}\;=\;0.1214\ldots>0.117761\ldots
 \]
@@ -656,7 +656,13 @@ Numerically
   \mathcal{N}_2 &= -10.367205511117\ldots, & \mathcal{N}_3 &= 63.30194802760\ldots,
 \end{aligned}
 \]
-and \eqref{eq:gamstar-moments} reproduces $\gamma_1^* = -0.150087099431559\ldots$, $\gamma_2^* = -0.174468821974213\ldots$, $\gamma_3^* = -0.496475318250976\ldots$ and $\gamma_4^* = -1.99493674390674\ldots$, in agreement with \eqref{eq:gamstar-series}.
+and \eqref{eq:gamstar-moments} reproduces the values of \eqref{eq:gamstar-series}:
+\[
+\begin{aligned}
+  \gamma_1^* &= -0.150087099431559\ldots, & \gamma_2^* &= -0.174468821974213\ldots,\\
+  \gamma_3^* &= -0.496475318250976\ldots, & \gamma_4^* &= -1.99493674390674\ldots.
+\end{aligned}
+\]
 \end{proposition}
 
 \begin{proof}
