@@ -41,4 +41,10 @@ python numerics/ch_p5_noaccel.py       # ~1 s: exhaustive 5-adic census
 pip install -r requirements.txt        # mpmath, sympy
 ```
 
+## Notes
+
+- `notes/OPEN_ITEMS.md` - the items still open after the pre-publication audits (pending proofs and certificates, data to be published, research directions)
+- `notes/archive/` - the two referee reports and the original research plan, kept for reference
+- `notes/zeta-integral-critical-line.md` - working notes on the critical-line checks
+
 *No statement about the Riemann Hypothesis is asserted anywhere in this work.*
