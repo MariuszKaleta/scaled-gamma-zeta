@@ -433,17 +433,94 @@ where $z_{\mathrm{hi},\mathrm{d}}(\nu) := -\frac{\dd}{\dd\nu}z_{\mathrm{hi}}(\nu
   A_2 &= \int_0^\pi|\psi_2''(r_{\mathrm{cut}}(\theta))|\,r_{\mathrm{cut}}'(\theta)\dd\theta, \qquad C_{\log} = \int_0^\pi\Bigl|\log\Bigl(1-\frac{ir_{\mathrm{cut}}(\theta)}{4\pi}\Bigr)\Bigr|\dd\theta,\\
   A_{2,\log} &= \int_0^\pi\Bigl|\log\Bigl(1-\frac{ir_{\mathrm{cut}}(\theta)}{2\pi}\Bigr)\Bigr|\,|\psi_2''(r_{\mathrm{cut}}(\theta))|\,r_{\mathrm{cut}}'(\theta)\dd\theta,
 \end{align*}
-with $\psi_2(r) := v'(r) - \tfrac{1}{\sqrt{2r}} + \tfrac16\sqrt{\tfrac r2}$ ($v$ the inverse of $\theta\mapsto r_{\mathrm{cut}}(\theta)$, so that $\psi_2(r) = \tfrac{1}{216\sqrt2}r^{3/2}+O(r^{5/2})$ as $r\to0^+$ and $\psi_2(r) \sim \tfrac{1}{6\sqrt2}r^{1/2}$ as $r\to\infty$, and the boundary terms of the two integrations by parts vanish exactly for $\nu>\tfrac52$). Numerically $A_2<0.0479$, $A_{2,\log}<0.0725$ and $C_{\log}<0.968$ (Remark~\ref{rem:realzeros-status}). The majorant $R_{\mathrm{hi}} = b_{\mathrm{rem}} + \sqrt{x+1}\,z_{\mathrm{hi}}$ (so that $|F(x)-L(x)| \le R_{\mathrm{hi}}(x)$) and its derivative majorant $R_{1,\mathrm{hi}}$ (explicit elementary functions of $x$, displayed in the companion script) are decreasing for $x\ge4$, as is $x\,R_{\mathrm{hi}}(x)$, and at $x=4,5$ the majorants evaluate to $R_{\mathrm{hi}}(4)<0.1569$, $R_{\mathrm{hi}}(5)<0.0965$, $R_{1,\mathrm{hi}}(4)<1.006$ and $R_{1,\mathrm{hi}}(5)<0.617$.
+with $\psi_2(r) := v'(r) - \tfrac{1}{\sqrt{2r}} + \tfrac16\sqrt{\tfrac r2}$ ($v$ the inverse of $\theta\mapsto r_{\mathrm{cut}}(\theta)$, so that $\psi_2(r) = \tfrac{1}{216\sqrt2}r^{3/2}+O(r^{5/2})$ as $r\to0^+$ and $\psi_2(r) \sim \tfrac{1}{6\sqrt2}r^{1/2}$ as $r\to\infty$, and the asymptotic expansions of $v$ at $0$ and at $\infty$ give $\psi_2'(r) = O(r^{-1/2})$ and $\psi_2''(r) = O(r^{-3/2})$ as $r\to\infty$). Numerically $A_2<0.0479$, $A_{2,\log}<0.0725$ and $C_{\log}<0.968$ (Remark~\ref{rem:realzeros-status}). The majorant $R_{\mathrm{hi}} = b_{\mathrm{rem}} + \sqrt{x+1}\,z_{\mathrm{hi}}$ (so that $|F(x)-L(x)| \le R_{\mathrm{hi}}(x)$) and its derivative majorant $R_{1,\mathrm{hi}}$ (explicit elementary functions of $x$, displayed above) are decreasing for $x\ge4$, as is $x\,R_{\mathrm{hi}}(x)$, and at $x=4,5$ the majorants evaluate to $R_{\mathrm{hi}}(4)<0.1569$, $R_{\mathrm{hi}}(5)<0.0965$, $R_{1,\mathrm{hi}}(4)<1.006$ and $R_{1,\mathrm{hi}}(5)<0.617$.
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem:remainder}]
-Two integrations by parts give the stated bound on $R^{(1)}(x)$ (the boundary terms vanish for $\nu>\tfrac52$, see the definition of $\psi_2$ in the statement). For $R_{\ge2}$, $\sum_{k\ge2}(2\pi k)^{-\nu} = (2\pi)^{-\nu}(\zeta(\nu)-1) \le 2^{-\nu}(1+\tfrac{2}{\nu-1})$ for $\nu > 1$ (integral test: $\zeta(\nu)-1\le\int_1^\infty t^{-\nu}\dd t = \frac1{\nu-1}$). For the derivative, differentiate the prefactor and the exponent $\nu$ under the integral sign (legitimate by dominated convergence) and repeat the two integrations by parts for the differentiated integrand, which carries the extra factor $|\log(r_{\mathrm{cut}}(\theta)+2\pi i k)|$: the logarithmic derivative of the prefactor $\frac{(2\pi)^{x+1}\Gamma(x+\frac32)}{\sqrt{2\pi}\,\Gamma(x+1)}$ contributes $\log 2\pi + \psi(x+\tfrac32)-\psi(x+1)$, where $\psi$ is the digamma function and, by the Binet representation $\psi(b)-\psi(a) = \int_0^\infty\frac{e^{-at}-e^{-bt}}{1-e^{-t}}\dd t$ ($a,b>0$) with $a = x+1$, $b = x+\tfrac32$ (so that $\frac{1-e^{-t/2}}{1-e^{-t}} = \frac{1}{1+e^{-t/2}}$),
+Put $\beta := 2\pi i$, $\nu := x+\tfrac32$ and $C(x) := \dfrac{(2\pi)^{x+1}\Gamma(\nu)}{\sqrt{2\pi}\,\Gamma(x+1)}$, so that $F(x) = C(x)\,\ReE\bigl[e^{-i\pi x}\mathcal S(x)\bigr]$ with $\mathcal S(x) = 2i\sum_{k\ge1}I_k(x)$ and $I_k(x) := \int_0^\pi(r_{\mathrm{cut}}(\theta)+2\pi ik)^{-\nu}\dd\theta$ (Lemma~\ref{lem:cut-sum}). Let $v$ be the inverse of the increasing map $\theta\mapsto r_{\mathrm{cut}}(\theta)$, so that $v(0^+) = 0$, $v(\infty) = \pi$ and $\dd\theta = v'(r)\dd r$; hence $I_1(x) = \int_0^\infty v'(r)(r+\beta)^{-\nu}\dd r$.
+
+\emph{(i) The two explicit terms of $v'$ generate $L$ exactly.} Split $v'(r) = \tfrac1{\sqrt{2r}} - \tfrac16\sqrt{\tfrac r2} + \psi_2(r)$ and rotate the path of integration of the first two terms from $[0,\infty)$ to the ray $\beta\,\mathbb R_{>0}$. This is legitimate for $\nu>\tfrac32$: the integrands $r^{-1/2}(r+\beta)^{-\nu}$ and $r^{1/2}(r+\beta)^{-\nu}$ are analytic in the open quadrant $0<\arg r<\tfrac\pi2$ (on the principal branch the cut of $r\mapsto(r+\beta)^{-\nu}$ is the ray $\{-\beta-s : s\ge0\}$, which lies in the closed lower half-plane, and $|r+\beta|\ge|r|$ in the quadrant), and on the arc $|r|=R$, $0\le\arg r\le\tfrac\pi2$, they are $O(R^{-1/2-\nu})$ and $O(R^{1/2-\nu})$, so that the arc integrals are $O(R^{1/2-\nu})$ and $O(R^{3/2-\nu})$ and tend to $0$. With $r = \beta t$ and $\int_0^\infty t^{a-1}(1+t)^{-(a+b)}\dd t = B(a,b)$,
+\[
+  T_1 := \int_0^\infty \frac{(r+\beta)^{-\nu}}{\sqrt{2r}}\dd r = \frac{\beta^{1/2-\nu}}{\sqrt2}\,B\bigl(\tfrac12,\nu-\tfrac12\bigr), \qquad
+  T_2 := \int_0^\infty \sqrt{\tfrac r2}\,(r+\beta)^{-\nu}\dd r = \frac{\beta^{3/2-\nu}}{\sqrt2}\,B\bigl(\tfrac32,\nu-\tfrac32\bigr),
+\]
+the second identity again for $\nu>\tfrac32$. With $B(\tfrac12,\nu-\tfrac12) = \sqrt\pi\,\Gamma(\nu-\tfrac12)/\Gamma(\nu) = \sqrt\pi\,\Gamma(x+1)/\Gamma(\nu)$, $B(\tfrac32,\nu-\tfrac32) = \tfrac{\sqrt\pi}{2}\,\Gamma(x)/\Gamma(\nu)$, $\beta^{1/2-\nu} = (2\pi)^{1/2-\nu}e^{-i\pi(x+1)/2}$, $\beta^{3/2-\nu} = (2\pi)^{3/2-\nu}e^{-i\pi x/2}$ and $\nu = x+\tfrac32$, a direct evaluation gives
+\[
+  C(x)\,\ReE\bigl[e^{-i\pi x}\,2i\,T_1\bigr] = \cos\frac{3\pi x}{2}, \qquad C(x)\,\ReE\bigl[e^{-i\pi x}\,2i\,T_2\bigr] = \frac{\pi}{x}\,\sin\frac{3\pi x}{2}.
+\]
+Hence
+\[
+  C(x)\,\ReE\Bigl[e^{-i\pi x}\,2i\int_0^\infty\Bigl(\frac1{\sqrt{2r}}-\frac16\sqrt{\frac r2}\Bigr)(r+\beta)^{-\nu}\dd r\Bigr] = \cos\frac{3\pi x}{2} - \frac{\pi}{6x}\sin\frac{3\pi x}{2} = L(x),
+\]
+and consequently, by the definition of $R^{(1)}(x)$,
+\begin{equation}\label{eq:R1-integral}
+  R^{(1)}(x) = C(x)\,\ReE\bigl[e^{-i\pi x}\,2i\,I(x)\bigr], \qquad I(x) := \int_0^\infty\psi_2(r)(r+\beta)^{-\nu}\dd r .
+\end{equation}
+
+\emph{(ii) Two integrations by parts and the bound $b_{\mathrm{rem}}$.} Since $r_{\mathrm{cut}}(\theta)\sim\theta^2/2$ as $\theta\to0$ and $r_{\mathrm{cut}}(\theta)\to\infty$ as $\theta\to\pi^-$, the asymptotics of $\psi_2$ recorded in the statement, and their term-by-term derivatives (obtained from the same expansions of $v$), give $\psi_2(r) = O(r^{3/2})$, $\psi_2'(r) = O(r^{1/2})$ as $r\to0^+$, and $\psi_2(r) = O(r^{1/2})$, $\psi_2'(r) = O(r^{-1/2})$, $\psi_2''(r) = O(r^{-3/2})$ as $r\to\infty$. Also $|r+\beta| = \sqrt{r^2+4\pi^2}\ge2\pi$. Integrating by parts with $u = \psi_2$, $\dd w = (r+\beta)^{-\nu}\dd r$, $w = (r+\beta)^{1-\nu}/(1-\nu)$,
+\[
+  I(x) = \Bigl[\frac{\psi_2(r)(r+\beta)^{1-\nu}}{1-\nu}\Bigr]_0^\infty + \frac1{\nu-1}\int_0^\infty\psi_2'(r)(r+\beta)^{1-\nu}\dd r .
+\]
+The boundary term vanishes for $\nu>\tfrac32$ (at $r=\infty$ the integrand is $O(r^{1/2}r^{1-\nu}) = O(r^{3/2-\nu})$, at $r=0$ it is $O(r^{3/2})$). A second integration by parts with $u = \psi_2'$, $\dd w = (r+\beta)^{1-\nu}\dd r$, $w = (r+\beta)^{2-\nu}/(2-\nu)$ gives, for $\nu>\tfrac32$ (at $r=\infty$ the boundary term is $O(r^{-1/2}r^{2-\nu}) = O(r^{3/2-\nu})$),
+\begin{equation}\label{eq:I-parts}
+  I(x) = \eta(x)\,J(x), \qquad \eta(x) := \frac1{(\nu-1)(\nu-2)}, \qquad J(x) := \int_0^\infty\psi_2''(r)(r+\beta)^{2-\nu}\dd r .
+\end{equation}
+Since $|r+\beta|^{2-\nu} = (r^2+4\pi^2)^{(2-\nu)/2}\le(2\pi)^{2-\nu}$ for $\nu>2$, and $\dd r\,\psi_2''(r) = r_{\mathrm{cut}}'(\theta)\psi_2''(r_{\mathrm{cut}}(\theta))\dd\theta$,
+\[
+  |R^{(1)}(x)| \le 2C(x)\,\frac{(2\pi)^{2-\nu}}{(\nu-1)(\nu-2)}\int_0^\pi|\psi_2''(r_{\mathrm{cut}}(\theta))|\,r_{\mathrm{cut}}'(\theta)\dd\theta = \frac{4\pi}{(x+\tfrac12)(x-\tfrac12)}\,\frac{\Gamma(x+\tfrac32)}{\Gamma(x+1)}\,A_2 ,
+\]
+because $2C(x)(2\pi)^{2-\nu} = \frac{4\pi\,\Gamma(\nu)}{\Gamma(x+1)}$ by $\nu = x+\tfrac32$. The Gamma factor is estimated by
+\begin{equation}\label{eq:gamma-half-shift}
+  \frac{\Gamma(X+1)}{\Gamma(X+\tfrac12)} < \sqrt{X+\tfrac12} \qquad (X\ge\tfrac12),
+\end{equation}
+which we prove: for $H(X) := \log\dfrac{\Gamma(X+1)}{\sqrt{X+\tfrac12}\,\Gamma(X+\tfrac12)}$ the Binet representation $\psi(b)-\psi(a) = \int_0^\infty\frac{e^{-at}-e^{-bt}}{1-e^{-t}}\dd t$ ($a,b>0$) with $a = X$, $b = X+\tfrac12$ (so that $\frac{1-e^{-t/2}}{1-e^{-t}} = \frac{1}{1+e^{-t/2}}$) gives $\psi(X+\tfrac12)-\psi(X) = \int_0^\infty\frac{e^{-Xt}}{1+e^{-t/2}}\dd t$, and since $\psi(X+1) = \psi(X)+\frac1X$,
+\[
+  H'(X) = \frac1X - \frac1{2X+1} - \int_0^\infty\frac{e^{-Xt}}{1+e^{-t/2}}\dd t
+  = \frac{X+1}{X(2X+1)} - \frac1X\int_0^\infty\frac{e^{-u}\dd u}{1+e^{-u/(2X)}} ,
+\]
+and $\tfrac1{1+e^{-a}} = \tfrac12 + \tfrac12\tanh(a/2)\le\tfrac12+\tfrac a4$ ($a\ge0$), so the last integral is at most $\frac1X\bigl(\frac12+\frac1{8X}\bigr)$, whence
+\[
+  H'(X) \;\ge\; \frac{X+1}{X(2X+1)} - \frac1{2X} - \frac1{8X^2} = \frac{2X-1}{8X^2(2X+1)} \;\ge\; 0 \qquad (X\ge\tfrac12),
+\]
+with strict inequality for $X>\tfrac12$. Since $H(X)\to0$ as $X\to\infty$ by the Stirling formula, $H(X)<0$ for $X\ge\tfrac12$, which is \eqref{eq:gamma-half-shift}. With $X = x+\tfrac12$ this yields $|R^{(1)}(x)|\le b_{\mathrm{rem}}(x)$ for $x>0$.
+
+\emph{(iii) The bound on $R_{\ge2}$.} For $k\ge2$, $|r+2\pi ik|\ge2\pi k$ and $\int_0^\infty v'(r)\dd r = \pi$, so $\int_0^\infty v'(r)\,|r+2\pi ik|^{-\nu}\dd r\le\pi(2\pi k)^{-\nu}$ and, for $\nu>1$,
+\[
+  |R_{\ge2}(x)| \le 2C(x)\,\pi\sum_{k\ge2}(2\pi k)^{-\nu} = \frac{\Gamma(x+\tfrac32)}{\Gamma(x+1)}\,\bigl(\zeta(\nu)-1\bigr)
+  \le \sqrt{x+1}\,\bigl(\zeta(\nu)-1\bigr) \le \sqrt{x+1}\,z_{\mathrm{hi}}(\nu),
+\]
+using $2\pi C(x)(2\pi)^{-\nu} = \Gamma(\nu)/\Gamma(x+1)$, \eqref{eq:gamma-half-shift} with $X = x+\tfrac12$, and $\zeta(\nu)-1 = 2^{-\nu}+\sum_{k\ge3}k^{-\nu}\le2^{-\nu}+\int_2^\infty t^{-\nu}\dd t = 2^{-\nu}\bigl(1+\tfrac2{\nu-1}\bigr) = z_{\mathrm{hi}}(\nu)$ (integral test).
+
+For the digamma difference below we record, once and for all, that the Binet representation $\psi(b)-\psi(a) = \int_0^\infty\frac{e^{-at}-e^{-bt}}{1-e^{-t}}\dd t$ ($a,b>0$) with $a = x+1$, $b = x+\tfrac32$ (so that $\frac{1-e^{-t/2}}{1-e^{-t}} = \frac{1}{1+e^{-t/2}}$) gives
 \begin{equation}\label{eq:digamma-bound}
   \psi\bigl(x+\tfrac32\bigr) - \psi(x+1) = \int_0^\infty\frac{e^{-(x+1)t}}{1+e^{-t/2}}\dd t \;\le\; \frac12\int_0^\infty e^{-(x+\frac12)t}\dd t = \frac{1}{2x+1} \qquad (x>0),
 \end{equation}
-(i.e.\ $e^{t/2}+1\ge2$); the factor $\log 2\pi$ cancels exactly against the $\log(2\pi)$ of $\log(r_{\mathrm{cut}}+2\pi i k)$, and the remaining terms are bounded by $\tfrac{3\pi}{2}+\tfrac{1}{2x+1}+\tfrac{1}{x+1/2}+\tfrac{1}{x-1/2}+|\log(1-ir_{\mathrm{cut}}(\theta)/2\pi)|$ for $k=1$ and by $\tfrac{3\pi}{2}+\tfrac{1}{2x+1}+\tfrac{C_{\log}}{\pi}$ for $k\ge2$ (where $|\log(1-ir_{\mathrm{cut}}(\theta)/2\pi k)| \le |\log(1-ir_{\mathrm{cut}}(\theta)/4\pi)|$ for $k \ge 2$). These estimates give the displayed majorant $R_{1,\mathrm{hi}}$, in which $z_{\mathrm{hi},\mathrm{d}}(\nu) \ge \Bigl|\frac{\dd}{\dd\nu}\bigl[(2\pi)^{-\nu}(\zeta(\nu)-1)\bigr]\Bigr|$ (the same integral test, applied to $\sum_{k\ge2}(\log k)\,k^{-\nu}\le\int_1^\infty(\log t)\,t^{-\nu}\dd t = \frac{1}{(\nu-1)^2}$ and to $\log(2\pi)\sum_{k\ge2}k^{-\nu}$)
+(i.e.\ $e^{t/2}+1\ge2$).
 
-The majorants are decreasing for $x\ge4$: for $x\,b_{\mathrm{rem}}(x)$ the logarithmic derivative is $\frac1x+\frac{1}{2(x+1)}-\frac{2x}{x^2-\frac14} = -\frac{x^3+2x^2+\frac{3x}{4}+\frac12}{2x(x+1)(x^2-\frac14)}<0$ for $x>0$; for $x\sqrt{x+1}\,z_{\mathrm{hi}}(\nu)$ it is $\frac1x+\frac{1}{2(x+1)}-\log 2-\frac{2}{(\nu-1)(\nu+1)}<\frac1x+\frac{1}{2(x+1)}-\log2<0.35-\log2<0$; and $R_{1,\mathrm{hi}}$ is a sum of such terms (the script verifies its monotonicity on a grid of step $1/24$ as a check).
+\emph{(iv) Differentiation under the integral sign.} Fix $x_0>1$ and let $\nu_0 := x_0+\tfrac32>\tfrac52$. For $x\ge x_0$ the functions $\psi_2(r)(r+\beta)^{-\nu}$ and $v'(r)(r+2\pi ik)^{-\nu}$ ($k\ge2$) and their $x$-derivatives, which carry the additional factor $-\log(r+2\pi ik)$, are continuous in $(x,r)$, and the derivatives are dominated by $|\psi_2(r)|\,|\log(r+\beta)|\,(r^2+4\pi^2)^{-\nu_0/2}$, respectively by $\sum_{k\ge2}v'(r)\,\bigl(\log(2\pi k)+\log\bigl(1+\tfrac r{2\pi k}\bigr)+\tfrac\pi2\bigr)(2\pi k)^{-\nu_0}$ (here $|\log(r+2\pi ik)|\le\log(2\pi k)+\log\bigl(1+\tfrac r{2\pi k}\bigr)+\tfrac\pi2$ by $|r+2\pi ik|^2 = r^2+(2\pi k)^2$), which are integrable on $(0,\infty)$ (the first is $O(r^{1/2}\log r\,r^{-\nu_0})$ as $r\to\infty$ and $O(r^{3/2})$ as $r\to0^+$; for the second one uses $\int_0^\infty v'(r)\log\bigl(1+\tfrac r{2\pi k}\bigr)\dd r<\infty$ and $\sum_{k\ge2}(2\pi k)^{-\nu_0}\log(2\pi k)<\infty$ since $\nu_0>1$). By dominated convergence one may differentiate under the integral sign in $I_k$ and in $I$ (and, after the two integrations by parts of (ii), which are valid for all $x\ge x_0$, in $J$), and the same computation as in (ii) applied to the differentiated integrand gives
+\[
+  \frac{\dd}{\dd x}R^{(1)}(x) = \ReE\int_0^\infty\psi_2''(r)\,\Lambda(x)\eta(x)(r+\beta)^{2-\nu}\Bigl(\frac{\Lambda'}{\Lambda}(x)+\frac{\eta'}{\eta}(x)-\log(r+\beta)\Bigr)\dd r ,
+\]
+where $\Lambda(x) := C(x)\,e^{-i\pi x}\,2i$, so that $R^{(1)}(x) = \ReE[\Lambda(x)\,\eta(x)\,J(x)]$ by \eqref{eq:R1-integral}--\eqref{eq:I-parts}. Here $\tfrac{\Lambda'}{\Lambda} = \tfrac{C'}{C}-i\pi$ with $\tfrac{C'}{C}(x) = \log 2\pi+\psi(x+\tfrac32)-\psi(x+1)$, and on the principal branch $\log(r+\beta) = \log 2\pi+\log\bigl(1-\tfrac{ir}{2\pi}\bigr)$ because $\arg(r+\beta)\in(0,\tfrac\pi2)$; hence the terms $\log 2\pi$ cancel and, by the triangle inequality $|-i\pi-\log(1-iy)|\le\pi+|\log(1-iy)|$,
+\[
+  \Bigl|\frac{\Lambda'}{\Lambda}(x)+\frac{\eta'}{\eta}(x)-\log(r+\beta)\Bigr| \le \frac1{2x+1} + \pi + \frac1{x+\tfrac12} + \frac1{x-\tfrac12} + \Bigl|\log\Bigl(1-\frac{ir}{2\pi}\Bigr)\Bigr| ,
+\]
+where $\bigl|\psi(x+\tfrac32)-\psi(x+1)\bigr|\le\frac1{2x+1}$ is \eqref{eq:digamma-bound} and where $\tfrac{\eta'}{\eta}(x) = -\tfrac1{\nu-1}-\tfrac1{\nu-2}$, so that for $x>1$ (i.e.\ $\nu>\tfrac52$) $\bigl|\tfrac{\eta'}{\eta}(x)\bigr| = \tfrac1{x+\tfrac12}+\tfrac1{x-\tfrac12}$. Using $\dd r\,\psi_2''(r) = r_{\mathrm{cut}}'(\theta)\psi_2''(r_{\mathrm{cut}}(\theta))\dd\theta$ and $|r+\beta|^{2-\nu}\le(2\pi)^{2-\nu}$, the two integrals $\int_0^\pi|\psi_2''(r_{\mathrm{cut}}(\theta))|\,r_{\mathrm{cut}}'(\theta)\dd\theta = A_2$ and $\int_0^\pi\bigl|\log\bigl(1-\tfrac{ir_{\mathrm{cut}}(\theta)}{2\pi}\bigr)\bigr|\,|\psi_2''(r_{\mathrm{cut}}(\theta))|\,r_{\mathrm{cut}}'(\theta)\dd\theta = A_{2,\log}$ give
+\begin{multline*}
+  \Bigl|\frac{\dd}{\dd x}R^{(1)}(x)\Bigr| \le 2C(x)\,\eta(x)(2\pi)^{2-\nu}\Bigl[\Bigl(\pi+\frac1{2x+1}+\frac1{x+\tfrac12}+\frac1{x-\tfrac12}\Bigr)A_2 + A_{2,\log}\Bigr]\\
+  = b_{\mathrm{rem}}(x)\Bigl(\pi+\frac1{2x+1}+\frac1{x+\tfrac12}+\frac1{x-\tfrac12}\Bigr) + \frac{4\pi\sqrt{x+1}}{(x+\tfrac12)(x-\tfrac12)}\,A_{2,\log},
+\end{multline*}
+using $2C(x)\,\eta(x)(2\pi)^{2-\nu}A_2 = b_{\mathrm{rem}}(x)$ and $2C(x)\,\eta(x)(2\pi)^{2-\nu} = \frac{4\pi\sqrt{x+1}}{(x+\tfrac12)(x-\tfrac12)A_2}$. For $R_{\ge2}$ the same computation with $\log(r+2\pi ik) = \log(2\pi k)+\log\bigl(1-\tfrac{ir}{2\pi k}\bigr)$ and $\tfrac{C'}{C}(x) = \log 2\pi+\psi(x+\tfrac32)-\psi(x+1)$ gives
+\[
+  \Bigl|\frac{\dd}{\dd x}R_{\ge2}(x)\Bigr| \le \frac{\Gamma(\nu)}{\Gamma(x+1)}\Bigl[\Bigl(\frac1{2x+1}+\pi+\frac{C_{\log}}{\pi}\Bigr)\bigl(\zeta(\nu)-1\bigr) + \sum_{k\ge2}\frac{\log k}{k^{\nu}}\Bigr],
+\]
+because $\int_0^\pi\bigl|\log\bigl(1-\tfrac{ir_{\mathrm{cut}}(\theta)}{2\pi k}\bigr)\bigr|\dd\theta\le C_{\log}$ for $k\ge2$ (as $|\log(1-iy)|$ is increasing in $y\ge0$ and $\tfrac{r_{\mathrm{cut}}(\theta)}{2\pi k}\le\tfrac{r_{\mathrm{cut}}(\theta)}{4\pi}$), and the sum over $\log k$ is estimated by the integral test, $\sum_{k\ge2}\frac{\log k}{k^{\nu}}\le(\log 2)\,2^{-\nu}+\int_2^\infty(\log t)\,t^{-\nu}\dd t = z_{\mathrm{hi},\mathrm{d}}(\nu)$. Hence, using \eqref{eq:gamma-half-shift}, $\pi\le\tfrac{3\pi}2$ and $\zeta(\nu)-1\le z_{\mathrm{hi}}(\nu)$,
+\[
+  \Bigl|\frac{\dd}{\dd x}R_{\ge2}(x)\Bigr| \le \sqrt{x+1}\Bigl[\Bigl(\frac{3\pi}{2}+\frac1{2x+1}+\frac{C_{\log}}{\pi}\Bigr)z_{\mathrm{hi}}(\nu) + z_{\mathrm{hi},\mathrm{d}}(\nu)\Bigr],
+\]
+the constant $\pi$ obtained here being smaller than $\tfrac{3\pi}2$. The sum of the last two displayed bounds is the stated majorant $R_{1,\mathrm{hi}}$.
+
+\emph{(v) Monotonicity.} For $x>\tfrac12$ each of the functions $\tfrac{\sqrt{x+1}}{(x+1/2)(x-1/2)}$, $\sqrt{x+1}\,z_{\mathrm{hi}}(\nu)$, $\sqrt{x+1}\,z_{\mathrm{hi},\mathrm{d}}(\nu)$, $\tfrac1{2x+1}$, $\tfrac1{x+1/2}$ and $\tfrac1{x-1/2}$ is positive and decreasing, and each term of $R_{\mathrm{hi}}$ and of $R_{1,\mathrm{hi}}$ is a product of such factors: for $\sqrt{x+1}\,z_{\mathrm{hi}}(\nu)$ the logarithmic derivative is $\tfrac1{2(x+1)}-\log 2-\tfrac{2}{(\nu-1)(\nu+1)}<\tfrac12-\log2<0$ (by $-\tfrac{\dd}{\dd\nu}\log\bigl(1+\tfrac2{\nu-1}\bigr) = \tfrac{2}{(\nu-1)(\nu+1)}>0$), and for $\sqrt{x+1}\,z_{\mathrm{hi},\mathrm{d}}(\nu)$ it is $\tfrac1{2(x+1)}-\log 2+\tfrac{\dd}{\dd\nu}\log\Bigl(\log 2+2\bigl(\tfrac{\log 2}{\nu-1}+\tfrac1{(\nu-1)^2}\bigr)\Bigr)<\tfrac12-\log2<0$ (the last derivative being negative). Hence $R_{\mathrm{hi}}$ and $R_{1,\mathrm{hi}}$ are decreasing on $[4,\infty)$. For $x\,b_{\mathrm{rem}}(x)$ the logarithmic derivative is $\frac1x+\frac{1}{2(x+1)}-\frac{2x}{x^2-\frac14} = -\frac{x^3+2x^2+\frac{3x}{4}+\frac12}{2x(x+1)(x^2-\frac14)}<0$ for $x>0$; for $x\sqrt{x+1}\,z_{\mathrm{hi}}(\nu)$ it is $\frac1x+\frac{1}{2(x+1)}-\log 2-\frac{2}{(\nu-1)(\nu+1)}<\frac1x+\frac{1}{2(x+1)}-\log2<0.35-\log2<0$ for $x\ge4$; so $x\,R_{\mathrm{hi}}(x)$ is decreasing on $[4,\infty)$. The values at $x=4,5$ are obtained by evaluating the displayed majorants with the stated values of $A_2$, $A_{2,\log}$ and $C_{\log}$ (the companion script also checks the monotonicity on a grid of step $1/24$ as a check).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:gap-counts} (Hankel saddle cut-sum)]
