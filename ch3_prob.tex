@@ -111,21 +111,55 @@ Now let $\theta_s$ ($s > 0$) be the continuous Ramanujan parameter defined by
 \end{equation}
 here the equalities are exact algebra, not interpolations: the second uses $\gstar(s) = \Gamma(1+s)e^s/(\sqrt{2\pi}\,s^{s+1/2})$ together with $\Yo(1/s) = \gstar(s)\bigl(2Q(1+s,s)-1\bigr)$, so that $\sqrt{\pi s/2}\,\Yo(1/s) = e^s s^{-s}\Gamma(1+s)\bigl(Q(1+s,s)-\tfrac12\bigr) = e^s s^{-s}\Gamma(1+s)\bigl(\tfrac12 - P(1+s,s)\bigr)$; the third uses $\mathcal{L}[\rhoadd](s) = \tfrac2s(1-\theta_s)$ with $\rhoadd = 2\bigl(G_{\mathrm{o}}^{-1}\bigr)'$. At integers $s = n \in \N$ this agrees with Ramanujan's $\theta_n$ in $e^n/2 = \sum_{k=0}^{n-1} n^k/k! + \frac{n^n}{n!}\theta_n$, namely $1 - \theta_n = \frac{n!}{n^n}e^n\bigl(Q(n+1,n) - \tfrac12\bigr)$, with $\theta_0 = \tfrac12$ and $\theta_s \to \tfrac13$ as $s\to\infty$ \cite{Ramanujan1911,FGKP1995,AdellJodra2008,Volkmer2008,Koumandos2013,Bakan2016}.
 
-\begin{theorem}[Continuous median-defect density $g = -6H''$]\label{thm:median-density}
-Put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so $H(0) = 0$, $H'(0) = \tfrac23$, and $H'(\infty) = \tfrac12$. Define $g(x) := -6 H''(x)$. Then $g$ is continuous on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
+Put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so that $H(0) = 0$, $H'(0) = \tfrac23$ and $H'(\infty) = \tfrac12$ (Theorem~\ref{thm:triple}(ii)), and define $g(x) := -6 H''(x)$.
+
+\begin{theorem}[Positivity of $g$ and complete monotonicity of $\theta_s - \tfrac13$: Watson's theorem, hyperbolic proof]\label{conj:g-positive}
+$g(x) > 0$ on $(0,\infty)$ (equivalently $H'' < 0$, so that $H$ is concave and $H'(x) > \tfrac12$ on $(0,\infty)$). The sign is read off the hyperbolic parameters of Theorem~\ref{thm:branch-parity}: with $q = p\coth p - 1$, $\tau := p + q$ and $\varepsilon := p - q$ one has
+\begin{equation}\label{eq:g-hyperbolic}
+  g = 3\Bigl(\frac{1+\tau}{\tau^{3}}-\frac{1-\varepsilon}{\varepsilon^{3}}\Bigr)
+      = \frac{3(1-\varepsilon)}{\tau^{3}\varepsilon^{3}}\bigl(e^{2p}\varepsilon^{3}-\tau^{3}\bigr),
+\end{equation}
+with a positive prefactor, and $g > 0$ is equivalent to $q/p < \tanh(p/3)$, which the power series of $\sinh(2y)+\sinh y-3y\cosh y$ proves (proof below). Consequently $6(\theta_s-\tfrac13)$ is the Laplace transform of the probability density $g$, and $\theta_s - \tfrac13$ is completely monotone on $(0,\infty)$.
+\end{theorem}
+
+\begin{remark}[Priority]\label{rem:g-priority}
+The positivity of $g$ and the complete monotonicity of $\theta_s-\tfrac13$ are classical. By \eqref{eq:notation-dictionary} of Chapter~\ref{ch:master} one has $U+u = 2(1+H)$, hence $g = -6H'' = -3(U''+u'')$, and $6(\theta_s-\tfrac13) = \mathcal{L}[g](s)$; the positivity of this density goes back to Watson \cite{Watson1929}, and the complete monotonicity of $\theta_n-1/3$ (Adell--Jodr\'a \cite{AdellJodra2008}; further monotonicity properties of the sequence in Koumandos \cite{Koumandos2013} and Bakan--Ruscheweyh--Salinas \cite{Bakan2016}) is the Hausdorff moment representation, which after $x=e^{-t}$ is the Laplace representation above. The proof below is included because it derives the positivity from the hyperbolic parametrisation of the master action (Theorem~\ref{thm:branch-parity}) and thereby identifies $g$ with $-6H''$; no priority is claimed for the statement.
+\end{remark}
+
+\begin{proof}
+Parametrize the two branches of the master action (Theorem~\ref{thm:branch-parity}) by $p>0$: with $q(p)=p\coth p-1$, $\tau:=p+q$ and $\varepsilon:=p-q$ one has $\tau>\varepsilon>0$, $1-\varepsilon=p(\coth p-1)>0$ and $(1+\tau)/(1-\varepsilon)=e^{2p}$, and differentiation of the two branches $G_{\mathrm{o}}^{-1}$ gives \eqref{eq:g-hyperbolic}, the second equality by $1+\tau=e^{2p}(1-\varepsilon)$. Since the prefactor is positive,
+\[\begin{aligned}
+  g>0 &\iff e^{2p/3}\varepsilon>\tau
+  \iff \cosh\tfrac p3\,(\varepsilon-\tau)+\sinh\tfrac p3\,(\varepsilon+\tau)>0\\
+  &\iff p\sinh\tfrac p3>q\cosh\tfrac p3
+  \iff \frac{q}{p}<\tanh\frac p3 ,
+\end{aligned}\]
+where $e^{2p/3}=\bigl(\cosh\frac p3+\sinh\frac p3\bigr)/\bigl(\cosh\frac p3-\sinh\frac p3\bigr)$, $\varepsilon-\tau=-2q$ and $\varepsilon+\tau=2p$ were used. Inserting $q=(p\cosh p-\sinh p)/\sinh p$ and multiplying by the positive number $\sinh p$ gives, using $\cosh(p-p/3)=\cosh(2p/3)$,
+\[\begin{aligned}
+  \sinh p\,\Bigl(p\sinh\tfrac p3+\cosh\tfrac p3\Bigr)&>p\cosh p\cosh\tfrac p3\\
+  \iff \sinh p\cosh\tfrac p3&>p\cosh\tfrac{2p}3\\
+  \iff \sinh(2y)+\sinh y-3y\cosh y&>0,\qquad y:=\tfrac{2p}3 .
+\end{aligned}\]
+Finally $\sinh(2y)+\sinh y-3y\cosh y=\displaystyle\sum_{j\ge0}\frac{2^{2j+1}+1-3(2j+1)}{(2j+1)!}\,y^{2j+1}$, the coefficients vanish for $j=0,1$ and $a_j:=2^{2j+1}+1-3(2j+1)$ is positive for $j\ge2$: $a_2=18>0$, and if $a_j>0$ then $2^{2j+1}>3(2j+1)-1$, so $a_{j+1}=4\cdot 2^{2j+1}-3(2j+1)-5>4\bigl(3(2j+1)-1\bigr)-3(2j+1)-5=9(2j+1)-9>0$ for $j\ge1$; hence the series is positive for $y>0$, and $g>0$ for $x>0$. The consequences: $\int_0^\infty g(x)\dd x = -6[H'(x)]_0^\infty = 6\bigl(\tfrac23-\tfrac12\bigr) = 1$, so $g$ is a probability density; integrating $1 - \theta_s = s\int_0^\infty e^{-sx} H'(x)\dd x$ by parts gives $1 - \theta_s = \bigl[-e^{-sx}H'(x)\bigr]_0^\infty + \int_0^\infty e^{-sx}H''(x)\dd x = \tfrac23 - \tfrac16\int_0^\infty e^{-sx}g(x)\dd x$, i.e.\ $\theta_s-\tfrac13=\frac16\int_0^\infty e^{-sx}g(x)\dd x$ is the Laplace transform of a probability density, hence completely monotone by Bernstein's theorem.
+\end{proof}
+
+\begin{theorem}[The density $g = -6H''$: Laplace transform, derivatives at $0$, heavy tail]\label{thm:median-density}
+With $H$ and $g = -6H''$ as above (Theorem~\ref{conj:g-positive}), $g$ is continuous on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
 \begin{enumerate}[label=(\roman*)]
-\item \emph{Laplace transform:} $6\bigl(\theta_s - \tfrac13\bigr) = \int_0^\infty e^{-sx} g(x)\dd x$ for all $s > 0$. (By Theorem~\ref{conj:g-positive}, $g$ is a probability density, so $6(\theta_s-\tfrac13)$ is its Laplace transform and is completely monotone.)
+\item \emph{Laplace transform:} $6\bigl(\theta_s - \tfrac13\bigr) = \int_0^\infty e^{-sx} g(x)\dd x$ for all $s > 0$; by Theorem~\ref{conj:g-positive}, $g$ is a probability density, so this is the Laplace transform of a probability density and is completely monotone.
 \item \emph{Exact derivatives at $0$:} for every $j \ge 0$,
 \begin{equation}\label{eq:g-derivs}
-  g^{(j)}(0) = 3(-1)^{j+1} E(j+2) = \frac{6(-1)^{j+1}}{\sqrt{2\pi}}\,\zst\!\left(-\tfrac12 - j\right),
-  \qquad g(0) = \frac{8}{45}.
+\begin{aligned}
+  g^{(j)}(0) &= 3(-1)^{j+1} E(j+2) = \frac{6(-1)^{j+1}}{\sqrt{2\pi}}\,\zst\!\left(-\tfrac12 - j\right) \qquad (j \ge 0),\\
+  g(0) &= \frac{8}{45}.
+\end{aligned}
 \end{equation}
 \item \emph{Heavy tail and non-CM density:} let $X$ have density $g$ (positive by Theorem~\ref{conj:g-positive}). Its survival function satisfies $\Prob(X > x) = 6\bigl(H'(x) - \tfrac12\bigr) \sim 3/x$ as $x \to \infty$ ($g(x) \sim 3/x^2$ by \eqref{eq:g-hyperbolic}, and $\E[X] = \infty$). Moreover, $g$ is \emph{not} completely monotone ($g''(0) = -\tfrac{32}{2835} < 0$), even though its Laplace transform $6(\theta_s - \tfrac13)$ is completely monotone (Theorem~\ref{conj:g-positive}).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Integrating $1 - \theta_s = s\int_0^\infty e^{-sx} H'(x)\dd x$ by parts gives $1 - \theta_s = \bigl[-e^{-sx}H'(x)\bigr]_0^\infty + \int_0^\infty e^{-sx} H''(x)\dd x = H'(0) + \int_0^\infty e^{-sx} H''(x)\dd x = \tfrac23 - \tfrac16\int_0^\infty e^{-sx} g(x)\dd x$ (the boundary term at infinity vanishes for $s>0$ because $H'(x)\to\tfrac12$ is bounded), which rearranges to (i) for $s>0$. The normalisation of $g$ needs no limit $s\downarrow0$ in this identity (no dominated convergence is needed, since $g$ is positive by Theorem~\ref{conj:g-positive} but its integrability is not assumed in advance): the improper integral $\int_0^\infty g(x)\dd x = -6\int_0^\infty H''(x)\dd x = 6\bigl(H'(0)-H'(\infty)\bigr) = 6\bigl(\tfrac23-\tfrac12\bigr) = 1$ converges directly, and then $\theta_{0^+} = \tfrac12$ follows from (i) by Abel's theorem ($\int_0^\infty e^{-sx}g(x)\dd x \to \int_0^\infty g(x)\dd x$ as $s\downarrow0$ for a convergent improper integral). Since (for $m\ge2$, by Theorem~\ref{thm:triple}(ii))
+(i) is the integration by parts performed at the end of the proof of Theorem~\ref{conj:g-positive} (its boundary term at infinity vanishes for $s>0$ because $H'(x)\to\tfrac12$ is bounded). The normalisation of $g$ needs no limit $s\downarrow0$ in this identity (no dominated convergence is needed, since $g$ is positive by Theorem~\ref{conj:g-positive} but its integrability is not assumed in advance): the improper integral $\int_0^\infty g(x)\dd x = -6\int_0^\infty H''(x)\dd x = 6\bigl(H'(0)-H'(\infty)\bigr) = 6\bigl(\tfrac23-\tfrac12\bigr) = 1$ converges directly, and then $\theta_{0^+} = \tfrac12$ follows from (i) by Abel's theorem ($\int_0^\infty e^{-sx}g(x)\dd x \to \int_0^\infty g(x)\dd x$ as $s\downarrow0$ for a convergent improper integral). Since (for $m\ge2$, by Theorem~\ref{thm:triple}(ii))
 \[
   H(x) = \sum_{m\ge1} \frac{2^{m-1}C[2m-1]}{m}\,x^m
   = \frac23 x + \sum_{m\ge2} \frac{(-1)^m E(m)}{2\,m!}\,x^m
@@ -142,43 +176,16 @@ so $\Prob(X > x) = 6\bigl(H'(x) - \tfrac12\bigr) = 3/\tau(x) + O(e^{-x}) \sim 3/
 On a dense finite sample of $(0,\infty)$ (adaptive grid, $x \in [10^{-6}, 10^6]$, $45$-digit working precision), $g(x) = -6H''(x) > 0$ throughout; positivity is classical (Watson \cite{Watson1929}; Bakan--Ruscheweyh--Salinas \cite{Bakan2016}) and Theorem~\ref{conj:g-positive} gives a hyperbolic proof.
 \end{numericalobservation}
 
-\begin{theorem}[Positivity of $g$ and complete monotonicity of $\theta_s - \tfrac13$: Watson's theorem, hyperbolic proof]\label{conj:g-positive}
-$g(x) > 0$ on $(0,\infty)$; consequently, by (i) of Theorem~\ref{thm:median-density} and Bernstein's theorem, $\theta_s - \tfrac13$ is completely monotone on $(0,\infty)$, $6(\theta_s-\tfrac13)$ is the Laplace transform of a probability density, and $\Prob(X>x)=6\bigl(H'(x)-\tfrac12\bigr)>0$, i.e.\ $H'(x)>\tfrac12$ on $(0,\infty)$.
-\end{theorem}
-
-\begin{remark}[Priority]\label{rem:g-priority}
-The positivity of $g$ and the complete monotonicity of $\theta_s-\tfrac13$ are classical. By \eqref{eq:notation-dictionary} of Chapter~\ref{ch:master} one has $U+u = 2(1+H)$, hence $g = -6H'' = -3(U''+u'')$, and $6(\theta_s-\tfrac13) = \mathcal{L}[g](s)$; the positivity of this density goes back to Watson \cite{Watson1929}, and the complete monotonicity of $\theta_n-1/3$ (Adell--Jodr\'a \cite{AdellJodra2008}; further monotonicity properties of the sequence in Koumandos \cite{Koumandos2013} and Bakan--Ruscheweyh--Salinas \cite{Bakan2016}) is the Hausdorff moment representation, which after $x=e^{-t}$ is the Laplace representation above. The proof below is included because it derives the positivity from the hyperbolic parametrisation of the master action (Theorem~\ref{thm:branch-parity}) and thereby identifies $g$ with $-6H''$; no priority is claimed for the statement.
-\end{remark}
-
-\begin{proof}
-Parametrize the two branches of the master action (Theorem~\ref{thm:branch-parity}) by $p>0$: with $q(p)=p\coth p-1$, $\tau:=p+q$ and $\varepsilon:=p-q$ one has $\tau>\varepsilon>0$, $1-\varepsilon=p(\coth p-1)>0$ and $(1+\tau)/(1-\varepsilon)=e^{2p}$, and differentiation of the two branches $G_{\mathrm{o}}^{-1}$ gives
-\begin{equation}\label{eq:g-hyperbolic}
-  g = 3\Bigl(\frac{1+\tau}{\tau^{3}}-\frac{1-\varepsilon}{\varepsilon^{3}}\Bigr)
-     = \frac{3(1-\varepsilon)}{\tau^{3}\varepsilon^{3}}\bigl(e^{2p}\varepsilon^{3}-\tau^{3}\bigr),
-\end{equation}
-the second equality by $1+\tau=e^{2p}(1-\varepsilon)$. Since the prefactor is positive,
-\[\begin{aligned}
-  g>0 &\iff e^{2p/3}\varepsilon>\tau
-  \iff \cosh\tfrac p3\,(\varepsilon-\tau)+\sinh\tfrac p3\,(\varepsilon+\tau)>0\\
-  &\iff p\sinh\tfrac p3>q\cosh\tfrac p3
-  \iff \frac{q}{p}<\tanh\frac p3 ,
-\end{aligned}\]
-where $e^{2p/3}=\bigl(\cosh\frac p3+\sinh\frac p3\bigr)/\bigl(\cosh\frac p3-\sinh\frac p3\bigr)$, $\varepsilon-\tau=-2q$ and $\varepsilon+\tau=2p$ were used. Inserting $q=(p\cosh p-\sinh p)/\sinh p$ and multiplying by the positive number $\sinh p$ gives, using $\cosh(p-p/3)=\cosh(2p/3)$,
-\[\begin{aligned}
-  \sinh p\,\Bigl(p\sinh\tfrac p3+\cosh\tfrac p3\Bigr)&>p\cosh p\cosh\tfrac p3\\
-  \iff \sinh p\cosh\tfrac p3&>p\cosh\tfrac{2p}3\\
-  \iff \sinh(2y)+\sinh y-3y\cosh y&>0,\qquad y:=\tfrac{2p}3 .
-\end{aligned}\]
-Finally $\sinh(2y)+\sinh y-3y\cosh y=\displaystyle\sum_{j\ge0}\frac{2^{2j+1}+1-3(2j+1)}{(2j+1)!}\,y^{2j+1}$, the coefficients vanish for $j=0,1$ and $a_j:=2^{2j+1}+1-3(2j+1)$ is positive for $j\ge2$: $a_2=18>0$, and if $a_j>0$ then $2^{2j+1}>3(2j+1)-1$, so $a_{j+1}=4\cdot 2^{2j+1}-3(2j+1)-5>4\bigl(3(2j+1)-1\bigr)-3(2j+1)-5=9(2j+1)-9>0$ for $j\ge1$; hence the series is positive for $y>0$, and $g>0$ for $x>0$. The consequences follow from Theorem~\ref{thm:median-density}(i),(iii): $\theta_s-\tfrac13=\frac16\int_0^\infty e^{-sx}g(x)\dd x$ with $\int_0^\infty g=1$ is the Laplace transform of a probability density, hence completely monotone by Bernstein's theorem.
-\end{proof}
-
 % ---------------------------------------------------------------------------
 \subsection{Choi's median expansion, strict log-concavity, and the $\mathrm{PF}_3$ observation}
 \label{sec:choi-pf3}
 
 Let $\lambda(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$ be the continuous Gamma median ($Q(1+s,\lambda(s)) = \tfrac12$), so that $\lambda_n = \lambda(n)$. Choi \cite{Choi1994} proved $\lambda_n = n + \tfrac23 + O(n^{-1})$ and gave the first four terms of the asymptotic series; the audited expansion through $n^{-4}$ is
 \begin{equation}\label{eq:choi-asym}
-  \lambda_n = n + \frac{2}{3} + \frac{8}{405\,n} - \frac{64}{5103\,n^2} + \frac{2944}{492075\,n^3} - \frac{20182528}{15345358875\,n^4} + O(n^{-5})
+\begin{aligned}
+  \lambda_n &= n + \frac{2}{3} + \frac{8}{405\,n} - \frac{64}{5103\,n^2}\\
+  &\quad + \frac{2944}{492075\,n^3} - \frac{20182528}{15345358875\,n^4} + O(n^{-5})
+\end{aligned}
 \end{equation}
 (through the $n^{-3}$ term this is Choi's series, with $492075 = 3^9\cdot5^2$ and $2944 = 2^7\cdot23$; the $n^{-4}$ term has been re-derived and checked numerically to $n = 400$). The median also enters Ramanujan's constant through an exact identity: for $s>0$,
 \[
@@ -192,20 +199,34 @@ Finally, under the logarithmic change of variable $p = \log t$, Proposition~\ref
   \varrho(p) := e^{-p/2}\,\rho(e^p) \qquad (p \in \R).
 \end{equation}
 
-\begin{theorem}[Strict log-concavity ($\mathrm{PF}_2$) of $\varrho$]\label{thm:pf3}
-The function $\varrho(p) = e^{-p/2}\rho(e^p)$ (which is not integrable: $\varrho(p) \sim \tfrac{1}{\sqrt2}e^{-p}$ as $p \to -\infty$, while $\varrho(p) \to 0$ super-exponentially as $p \to +\infty$) is strictly log-concave on $\R$: writing $\Lambda(p) := \log\varrho(p)$, one has $\Lambda''(p) < 0$ for all $p \in \R$.
+\begin{theorem}[Strict log-concavity ($\mathrm{PF}_2$) of $\varrho$: differential condition and global inequality]\label{thm:pf3}
+The function $\varrho(p) = e^{-p/2}\rho(e^p)$ (which is not integrable: $\varrho(p) \sim \tfrac{1}{\sqrt2}e^{-p}$ as $p \to -\infty$, while $\varrho(p) \to 0$ super-exponentially as $p \to +\infty$) satisfies:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Differential condition.} $\varrho$ is strictly log-concave on $\R$: writing $\Lambda(p) := \log\varrho(p)$, one has $\Lambda''(p) < 0$ for all $p \in \R$.
+\item \emph{Global inequality.} For all $p_1 < p_2$ and $q_1 < q_2$ in $\R$,
+\begin{equation}\label{eq:pf2-global}
+  \det\bigl[\varrho(p_i - q_j)\bigr]_{i,j\le2} = \varrho(p_1-q_1)\varrho(p_2-q_2) - \varrho(p_1-q_2)\varrho(p_2-q_1) \;>\; 0,
+\end{equation}
+i.e.\ the difference kernel $\varrho(p-q)$ is strictly $\mathrm{TP}_2$ (strictly $\mathrm{PF}_2$ in the sense of Karlin \cite{Karlin1968}).
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-By the cubic ODE \eqref{eq:riccati}, $\Lambda'(p) = -\tfrac12 - t(1+\rho)^2$ ($t = e^p$). Differentiating once more gives $\Lambda''(p) = -t(1+\rho)^2\,[1 - 2t\rho(1+\rho)]$. To see that the bracket is positive, put $w := 1 + W_0(-e^{-1-t}) \in (0,1)$, so that $\rho = (1-w)/w$ and $t = -w-\log(1-w)$; then $w^2\,[1-2t\rho(1+\rho)] = g_{\mathrm{L}}(1-w)$ for $g_{\mathrm{L}}(u) := 1-u^2+2u\log u$, and $g_{\mathrm{L}}(1) = 0$, $g_{\mathrm{L}}'(u) = 2(1-u+\log u) < 0$ on $(0,1)$, so $g_{\mathrm{L}} > 0$ on $(0,1)$. Hence $\Lambda''(p) < 0$ everywhere.
+By the cubic ODE \eqref{eq:riccati}, $\Lambda'(p) = -\tfrac12 - t(1+\rho)^2$ ($t = e^p$). Differentiating once more gives $\Lambda''(p) = -t(1+\rho)^2\,[1 - 2t\rho(1+\rho)]$. To see that the bracket is positive, put $w := 1 + W_0(-e^{-1-t}) \in (0,1)$, so that $\rho = (1-w)/w$ and $t = -w-\log(1-w)$; then $w^2\,[1-2t\rho(1+\rho)] = g_{\mathrm{L}}(1-w)$ for $g_{\mathrm{L}}(u) := 1-u^2+2u\log u$, and $g_{\mathrm{L}}(1) = 0$, $g_{\mathrm{L}}'(u) = 2(1-u+\log u) < 0$ on $(0,1)$, so $g_{\mathrm{L}} > 0$ on $(0,1)$. Hence $\Lambda''(p) < 0$ everywhere, which is (i). For (ii), put $a := p_1-q_1$, $b := p_1-q_2$, $c := p_2-q_1$ and $d := p_2-q_2$, so that $a+d = b+c$ and $b < \min(a,d) \le \max(a,d) < c$, with $(b,c) \ne (a,d)$ (if $b = a$ then $q_1 = q_2$). Since $\Lambda$ is strictly concave and $(a,d)$ lies strictly inside the segment $[b,c]$ with the same midpoint, $\Lambda(a)+\Lambda(d) > \Lambda(b)+\Lambda(c)$, which is \eqref{eq:pf2-global} after exponentiation.
 \end{proof}
 
-\begin{numericalobservation}[Strict $\mathrm{PF}_3$ and the sign of the Hankel curvature invariant]\label{obs:pf3-Q}
-Numerically, the differential $\mathrm{PF}_3$ criterion holds for $\varrho$: the Hankel curvature invariant
+\begin{numericalobservation}[Strict $\mathrm{PF}_3$ of $\varrho$: differential condition, global inequality, grid study]\label{obs:pf3-Q}
+Three things are kept apart: the differential condition, the global minor inequality, and what has been checked on grids.
+
+\emph{(a) Differential condition (observed).} Numerically, the differential $\mathrm{PF}_3$ criterion holds for $\varrho$: the Hankel curvature invariant
 \begin{equation}\label{eq:pf3-Q}
   \mathcal{Q}(p) := 2 \Lambda''(p)^3 + \Lambda''(p)\Lambda''''(p) - \Lambda'''(p)^2 < 0 \qquad (p \in \R)
 \end{equation}
-is negative on every grid examined. For a positive $C^4$ function $e^{\Lambda}$, nonnegativity of the $3\times3$ minors $\det[e^{\Lambda(x_i-y_j)}]_{i,j\le3}$ at coalescing nodes is equivalent to $\Lambda''\le0$ and $\mathcal{Q}\le0$ (at literally coincident nodes the determinant vanishes identically; the differential conditions are read off the leading term in the spacing, and the order-$2$ condition $\Lambda''\le0$ is listed separately from the order-$3$ condition $\mathcal{Q}\le0$; expanding the kernel to fourth order in the spacing, the leading term of the $3\times3$ minor at nodes $x_i,y_j$ is $\tfrac14 e^{3\Lambda}(-\mathcal Q)\prod_{i<j}(x_i-x_j)\prod_{i<j}(y_i-y_j)$ (test: for $f(x)=e^{-x^2/2}$ and $x_i=y_i=ih$, $i=0,1,2$, the determinant has leading term $+2h^6$, as it must since $\mathcal Q=-2$ and $\prod_{i<j}(x_i-x_j)\prod_{i<j}(y_i-y_j)=4h^6$);); strict $\mathrm{PF}_3$ in the sense of Karlin \cite{Karlin1968} is the global minor condition, which has been checked directly only on finite grids, so Theorem~\ref{thm:pf3} and \eqref{eq:pf3-Q} establish the local (differential) form of strict $\mathrm{PF}_3$ only. Repeated differentiation of the expression for $\Lambda''$ gives the exact structure $\mathcal{Q}(p) = -2t^3(1+\rho)^5\,C_{\mathrm{PF}}(w)$, where $C_{\mathrm{PF}}(w) = \sum_{n\ge2} c^{\mathrm{PF}}_n w^n$ is a power series with rational coefficients, $c^{\mathrm{PF}}_2 = \tfrac1{72}$, $c^{\mathrm{PF}}_3 = \tfrac{13}{360}$, $c^{\mathrm{PF}}_4 = \tfrac1{20}$, $c^{\mathrm{PF}}_5 = \tfrac{47}{840}$, and $C_{\mathrm{PF}}(1^-) = 1$. The coefficients $c^{\mathrm{PF}}_n$ are positive for $2 \le n \le 818$, and the first negative one is $c^{\mathrm{PF}}_{819} \approx -3.79\cdot10^{-9}$ (exact rational computation, from $w^7C_{\mathrm{PF}} = w^6(1+2\delta) - 2\delta w^4(5+4\delta)t + \delta w^2(1+23\delta+12\delta^2)t^2 - 6\delta^3(3+\delta)t^3$ with $\delta = 1-w$ and $t = -w-\log(1-w)$); so the positivity of the coefficient series fails, and a proof of the sign of $C_{\mathrm{PF}}$ on $(0,1)$, if true, has to proceed by other means (e.g.\ analytic bounds near $0$ and $1$ and interval arithmetic on a middle range), and $C_{\mathrm{PF}}(w) > 0$, equivalently $\mathcal{Q}(p) < 0$, on the grid $-12 \le p \le 6$ (step $\tfrac12$), as checked in \texttt{verify/run\_core\_checks.py}. A proof that $C_{\mathrm{PF}}(w) > 0$ on all of $(0,1)$ is not given; strict $\mathrm{PF}_3$ therefore remains an observation, not a theorem.
+is negative on every grid examined. Repeated differentiation of the expression for $\Lambda''$ gives the exact structure $\mathcal{Q}(p) = -2t^3(1+\rho)^5\,C_{\mathrm{PF}}(w)$, where $C_{\mathrm{PF}}(w) = \sum_{n\ge2} c^{\mathrm{PF}}_n w^n$ is a power series with rational coefficients, $c^{\mathrm{PF}}_2 = \tfrac1{72}$, $c^{\mathrm{PF}}_3 = \tfrac{13}{360}$, $c^{\mathrm{PF}}_4 = \tfrac1{20}$, $c^{\mathrm{PF}}_5 = \tfrac{47}{840}$, and $C_{\mathrm{PF}}(1^-) = 1$. The coefficients $c^{\mathrm{PF}}_n$ are positive for $2 \le n \le 818$, and the first negative one is $c^{\mathrm{PF}}_{819} \approx -3.79\cdot10^{-9}$ (exact rational computation, from $w^7C_{\mathrm{PF}} = w^6(1+2\delta) - 2\delta w^4(5+4\delta)t + \delta w^2(1+23\delta+12\delta^2)t^2 - 6\delta^3(3+\delta)t^3$ with $\delta = 1-w$ and $t = -w-\log(1-w)$); so the positivity of the coefficient series fails, and a proof of the sign of $C_{\mathrm{PF}}$ on $(0,1)$, if true, has to proceed by other means (e.g.\ analytic bounds near $0$ and $1$ and interval arithmetic on a middle range). A proof that $C_{\mathrm{PF}}(w) > 0$ on all of $(0,1)$ is not given.
+
+\emph{(b) Global inequality (not proved).} For a positive $C^4$ function $e^{\Lambda}$, nonnegativity of the $3\times3$ minors $\det[e^{\Lambda(x_i-y_j)}]_{i,j\le3}$ at coalescing nodes is equivalent to $\Lambda''\le0$ and $\mathcal{Q}\le0$ (at literally coincident nodes the determinant vanishes identically; the differential conditions are read off the leading term in the spacing, and the order-$2$ condition $\Lambda''\le0$ is listed separately from the order-$3$ condition $\mathcal{Q}\le0$; expanding the kernel to fourth order in the spacing, the leading term of the $3\times3$ minor at nodes $x_i,y_j$ is $\tfrac14 e^{3\Lambda}(-\mathcal Q)\prod_{i<j}(x_i-x_j)\prod_{i<j}(y_i-y_j)$ (test: for $f(x)=e^{-x^2/2}$ and $x_i=y_i=ih$, $i=0,1,2$, the determinant has leading term $+2h^6$, as it must since $\mathcal Q=-2$ and $\prod_{i<j}(x_i-x_j)\prod_{i<j}(y_i-y_j)=4h^6$)). Strict $\mathrm{PF}_3$ in the sense of Karlin \cite{Karlin1968} is this global minor condition, which has been checked directly only on finite grids; Theorem~\ref{thm:pf3} and \eqref{eq:pf3-Q} establish the local (differential) form of strict $\mathrm{PF}_3$ only.
+
+\emph{(c) Grid study.} $C_{\mathrm{PF}}(w) > 0$, equivalently $\mathcal{Q}(p) < 0$, on the grid $-12 \le p \le 6$ (step $\tfrac12$), as checked in \texttt{verify/run\_core\_checks.py}. Strict $\mathrm{PF}_3$ therefore remains an observation, not a theorem.
 \end{numericalobservation}
 
 \begin{remark}[Delimitation: $\mathrm{PF}_3$ does not imply the zero-spacing law]
