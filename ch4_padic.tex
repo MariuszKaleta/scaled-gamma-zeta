@@ -118,7 +118,7 @@ For $p=5$ the max-$G$ cohort is a singleton for \emph{every} $m\ge2$; consequent
 A multi-element max-$G$ cohort does not by itself produce a denominator drop, and the first break of a full tie need not coincide with the onset of Proposition~\ref{prop:onset}. At $p=13$, $m=5$ ($N=9$, before the onset $m=6$) the layer $G=0$ already has $29$ members (including the singleton $\{9\}$) and the only member of the layer $G=-1$ is $\{1^9\}$ ($r=9$, $P_{13}=v_{13}(13!)=1$); nevertheless $E(5)=\tfrac{17984}{12629925}$ has $v_{13}\bigl(E(5)\bigr)=0$: the normalized sum of the leading layer is a $13$-unit ($\delta=0$), so $13$ divides neither $D_5$ nor $\num_5$. What must be decided separately for each $m$ is therefore (a) whether all leading-layer members have $G_{\max}=0$ or $G_{\max}\ge1$ and (b) whether the normalized leading sum vanishes modulo $p$; only (b) with (a) gives a numerator event, and (a) without (b) a denominator event.
 \end{remark}
 
-This is consistent with the independence census of Section~\ref{sec:four-families}: $5$ is
+This is consistent with the incidence census of Section~\ref{sec:four-families}: $5$ is
 Kummer-regular, Nemes-regular, and exclusively-Choi. By contrast, at $p\ge23$ the drop
 mechanism operates through sign cancellation inside a \emph{multi-element} max-$G$ cohort
 ($56$-term cohort at $p=23$ with $G_{\max}=0$ and signs $27/29$, $41$-term at $p=29$ with
@@ -161,7 +161,7 @@ coupling $3M=2N+1$ has no analogue at $p\ge5$. Full details: \texttt{numerics/ch
 \end{remark}
 
 % ---------------------------------------------------------------------------
-\subsection{Four independent irregularity families (Kummer, odd/even Nemes, Choi)}
+\subsection{Four irregularity families (Kummer, odd/even Nemes, Choi): incidence census}
 \label{sec:four-families}
 
 The extended Gamma hierarchy generates four natural $p$-adic irregularity predicates for odd primes $p$:
@@ -172,8 +172,8 @@ The extended Gamma hierarchy generates four natural $p$-adic irregularity predic
 \item \textbf{Choi-irregular:} $p$ exhibits a valuation drop in the Choi Gamma-median coefficients $c_k$ of \eqref{eq:choi-asym} (onset $k_c = (p-3)/2$).
 \end{enumerate}
 
-\begin{numericalobservation}[Independence census of the four irregularity families]\label{obs:four-families}
-Across the census range of Table~\ref{tab:ch4-census} ($98$ odd primes) the four families are pairwise distinct, and their incidence statistics are consistent with independence (this is a census statement, not a proof of independence):
+\begin{numericalobservation}[Incidence census of the four irregularity families]\label{obs:four-families}
+Across the census range of Table~\ref{tab:ch4-census} ($98$ odd primes) the four families are pairwise distinct, and the recorded incidence counts are compared with the independence null (this is a census statement on a finite range, not a proof of independence; the comparisons are pairwise, so they test pairwise but not mutual independence, and the Poisson comparison in the last item is a comparison on the range of the table, not a limiting law):
 \begin{itemize}
 \item Kummer-irregular: $29$ primes; Nemes-irregular (odd $\cup$ even): $56$ primes; Choi-irregular: $35$ primes.
 \item There are $10$ \emph{exclusively-Choi} primes (regular for Kummer and both Nemes sectors): $\{5, 7, 11, 13, 17, 19, 173, 179, 197, 419\}$.
