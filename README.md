@@ -25,7 +25,7 @@ Clean, self-contained arXiv/GitHub edition of the monograph:
   - `ch2_solenoid_certificate.py` — interval-arithmetic certificate of the two finite computations behind Theorem `thm:solenoid` (witness in `solenoid_witness.json`, output in `solenoid_certificate.out`)
   - `ch3_pf3_certificate.py` — certificate that the kernel ϱ is strictly PF₃ but not PF₄ (Theorem `thm:pf3-strict`; prints `CERTIFICATE PASSED`)
   - `ch4_four_families_census.py` — four-family irregularity census for the odd primes p ≤ 523 (Kummer and both Nemes predicates by exact recurrences mod p)
-  - `ch4_choi_exact_run.py` — exact rational Gamma-median coefficients c_k for the Choi predicate, run with checkpoints (`_choi_ckpt_*.pkl`, not tracked)
+  - `ch4_choi_exact_run.py` — exact rational Gamma-median coefficients (written $\mathsf{c}_k$ in the text, `c_k` in the scripts) for the Choi predicate, run with checkpoints (`_choi_ckpt_*.pkl`, not tracked)
 
 ## Build & Verify
 

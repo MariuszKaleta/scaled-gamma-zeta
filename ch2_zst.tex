@@ -159,7 +159,7 @@ For (ii), the residue at $u=0$ of $(u+\log(1-u))^{-m} = (-\tfrac12 u^2 A(u))^{-m
 \[
   (-1)^m\Bigl(\int_{|w|=R\ \mathrm{ccw}}h(w)^{-m}\dd w \;-\; 2\pi i\,\Res_{w=0}h(w)^{-m}\Bigr) \;-\; \Phi(m) \;\longrightarrow\; 0 .
 \]
-For $m\ge2$ the outer integral is $O(R^{1-m})$, so $\Phi(m) = (-1)^{m+1}\,2\pi i\,\Res_{w=0}h(w)^{-m}$, i.e.\ $E(m) = (-1)^{m+1}\Gamma(m)\Res_{w=0}(-w-\Log(1-w))^{-m}$. For $m=1$ the outer integral does not vanish: $h(w)/w\to-1$ as $w\to\infty$ in $\mathbb{D}$ (as $\Log(1-w) = O(\log|w|)$), so $h(w)^{-1}+w^{-1} = O(\log|w|\,|w|^{-2})$ is integrable on $|w|=R$ and $\int_{|w|=R\ \mathrm{ccw}}h(w)^{-1}\dd w\to-2\pi i$. Since $\Res_{w=0}h(w)^{-1} = 2[w]A(w)^{-1} = -2C[1]$ by \eqref{eq:Cn-LB} with $m=1$, this gives $\Phi(1) = -\bigl(-2\pi i+4\pi i C[1]\bigr) = 2\pi i\bigl(1-2C[1]\bigr)$ and $E(1) = \Gamma(1)\bigl(1-2C[1]\bigr) = 1-\tfrac43 = -\tfrac13$. Since $h(w) = \tfrac12w^2A(w)$ with $A$ as in Definition~\ref{def:Cn}, the residue equals $2^m[w^{2m-1}]A(w)^{-m} = -2^mC[2m-1]$ by \eqref{eq:Cn-LB}, which is the middle equality in \eqref{eq:triple}. For the first equality in \eqref{eq:triple} we evaluate $\zst(\tfrac32-m)$ through Proposition~\ref{prop:zst-G}. Fix $\varepsilon\in(0,\tfrac12)$ so small that the series \eqref{eq:rho-Cn} converges absolutely for $u=\sqrt{2\varepsilon}$, and continue $G(s)=\int_0^\infty t^{s-3/2}\rho(t)\dd t$ meromorphically to $\C$ by splitting the integral at $\varepsilon$ and integrating \eqref{eq:rho-Cn} term by term on $(0,\varepsilon)$:
+For $m\ge2$ the outer integral is $O(R^{1-m})$, so $\Phi(m) = (-1)^{m+1}\,2\pi i\,\Res_{w=0}h(w)^{-m}$, i.e.\ $E(m) = (-1)^{m+1}\Gamma(m)\Res_{w=0}(-w-\Log(1-w))^{-m}$. For $m=1$ the outer integral does not vanish: $h(w)/w\to-1$ as $w\to\infty$ in $\mathbb{D}$ (as $\Log(1-w) = O(\log|w|)$), so $h(w)^{-1}+w^{-1} = O(\log|w|\,|w|^{-2})$ is integrable on $|w|=R$ and $\int_{|w|=R\ \mathrm{ccw}}h(w)^{-1}\dd w\to-2\pi i$. Since $\Res_{w=0}h(w)^{-1} = 2[w]A(w)^{-1} = -2C[1]$ by \eqref{eq:Cn-LB} with $m=1$, this gives $\Phi(1) = -\bigl(-2\pi i+4\pi i C[1]\bigr) = 2\pi i\bigl(1-2C[1]\bigr)$ and $E(1) = \Gamma(1)\bigl(1-2C[1]\bigr) = 1-\tfrac43 = -\tfrac13$. Since $h(w) = \tfrac12w^2A(w)$ with $A$ as in Definition~\ref{def:Cn}, the residue equals $2^m[w^{2m-1}]A(w)^{-m} = -2^mC[2m-1]$ by \eqref{eq:Cn-LB}, which is the middle equality in \eqref{eq:triple}. For the first equality in \eqref{eq:triple} we evaluate $\zst(\tfrac32-m)$ through Proposition~\ref{prop:zst-G}. Fix $\varepsilon\in(0,\tfrac12)$ so small that the series \eqref{eq:rho-Cn} of Remark~\ref{rem:rho-Cn} converges absolutely for $u=\sqrt{2\varepsilon}$, and continue $G(s)=\int_0^\infty t^{s-3/2}\rho(t)\dd t$ meromorphically to $\C$ by splitting the integral at $\varepsilon$ and integrating \eqref{eq:rho-Cn} term by term on $(0,\varepsilon)$:
 \[
   G(s) = \int_{\varepsilon}^{\infty} t^{s-3/2}\rho(t)\dd t + \sum_{j\ge0}(-1)^jC[j]\,2^{(j-1)/2}\,\frac{\varepsilon^{s+j/2-1}}{s+j/2-1},
 \]
@@ -222,10 +222,6 @@ the terms from $(0,1)$ being $O(1/m)$ and the remainder of $\gstar(-i\xi)-1-i/(1
 which is \eqref{eq:dj-asym-thm}. For odd $j$ the first term dominates the others, for even $j$ the second term dominates the third, and $-\sgn\sin(\pi j/2)=(-1)^{(j+1)/2}$, $-\sgn\cos(\pi j/2)=(-1)^{j/2+1}$, which is $(-1)^{\lfloor j/2\rfloor+1}$ in both cases.
 \end{proof}
 
-% ---------------------------------------------------------------------------
-\subsection{Real zeros of $\zst(s)$ and the truncated Perron identity for $\psi_a(x)$}
-\label{sec:zst-zeros-real}
-
 \begin{remark}[Local series of the density $\rho$: the Nemes coefficients]\label{rem:rho-Cn}
 With $A$ as in Definition~\ref{def:Cn} and $u := \sqrt{2t}$, the density $\rho$ of Proposition~\ref{prop:zst-G} admits a convergent expansion in powers of $u$ at $u=0$, namely
 \begin{equation}\label{eq:rho-Cn}
@@ -260,6 +256,14 @@ using $\Gamma(\tfrac12-m) = \frac{(-4)^m m!\sqrt{\pi}}{(2m)!}$. By Theorem~\ref{
 and comparison with Theorem~\ref{thm:triple}, $\zst(\tfrac32-m) = \frac{\sqrt{2\pi}}{2}\,E(m)$ and $E(m) = (-1)^m(m-1)!\,2^m\,C[2m-1]$, gives $\alpha_{2m-2} = -C[2m-1]$. (For $m=1$ there is no pole, the factor $s-\tfrac12$ removes the apparent singularity, and \eqref{eq:zst-hadamard} gives $\zst(\tfrac12) = -\tfrac23\sqrt{2\pi} = -\sqrt{2\pi}\,C[1]$, as in Theorem~\ref{thm:triple}.)
 \end{proof}
 
+% ---------------------------------------------------------------------------
+\subsection{Real zeros of $\zst(s)$ and the truncated Perron identity for $\psi_a(x)$}
+\label{sec:zst-zeros-real}
+
+\begin{theorem}[Effective zero counts in the gaps $n \ge 5$]\label{thm:gap-counts}
+Number the gaps as $\mathrm{gap}\ n := (-n, -n+1)$ for $n \ge 1$ (so gap $n$ is odd or even with $n$, and corresponds to $x \in (n-1, n)$ in the variable $x = -s$ used in the proof). Every \emph{even} gap $(-2k, -2k+1)$ ($k \ge 3$) has residues of the same sign at its endpoints and contains exactly one real zero; every \emph{odd} gap $(-2k+1, -2k+2)$ ($k \ge 3$) has residues of opposite sign and contains exactly two real zeros; all these zeros are simple, and $\zst$ has no other real zeros in $(-\infty,-4]$. This is proved modulo the finite numerical facts recorded in Remark~\ref{rem:realzeros-status} (Riemann-sum enclosures of the three constants of Lemma~\ref{lem:remainder}, whose endpoints are evaluated at $80$-digit working precision). The effective bound does not reach the gaps $n = 1, \dots, 4$; their counts are a numerical observation, recorded separately in Observation~\ref{obs:gap-census}.
+\end{theorem}
+
 \begin{theorem}[Real-zero law for $\zst(s)$: counting law and short spacing]\label{thm:zst-realzeros}
 On the negative real axis $(-\infty, 0)$, the simple poles of $\zst(s)$ lie at $s = 0, -1, -2, \dots$ with residues $d_1, d_2, d_3, \dots$ whose signs follow the period-4 pattern $(-,+,+,-,-,+,\dots)$ ($\sgn(d_j) = (-1)^{\lfloor j/2\rfloor+1}$). Consequently:
 \begin{enumerate}[label=(\roman*)]
@@ -270,10 +274,6 @@ On the negative real axis $(-\infty, 0)$, the simple poles of $\zst(s)$ lie at $
 The law is carried by the gaps $n\ge5$ alone (Theorem~\ref{thm:gap-counts}); the finitely many zeros in $(-4,0)$ enter the $O(1)$ only.
 \item Consecutive zeros within the same odd gap $n$ satisfy $\Delta_{\mathrm{short}}(n) = \tfrac23 + O(n^{-3/2})$ for odd $n \ge 5$; in particular $\Delta_{\mathrm{short}}(n) \ge \tfrac12$ for those $n$, and $\Delta_{\mathrm{short}}(n) \to \tfrac23$.
 \end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Effective zero counts in the gaps $n \ge 5$]\label{thm:gap-counts}
-Number the gaps as $\mathrm{gap}\ n := (-n, -n+1)$ for $n \ge 1$ (so gap $n$ is odd or even with $n$, and corresponds to $x \in (n-1, n)$ in the variable $x = -s$ used in the proof). Every \emph{even} gap $(-2k, -2k+1)$ ($k \ge 3$) has residues of the same sign at its endpoints and contains exactly one real zero; every \emph{odd} gap $(-2k+1, -2k+2)$ ($k \ge 3$) has residues of opposite sign and contains exactly two real zeros; all these zeros are simple, and $\zst$ has no other real zeros in $(-\infty,-4]$. This is proved modulo the finite numerical facts recorded in Remark~\ref{rem:realzeros-status} (Riemann-sum enclosures of the three constants of Lemma~\ref{lem:remainder}, whose endpoints are evaluated at $80$-digit working precision). The effective bound does not reach the gaps $n = 1, \dots, 4$; their counts are a numerical observation, recorded separately in Observation~\ref{obs:gap-census}.
 \end{theorem}
 
 The zeros on the negative real axis are read through the density $\rho$ of Proposition~\ref{prop:zst-G}: the Hankel cut-sum deformation of its integral (Lemma~\ref{lem:cut-sum}) and the remainder bound for the resulting explicit cut sum (Lemma~\ref{lem:remainder}) yield the per-gap counts of Theorem~\ref{thm:gap-counts}, and the counting law of Theorem~\ref{thm:zst-realzeros} follows from them. The two lemmas come first, the conclusion of the proof of Theorem~\ref{thm:gap-counts} then exhibits three successive zeros of the leading cosine and the shift of the zero sitting at an odd integer.
