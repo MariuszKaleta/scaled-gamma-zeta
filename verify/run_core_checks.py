@@ -753,25 +753,37 @@ def main():
     alpha_lo = (1 - iv.mpf(1) / 3084 - iv.mpf(256) ** iv.mpf("-1.5") - 2 * z32.b * iv.mpf(257) ** iv.mpf("-1.5")) / 2
     ok("thm:solenoid: alpha(p)/2 >= (1 - 1/3084 - 256^-3/2 - 2 zeta(3/2) 257^-3/2)/2 >= 0.49908 > c1 (text)",
        alpha_lo.a > mp.mpf("0.49908"), f"lower bound {mp.nstr(alpha_lo.a, 9)}")
-    # tail domination (eq:tail-dom) for 257 <= p <= 20000: primes q <= 1e5 only give a lower bound of the tail
+    # tail domination (eq:tail-dom) for 257 <= p <= 20000, in interval arithmetic.  Primes q <= 1e5 only give a lower
+    # bound of the tail sum, which is all that is needed.  The standalone script numerics/ch2_solenoid_certificate.py
+    # reproduces this block (and the head certificate above) from the input file numerics/solenoid_witness.json.
     import bisect as _bis
     pmin = [q for q in range(2, 100001) if isp[q]]
-    suf = [mp.mpf(0)] * (len(pmin) + 1)
+    suf = [iv.mpf(0)] * (len(pmin) + 1)
     for i in range(len(pmin) - 1, -1, -1):
-        suf[i] = suf[i + 1] + mp.mpf(pmin[i]) ** mp.mpf("-1.5")
-    worst = min((suf[_bis.bisect_right(pmin, q)] * mp.mpf(q) ** mp.mpf("1.5"), q) for q in pmin if 257 <= q <= 20000)
+        suf[i] = suf[i + 1] + iv.exp(-threehalf * iv.log(pmin[i]))
+    worst = None
+    for q in pmin:
+        if 257 <= q <= 20000:
+            val = suf[_bis.bisect_right(pmin, q)] * iv.exp(threehalf * iv.log(q))
+            if worst is None or mp.mpf(val.a) < mp.mpf(worst[0].a):
+                worst = (val, q)
     ok("thm:solenoid: min_{257<=p<=20000} p^{3/2} sum_{p<q<=1e5} q^{-3/2} >= 67.81 at p=257 > 2K/c1 (text)",
-       worst[0] > mp.mpf("67.81") and worst[1] == 257 and worst[0] > thr.b, f"min = {mp.nstr(worst[0], 8)} at p={worst[1]}")
-    hh = lambda t: t * mp.log(4) / (3 * mp.log(2 * t)) - mp.sqrt(2 * t) - 1
-    hp = mp.log(40000) / 200
-    cA = (mp.log(4) / 3) * (1 - 1 / mp.log(40000))
+        worst[0] > mp.mpf("67.81") and worst[1] == 257 and worst[0] > thr.b, f"min >= {mp.nstr(mp.mpf(worst[0].a), 8)} at p={worst[1]}")
+    hh = lambda t: t * iv.log(4) / (3 * iv.log(2 * t)) - iv.sqrt(2 * t) - 1
+    hp = iv.log(40000) / 200
+    cA = (iv.log(4) / 3) * (1 - 1 / iv.log(40000))
+    h20 = hh(20000)
     ok("thm:solenoid: h(20000) = 671.16.., 2^-3/2 h(20000) > 237.2 > 54.8152; log(2t)/sqrt(2t) < 0.053, (log4/3)(1-1/log(2t)) > 0.418 at t=20000",
-       abs(hh(20000) - mp.mpf("671.16")) < mp.mpf("0.01") and 2 ** (-1.5) * hh(20000) > 237.2 and hp < 0.053 and cA > 0.418,
-       f"h(20000) = {mp.nstr(hh(20000), 8)}, 2^-3/2 h = {mp.nstr(2**(-1.5)*hh(20000), 8)}")
+        h20.a > mp.mpf("671.15") and h20.b < mp.mpf("671.17") and (iv.mpf(2) ** iv.mpf("-1.5") * h20).a > mp.mpf("237.2")
+        and hp.b < mp.mpf("0.053") and cA.a > mp.mpf("0.418"),
+        f"h(20000) in [{mp.nstr(mp.mpf(h20.a), 8)}, {mp.nstr(mp.mpf(h20.b), 8)}]")
+    M5 = 20000
+    S5 = iv.fsum([iv.mpf(n) ** iv.mpf("-2.5") for n in range(1, M5 + 1)])
+    z52 = iv.mpf([S5 + iv.mpf(2) / 3 * iv.mpf(M5 + 1) ** iv.mpf("-1.5"), S5 + iv.mpf(2) / 3 * iv.mpf(M5) ** iv.mpf("-1.5")])
+    arc = mp.mpf(rho_lo.a) / mp.mpf((2 * iv.pi * z52).b)
     ok("thm:solenoid: 2 pi zeta(5/2) = 8.4288.. and rho0'/(2 pi zeta(5/2)) > 4.5e-4 (arc half-width 4.5e-4 in text)",
-       abs(2 * mp.pi * mp.zeta(mp.mpf(5) / 2) - mp.mpf("8.4288")) < mp.mpf("1e-3")
-       and rho_lo / (2 * mp.pi * mp.zeta(mp.mpf(5) / 2)) > mp.mpf("4.5e-4"),
-        f"r_cert/(2 pi zeta(5/2)) >= {mp.nstr(rho_lo / (2 * mp.pi * mp.zeta(mp.mpf(5) / 2)), 4)} (lower bound)")
+        (2 * iv.pi * z52).a > mp.mpf("8.4287") and (2 * iv.pi * z52).b < mp.mpf("8.4289") and arc > mp.mpf("4.5e-4"),
+        f"2 pi zeta(5/2) in [{mp.nstr(mp.mpf((2 * iv.pi * z52).a), 8)}, {mp.nstr(mp.mpf((2 * iv.pi * z52).b), 8)}], r_cert/(2 pi zeta(5/2)) >= {mp.nstr(arc, 4)} (lower bound)")
     iv.dps = 15
 
     # ======================================================================

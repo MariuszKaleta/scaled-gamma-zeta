@@ -26,6 +26,7 @@ For $\ReE s > 0$, define the Stirling-normalized scaled Gamma function
   \gstar(s) := \frac{e^s s^{1/2-s}\Gamma(s)}{\sqrt{2\pi}}
   = \frac{e^s \Gamma(1+s)}{\sqrt{2\pi}\,s^{s+1/2}},
 \end{equation}
+where the powers are principal powers, $s^{w} := e^{w\Log s}$ with $\Log$ the principal logarithm ($|\arg s| < \tfrac{\pi}{2}$ on $\ReE s > 0$), so $s^{1/2-s} = e^{(\frac12 - s)\Log s}$ and $s^{s+1/2} = e^{(s + \frac12)\Log s}$; the second equality in \eqref{eq:gstar} is $\Gamma(1+s) = s\,\Gamma(s)$, since $s/s^{s+1/2} = s^{1/2-s}$.
 so that $\gstar(s) \to 1$ as $s \to +\infty$ and $\gstar(s)\sim 1 + \sum_{k\ge1} \alpha_k s^{-k}$ with Stirling coefficients $\alpha_k = (2k-1)!!\,C[2k]$ (the coefficients $\alpha_k$ of Theorem~\ref{thm:bilinear-B}). Define the three extended Gamma functions $\Ye, Y, \Yo$ via the regularized upper and lower incomplete gamma functions $Q(1+s,s) := \Gamma(1+s,s)/\Gamma(1+s)$ and $P(1+s,s) := \gamma(1+s,s)/\Gamma(1+s) = 1 - Q(1+s,s)$:
 \begin{align}\label{eq:Y-exact}
   \Ye(1/s) &:= \gstar(s), \qquad
@@ -43,7 +44,11 @@ with $Y(z) = \Ye(z) + \Yo(z)$. On the negative axis I use the following \emph{se
 \begin{equation}\label{eq:Y-negative}
   \Ye(-1/s) := 1/\gstar(s), \qquad \Yo(-1/s) := Y(-1/s + i0^+) - \Ye(-1/s),
 \end{equation}
-where $Y$ on the right is the function \eqref{eq:Y-exact} continued to the upper lip of the cut, i.e.\ $Y(-1/s+i0^+) = 2\gstar(-s-i0^+)\,Q(1-s-i0^+,-s-i0^+)$. These sectorial values are real-analytic on $s>0$ (in particular at $s = 1, 2, \dots$) and are the ones used in Remarks~\ref{rem:Y-int-Yo} and \ref{rem:saddle-hankel}; they must be distinguished from the analytic continuation of $\Yo(1/s) = \gstar(s)\bigl(2Q(1+s,s)-1\bigr)$ in the variable $s$ to $s<0$, which has simple poles at $s = -1, -2, \dots$ (Theorem~\ref{thm:C0-tetra}). The first relation in \eqref{eq:Y-negative} is the exact identity behind the formal asymptotic $\Ye(-z)\sim 1/\gstar(1/z)$ of Stirling's series \cite{Nemes2016}, and in formal power series $\Ye(z)\Ye(-z)=1$ together with the Bernoulli logarithm
+where the boundary value $+i0^+$ is attached to the \emph{argument} $z = -1/s$ of $Y$: $Y$ on the right is the function \eqref{eq:Y-exact} continued to the \emph{upper} lip of the cut $(-\infty,0]$ of the $z$-plane. In the variable $u = 1/z$ in which $\gstar$ and $Q$ are written this is the \emph{lower} lip, because $z = -1/s + i0^+$ means $u = 1/z = -s - i0^+$: inverting the variable interchanges the two lips, and the signs $+i0^+$ (on $z$) and $-i0^+$ (on $u = 1/z$) are two writings of one and the same boundary value, namely
+\[
+  Y(-1/s+i0^+) = 2\gstar(-s-i0^+)\,Q(1-s-i0^+,-s-i0^+).
+\]
+The sectorial values \eqref{eq:Y-negative} are numbers depending on $s > 0$; the symbol $\Ye(-1/s)$ in \eqref{eq:Y-negative} is not a power series and must be distinguished from the formal object $\Ye(-z)$, by which I denote Stirling's series \eqref{eq:Ye-asym} with $z$ replaced by $-z$ (a divergent formal asymptotic expansion, not the value of a function; cf.\ Remark~\ref{rem:three-meanings}). These sectorial values are real-analytic on $s>0$ (in particular at $s = 1, 2, \dots$) and are the ones used in Remarks~\ref{rem:Y-int-Yo} and \ref{rem:saddle-hankel}; they must be distinguished from the analytic continuation of $\Yo(1/s) = \gstar(s)\bigl(2Q(1+s,s)-1\bigr)$ in the variable $s$ to $s<0$, which has simple poles at $s = -1, -2, \dots$ (Theorem~\ref{thm:C0-tetra}). The first relation in \eqref{eq:Y-negative} is the exact identity behind the formal asymptotic $\Ye(-z)\sim 1/\gstar(1/z)$ of Stirling's series \cite{Nemes2016}, and in formal power series $\Ye(z)\Ye(-z)=1$ together with the Bernoulli logarithm
 \begin{equation}\label{eq:logYe}
   \log \Ye(z) \sim \sum_{m=0}^{\infty}\frac{B_{2m+2}}{(2m+2)(2m+1)}\,z^{2m+1}.
 \end{equation}
@@ -115,7 +120,7 @@ The coefficient-level content of \eqref{eq:W-puiseux} is prior art. O'Sullivan \
 \begin{equation}\label{eq:notation-dictionary}
   f = \tfrac12(U-u) = \X, \qquad g = \tfrac12(U+u) = 1 + G_{\mathrm{o}}^{-1}, \qquad h = U' - u' = 2\X',
 \end{equation}
-so his Laplace transforms of $U$, $u$, $g$, $h$ \cite[(A.7), (A.16), (A.17)]{OSullivan2023} are the transforms of $1\pm\X+G_{\mathrm{o}}^{-1}$, $1+G_{\mathrm{o}}^{-1}$ and $2\X'$; the identities of Section~\ref{sec:saddle} are equivalent to his (A.7) and (A.15)--(A.17) after the substitution $U = 1+\X+G_{\mathrm{o}}^{-1}$, $u = 1-\X+G_{\mathrm{o}}^{-1}$. The change of variable $w_\pm = -p(\coth p\mp 1)$ and the master action $\G$ are a hyperbolic rewriting of the classical parametrisation $t = v-1-\log v$ of Laplace's method (used in this form by O'Sullivan \cite[\S A.1, A.3]{OSullivan2023}); the phase $G_{\mathrm{e}}$ is the classical phase for $1/\Gamma$ (Definition~\ref{def:master-action}). What is used below is the role of $\G$ as a common variable for the $Y$-family, not the parametrisation itself. The symbol $U(t)$ is reserved throughout for Watson's function; the Tricomi function $U(a,b,w)$ of DLMF~\S13.2 is written $\mathcal{U}(a,b,w)$.
+so his Laplace transforms of $U$, $u$, $g$, $h$ \cite[(A.7), (A.16), (A.17)]{OSullivan2023} are the transforms of $1\pm\X+G_{\mathrm{o}}^{-1}$, $1+G_{\mathrm{o}}^{-1}$ and $2\X'$; the identities of Section~\ref{sec:saddle} are equivalent to his (A.7) and (A.15)--(A.17) after the substitution $U = 1+\X+G_{\mathrm{o}}^{-1}$, $u = 1-\X+G_{\mathrm{o}}^{-1}$. The change of variable $w_\pm = -p(\coth p\mp 1)$ and the master action $\G$ are a hyperbolic rewriting of the classical parametrisation $t = v-1-\log v$ of Laplace's method (used in this form by O'Sullivan \cite[\S A.1, A.3]{OSullivan2023}); the phase $G_{\mathrm{e}}$ is the classical phase for $1/\Gamma$ (Definition~\ref{def:master-action}). What is used below is the role of $\G$ as a common variable for the $Y$-family, not the parametrisation itself. The symbol $U(t)$ is reserved throughout for Watson's function; the Tricomi function $U(a,b,w)$ of DLMF~\S13.2 is written $\mathcal{U}(a,b,w)$; the $h(w) := -w-\log(1-w)$ of Chapter~\ref{ch:zst} (Proposition~\ref{prop:zst-G}) is unrelated to O'Sullivan's $h = 2\X'$.
 \end{remark}
 
 \begin{corollary}[Master Cauchy product for the even Nemes coefficients]\label{cor:cauchy-even}
@@ -217,7 +222,8 @@ The increasing bijection $G_{\mathrm{e}}\colon[0,1)\to[0,\infty)$ endows $[0,\in
   \int_0^{\infty} e^{-zx}\dd\mu(x) = \int_0^1 e^{-z\,G_{\mathrm{e}}(u)}\dd u
   = \frac{1}{\sqrt{2\pi z}\,\gstar(z)} = \frac{\Ye(-1/z)}{\sqrt{2\pi z}}.
 \end{equation}
-The moment $\int_0^{\infty}x^{a}\dd\mu(x)$ is finite for every real $a<1$ (in particular for all $a\le0$, total mass $1$) and infinite for every $a\ge1$ (the $x^{-2}$ fat tail), so $\dd\mu$ has no power moments of order $\ge1$, integral or fractional.
+The moment $\int_0^{\infty}x^{a}\dd\mu(x)$ is finite exactly for $-\tfrac12<a<1$ and infinite for every other real $a$: logarithmically divergent at $a=-\tfrac12$ (the $x^{-1/2}$ singularity at $0^+$) and at $a=1$ (the $x^{-2}$ fat tail), and divergent as a power for $a<-\tfrac12$ and for $a>1$. In particular $\dd\mu$ has no power moments of order $\ge1$, integral or fractional, and none of order $\le-\tfrac12$.
+
 \end{corollary}
 
 \begin{proof}
@@ -227,6 +233,9 @@ The first equality is the substitution $x = G_{\mathrm{e}}(u)$; the second is \e
   = \frac{1}{(1-t)^2} + \frac{1}{1-t} + O(1) \qquad (t\to1^-),
 \]
 by $\cot(\pi-s)=-\cot s=-1/s+O(s)$ and $\csc^2(\pi-s)=\csc^2s=1/s^2+O(1)$ with $s=\pi(1-t)$ (the equivalent $G_{\mathrm e}(t)=\frac1{1-t}+\log\frac1{1-t}+O(1-t)$ alone would not fix the derivative). Since $G_{\mathrm e}' > 0$ on $(0,1)$, the density is $(G_{\mathrm e}^{-1})'(x) = 1/G_{\mathrm e}'(G_{\mathrm e}^{-1}(x))$, and $G_{\mathrm e}^{-1}(x)\to1^-$ as $x\to\infty$ with $x\,(1-G_{\mathrm e}^{-1}(x))\to1$, whence $(G_{\mathrm e}^{-1})'(x)\sim(1-G_{\mathrm e}^{-1}(x))^2\sim x^{-2}$. Total mass: $\Lap[\dd\mu](0^+) = 1$ because $\gstar(z)\sim z^{-1/2}/\sqrt{2\pi}$ as $z\to0^+$, so $\sqrt{2\pi z}\,\gstar(z)\to1$.
+
+\emph{Moments.} By the substitution $x = G_{\mathrm e}(u)$, $\int_0^{\infty}x^{a}\dd\mu(x)=\int_0^1 G_{\mathrm e}(u)^{a}\dd u$ for all real $a$ (both sides being possibly infinite, and equal as extended quantities by monotone convergence on truncations of $G_{\mathrm e}^{a}$). As $u\to0^+$, $G_{\mathrm e}(u)\sim\tfrac{\pi^2}{2}u^2$, so $G_{\mathrm e}(u)^a\sim(\pi^2/2)^a u^{2a}$, which is integrable at $0$ exactly when $a>-\tfrac12$; at $a=-\tfrac12$ the truncated integral equals $\tfrac{\sqrt2}{\pi}\log(1/\varepsilon)+O(1)$ as $\varepsilon\downarrow0$. As $u\to1^-$, the displayed derivative of $G_{\mathrm e}$ integrates to $G_{\mathrm e}(u)=\frac1{1-u}+\log\frac1{1-u}+O(1)$, so $G_{\mathrm e}(u)^a\sim(1-u)^{-a}$, which is integrable at $1$ exactly when $a<1$; at $a=1$ the truncated integral equals $\log(1/\varepsilon)+O(1)$ as $\varepsilon\downarrow0$.
+
 \end{proof}
 
 \begin{proposition}[Saddle-point integral for the reciprocal side]\label{prop:saddle-ye-real}
@@ -276,12 +285,12 @@ The odd partner $\Yo = Y - \Ye$ admits three companion representations. First, t
   \Yo(z) = \sqrt{\frac{2}{\pi z}}\int_1^{\infty} e^{-\frac{t-1-\log t}{z}}\dd t
   \;-\; \sqrt{\frac{1}{2\pi z}}\int_0^{\infty} e^{-\frac{t-1-\log t}{z}}\dd t,
 \end{equation}
-whose second integral evaluates to $e^{1/z}z^{\,1/z}\Gamma(1/z)\big/\sqrt{2\pi z}$ (the full-gamma remainder). Second, splitting the second integral of \eqref{eq:Yo-two-int} at $t=1$ and substituting $x = t-1-\log t$ in each piece ($t = -W_{-1}(-e^{-1-x})$ for $t>1$ with $\dd t = \frac{W_{-1}}{1+W_{-1}}\dd x$, and direction-reversed for $t<1$, where $t = -W_0(-e^{-1-x})$ and $\dd t = -\frac{W_0}{1+W_0}\dd x$ with $W_0\in(-1,0)$) cancels one copy of the $W_{-1}$ term and yields the Lambert-$W$ branch-sum kernel
+whose second integral evaluates to $e^{1/z}z^{\,1/z}\Gamma(1/z)\big/\sqrt{2\pi z}$ (the full-gamma remainder). Second, splitting the second integral of \eqref{eq:Yo-two-int} at $t=1$ and substituting $x = t-1-\log t$ in each piece ($t = -W_{-1}(-e^{-1-x})$ for $t>1$ and $t = -W_0(-e^{-1-x})$, $W_0\in(-1,0)$, for $t<1$; on \emph{both} branches $\dd t = \frac{W}{1+W}\dd x$, since $\frac{\dd x}{\dd t} = 1 - \frac1t = \frac{1+W}{W}$ with $t = -W$, the derivative being positive on the branch $W_{-1}$ and negative on the branch $W_0$. The only sign change comes from the reversal of the limits of integration on the piece $t<1$: there $x$ decreases from $\infty$ to $0$ as $t$ increases from $0$ to $1$, so this piece equals $-\int_0^\infty e^{-x/z}\frac{W_0(-e^{-1-x})}{1+W_0(-e^{-1-x})}\dd x > 0$) cancels one copy of the $W_{-1}$ term and yields the Lambert-$W$ branch-sum kernel
 \begin{equation}\label{eq:Yo-branchsum}
   \Yo(z) = \frac{1}{\sqrt{2\pi z}}\int_0^{\infty} e^{-x/z}\left(\frac{W_0(-e^{-1-x})}{1+W_0(-e^{-1-x})}
   + \frac{W_{-1}(-e^{-1-x})}{1+W_{-1}(-e^{-1-x})}\right)\dd x.
 \end{equation}
-Third, on the negative side the two branches $W_0, W_{-1}$, real on $(-1/e,0)$, take conjugate boundary values at the cut argument $-e^{t-1}\in(-\infty,-1/e]$ (both taken from the same lip), so taking the real part strips the branch information and leaves a single universal form valid for \emph{all} $s>0$. It is obtained by a \emph{formal} rotation of the $x$-contour of \eqref{eq:Yo-branchsum} from $[0,\infty)$ to the ray $[0,-\infty)$ (oriented from $0$ towards $-\infty$) through the upper half-plane (where the integrand is analytic, as $\ImE(-e^{-1-x})=e^{-1-\ReE x}\sin(\ImE x)>0$ for $0<\ImE x<\pi$, and $e^{-x/z}$ decays for $z<0$ once $\ReE x<0$) and evaluating $z=-1/s$ on the upper lip. The rotation is formal: for $z<0$ the integral \eqref{eq:Yo-branchsum} over $[0,\infty)$ does not converge (its integrand grows like $e^{x/|z|}$), and for $z>0$ the rotated integral does not, so \eqref{eq:Yo-refix} is a numerically verified identity (see the companion verification script) rather than a consequence of \eqref{eq:Yo-branchsum} by Cauchy's theorem. Concretely, on the rotated contour $x=-t$, $\dd x=-\dd t$ (this orientation reversal is the source of the overall sign), $e^{-x/z}=e^{-st}$ and $1/\sqrt{2\pi z} = -\tfrac{i}{2\pi}\sqrt{2\pi s}$, so that the left-hand side is the sectorial value \eqref{eq:Y-negative}:
+Third, on the negative side the two branches $W_0, W_{-1}$, real on $(-1/e,0)$, take conjugate boundary values at the cut argument $-e^{t-1}\in(-\infty,-1/e]$ (both taken from the same lip), so taking the real part strips the branch information and leaves a single universal form valid for \emph{all} $s>0$. It is obtained by a \emph{formal} rotation of the $x$-contour of \eqref{eq:Yo-branchsum} from $[0,\infty)$ to the ray $[0,-\infty)$ (oriented from $0$ towards $-\infty$) through the upper half-plane (where the integrand is analytic, as $\ImE(-e^{-1-x})=e^{-1-\ReE x}\sin(\ImE x)>0$ for $0<\ImE x<\pi$, and $e^{-x/z}$ decays for $z<0$ once $\ReE x<0$) and evaluating $z=-1/s$ on the upper lip (the boundary value $+i0^+$ attached to the argument $z$ of $Y_o$, as in \eqref{eq:Y-negative}; in the variable $1/z = -s$ this is the lower lip $-s-i0^+$). The rotation is formal: for $z<0$ the integral \eqref{eq:Yo-branchsum} over $[0,\infty)$ does not converge (its integrand grows like $e^{x/|z|}$), and for $z>0$ the rotated integral does not, so \eqref{eq:Yo-refix} is a numerically verified identity (see the companion verification script) rather than a consequence of \eqref{eq:Yo-branchsum} by Cauchy's theorem. Concretely, on the rotated contour $x=-t$, $\dd x=-\dd t$ (this orientation reversal is the source of the overall sign), $e^{-x/z}=e^{-st}$ and $1/\sqrt{2\pi z} = -\tfrac{i}{2\pi}\sqrt{2\pi s}$, so that the left-hand side is the sectorial value \eqref{eq:Y-negative}:
 \begin{equation}\label{eq:Yo-refix}
   \Yo\!\left(-\frac1s\right) = +\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty} e^{-st}\,
   \ReE\!\left[\frac{W_0(-e^{t-1})}{1+W_0(-e^{t-1})}\right]\dd t.
@@ -297,7 +306,7 @@ Third, on the negative side the two branches $W_0, W_{-1}$, real on $(-1/e,0)$, 
 \node[above] at (1.9,0.12) {$t>1$: $t=-W_{-1}(-e^{-1-x})$};
 \draw[very thick,->] (0.95,0.12) -- (-2.5,0.12);
 \node[above] at (-0.8,0.12) {$t<1$: $t=-W_{0}(-e^{-1-x})$};
-\node at (0.1,-0.75) {$x=t-1-\log t\ge0$, $\dd x = \pm\frac{W}{1+W}\dd t$};
+\node at (0.1,-0.75) {$x=t-1-\log t\ge0$, $\dd t=\frac{W}{1+W}\dd x$ on both branches};
 \node at (0.1,-1.25) {arrows: direction of increasing $x$ (from $x=0$ at $t=1$ to $x=\infty$)};
 % right panel: the x-contour and its formal rotation
 \begin{scope}[xshift=8.2cm]
@@ -314,14 +323,14 @@ Third, on the negative side the two branches $W_0, W_{-1}$, real on $(-1/e,0)$, 
 \node at (0,-1.25) {upper lip of the cut of $W$ at $-e^{t-1}$};
 \end{scope}
 \end{tikzpicture}
-\caption{Orientation of the two variables in Remark~\ref{rem:Y-int-Yo}. Left: the substitution $x=t-1-\log t$ folds the $t$-line at $t=1$; for $t>1$ one has $t=-W_{-1}(-e^{-1-x})$ with $\dd t=\frac{W_{-1}}{1+W_{-1}}\dd x$, for $t<1$ one has $t=-W_0(-e^{-1-x})$ and the orientation is reversed, $\dd t=-\frac{W_0}{1+W_0}\dd x$ (source of the minus sign in \eqref{eq:Yo-branchsum}). Right: the formal rotation of the $x$-contour of \eqref{eq:Yo-branchsum} from $[0,\infty)$ to $[0,-\infty)$ through the upper half-plane, on which $x=-t$ and $\dd x=-\dd t$ (source of the overall sign in \eqref{eq:Yo-refix}).}
+\caption{Orientation of the two variables in Remark~\ref{rem:Y-int-Yo}. Left: the substitution $x=t-1-\log t$ folds the $t$-line at $t=1$; for $t>1$ one has $t=-W_{-1}(-e^{-1-x})$ with $\dd t=\frac{W_{-1}}{1+W_{-1}}\dd x$, for $t<1$ one has $t=-W_0(-e^{-1-x})$; on both branches $\dd t=\frac{W}{1+W}\dd x$, which is positive for $t>1$ and negative for $t<1$ (where $W_0\in(-1,0)$), and the reversal of the limits of integration on the piece $t<1$, where $x$ runs from $\infty$ down to $0$, is the source of the minus sign in front of that piece (the two-integral form \eqref{eq:Yo-two-int}) and hence of the plus sign between the two branch terms of \eqref{eq:Yo-branchsum}. Right: the formal rotation of the $x$-contour of \eqref{eq:Yo-branchsum} from $[0,\infty)$ to $[0,-\infty)$ through the upper half-plane, on which $x=-t$ and $\dd x=-\dd t$ (source of the overall sign in \eqref{eq:Yo-refix}).}
 \label{fig:orientation}
 \end{figure}
 The even/odd contrast is structural: the even sector closes through the anti-symmetrization $W_0 - W_{-1}$ (the generator, carrying the tree series; cf.\ the ProductLog branch remark \ref{rem:prodlog-branch} below), the odd sector through the symmetrization $\ReE\bigl(W_0(-e^{t-1})\bigr) = \tfrac12\bigl(W_0(-e^{t-1}) + W_{-1}(-e^{t-1})\bigr)$ (the two branches are conjugates at this cut argument, taking boundary values from one lip) --- a counter-term with no tree series. The naive no-$\ReE$ form $\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty}e^{-st}\frac{W_0(-e^{t-1})}{1+W_0(-e^{t-1})}\dd t$ misses the even counter-term: it equals $\Yo(-1/s)-\Ye(-1/s)$ for every $s>0$, i.e.\ one copy of $\Ye(-1/s)=1/\gstar(s)$ has to be added (numerically verified in the companion script). Written as a Mellin integral, the counter-term is $1/\gstar(s)=\frac{\sqrt{2\pi s}}{\pi}\,\sin\pi(1-s)\int_0^{\infty}t^{-s-1}\frac{W_0(t/e)}{1+W_0(t/e)}\dd t$, convergent only for $0<s<1$, with the prefactor $\sin\pi(1-s)$ vanishing at integer $s$; the signed form \eqref{eq:Yo-signed} is the positive-side companion.
 \end{remark}
 
 \begin{remark}[Hankel contour form]\label{rem:saddle-hankel}
-The representation \eqref{eq:saddle-ye-real} extends to a Hankel contour integral: for $z>0$,
+The representation \eqref{eq:saddle-ye-real} extends to a Hankel contour integral: for $z>0$, the left-hand side being the sectorial value $\Ye(-1/z) := 1/\gstar(z)$ of \eqref{eq:Y-negative} (a real number; no boundary value of $\Ye$ at $-1/z$, and no lip of the variable $1/z$, enters the left-hand side --- the two lips occur only in the $t$-contour),
 \begin{equation}\label{eq:saddle-hankel}
   \Ye\!\left(-\frac{1}{z}\right) = -\sqrt{\frac{-z}{2\pi}}\int_{-\infty}^{0^+} e^{z(t-1-\log t)}\dd t,
 \end{equation}
@@ -427,7 +436,11 @@ and, for $k \ge 1$, with $y_k$ the root of $\G(iy) = z$ in the period $y\in(2k\p
   W_k(-e^{-1-z}) = -y_k\cot y_k + i\,y_k,
   \qquad W_{-k-1} = \overline{W_k} = -y_k\cot y_k - i\,y_k.
 \end{equation}
-The map $p \mapsto -p(\coth p - 1)$ sends $p = iy_k$ to the value $w_k := -y_k\cot y_k + iy_k$, and $w_k e^{w_k} = -e^{-1-z}$: with $a := -w = p\coth p - p = pe^{-p}/\sinh p$ one has $we^w = -ae^{-a}$, while $\G(p) = z$ reads $p\coth p + \log\frac{\sinh p}{p} = 1 + z$, i.e. $a - \log a = 1 + z$ (since $\log a = \log p - p - \log\sinh p$), hence $ae^{-a} = e^{-1-z}$. The branch index is fixed by the imaginary part. In the standard numbering (DLMF \cite[\S4.13]{DLMF}) $W_k(x) \sim \operatorname{Log}x + 2\pi i k$ as $x \to 0^-$ for $k \ne 0, -1$, the branches $k \ne 0,-1$ continue analytically through the real cut (the monodromy around the critical value $-1/e$ only interchanges $W_0 \leftrightarrow W_{-1}$), and $\ImE(we^w) = e^{u}(u\sin v + v\cos v) = (-1)^m m\pi e^u \ne 0$ for $w = u + im\pi$, $m \in \Z\setminus\{0\}$; hence $\ImE W_k(x)$ never crosses the lines $\ImE w = 2k\pi$ and $\ImE w = (2k{+}1)\pi$, and since $\ImE W_k(x) - 2\pi k = \pi - \arg(\operatorname{Log}x + 2\pi i k) \to 0^+$ as $x\to0^-$, one has $\ImE W_k(x) \in (2k\pi,(2k{+}1)\pi)$ throughout the cut; as $\ImE w_k = y_k$ lies in the same strip and the strips are disjoint, $w_k = W_k(-e^{-1-z})$. Multiplying the two real branches and using $\log\frac{\sinh X}{X} = \G(X) - q(X) = z - G_{\mathrm{o}}^{-1}(z)$ closes the pair product:
+The map $p \mapsto -p(\coth p - 1)$ sends $p = iy_k$ to the value $w_k := -y_k\cot y_k + iy_k$, and $w_k e^{w_k} = -e^{-1-z}$: put $a := -w = p(\coth p - 1) = p\coth p - p = pe^{-p}/\sinh p$, so that $we^w = -ae^{-a}$. The relation $\G(p) = z$ reads $p\coth p + \log\frac{\sinh p}{p} = 1 + z$, where the logarithm is the real logarithm because $\frac{\sinh(iy_k)}{iy_k} = \frac{\sin y_k}{y_k} > 0$; exponentiating it (no addition theorem of the principal logarithm is used) gives $e^{p\coth p}\,\frac{\sinh p}{p} = e^{1+z}$. Since $\frac{\sinh p}{p} = \frac{e^{-p}}{a}$ and $p\coth p - p = a$, the left-hand side is $\frac{e^{p\coth p - p}}{a} = \frac{e^a}{a}$, whence $\frac{e^a}{a} = e^{1+z}$, i.e.\ $ae^{-a} = e^{-1-z}$ and $w_ke^{w_k} = -e^{-1-z}$. The branch index is fixed by the phase of $we^w$, equivalently by the imaginary part. Since $\arg(we^w) \equiv \ImE w + \arg w \pmod{2\pi}$ and $w_ke^{w_k} = -e^{-1-z}$ has argument $\pi$, while $2k\pi < y_k < (2k{+}1)\pi$ and $0 < \arg w_k < \pi$ (because $\ImE w_k = y_k > 0$), the value $y_k + \arg w_k$ lies in $(2k\pi, (2k{+}2)\pi)$ and must be an odd multiple of $\pi$, hence equals $(2k{+}1)\pi$:
+\begin{equation}\label{eq:saddle-branch-phase}
+  y_k + \arg w_k = (2k{+}1)\pi, \qquad\text{i.e.}\qquad \arg w_k = (2k{+}1)\pi - y_k \in (0,\pi);
+\end{equation}
+in particular $\ImE w_k = y_k$ lies in the strip $(2k\pi, (2k{+}1)\pi)$. In the standard numbering (DLMF \cite[\S4.13]{DLMF}) $W_k(x) \sim \operatorname{Log}x + 2\pi i k$ as $x \to 0^-$ for $k \ne 0, -1$, the branches $k \ne 0,-1$ continue analytically through the real cut (the monodromy around the critical value $-1/e$ only interchanges $W_0 \leftrightarrow W_{-1}$), and $\ImE(we^w) = e^{u}(u\sin v + v\cos v) = (-1)^m m\pi e^u \ne 0$ for $w = u + im\pi$, $m \in \Z\setminus\{0\}$; hence $\ImE W_k(x)$ never crosses the lines $\ImE w = 2k\pi$ and $\ImE w = (2k{+}1)\pi$, and since $\ImE W_k(x) - 2\pi k = \pi - \arg(\operatorname{Log}x + 2\pi i k) \to 0^+$ as $x\to0^-$, one has $\ImE W_k(x) \in (2k\pi,(2k{+}1)\pi)$ throughout the cut for every $k \ge 1$ (and $\ImE W_{-k-1}(x) = -\ImE W_k(x)$ by Schwarz reflection, a value in the strip $(-(2k{+}1)\pi, -2k\pi)$); as $\ImE w_k = y_k$ lies in the strip $(2k\pi, (2k{+}1)\pi)$ and the strips $(2j\pi, (2j{+}1)\pi)$, $j \ge 0$, are pairwise disjoint, $w_k = W_k(-e^{-1-z})$. Multiplying the two real branches and using $\log\frac{\sinh X}{X} = \G(X) - q(X) = z - G_{\mathrm{o}}^{-1}(z)$ closes the pair product:
 \begin{equation}\label{eq:saddle-branch-product}
   W_0(-e^{-1-z})\,W_{-1}(-e^{-1-z})
   = \Bigl(\frac{\X(z)}{\sinh \X(z)}\Bigr)^{2}
@@ -505,31 +518,75 @@ Equations \eqref{eq:C0-tetra} and \eqref{eq:Yo-signed} follow immediately from \
 \end{proof}
 
 \begin{theorem}[Uncrossed Bose resurgence representation {\cite{Nemes2016}}]\label{thm:bose-uncrossed}
-For $\ReE s > 0$,
+For $\ReE s > 0$ the two-term forms below hold for all such $s$, and the real-part forms (second lines) for real $s > 0$, the two terms then being conjugate:
 \begin{equation}\label{eq:bose-Ye}
-  \gstar(s) = 1 + \frac{1}{2\pi}\int_0^{\infty}\frac{1}{e^{2\pi t}-1}
+\begin{aligned}
+  \gstar(s) &= 1 + \frac{1}{2\pi}\int_0^{\infty}\frac{1}{e^{2\pi t}-1}
   \left[\frac{1}{(s+it)\,\gstar(it)} + \frac{1}{(s-it)\,\gstar(-it)}\right]\dd t
-  = 1 + \frac{1}{\pi}\ReE\int_0^{\infty}\frac{e^{-2\pi t}\gstar(-it)}{s+it}\dd t
+  \qquad (\ReE s > 0),\\
+  &= 1 + \frac{1}{\pi}\ReE\int_0^{\infty}\frac{e^{-2\pi t}\gstar(-it)}{s+it}\dd t
+  \qquad (s > 0 \text{ real}),
+\end{aligned}
 \end{equation}
-(for real $s>0$), and its left-half-plane companion on $\ReE s > 0$ is
+and its left-half-plane companion is, in the same two forms,
 \begin{equation}\label{eq:bose-inv}
-  \frac{1}{\gstar(s)} = 1 - \frac{1}{2\pi}\int_0^{\infty} e^{-2\pi t}
+\begin{aligned}
+  \frac{1}{\gstar(s)} &= 1 - \frac{1}{2\pi}\int_0^{\infty} e^{-2\pi t}
   \left[\frac{\gstar(-it)}{s-it} + \frac{\gstar(it)}{s+it}\right]\dd t
-  = 1 - \frac{1}{\pi}\ReE\int_0^{\infty}\frac{e^{-2\pi t}\gstar(-it)}{s-it}\dd t.
+  \qquad (\ReE s > 0),\\
+  &= 1 - \frac{1}{\pi}\ReE\int_0^{\infty}\frac{e^{-2\pi t}\gstar(-it)}{s-it}\dd t
+  \qquad (s > 0 \text{ real}).
+\end{aligned}
 \end{equation}
 \end{theorem}
 
+
 \begin{proof}
-Define $\mathcal V(w) := \frac{1}{2\pi}\int_0^\infty e^{-2\pi t}\bigl[\frac{\gstar(-it)}{w+it} + \frac{\gstar(it)}{w-it}\bigr]\dd t$ for $\ReE w \neq 0$, and compare with $F(w) := \gstar(w)-1$ ($\ReE w > 0$) and $F(w) := 1/\gstar(-w)-1$ ($\ReE w < 0$). On $w = i\xi$ ($\xi > 0$), Bose reflection \eqref{eq:bose-refl} gives
+Let
 \[
-  F(i\xi + 0^+) - F(i\xi - 0^+) = \gstar(i\xi) - \frac{1}{\gstar(-i\xi)}
-  = \gstar(i\xi)\bigl(1 - (1-e^{-2\pi\xi})\bigr) = e^{-2\pi\xi}\gstar(i\xi),
+  F(\zeta) := \begin{cases}\gstar(\zeta)-1, & \ReE\zeta>0,\\[2pt] 1/\gstar(-\zeta)-1, & \ReE\zeta<0,\end{cases}
 \]
-which coincides with the Sokhotski--Plemelj jump of $\mathcal V(w)$ across $i\R_{>0}$ (and by Schwarz symmetry across $-i\R_{>0}$). Since both $F$ and $\mathcal V$ are $O(|w|^{-1/2})$ near $0$ and $O(|w|^{-1})$ at $\infty$, the difference $G := \mathcal V - F$ is holomorphic on $\C\setminus\{0\}$ with $|G(w)| = O(|w|^{-1/2})$ near $0$; this growth excludes a pole (a pole of order $m\ge1$ grows like $|w|^{-m}$), so $0$ is a removable singularity of $G$, and $G$ is then bounded on $\C$ and $O(|w|^{-1})$ at infinity. Liouville's theorem forces $G \equiv 0$, i.e.\ $\mathcal V \equiv F$. Evaluating at $w = s$ and $w = -s$ ($\ReE s > 0$) yields \eqref{eq:bose-Ye} and \eqref{eq:bose-inv} (using $(e^{2\pi t}-1)^{-1}/\gstar(it) = e^{-2\pi t}\gstar(-it)$).
+so that the two members of \eqref{eq:bose-Ye} and of \eqref{eq:bose-inv} to be evaluated are $1+F(s)$ and $1+F(-s)$. We show that $F$ is the Cauchy transform of its jump across the imaginary axis. By Bose reflection $\gstar(i\xi)\gstar(-i\xi)=(1-e^{-2\pi\xi})^{-1}$ (\eqref{eq:bose-refl}; for $\xi<0$ by conjugation), the limits being taken transverse to the axis from the side $\pm\ReE\zeta>0$,
+\begin{equation}\label{eq:bose-cauchy-jump}
+  \Delta(\xi) := F(i\xi+0)-F(i\xi-0) = \gstar(i\xi)-\frac{1}{\gstar(-i\xi)} = \bigl(1-e^{-2\pi|\xi|}\bigr)\gstar(i\xi) = e^{-2\pi|\xi|}\gstar(i\xi)
+\end{equation}
+for $\xi\in\R\setminus\{0\}$. Growth: $\gstar(\zeta)\sim\zeta^{-1/2}/\sqrt{2\pi}$ and $1/\gstar(\zeta)\sim\sqrt{2\pi}\,\zeta^{1/2}$ as $\zeta\to0$ give $|F(\zeta)|\le C|\zeta|^{-1/2}$ for $0<|\zeta|\le1$, and Stirling's formula gives $\gstar(\zeta)=1+O(|\zeta|^{-1})$ uniformly in $|\arg\zeta|\le\pi/2$ (\cite[\S8.12]{DLMF}), hence also $1/\gstar(-\zeta)=1+O(|\zeta|^{-1})$ uniformly in $|\arg(-\zeta)|\le\pi/2$, so that
+\begin{equation}\label{eq:bose-F-growth}
+  |F(\zeta)|\le C|\zeta|^{-1/2}\ \ (0<|\zeta|\le1),\qquad |F(\zeta)|\le C|\zeta|^{-1}\ \ (|\zeta|\ge1),\qquad \zeta\notin i\R,
+\end{equation}
+and the same bounds hold for the one-sided limits $F(i\xi\pm0)$; in particular $\Delta\in L^1(\R,\dd\xi)$, since $|\Delta(\xi)|=e^{-2\pi|\xi|}(1-e^{-2\pi|\xi|})^{-1/2}$ is $O(|\xi|^{-1/2})$ at $0$ and $O(e^{-\pi|\xi|})$ at infinity.
+
+Fix $s$ with $\ReE s>0$ and $0<r<|s|/2<R$. Let $A^{+}:=\{\zeta:\ \ReE\zeta>0,\ r<|\zeta|<R\}$, positively oriented, so that its boundary consists of the two imaginary segments $r<|\xi|<R$, traversed with $A^{+}$ on its left (downwards), and the two half-circles $|\zeta|=r$ and $|\zeta|=R$ in $\ReE\zeta>0$; let $A^{-}$ be the reflected region, positively oriented (imaginary segments traversed upwards). Since $F$ is holomorphic in each open half-plane and the boundary values $F(i\xi\pm0)$ are continuous on $r<|\xi|<R$, displacing the axis segments by $\pm\delta$ into the half-planes and letting $\delta\downarrow0$ is legitimate. Cauchy's formula in $A^{+}$ (for the point $s\in A^{+}$) and Cauchy's theorem in $A^{-}$ (the integrand $\frac{F(\zeta)}{\zeta-s}$ is holomorphic near the closure of $A^{-}$ because $\ReE s>0$) give
+\[
+  F(s) = \frac{1}{2\pi}\int_{r<|\xi|<R}\frac{F(i\xi+0)}{s-i\xi}\dd\xi + \mathcal A^{+}(s),
+  \qquad
+  0 = -\frac{1}{2\pi}\int_{r<|\xi|<R}\frac{F(i\xi-0)}{s-i\xi}\dd\xi + \mathcal A^{-}(s),
+\]
+where $\mathcal A^{\pm}(s)$ denote the contributions of the half-circles bounding $A^{\pm}$; by \eqref{eq:bose-F-growth} and $|\zeta-s|\ge|\zeta|/2$ on these half-circles, $|\mathcal A^{\pm}(s)|\le C'\bigl(r^{1/2}+R^{-1}\bigr)$ for $s$ in a compact subset of $\ReE s>0$. Eliminating the integral over $F(i\xi-0)$,
+\begin{equation}\label{eq:bose-cauchy}
+  F(s) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{\Delta(\xi)}{s-i\xi}\dd\xi
+  = \frac{1}{2\pi}\int_0^{\infty}e^{-2\pi t}\left[\frac{\gstar(it)}{s-it}+\frac{\gstar(-it)}{s+it}\right]\dd t
+  \qquad (\ReE s>0),
+\end{equation}
+the integrals converging absolutely and the error $O(r^{1/2}+R^{-1})$ tending to $0$ as $r\downarrow0$ and $R\uparrow\infty$. By \eqref{eq:bose-cauchy-jump}, $e^{-2\pi t}\gstar(-it)=\bigl((e^{2\pi t}-1)\gstar(it)\bigr)^{-1}$ and $e^{-2\pi t}\gstar(it)=\bigl((e^{2\pi t}-1)\gstar(-it)\bigr)^{-1}$, so \eqref{eq:bose-cauchy} is the first form of \eqref{eq:bose-Ye}; for real $s>0$ the two terms are conjugate, which gives the second form.
+
+For \eqref{eq:bose-inv} let again $\ReE s>0$. Then $-s\in A^{-}$, and Cauchy's formula in $A^{-}$ (for the point $-s$) and Cauchy's theorem in $A^{+}$ (the integrand $F(\zeta)/(\zeta+s)$ is holomorphic near the closure of $A^{+}$ because $\ReE(-s)<0$) give, by the same elimination,
+\begin{multline*}
+  \frac{1}{\gstar(s)}-1 = F(-s) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{\Delta(\xi)}{-s-i\xi}\dd\xi\\
+  = -\frac{1}{2\pi}\int_0^{\infty}e^{-2\pi t}\left[\frac{\gstar(it)}{s+it}+\frac{\gstar(-it)}{s-it}\right]\dd t
+  = -\frac{1}{\pi}\ReE\int_0^{\infty}\frac{e^{-2\pi t}\gstar(-it)}{s-it}\dd t,
+\end{multline*}
+the third equality by \eqref{eq:bose-cauchy-jump} and the last for real $s>0$, when the two bracketed terms are conjugate; this is \eqref{eq:bose-inv} in its two forms.
 \end{proof}
 
+
 \begin{remark}[Uncrossed pairing caveat]\label{rem:uncrossed}
-In \eqref{eq:bose-Ye}, the pairing $(s+it)\leftrightarrow\gstar(it)$ is \emph{uncrossed}. The crossed pairing $(s+it)\leftrightarrow\gstar(-it)$ with the weight $(e^{2\pi t}-1)^{-1}$ is the same formula: by \eqref{eq:bose-refl}, $\bigl[(e^{2\pi t}-1)\gstar(it)\bigr]^{-1}=e^{-2\pi t}\gstar(-it)$, so the crossed pairing with the Bose weight is literally the second form of \eqref{eq:bose-Ye}, with the weight $e^{-2\pi t}$. What does produce a different function is the crossed pairing \emph{without} the reciprocal, i.e.\ keeping $\gstar(it)$ at $s+it$ while replacing $(e^{2\pi t}-1)^{-1}$ by $e^{-2\pi t}$: $1+\tfrac1\pi\ReE\int_0^\infty e^{-2\pi t}\gstar(it)(s+it)^{-1}\dd t$ differs from $\gstar(s)$ by $6.6\times10^{-3}$ at $s=1$ (relative error $6\times10^{-3}$), and the error is exactly $2-1/\gstar(s)-\gstar(s) = -\frac{1}{144s^2}+O(s^{-3})$ (the $1/s$ terms cancel).
+In \eqref{eq:bose-Ye}, the pairing $(s+it)\leftrightarrow\gstar(it)$ is \emph{uncrossed}. The crossed pairing $(s+it)\leftrightarrow\gstar(-it)$ with the weight $(e^{2\pi t}-1)^{-1}$ is the same formula: by \eqref{eq:bose-refl}, $\gstar(it)\gstar(-it)=(1-e^{-2\pi t})^{-1}$, hence
+\[
+  \frac{1}{(e^{2\pi t}-1)\,\gstar(it)} = \frac{e^{-2\pi t}}{(1-e^{-2\pi t})\,\gstar(it)} = e^{-2\pi t}\,\gstar(-it),
+\]
+so the crossed pairing with the Bose weight is literally the first form of \eqref{eq:bose-Ye} with the weight $e^{-2\pi t}$ in place of $(e^{2\pi t}-1)^{-1}$ (whose two terms form a conjugate pair for real $s$, giving the second form).
+ What does produce a different function is the crossed pairing \emph{without} the reciprocal, i.e.\ keeping $\gstar(it)$ at $s+it$ while replacing $(e^{2\pi t}-1)^{-1}$ by $e^{-2\pi t}$: $1+\tfrac1\pi\ReE\int_0^\infty e^{-2\pi t}\gstar(it)(s+it)^{-1}\dd t$ differs from $\gstar(s)$ by $6.6\times10^{-3}$ at $s=1$ (relative error $6\times10^{-3}$), and the error is exactly $2-1/\gstar(s)-\gstar(s) = -\frac{1}{144s^2}+O(s^{-3})$ (the $1/s$ terms cancel).
 \end{remark}
 
 \begin{theorem}[{Unified Bose integral for every $C[n]$, parity specializations, and period-$8$ sign law}]\label{thm:Cnbose}
@@ -642,7 +699,8 @@ where $\gamma(\nu,w) := \Gamma(\nu) - \Gamma(\nu,w)$ is the lower incomplete gam
   = \begin{cases} w^{1/2}\bigl(Y(1/w) - \gstar(w)\bigr) - c_0, & \ReE w > 0,\\[2pt]
                    w^{1/2}\bigl(Y(1/w) - 1/\gstar(-w)\bigr) - c_0, & \ReE w < 0,\end{cases}
 \]
-so that $F_o(w) = w^{1/2}\Yo(1/w) - c_0$ for $\ReE w>0$ (as $Y = \Ye + \Yo$, \eqref{eq:Y-exact}). The proof is a Sokhotski--Plemelj--Liouville argument in the $w$-plane; three facts are used.
+so that $F_o(w) = w^{1/2}\Yo(1/w) - c_0$ for $\ReE w>0$ (as $Y = \Ye + \Yo$, \eqref{eq:Y-exact}). The proof has four steps: (a) regularity of $F_o$, (b) its jumps across $i\R$, (c) the Bose integral for $H''$ and its Laplace transform, which prove \eqref{eq:Yo-bose} outright, and (d) the identification of $F_o$ with the Cauchy transform $G$ of its jump, from which the decay of $F_o$ follows.
+
 (a)~\emph{Regularity.} $Y(1/w) = \sqrt{2/\pi}\,e^{w}w^{-w-1/2}\Gamma(1+w,w)$ is holomorphic on $\C\setminus(-\infty,0]$ (the integral $\int_w^{\infty}t^{w}e^{-t}\dd t$ along the ray $[w,\infty)$, locally uniformly in $w$, avoids the cut of $t^{w}$), and so are $\gstar(w)$ and $1/\gstar(-w)$ on their respective half-planes; $w^{1/2}$ is holomorphic off $(-\infty,0]$. The two lips of $Y(1/w)$ at $w = -s < 0$ are conjugate and average to the sectorial even value,
 \begin{equation}\label{eq:Yo-lips}
   Y(-1/s+i0^+) + Y(-1/s-i0^-) = \frac{2}{\gstar(s)} \qquad (s>0),
@@ -672,32 +730,63 @@ Since $(-s+i0^+)^{1/2} = i\sqrt{s}$ and $(-s-i0^-)^{1/2} = -i\sqrt{s}$, \eqref{e
   = -(i\xi)^{1/2}e^{-2\pi\xi}\gstar(i\xi)
 \]
 (the limits taken transverse to the cut), i.e.\ the left-hand jump (side $\ReE w<0$ minus side $\ReE w>0$) equals $g(i\xi) := (i\xi)^{1/2}e^{-2\pi\xi}\gstar(i\xi)$; by Schwarz reflection ($F_o(\bar w) = \overline{F_o(w)}$) the jump across $-i\R_{>0}$ is the conjugate.
-(c)~\emph{Decay.} By \eqref{eq:Yo-asym}, $w^{1/2}\Yo(1/w) = c_0 - \tfrac{4}{135}\sqrt{2/\pi}\,w^{-1} + O(w^{-2})$ as $w\to\infty$, $|\arg w|<\pi$, which covers the closed right half-plane and both lips of $(-\infty,0)$, to which $F_o$ extends continuously by (a). On the imaginary axis, $F_o(i\xi\pm0) = (i\xi)^{1/2}\bigl(Y(\mp i/\xi) - \gstar(\pm i\xi)\bigr) - c_0$ with $Y(\mp i/\xi) - \gstar(\pm i\xi) = 2\gstar(\pm i\xi)\bigl(Q(1\pm i\xi,\pm i\xi)-\tfrac12\bigr) = O(\xi^{-1})$ by the saddle-point expansion of $Q$ \cite[\S8.12]{DLMF}, so $F_o(i\xi\pm0) = O(\xi^{-1})$ as well. The maximum principle applied to $F_o$ in each of the two quadrants $\pi/2<\pm\arg w<\pi$ (boundary values $O(|w|^{-1})$ on both bounding rays) gives $F_o(w) = O(|w|^{-1})$ for $\ReE w<0$, provided the arc $|w|=R$ closing the quadrant is controlled; there the explicit formula gives $|F_o(w)|\le|w|^{1/2}\bigl(|Y(1/w)-1|+|1/\gstar(-w)-1|\bigr)=O(|w|^{1/2})$, an algebraic bound, by the sectorial boundedness of $Y$ and $1/\gstar$ off the positive real axis. With it, the Phragmén--Lindelöf principle applied to $w\,F_o(w)$ in each quadrant (opening $\pi/2$; boundary values $O(1)$ on the two rays, growth $O(|w|^{3/2})$, i.e.\ of order $e^{|w|^{\alpha}}$ with $\alpha<2$) gives $|wF_o(w)|\le C$ there. The sectorial control needed here is the one whose derivation from (4) on the positive half-axis requires the Cauchy estimates in two half-annuli of Remark~\ref{rem:uncrossed}; an alternative derivation of \eqref{eq:Yo-bose} that avoids this step altogether is sketched in Remark~\ref{rem:Yo-bose-alt} below. Hence $F_o(w) = O(|w|^{-1})$ on $\C\setminus i\R$.
+(c)~\emph{The Bose integral for $H''$ and its Laplace transform: proof of \eqref{eq:Yo-bose}.} Let $H := G_{\mathrm{o}}^{-1}$, so that $H' = \rhoadd/2$ by \eqref{eq:rho-def}. By \eqref{eq:W-puiseux} (convergent for $|x| < 2\pi$, Theorem~\ref{thm:branch-parity}(ii)), $\rhoadd(x) = \frac{\dd}{\dd x}\sum_{k\ge0}\frac{C[2k+1]}{2(k+1)}(2x)^{k+1} = 2\sum_{k\ge0}C[2k+1](2x)^k$ there; as $\rhoadd = 2H'$,
+\begin{equation}\label{eq:H2-bose}
+  H''(x) = \sum_{j\ge0}(j+1)\,2^{j+1}C[2j+3]\,x^{j}
+  = -\frac{1}{\sqrt{2\pi}}\,\ReE\int_0^{\infty}e^{i\pi/4}\sqrt{t}\;e^{-2\pi t}\,\gstar(it)\,e^{itx}\dd t
+  \qquad (x>0).
+\end{equation}
+\emph{Proof of \eqref{eq:H2-bose}.} For real $|x|\le r<2\pi$ one has $\sqrt t\,e^{-2\pi t}|\gstar(it)| = \sqrt t\,e^{-2\pi t}(1-e^{-2\pi t})^{-1/2}\le C$ ($t>0$), so $e^{itx}=\sum_j(ix)^j/j!$ may be expanded under the integral: the resulting double integral is absolutely convergent, being bounded by $C\sum_j\frac{r^j}{j!}\int_0^\infty t^{j+1/2}e^{-2\pi t}\dd t = C\int_0^\infty\sqrt t\,e^{-(2\pi-r)t}\dd t<\infty$. With $M_+(s) := \int_0^\infty y^{s-1}e^{-2\pi y}\gstar(iy)\dd y$ as in the proof of Theorem~\ref{thm:Cnbose}, the coefficient of $x^j$ on the right is $-\ReE\bigl[e^{i\pi/4}i^{j}M_+(j+3/2)\bigr]/\bigl(\sqrt{2\pi}\,j!\bigr)$. For $n:=2j+3\ (\ge3)$ one has $e^{i\pi/4}i^j = i\,e^{-3in\pi/4}$ and $M_+(n/2)=M_+(j+3/2)$, so $\ReE\bigl[e^{i\pi/4}i^jM_+(j+3/2)\bigr] = -\ImE\bigl[e^{-3in\pi/4}M_+(n/2)\bigr] = -\pi\,a_n^{\mathrm N} = -\pi\,2^{n/2}\Gamma\bigl(\tfrac{n+1}{2}\bigr)C[n]/\sqrt\pi$ by the Bose formula for the Nemes coefficients $a_n^{\mathrm N}$ in the proof of Theorem~\ref{thm:Cnbose} (valid for $n\ge2$); as $\pi/(\sqrt{2\pi}\sqrt\pi)=1/\sqrt2$ and $\Gamma(j+2)/j!=j+1$, the coefficient of $x^j$ equals $2^{j+1}(j+1)C[2j+3]$, the coefficient of the series. The two sides of \eqref{eq:H2-bose} are real-analytic on $x>0$ (the left side because $H' = \rhoadd/2$ is real-analytic there by \eqref{eq:rho-def}, the right side because $x\mapsto\int_0^\infty e^{i\pi/4}\sqrt t\,e^{-2\pi t}\gstar(it)e^{itx}\dd t$ is holomorphic in the strip $|\ImE x|<2\pi$, as $\int_0^\infty\sqrt t\,e^{-2\pi t}|\gstar(it)|e^{t|\ImE x|}\dd t<\infty$ there), so \eqref{eq:H2-bose}, proved on $|x|<2\pi$, holds on $x>0$.
+
+By Theorem~\ref{thm:bernstein}(i), $\Lap[\rhoadd](s)=\sqrt{2\pi/s}\,\Yo(1/s)$ for $\ReE s>0$, with $\rhoadd=2H'$; an integration by parts gives $\Lap[H''](s) = s\Lap[H'](s)-H'(0) = \tfrac12\sqrt{2\pi s}\,\Yo(1/s)-H'(0)$, that is,
+\begin{multline*}
+  \sqrt z\,\Yo(1/z) = \sqrt{\tfrac{2}{\pi}}\,\bigl[H'(0)+\Lap[H''](z)\bigr]\\
+  = c_0 + \sqrt{\tfrac{2}{\pi}}\,\Lap[H''](z),
+\end{multline*}
+since $H'(0)=C[1]=\tfrac23$. Write the real part in \eqref{eq:H2-bose} as the average of the integral and its conjugate (use $\overline{\gstar(it)}=\gstar(-it)$) and take Laplace transforms. For $\ReE z>0$, $\int_0^\infty e^{-zx}e^{\pm itx}\dd x=(z\mp it)^{-1}$, and Fubini's theorem applies because
+\[
+  \int_0^\infty\!\!\int_0^\infty\sqrt t\,e^{-2\pi t}|\gstar(it)|e^{-(\ReE z)x}\dd x\dd t=(\ReE z)^{-1}\int_0^\infty\sqrt t\,e^{-2\pi t}|\gstar(it)|\dd t<\infty.
+\]
+Hence, for $\ReE z>0$,
+\begin{equation}\label{eq:Yo-bose-laplace}
+  \sqrt z\,\Yo\!\left(\frac1z\right) = c_0 - \frac{1}{2\pi}\int_0^{\infty}\sqrt t\,e^{-2\pi t}\left[\frac{e^{i\pi/4}\,\gstar(it)}{z-it} + \frac{e^{-i\pi/4}\,\gstar(-it)}{z+it}\right]\dd t.
+\end{equation}
+Dividing by $\sqrt z$ and using $\frac{z^{-1/2}}{z\mp it} = \frac{z^{-3/2}}{1\mp it/z}$ with $(1-it/z)^{-1} = i\,(i+t/z)^{-1}$ and $(1+it/z)^{-1} = i\,(i-t/z)^{-1}$, and $-e^{-i\pi/4} = e^{3i\pi/4}$, the right-hand side becomes the right-hand side of \eqref{eq:Yo-bose}; the left-hand side is $\Yo(1/z)$. This proves \eqref{eq:Yo-bose} for $\ReE z>0$.
+
 Now form the Cauchy transform of the jump distribution $g$ along the imaginary axis (oriented upwards, so that its left-hand side, the $+$ side of Sokhotski--Plemelj, is $\ReE w<0$),
 \[
   G(w) := \frac{1}{2\pi i}\int_0^{\infty}\Bigl[\frac{i\,g(it)}{it-w} + \frac{i\,\overline{g(it)}}{-it-w}\Bigr]\dd t ,
 \]
-which converges absolutely ($g(it) = O(t^{-1/2}e^{-\pi t})$ as $t\downarrow0$ and $O(t^{1/2}e^{-2\pi t})$ as $t\to\infty$), is holomorphic off $i\R$, satisfies $G(w) = O(|w|^{-1})$, and has, by Sokhotski--Plemelj, exactly the jumps computed in (b). Therefore $F_o - G$ is entire and tends to $0$ at infinity, so $F_o \equiv G$ by Liouville's theorem. Finally $(it)^{1/2} = e^{i\pi/4}\sqrt{t}$, $\overline{g(it)} = e^{-i\pi/4}\sqrt{t}\,e^{-2\pi t}\gstar(-it)$, and for $w=z$ one has $i/(it-z) = 1/(iz+t)$ and $i/(-it-z) = 1/(iz-t)$, which turns $G(z)$ (for $\ReE z>0$) into
+which converges absolutely ($g(it) = O(t^{-1/2}e^{-\pi t})$ as $t\downarrow0$ and $O(t^{1/2}e^{-2\pi t})$ as $t\to\infty$), is holomorphic off $i\R$, and has, by Sokhotski--Plemelj, exactly the jumps computed in (b). Moreover $F_o-G$ is holomorphic off $i\R$, continuous across $i\R_{>0}$ and $-i\R_{>0}$ (the jumps cancel) and across $(-\infty,0)$ (step (a); $G$ is holomorphic there), hence holomorphic on the connected set $\C\setminus\{0\}$ by Morera's theorem. By step (c) it vanishes identically on $\ReE w>0$, hence everywhere by the identity theorem:
+\begin{equation}\label{eq:Fo-eq-G}
+  F_o(w) = G(w) \qquad (w\in\C\setminus i\R).
+\end{equation}
+Indeed, $(it)^{1/2} = e^{i\pi/4}\sqrt{t}$, $\overline{g(it)} = e^{-i\pi/4}\sqrt{t}\,e^{-2\pi t}\gstar(-it)$, and for $w=z$ one has $i/(it-z) = 1/(iz+t)$ and $i/(-it-z) = 1/(iz-t)$, which turns $G(z)$ (for $\ReE z>0$) into
+
 \begin{multline*}
   G(z) = \frac{1}{2\pi i}\int_0^{\infty}e^{-2\pi t}\Bigl[\frac{e^{i\pi/4}\sqrt{t}\,\gstar(it)}{iz+t} + \frac{e^{-i\pi/4}\sqrt{t}\,\gstar(-it)}{iz-t}\Bigr]\dd t \\
   = \frac{1}{2\pi i}\int_0^{\infty}e^{-2\pi t}\Bigl[\frac{e^{i\pi/4}\sqrt{t}\,\gstar(it)}{z(i+t/z)} - \frac{e^{3i\pi/4}\sqrt{t}\,\gstar(-it)}{z(i-t/z)}\Bigr]\dd t
 \end{multline*}
-(using $e^{-i\pi/4} = -e^{3i\pi/4}$ and $iz\pm t = z(i\pm t/z)$), and $F_o(z) = G(z)$ is \eqref{eq:Yo-bose}.
+(using $e^{-i\pi/4} = -e^{3i\pi/4}$ and $iz\pm t = z(i\pm t/z)$), i.e.\ into $\sqrt z$ times the integral part of the right-hand side of \eqref{eq:Yo-bose}; by \eqref{eq:Yo-bose} and $F_o(z) = \sqrt z\,\Yo(1/z)-c_0$ for $\ReE z>0$ (step (a)) this is $F_o(z)$, which completes the identification.
+(d)~\emph{Decay of $F_o$.} By \eqref{eq:Fo-eq-G} the decay of $F_o$ off the imaginary axis is now a consequence of \eqref{eq:Yo-bose}. Indeed, for $|w| = R\ge1$ and $w\notin i\R$, the part $0<t\le R/2$ of the integral defining $G$ is at most $2(\pi R)^{-1}\int_0^{\infty}|g(it)|\dd t$ (as $|it\mp w|\ge R/2$), while for $t\ge R/2$ one has $|it\mp w|\ge\bigl((\ReE w)^{2}+(t\mp\ImE w)^{2}\bigr)^{1/2}$ and $|g(it)|\le C e^{-\pi t}$, which bounds the part $R/2\le t\le2R$ by $C'e^{-\pi R/2}\bigl(1+\log(R/|\ReE w|)\bigr)$ (as $\int_{-\infty}^{\infty}\frac{\dd u}{\sqrt{\rho^{2}+u^{2}}}$ over an interval of length $3R/2$ is at most $2\,\operatorname{arsinh}(3R/(2\rho))$) and the part $t\ge2R$ by $C'R^{-1}e^{-2\pi R}$. Hence $F_o(w)=O(|w|^{-1})$ for $|w|\ge1$, $w\notin i\R$, uniformly; together with (a) and (b), $F_o$ is then the Cauchy transform of its jump, and Liouville's theorem applied to $F_o-G$ yields \eqref{eq:Fo-eq-G} a second time. The Sokhotski--Plemelj--Liouville argument of the first version of this proof, which took this decay as an input, is therefore redundant, and we record its (corrected) form: by \eqref{eq:Yo-asym}, $w^{1/2}\Yo(1/w) = c_0 - \tfrac{4}{135}\sqrt{2/\pi}\,w^{-1} + O(w^{-2})$ as $w\to\infty$, $|\arg w|<\pi$, which covers the closed right half-plane and both lips of $(-\infty,0)$, to which $F_o$ extends continuously by (a), and $w^{1/2}/\gstar(w) = 1/\sqrt{2\pi}+O(w^{-1})$ by Stirling's formula; on the imaginary axis $F_o(i\xi\pm0) = O(\xi^{-1})$ as well, by \eqref{eq:Fo-eq-G} and $g(i\xi) = O(\xi^{1/2}e^{-2\pi\xi})$ (in the first version this was derived from the saddle-point expansion of $Q$ \cite[\S8.12]{DLMF} through the intermediate $Y(\mp i/\xi) - \gstar(\pm i\xi) = 2\gstar(\pm i\xi)\bigl(Q(1\pm i\xi,\pm i\xi)-\tfrac12\bigr)$, which is only $O(\xi^{-1/2})$, not $O(\xi^{-1})$; the leading terms cancel only after multiplication by $(i\xi)^{1/2}$ and subtraction of $c_0$). The Phragmén--Lindelöf principle applied to $w\,F_o(w)$ in each of the two quadrants $\pi/2<\pm\arg w<\pi$ (opening $\pi/2$; boundary values $O(1)$ on the two rays) then gives $|wF_o(w)|\le C$ there, i.e.\ $F_o(w) = O(|w|^{-1})$ for $\ReE w<0$, provided the growth of $F_o$ on the arcs $|w|=R$ closing the quadrants is controlled; there the explicit formula gives $|F_o(w)|\le|w|^{1/2}\bigl(|Y(1/w)-1|+|1/\gstar(-w)-1|\bigr)$, which is $O(|w|^{1/2})$ by the sectorial boundedness of $Y$ and $1/\gstar$ off the positive real axis, a point not carried out here.
+
 
 \emph{Proof of \eqref{eq:F2-ILT}.} Multiplying \eqref{eq:Yo-bose} by $z^{a-1/4}$ rewrites the two Cauchy kernels as
 \[
   \frac{z^{a-7/4}}{i \pm t/z} = \frac{1}{i}\,\frac{z^{-\nu}}{z \mp it}, \qquad \nu = \frac34 - a.
 \]
-For $\ReE\nu > 0$ and $\alpha \in \C\setminus\{0\}$, the convolution $\frac{s^{\nu-1}}{\Gamma(\nu)} \ast e^{\alpha s}$ gives the exact inverse Laplace pair $\Lap^{-1}_{z\to s}\bigl[\frac{z^{-\nu}}{z-\alpha}\bigr](s) = e^{\alpha s}\frac{\gamma(\nu,\alpha s)}{\Gamma(\nu)\,\alpha^\nu}$. Applying this pair at $\alpha = \pm it$ under the $t$-integral in \eqref{eq:Yo-bose} yields \eqref{eq:F2-ILT}. The interchange is justified by Fubini for $0 < \ReE\nu < 1$ and $\ReE z>0$: as $t\downarrow0$ the growth $|\gstar(\pm it)|\sim(2\pi t)^{-1/2}$ is cancelled by the factor $\sqrt t$, so the bracket stays $O(1)$, while the substitution $\tau = \pm ist$ gives the clean form $\gamma(\nu,\pm ist)/(\pm it)^\nu = s^{\nu}\int_0^1\sigma^{\nu-1}e^{\mp ist\sigma}\dd\sigma$ (no extra factor $\pm i$), bounded by $\min\bigl((\ReE\nu)^{-1},\ \Gamma(\ReE\nu)\,t^{-\ReE\nu}\bigr)$ (Dirichlet test for $st\ge1$); with the exponential weight $e^{-2\pi t}$ both iterated integrals are then absolutely convergent precisely for $\ReE\nu<1$. The resulting identity extends to all $\ReE\nu>0$ away from the poles $\nu=0,-1,-2,\dots$ by analytic continuation in $\nu$, both sides being meromorphic there (in the variable $\nu$ the ratio $\gamma(\nu,\pm ist)/(\pm it)^\nu$ equals $s^\nu$ times the entire-in-$\nu$-up-to-poles function $\int_0^1\sigma^{\nu-1}e^{\mp ist\sigma}\dd\sigma$).
+For $\ReE\nu > 0$ and $\alpha \in \C\setminus(-\infty,0]$, the convolution $\frac{s^{\nu-1}}{\Gamma(\nu)} \ast e^{\alpha s}$ gives the exact inverse Laplace pair $\Lap^{-1}_{z\to s}\bigl[\frac{z^{-\nu}}{z-\alpha}\bigr](s) = e^{\alpha s}\frac{\gamma(\nu,\alpha s)}{\Gamma(\nu)\,\alpha^\nu}$ (valid for every $\ReE\nu > 0$, $s > 0$, without continuation). Applying this pair at $\alpha = \pm it$ under the $t$-integral in \eqref{eq:Yo-bose} yields \eqref{eq:F2-ILT}. The interchange is justified by Fubini's theorem for every $\ReE\nu > 0$, $s > 0$. On a Bromwich line $z = c+iy$ ($c > 0$) one has $|z^{-\nu}| \le M_{\nu}\,|z|^{-\ReE\nu}$ and $|z \mp it| \ge \bigl(c^{2}+(y-t)^{2}\bigr)^{1/2}$, so $\int_{-\infty}^{\infty}\bigl|\frac{z^{-\nu}}{z\mp it}\bigr|\dd y \le M_{\nu}\int_{\mathbb R}(c^{2}+(y-t)^{2}))^{-(\ReE\nu+1)/2}\dd y = M'_{\nu}$ independently of $t$; as $\int_0^{\infty}\sqrt t\,e^{-2\pi t}|\gstar(\pm it)|\dd t<\infty$, the $t$-integral may be taken under the Bromwich integral, and each term is then evaluated by the pair above. The resulting $t$-integral converges absolutely: the substitution $\tau = \pm ist$ gives the clean form $\gamma(\nu,\pm ist)/(\pm it)^\nu = s^{\nu}\int_0^1\sigma^{\nu-1}e^{\mp ist\sigma}\dd\sigma$ (no extra factor $\pm i$), whence $\bigl|\gamma(\nu,\pm ist)/(\pm it)^\nu\bigr| \le s^{\ReE\nu}\int_0^1\sigma^{\ReE\nu-1}\dd\sigma = s^{\ReE\nu}/\ReE\nu$, and $\int_0^{\infty}\sqrt t\,e^{-2\pi t}|\gstar(\pm it)|\dd t<\infty$.
+
 \end{proof}
 
-\begin{remark}[Alternative derivation of \eqref{eq:Yo-bose} through $H''$; \emph{proof sketched}]\label{rem:Yo-bose-alt}
-The decay step (c) above can be bypassed. From (9) and the odd specialisation of the Bose integral (Theorem~\ref{thm:Cnbose}), expanding $e^{itx}$ first for $|x|<2\pi$ and then continuing in $x$, one obtains
+\begin{remark}[Alternative derivation of \eqref{eq:Yo-bose} through $H''$; history of the proof]\label{rem:Yo-bose-alt}
+The first version of the proof of Proposition~\ref{prop:Yo-bose-ILT} established \eqref{eq:Yo-bose} by a Sokhotski--Plemelj--Liouville argument in the $w$-plane (steps (a), (b) and the definition of $G$ above), in which the decay $F_o(w)=O(|w|^{-1})$ off the imaginary axis was an input derived from \eqref{eq:Yo-asym} by the maximum principle and the Phragmén--Lindelöf principle, and the present remark sketched an alternative that bypassed it (with $H := G_{\mathrm{o}}^{-1}$ as in step (c) of the proof): from (9) and the odd specialisation of the Bose integral (Theorem~\ref{thm:Cnbose}), expanding $e^{itx}$ first for $|x|<2\pi$ and then continuing in $x$, one obtains
 \[
   H''(x) = -\frac{1}{\sqrt{2\pi}}\,\ReE\int_0^{\infty}e^{i\pi/4}\sqrt{t}\;e^{-2\pi t}\,\gstar(it)\,e^{itx}\dd t \qquad (x>0),
 \]
-both sides being real-analytic on $x>0$. By Theorem~\ref{thm:bernstein}(i), $\Lap[\rhoadd](s)=\sqrt{2\pi/s}\,\Yo(1/s)$ with $\rhoadd=2H'$, and integration by parts gives $\sqrt z\,\Yo(1/z) = \sqrt{2/\pi}\,\bigl[H'(0)+\mathcal L[H''](z)\bigr]$. Writing $\ReE$ as the average of two conjugate integrals before taking the Laplace transform, the $t$-integral is evaluated term by term and yields \eqref{eq:Yo-bose} with the printed sign, without the Liouville argument. The steps not carried out here are the justification of the expansion of $e^{itx}$ for $|x|\ge2\pi$ and the interchange of the two integrals after the transform; until they are supplied, this remark is a sketch and the proof above remains the reference argument.
+both sides being real-analytic on $x>0$; by Theorem~\ref{thm:bernstein}(i), $\Lap[\rhoadd](s)=\sqrt{2\pi/s}\,\Yo(1/s)$ with $\rhoadd=2H'$, and integration by parts gives $\sqrt z\,\Yo(1/z) = \sqrt{2/\pi}\,\bigl[H'(0)+\mathcal L[H''](z)\bigr]$; writing $\ReE$ as the average of two conjugate integrals before taking the Laplace transform, the $t$-integral is evaluated term by term and yields \eqref{eq:Yo-bose} with the printed sign, without the Liouville argument. The steps that were left open in the sketch (the justification of the expansion of $e^{itx}$, its continuation beyond $|x|=2\pi$, and the interchange of the two integrals after the transform) are now carried out in step (c) of the proof, which is the reference argument; the decay of $F_o$, which that sketch did not need, is derived from \eqref{eq:Yo-bose} in step (d), and the Liouville argument has become redundant. The derivation of the decay through the saddle-point expansion of $Q$ in the first version contained an error ($2\gstar(\pm i\xi)\bigl(Q(1\pm i\xi,\pm i\xi)-\tfrac12\bigr)$ is $O(\xi^{-1/2})$, not $O(\xi^{-1})$; the conclusion $F_o(i\xi\pm0)=O(\xi^{-1})$ is nevertheless correct), which is corrected in step (d).
 \end{remark}
+
 
 Note that \eqref{eq:F2-ILT} is a single absolutely convergent integral (no half-zeta ladder is summed); the lower incomplete gamma $\gamma(\nu,\pm ist)$ enters here via the Cauchy-kernel convolution at $\alpha=\pm it$, distinct from the single-prefactor split $\Gamma(1+s,s)-\gamma(1+s,s)$ of Theorem~\ref{thm:C0-tetra}. Re-expanding the Cauchy kernels $(iz\pm t)^{-1}$ in powers of $t/z$ recovers only the formal, Gevrey-$1$ divergent half-zeta ladders (cf.\ Remark~\ref{rem:formal-halfzeta}).
 
@@ -839,7 +928,7 @@ A formal asymptotic (Nemes) expansion; it diverges for every $z\ne0$ and is not 
 any function. It is the source of the asymptotic $\Ye(-z)\sim 1/\gstar(1/z)$. \\
 \addlinespace
 Sectorial value &
-$\Ye(-1/s) := 1/\gstar(s)$ and $\Yo(-1/s) := Y(-1/s+i0^+) - \Ye(-1/s)$ for $s>0$,
+$\Ye(-1/s) := 1/\gstar(s)$ and $\Yo(-1/s) := Y(-1/s+i0^+) - \Ye(-1/s)$ for $s>0$; the boundary value $+i0^+$ is attached to the argument $z = -1/s$ of $Y$ (upper lip of the $z$-cut), i.e.\ to the lower lip $-s-i0^+$ in the variable $1/z$ (Definition~\ref{def:Yfamily}),
 \eqref{eq:Y-negative} &
 A definition. Both values are real-analytic on $s>0$ (also at $s=1,2,\dots$); $\Ye(-1/s)$ is real
 and $\Yo(-1/s)$ is purely imaginary. These are the values used in Remarks~\ref{rem:Y-int-Yo}
@@ -930,7 +1019,19 @@ Two independent obstructions prevent a direct real-integral counterpart of Corol
 \item \emph{Target side:} $\rho_{W_{-1}}(z) := -W_{-1}(-e^{-1-z})/(1+W_{-1}(-e^{-1-z})) = -1 - 1/\tau(z) = -\mathsf R_{-1}(z)$ (the negative of the composite \eqref{eq:YeY-branch} of Remark~\ref{rem:prodlog-branch}; likewise $\rho_{W_0} = -\mathsf R_0$; the subscript names the Lambert branch, so these branch densities are not Ramanujan's residues $\rho_r$) $\to -1$ logarithmically (algebraically, $\tau = x + \log(1+\tau)$ gives $\tau = x+\log x+o(1)$) as $z\to\infty$, so $\rho_{W_{-1}}$ has no convergent Dirichlet series in $e^{-kz}$ on $\ReE z > 0$. It is reached only by analytic continuation around $z=0$, which simultaneously moves $\Li_{1/2}(e^{-z})$ across its branch cut $[1,\infty)$ (picking up $-2\sqrt{\pi}\,z^{-1/2}$).
 \item \emph{Kernel side:} replacing the full-line kernel $\ell(x)$ by the half-line $W_{-1}$ density $\mathsf R_{-1}(x)$ ($x > 0$) produces the Laplace transform $\int_0^\infty(\mathsf R_{-1}(x))e^{-sx}\dd x = e^s s^{-s-1}\Gamma(1+s,s) = \sqrt{\pi/(2s)}\,Y(1/s)$ (proof of Theorem~\ref{thm:bernstein}), which lacks the $\sin(\pi s)$ reflection factor of Lemma~\ref{lem:ell-laplace} and therefore does not generate the Bose defect $1/\gstar(k)-1$.
 \end{enumerate}
-Precisely, what these obstructions exclude is the class of target-side representations of Corollary~\ref{cor:DF-apps}(i)--(ii) type, i.e.\ Dirichlet series $\sum_{k\ge1}c_ke^{-kz}$ in $e^{-z}$ (a function analytic at $z=0$, even if a separate constant term is allowed): such a series is bounded as $z\to0^+$ and so cannot reproduce the algebraic tail of the principal-branch target, $\rho_{W_0}(z)\sim(2z)^{-1/2}$ as $z\to0^+$ (equivalently $\Li_{1/2}(e^{-z})\sim\sqrt{\pi/z}$). This does not exclude representations of $1/\gstar(s)$ by other integral kernels on other contours.
+Precisely, what these obstructions exclude is the following class of target-side expansions, into which the target sides of Corollary~\ref{cor:DF-apps}(i)--(ii) fall. A \emph{Dirichlet expansion in $e^{-z}$} of a function $g$ defined for $z > 0$ is a representation
+\[
+  g(z) = c_0 + \sum_{k=1}^{\infty} c_k e^{-kz}
+\]
+with the series converging absolutely for every $z > 0$ (equivalently, $g(z) - c_0$ is the value at $q = e^{-z}$ of a power series analytic in the open disc $|q| < 1$). Analyticity of such a series concerns the point $q = e^{-z} = 0$, i.e.\ $z \to +\infty$: for $z \ge 1$,
+\[
+  \Bigl|\sum_{k\ge1} c_k e^{-kz}\Bigr| \le e^{-z} \sum_{k\ge1} |c_k|\,e^{-(k-1)} ,
+\]
+so the series part is $O(e^{-z})$ as $z \to +\infty$ and $c_0$ is its limit. The lower-branch target admits no such expansion, even if a constant term is allowed: by (a), $\rho_{W_{-1}}(z) = -1 - 1/\tau(z)$ with $\tau(z) = z + \log z + o(1)$, hence
+\[
+  \rho_{W_{-1}}(z) = -1 - \frac1z + o\bigl(\tfrac1z\bigr) \qquad (z \to +\infty),
+\]
+and $1/z$ is not $O(e^{-z})$. (At the other end, $z \to 0^+$, a Dirichlet expansion in $e^{-z}$ need not stay bounded: $\Li_{1/2}(e^{-z}) = \sum_{k\ge1} k^{-1/2}e^{-kz}$ is one, with $\sum_k |c_k| = \infty$, and so is $\rho_{W_0}(z) = \sum_{k\ge1} k a_k e^{-kz}$, whose algebraic tail $\rho_{W_0}(z)\sim(2z)^{-1/2}$ as $z\to0^+$, like $\Li_{1/2}(e^{-z})\sim\sqrt{\pi/z}$, is that of the divergent coefficient sum $\sum_k k a_k$; the target side of Corollary~\ref{cor:DF-apps}(i) is the difference of the two, in which the two tails $\rho_{W_0}(z)\sim\Li_{1/2}(e^{-z})/\sqrt{2\pi}\sim(2z)^{-1/2}$ cancel, and the target side of (ii) is bounded as well.) What is excluded is therefore only a Dirichlet expansion in $e^{-z}$ of the target side; this does not exclude representations of $\rho_{W_{-1}}$, or of $1/\gstar(s)$, by other integral kernels on other contours (the Laplace transform in (b) and the representation \eqref{eq:ell-dressed} are such integral representations).
 \end{remark}
 
 % ---------------------------------------------------------------------------

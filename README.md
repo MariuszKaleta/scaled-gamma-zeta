@@ -21,6 +21,11 @@ Clean, self-contained arXiv/GitHub edition of the monograph:
   - `ch_critline_checks.py` — the critical-line checks of Chapter 2 at the first zero ρ₁: R(ρ₁) by three routes, the master double-integral at complex weight, the perturbed zero w₁*, and the E-linchpin identity (run blockwise: `$env:TBLK='T1'` etc.)
   - `ch2_stieltjes_star.py` - the Stieltjes-star chain of Section `sec:zst-analogs` (Chapter 2) and the critical-line defect of Proposition `prop:D-sharp` (blocks T1--T9; the full run takes over half an hour)
   - `ch_Theta_sharpen.py` — the exact-torus certified bound Θ* < 1.032634312039… (≈3650× tighter than the triangle bound)
+  - `ch2_remainder_cert.py` — interval-arithmetic certificate of the constants A₂, A₂,log, C_log of Lemma `lem:remainder` (mpmath `iv`, 40 digits)
+  - `ch2_solenoid_certificate.py` — interval-arithmetic certificate of the two finite computations behind Theorem `thm:solenoid` (witness in `solenoid_witness.json`, output in `solenoid_certificate.out`)
+  - `ch3_pf3_certificate.py` — certificate that the kernel ϱ is strictly PF₃ but not PF₄ (Theorem `thm:pf3-strict`; prints `CERTIFICATE PASSED`)
+  - `ch4_four_families_census.py` — four-family irregularity census for the odd primes p ≤ 523 (Kummer and both Nemes predicates by exact recurrences mod p)
+  - `ch4_choi_exact_run.py` — exact rational Gamma-median coefficients c_k for the Choi predicate, run with checkpoints (`_choi_ckpt_*.pkl`, not tracked)
 
 ## Build & Verify
 

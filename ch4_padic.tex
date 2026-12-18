@@ -93,7 +93,7 @@ G_p(\mathcal{M}) & \#\mathcal{M} & r\ \text{odd}/r\ \text{even} & (k,C_{23})\ \t
 -2 & 47600 & 21162/26438 & (2,1)
 \end{array}
 \]
-(exact enumeration of all $329931$ multisets of $53$). The normalized leading sum has $v_{23}=1$ ($\delta=1$), while the complete normalized sum has $v_{23}=-1$, so $v_{23}(E(27))=0$: $23\nmid D_{27}$ although greedy has $G_{\max}=1$ -- the first denominator drop, in the residue class $m\equiv 6\pmod{21}$ noted above. The leading layer of $m=27$ is the leading layer of $m=6$ with the two fillers $21,21$ adjoined, which is why both have $56$ members with the same sign balance; the layer $G=0$ ($k=1$: a single part with $v_{23}(n+2)=1$ and no carry) is the first lower layer able to enter the normalized sum at valuation $1$.
+(exact enumeration of all $329931$ multisets of $53$). The normalized leading sum has $v_{23}=1$ ($\delta=1$), while the complete sum $K_{27} := [u^{53}]A(u)^{-27} = \sum_{\mathcal{M}}T(\mathcal{M})$ before normalization has $v_{23}=-1$ (so that the complete \emph{normalized} sum has $v_{23} = v_{23}(26!) + G_{\max} + v_{23}(K_{27}) = 1 + 1 - 1 = 1 = \delta$), hence $v_{23}(E(27)) = v_{23}(26!) + v_{23}(K_{27}) = 0$: $23\nmid D_{27}$ although greedy has $G_{\max}=1$ -- the first denominator drop, in the residue class $m\equiv 6\pmod{21}$ noted above. The leading layer of $m=27$ is the leading layer of $m=6$ with the two fillers $21,21$ adjoined, which is why both have $56$ members with the same sign balance; the layer $G=0$ ($k=1$: a single part with $v_{23}(n+2)=1$ and no carry) is the first lower layer able to enter the normalized sum at valuation $1$.
 \end{example}
 
 
@@ -115,7 +115,7 @@ For $p=5$ the max-$G$ cohort is a singleton for \emph{every} $m\ge2$; consequent
 \end{conjecture}
 
 \begin{remark}[Multi-element cohorts before the denominator onset]\label{rem:p13-cohort}
-A multi-element max-$G$ cohort does not by itself produce a denominator drop, and the first break of a full tie need not coincide with the onset of Proposition~\ref{prop:onset}. At $p=13$, $m=5$ ($N=9$, before the onset $m=6$) the layer $G=0$ already has $29$ members (including the singleton $\{9\}$) and the only member of the layer $G=-1$ is $\{1^9\}$ ($r=9$, $P_{13}=v_{13}(13!)=1$); nevertheless $E(5)=\tfrac{17984}{12629925}$ has $v_{13}\bigl(E(5)\bigr)=0$: the normalized sum of the leading layer is a $13$-unit ($\delta=0$), so $13$ divides neither $D_5$ nor $\num_5$. What must be decided separately for each $m$ is therefore (a) whether all leading-layer members have $G_{\max}=0$ or $G_{\max}\ge1$ and (b) whether the normalized leading sum vanishes modulo $p$; only (b) with (a) gives a numerator event, and (a) without (b) a denominator event.
+A multi-element max-$G$ cohort does not by itself produce a denominator drop, and the first break of a full tie need not coincide with the onset of Proposition~\ref{prop:onset}. At $p=13$, $m=5$ ($N=9$, before the onset $m=6$) the layer $G=0$ already has $29$ members (including the singleton $\{9\}$) and the only member of the layer $G=-1$ is $\{1^9\}$ ($r=9$, $P_{13}=v_{13}(13!)=1$); nevertheless $E(5)=\tfrac{17984}{12629925}$ has $v_{13}\bigl(E(5)\bigr)=0$: the normalized sum of the leading layer is a $13$-unit ($\delta=0$), so $13$ divides neither $D_5$ nor $\num_5$. What must be decided separately for each $m$ is therefore (a) whether all leading-layer members have $G_{\max}=0$ or $G_{\max}\ge1$ and (b) whether the normalized leading sum vanishes modulo $p$ (i.e.\ whether $\delta \ge 1$). A numerator event ($p \mid \num(E(m))$, i.e.\ $v_p(\num(E(m))) = \delta - G_{\max} > 0$ by the display above) requires $\delta > G_{\max}$, which (b) alone delivers only in the case $G_{\max} = 0$; a denominator event ($p \mid D_m$) requires $\delta < G_{\max}$: in the generic case $\delta = 0$ (no cancellation in the leading layer) one has $v_p(D_m) = G_{\max}$, which is positive whenever $G_{\max} \ge 1$; when $\delta \ge 1$ the valuation falls to $G_{\max} - \delta$, which is positive precisely when $1 \le \delta < G_{\max}$; and with $\delta = G_{\max}$ there is no event at all ($p$ divides neither $D_m$ nor $\num_m$).
 \end{remark}
 
 This is consistent with the incidence census of Section~\ref{sec:four-families}: $5$ is
@@ -137,7 +137,7 @@ greedy parts, the identity
   \qquad P_p(\text{greedy}) = v_p\bigl((m+r-1)!\bigr) - v_p(q!),
 \]
 holds in the exact census, with zero numerator events, and greedy is a max-$G$ maximizer in the cohort census ($0$ violations), over the ranges of Table~\ref{tab:ch4-census} at $p\in\{7,11,13,17,19\}$. However the
-max-$G$ cohort is in general \emph{multi-element}. Its size equals the partition number $\mathrm{p}(2m-1)$ (all multisets tie at $G=0$) exactly when $p > \max(2m+1,\,3m-2)$: no part then carries a $p$ in $n+2$ (so $R_p=0$), and $m+r-1\le 3m-2<p$ and every multiplicity is $<p$ (so $P_p=0$); the first tie is broken at $m = (p-1)/2$, where the unique max-$G$ multiset is the singleton $\{p-2\}$ (Proposition~\ref{prop:onset}). Outside this range multi-element cohorts recur constantly: in the cohort census $48$ of the $119$ values $2\le m\le120$ are multi-cohort at $p=7$ and $98$ of $119$ at $p=19$. What distinguishes $p=5$ is therefore not the singleton as such but its persistence: for $p=5$ the cohort is a singleton at \emph{every} verified $m$ ($m\le60$), whereas for $p\ge7$ ties recur for a large fraction of $m$ and
+max-$G$ cohort is in general \emph{multi-element}. Its size equals the partition number $\mathrm{p}(2m-1)$ (all multisets tie at $G=0$) exactly when $p > \max(2m+1,\,3m-2)$: no part then carries a $p$ in $n+2$ (so $R_p=0$), and $m+r-1\le 3m-2<p$ and every multiplicity is $<p$ (so $P_p=0$); the first tie is broken at $m = \lceil (p+2)/3 \rceil$ for $p \ge 7$ (at $m = 2$ for $p = 5$), the smallest $m$ with $3m - 2 \ge p$, at which a carry in $m + r - 1$ first becomes possible (at $p = 13$ this is $m = 5$, before the onset $m = 6$, cf.\ Remark~\ref{rem:p13-cohort}; at $p = 7$ and $p = 11$ it coincides with $(p-1)/2$), while $m = (p-1)/2$ is where the unique max-$G$ multiset is the singleton $\{p-2\}$ (Proposition~\ref{prop:onset}). Outside this range multi-element cohorts recur constantly: in the cohort census $48$ of the $119$ values $2\le m\le120$ are multi-cohort at $p=7$ and $98$ of $119$ at $p=19$. What distinguishes $p=5$ is therefore not the singleton as such but its persistence: for $p=5$ the cohort is a singleton at \emph{every} verified $m$ ($m\le60$), whereas for $p\ge7$ ties recur for a large fraction of $m$ and
 produce drops only when the cohort's sign cancellation is unfavourable. The carries
 inequality itself has the following status. By \eqref{eq:G-gap}, greedy is a maximizer of $G_p$
 (\emph{no beater}) iff $C_p(\text{greedy}) \le k + C_p(\mathcal{M})$ for every competitor
@@ -169,17 +169,18 @@ The extended Gamma hierarchy generates four natural $p$-adic irregularity predic
 \item \textbf{Kummer-irregular:} $p \mid \num(B_{2k})$ for some $2 \le 2k \le p-3$.
 \item \textbf{Odd-Nemes-irregular:} $p \mid \num(C[2m-1])$ for some $2m-1 \le p-3$ (in this range $m < p$, so equivalently $p \mid \num_m$, i.e.\ $p \mid O_m$ whenever the numerator law of Observation~\ref{obs:Om-bridge} holds; a denominator drop cannot occur in this range by Proposition~\ref{prop:onset}).
 \item \textbf{Even-Nemes-irregular:} $p \mid \num(C[2k])$ for some $2k \le p-3$ (equivalently $p \mid \num(d_k)$ in the inverse Stirling tower).
-\item \textbf{Choi-irregular:} $p$ exhibits a valuation drop in the Choi Gamma-median coefficients $c_k$ of \eqref{eq:choi-asym} (onset $k_c = (p-3)/2$).
+\item \textbf{Choi-irregular:} write the asymptotic expansion of the Gamma median as $\lambda(s) = s + \tfrac23 + \sum_{k\ge1} c_k s^{-k}$ with rational coefficients $c_k$ in lowest terms ($c_1 = \tfrac{8}{405}$, $c_2 = -\tfrac{64}{5103}$, $c_3 = \tfrac{2944}{492075}$, $c_4 = -\tfrac{20182528}{15345358875}$; these are the coefficients of \eqref{eq:choi-asym}), and let $\den c_k$ denote the denominator of $c_k$, with the convention $\den c_0 := 1$ for the constant term $\tfrac23$ (whose denominator $3$ is not divisible by any prime $p\ge5$). Then $p$ exhibits a \emph{valuation drop} if $v_p(\den c_k) < v_p(\den c_{k-1})$ for some $k$; the smallest such $k$ is the first drop (onset $k_c = (p-3)/2$).
 \end{enumerate}
 
 \begin{numericalobservation}[Incidence census of the four irregularity families]\label{obs:four-families}
-Across the census range of Table~\ref{tab:ch4-census} ($98$ odd primes) the four families are pairwise distinct, and the recorded incidence counts are compared with the independence null (this is a census statement on a finite range, not a proof of independence; the comparisons are pairwise, so they test pairwise but not mutual independence, and the Poisson comparison in the last item is a comparison on the range of the table, not a limiting law):
+Across the census range of Table~\ref{tab:ch4-census} ($97$ odd primes $5 \le p \le 523$) the four families are pairwise distinct, and the recorded incidence counts are compared with the independence null (this is a census statement on a finite range, not a proof of independence; the comparisons are pairwise, so they test pairwise but not mutual independence, and the Poisson comparison in the last item is a comparison on the range of the table, not a limiting law):
 \begin{itemize}
-\item Kummer-irregular: $29$ primes; Nemes-irregular (odd $\cup$ even): $56$ primes; Choi-irregular: $35$ primes.
-\item There are $10$ \emph{exclusively-Choi} primes (regular for Kummer and both Nemes sectors): $\{5, 7, 11, 13, 17, 19, 173, 179, 197, 419\}$.
-\item Pairwise intersections match the independence null (Choi $\cap$ Kummer $= 10$ vs.\ expected $35\cdot29/98 = 10.36$; Choi $\cap$ Nemes $= 21$ vs.\ expected $35\cdot56/98 = 20.0$); only $6$ primes $\le 523$ are triple Kummer $\cap$ Nemes $\cap$ Choi ($\{67, 101, 131, 421, 461, 463\}$).
+\item Kummer-irregular: $29$ primes; Nemes-irregular (odd $\cup$ even): $56$ primes (odd $46$, even $30$, both $20$); Choi-irregular: $60$ primes with an exact drop at some $k \le 280$ (the remaining $37$ primes are regular through $K = 280$ only, so $60$ is a lower bound).
+\item There are $20$ \emph{exclusively-Choi} primes (regular for Kummer and both Nemes sectors): $\{5, 7, 11, 13, 17, 19, 47, 61, 73, 79, 83, 89, 107, 127, 173, 179, 197, 269, 383, 419\}$.
+\item Pairwise intersections are consistent with the independence null (Choi $\cap$ Kummer $= 15$, namely $\{37, 59, 67, 101, 103, 131, 149, 157, 257, 271, 307, 353, 389, 421, 461\}$, vs.\ expected $60\cdot29/97 = 17.9$; Choi $\cap$ Nemes $= 34$ vs.\ expected $60\cdot56/97 = 34.6$); $9$ primes $\le 523$ are triple Kummer $\cap$ Nemes $\cap$ Choi ($\{59, 67, 101, 103, 131, 257, 307, 421, 461\}$). An earlier $p$-adic census had given $35$ Choi-irregular primes, $10$ exclusively-Choi primes $\{5, 7, 11, 13, 17, 19, 173, 179, 197, 419\}$, Choi $\cap$ Kummer $= 10$ (expected $35\cdot29/98 = 10.36$), Choi $\cap$ Nemes $= 21$ (expected $20.0$) and $6$ triple primes $\{67, 101, 131, 421, 461, 463\}$; exact arithmetic shows drops at $k \le 280$ for the $28$ primes $23$, $41$, $47$, $59$, $61$, $71$, $73$, $79$, $83$, $89$, $97$, $103$, $107$, $109$, $113$, $127$, $137$, $157$, $241$, $257$, $269$, $307$, $313$, $317$, $353$, $373$, $383$, $389$ that it had classified as regular, whereas its drops of $409$, $449$ and $463$ (at $k = 281$, $293$, $298$) lie beyond the range $K = 280$ available at the time of writing, and are neither confirmed nor refuted here.
 \item Over the extended range $p \le 10^4$ of Table~\ref{tab:ch4-census}, the Nemes-irregular density approaches $1 - e^{-1} \approx 0.632$ from below ($0.621$), and the multiplicity distribution of drops follows $\mathrm{Poisson}(1)|_{\ge 1}$ (mean $1.6024$).
 \end{itemize}
+The Choi predicate is the only one of the four that depends on a truncation range: a prime without a drop among $k\le K$ is \emph{regular through $K$} only. The first drop can occur far beyond the onset $k_c = (p-3)/2$ — in the range of the table by a factor up to $8.1$ ($p = 41$: onset $k_c = 19$, first drop at $k = 154$; $p = 19$: onset $k_c = 8$, first drop at $k = 60$, i.e.\ at $c_{60}$ against $c_{59}$; $p = 23$: onset $10$, first drop $74$; $p = 17$: onset $7$, first drop $35$) — so regularity through a finite $K$ is weak evidence for the primes with the largest onsets. The $16$ primes without a drop through $K = 280$ in $(401, 523]$, $\{409, 431, 433, 439, 443, 449, 457, 463, 467, 479, 487, 491, 499, 509, 521, 523\}$ (onsets $k_c \in [203, 260]$, so that $K = 280$ reaches only $1.1$ to $1.4$ times the onset, and the planned range $K = 360$ of the table would reach $1.4$ to $1.8$ times), are therefore regular through $K = 280$ only, and the count $60$ is a lower bound for the number of Choi-irregular primes $\le 523$. The census is reproduced by \texttt{numerics/ch4\_four\_families\_census.py} (Kummer and both Nemes predicates by exact recurrences modulo $p$; the coefficients $c_k$ as exact rationals by reversion of the differential equation of the Gamma median, with the range $K = 360$ of the table in \texttt{numerics/ch4\_choi\_exact\_run.py}), which also records the onset $(p-3)/2$ for every Choi-irregular prime in the range. Status of the exact run: at the time of writing the exact coefficients $c_1,\dots,c_{280}$ are available (the run to $K = 360$ is incomplete); they reproduce a second, independent exact recursion for $c_1,\dots,c_{140}$ coefficient for coefficient, and the first drops at $k \le 140$ are thereby confirmed independently.
 \end{numericalobservation}
 
 % ---------------------------------------------------------------------------
@@ -244,15 +245,15 @@ For the greedy multiset itself $r = m$ and $s_2(2m-1) = s_2(m-1)+1$, so by \eqre
 \end{remark}
 
 \begin{numericalobservation}[Numerator structure and OEIS bridge]\label{obs:Om-bridge}
-By Theorem~\ref{thm:Om-bridge} the divisibility $v_2(\num_m) = m+1$ is sharp (the greedy-multiset estimate alone would give only $m+1-s_2(m-1)$), and the sign is regular: exact rational arithmetic gives, over the range of Table~\ref{tab:ch4-census},
+By Theorem~\ref{thm:Om-bridge} the divisibility $v_2(\num_m) = m+1$ is sharp (the greedy-multiset estimate alone would give only $m+1-s_2(m-1)$), and the sign is regular: by Theorem~\ref{thm:triple}(iii), $\sgn(E(m)) = (-1)^{\lfloor m/2\rfloor}$ for all $m \ge 2$, hence (as $D_m > 0$) $\sgn(\num_m) = (-1)^{\lfloor m/2\rfloor}$ unconditionally, and exact rational arithmetic reproduces, over the range of Table~\ref{tab:ch4-census},
 \[
   v_2(\num_m) = m+1 \quad\text{and}\quad \sgn(\num_m) = (-1)^{\lfloor m/2\rfloor},
 \]
-so that $\gcd(O_m, D_m) = 1$ throughout this range (the oddness of $O_m$ is now unconditional by Theorem~\ref{thm:Om-bridge}; only the sign law remains numerical). Whenever the sign law holds (in particular in the verified range), the definition of $E(m)$ gives the exact identity
+so that $\gcd(O_m, D_m) = 1$ throughout this range (which is in fact unconditional, since $O_m$ divides $\num_m$ and the fraction $\num_m/D_m$ is reduced; the oddness of $O_m$ is unconditional by Theorem~\ref{thm:Om-bridge}, and the sign law by Theorem~\ref{thm:triple}(iii)). Unconditionally, the definition of $E(m)$ gives the exact identity
 \begin{equation}\label{eq:Om-bridge}
   C[2m-1] = (-1)^{m+\lfloor m/2\rfloor}\,\frac{2\,O_m}{(m-1)!\,D_m},
 \end{equation}
-i.e.\ read over the common denominator $(m-1)!\,D_m$, the numerator of $C[2m-1]$ is $(-1)^{m+\lfloor m/2\rfloor}\,2O_m$ (the exponent $m+\lfloor m/2 \rfloor$, not $m$: verified against $C[3] = -\tfrac2{135}$, $C[5] = \tfrac1{2835}$, $C[7] = \tfrac1{25515}$, $C[9] = -\tfrac{281}{151559100}$). In OEIS notation, $O_m = \mathrm{A264150}(m-1)$ (up to sign; Luschny \cite{Luschny2015}, who also noted the $2^{m+1}$ divisibility) and $D_m = \mathrm{A065973}(m-1)$ (OEIS, N.~J.~A.~Sloane, 2001; the numerators $\mathrm{A260306}$ of the related $\theta$-expansion are cited in the Introduction).
+i.e.\ read over the common denominator $(m-1)!\,D_m$, the numerator of $C[2m-1]$ is $(-1)^{m+\lfloor m/2\rfloor}\,2O_m$ (the exponent $m+\lfloor m/2 \rfloor$, not $m$: verified against $C[3] = -\tfrac2{135}$, $C[5] = \tfrac1{2835}$, $C[7] = \tfrac1{25515}$, $C[9] = -\tfrac{281}{151559100}$). In OEIS notation, $O_m = |\mathrm{A264150}(m-1)|$ (the OEIS entry is signed; Luschny \cite{Luschny2015}, who also noted the $2^{m+1}$ divisibility) and $D_m = \mathrm{A065973}(m-1)$ (OEIS, N.~J.~A.~Sloane, 2001; the numerators $\mathrm{A260306}$ of the related $\theta$-expansion are cited in the Introduction).
 \end{numericalobservation}
 
 \begin{example}[$m=2$: the whole arithmetic on one coefficient]\label{ex:m2}
@@ -266,7 +267,7 @@ with sum $K_2 = \tfrac2{135}$, so $E(2) = (-1)^3\,1!\,4\cdot\tfrac2{135} = -\tfr
 \end{example}
 
 \begin{numericalobservation}[Coprimality and the least prime factor of $O_m$]\label{obs:Om-coprime}
-Over the range of Table~\ref{tab:ch4-census} (exact integer arithmetic), $\gcd(O_m, (m-1)!) = 1$ (equivalently $\min\mathrm{pf}(O_m) > m-1$, where $\min\mathrm{pf}$ denotes the least prime factor), with tightest ratio $\min\mathrm{pf}(O_m)/m = 101/64 = 1.578$ at $m=64$. This is a census, not a theorem: no proof of coprimality for all $m$ is known (cf.\ Problem~\ref{prob:frob-cartier}).
+Over the range of Table~\ref{tab:ch4-census} (exact integer arithmetic), $\gcd(O_m, (m-1)!) = 1$ (equivalently $\min\mathrm{pf}(O_m) > m-1$, where $\min\mathrm{pf}$ denotes the least prime factor, with the convention $\min\mathrm{pf}(1) = +\infty$, needed since $O_m = 1$ for $m = 2, 3, 4$), with tightest ratio $\min\mathrm{pf}(O_m)/m = 101/64 = 1.578$ at $m=64$. This is a census, not a theorem: no proof of coprimality for all $m$ is known (cf.\ Problem~\ref{prob:frob-cartier}).
 \end{numericalobservation}
 
 \begin{conjecture}[Non-D-finiteness of $O_m$]\label{conj:Om-nonDfinite}
@@ -295,41 +296,65 @@ This number is transcendental for every finite integer $d \ge 2$: $\log\frac{d}{
 \begin{equation}\label{eq:FC-collapse}
   E^{(2)}(m) = (-1)^m\,4 .
 \end{equation}
-\emph{Proof.} For $d = 2$, $t_2(w) = 2\log(1-\tfrac w2) - \log(1-w) = \log\bigl(1 + \tfrac{w^2}{4(1-w)}\bigr)$. Put $z := \tfrac{w^2}{4(1-w)}$, i.e.\ $w^2 + 4zw - 4z = 0$; this is a two-sheeted cover of a slit punctured neighbourhood of $z = 0$, with sheets $w_\pm(z) = -2z \pm 2\sqrt{z^2+z}$, both tending to $0$ as $z \to 0$ and, by Vieta's formula, $w_+(z) + w_-(z) = -4z$, hence $w_+'(z) + w_-'(z) = -4$. For $m \ge 2$ the meromorphic form $t_2(w)^{-m}\dd w$ has its only pole in $|w| < \tfrac12$ at $w = 0$; deforming the residue contour sheet by sheet through the cover ($t_2(w) = \log(1+z)$, $\dd w = w_\pm'(z)\dd z$) gives
-\[
-  [w^{-1}]\,t_2(w)^{-m} = \sum_{\pm}\operatorname{Res}_{z=0}\bigl(\log(1+z)\bigr)^{-m}w_\pm'(z)\,\dd z
-  = -4\,\operatorname{Res}_{z=0}\frac{\dd z}{\bigl(\log(1+z)\bigr)^m}.
-\]
+\emph{Proof.} For $d = 2$, $t_2(w) = 2\log(1-\tfrac w2) - \log(1-w) = \log\bigl(1 + \tfrac{w^2}{4(1-w)}\bigr)$. Put $z := \tfrac{w^2}{4(1-w)}$, i.e.\ $w^2 + 4zw - 4z = 0$; this is a two-sheeted cover of a slit punctured neighbourhood of $z = 0$, with sheets $w_\pm(z) = -2z \pm 2\sqrt{z^2+z}$, both tending to $0$ as $z \to 0$ and, by Vieta's formula, $w_+(z) + w_-(z) = -4z$, hence $w_+'(z) + w_-'(z) = -4$. For $m \ge 2$ the meromorphic form $t_2(w)^{-m}\dd w$ has its only pole in $|w| < \tfrac12$ at $w = 0$ (in that disc the zeros of $t_2 = \log(1+z)$ are the zeros of $z = \tfrac{w^2}{4(1-w)}$, i.e.\ $w = 0$ alone). The residue is transported through the cover as a \emph{trace}, and the order of the two operations matters. The branches satisfy $w_\pm(z) = \pm 2\sqrt{z}\,\bigl(1 + O(z)\bigr)$, hence $w_\pm'(z) = \pm z^{-1/2}\bigl(1 + O(z)\bigr)$: each of the two differentials $\bigl(\log(1+z)\bigr)^{-m}w_\pm'(z)\,\dd z$ has a branch point at $z = 0$ (the two branches are exchanged when $z$ runs once around $0$), so neither of them is meromorphic there and no residue can be attributed to either of them separately. They must be summed first. Precisely, let $\Gamma$ be a small circle around $z = 0$, the cut of $\sqrt z$ being $(-\infty,0]$; as $z$ runs once around $\Gamma$, the branches $w_+$ and $w_-$ trace two arcs in the $w$-plane which join into a closed contour $\gamma$ winding once around $w = 0$ (the end point of one arc is the initial point of the other, because the branches are exchanged when $z$ crosses the cut), and $\gamma$ lies in $0 < |w| < \tfrac12$, where $t_2(w)^{-m}\dd w$ has no pole other than $w=0$. Substituting $z = z(w)$ on each arc ($t_2(w) = \log(1+z)$, $\dd w = w_\pm'(z)\dd z$) gives
+\begin{align*}
+  [w^{-1}]\,t_2(w)^{-m} &= \frac{1}{2\pi i}\oint_\gamma t_2(w)^{-m}\,\dd w
+  = \frac{1}{2\pi i}\oint_\Gamma\bigl(\log(1+z)\bigr)^{-m}\bigl(w_+'(z) + w_-'(z)\bigr)\,\dd z\\
+  &= -4\,\operatorname{Res}_{z=0}\frac{\dd z}{\bigl(\log(1+z)\bigr)^m},
+\end{align*}
+by Vieta's formula $w_+' + w_-' = -4$; only the summed (trace) differential $-4\,\dd z/(\log(1+z))^m$ is single-valued and meromorphic at $z = 0$, and its residue is well defined.
 Writing $u := \log(1+z)$, so that $z = e^u - 1$ and $\dd z = e^u\dd u$, the last residue equals $\operatorname{Res}_{u=0}u^{-m}e^u\dd u = [u^{m-1}]e^u = 1/(m-1)!$. Hence $E^{(2)}(m) = (-1)^{m+1}(m-1)!\cdot\bigl(-4/(m-1)!\bigr) = (-1)^m 4$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proposition}[Palindromicity of $P_m(d)$]\label{prop:palindromic}
-With $P_m(d)\in\Q[d]$ defined by $E^{(d)}(m) = \frac{(d+1)\,P_m(d)}{D_m\,d^{m-1}(d-1)^m}$ as in Proposition~\ref{prop:FC-core}(i), for every integer $m\ge2$ and every $d\ne0$,
+For every integer $m\ge2$, let $P_m(d)$ be the rational function of $d$ defined by $E^{(d)}(m) = \frac{(d+1)\,P_m(d)}{D_m\,d^{m-1}(d-1)^m}$, where $D_m$ is the reduced denominator of $E(m) = E^{(\infty)}(m)$ as in Proposition~\ref{prop:FC-core}(i). Then $P_m(d)\in\Q[d]$ is a polynomial of degree $2m-2$, and for every $d\ne0$,
 \begin{equation}\label{eq:palindromic}
   P_m(d) = d^{\,2m-2}\,P_m(1/d).
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-Write $t_d(w) = w^{2}A_d(w)$ with $A_d(w) = \sum_{k\ge0}\frac{1-d^{-1-k}}{k+2}w^k$ and $L_m(d) := [w^{2m-1}]A_d(w)^{-m}$, so that $E^{(d)}(m) = (-1)^{m+1}(m-1)!\,L_m(d)$ (a polynomial identity in $d$ and $d^{-1}$ over $\Q$, as the series product shows). Multiplying numerator and denominator of each coefficient by $d^{1+k}$ gives
+Since $1-d^{-1-k} = (1-b)(1+b+\dots+b^k)$ for $b := 1/d$, the series $A_d(w) = \sum_{k\ge0}\frac{1-d^{-1-k}}{k+2}w^k$ (so that $t_d = w^{2}A_d$) factors as
 \[
-  A_d(w) = \sum_{k\ge0}\frac{d^{1+k}-1}{k+2}\,d^{-1-k}w^k = -d^{-1}A_{1/d}(w/d),
+  A_d(w) = (1-b)\,B_b(w), \qquad B_b(w) := \sum_{j\ge0}\frac{1+b+\dots+b^j}{j+2}\,w^j,
 \]
-hence $A_d(w)^{-m} = (-1)^{m}d^{m}A_{1/d}(w/d)^{-m}$ and, extracting the coefficient of $w^{2m-1}$,
+and, extracting the coefficient of $w^{2m-1}$ in $t_d^{-m} = w^{-2m}A_d^{-m}$ as in the proof of Proposition~\ref{prop:FC-core}(i),
+\begin{equation}\label{eq:FC-Jdef}
+  E^{(d)}(m) = (-1)^{m+1}(m-1)!\,(1-b)^{-m}J_m(b), \qquad J_m(b) := [w^{2m-1}]\,B_b(w)^{-m},
+\end{equation}
+an identity between rational functions of $d$ (equivalently of $b$).
+
+\emph{$J_m$ is a polynomial in $b$.} The constant term of $B_b$ is $\tfrac12$, a unit, and $B_b(w) = \tfrac12\bigl(1 + \sum_{j\ge1}2\tfrac{1+b+\dots+b^j}{j+2}w^j\bigr)$. For a power series $S = 1 + \sum_{j\ge1}s_jw^j$ the coefficients of $S^{-m}$ are polynomials in $s_1,\dots,s_n$ with rational coefficients (compare coefficients in $S\cdot S^{-m} = 1$; no division by a coefficient of $S$ occurs). Here $s_j$ is a polynomial of degree $j$ in $b$, and only $s_1,\dots,s_{2m-1}$ enter $J_m$; hence $J_m(b)\in\Q[b]$ with $\deg_b J_m\le 2m-1$. At $b=0$ one has $B_0 = \tfrac12 A$, so $J_m(0) = 2^m K_m$ with $K_m = [w^{2m-1}]A(w)^{-m}$ (Section~\ref{sec:v3-kummer}), and $(-1)^{m+1}(m-1)!\,2^mK_m = E(m) \ne 0$ by Theorem~\ref{thm:Om-bridge}; thus $\deg_b J_m = 2m-1$ exactly.
+
+\emph{Symmetry and the factor $1+b$.} Since $1+b^{-1}+\dots+b^{-j} = b^{-j}(1+b+\dots+b^j)$,
 \[
-  L_m(d) = (-1)^{m}d^{m}\,d^{-(2m-1)}L_m(1/d) = (-1)^{m}d^{\,1-m}L_m(1/d).
+  B_{1/b}(w) = \sum_{j\ge0}\frac{b^{-j}(1+b+\dots+b^j)}{j+2}\,w^j = B_b(w/b),
 \]
-Now
+hence $B_{1/b}(w)^{-m} = B_b(w/b)^{-m}$ and, extracting the coefficient of $w^{2m-1}$, $J_m(1/b) = b^{-(2m-1)}J_m(b)$, that is
+\begin{equation}\label{eq:FC-Jsym}
+  J_m(b) = b^{\,2m-1}\,J_m(1/b).
+\end{equation}
+A polynomial of odd degree $2m-1$ satisfying \eqref{eq:FC-Jsym} vanishes at $b=-1$, so $J_m(b) = (1+b)\,Q_m(b)$ with $Q_m\in\Q[b]$, and \eqref{eq:FC-Jsym} for $J_m$ gives the same symmetry for $Q_m$:
 \[
-  P_m(1/d) = E^{(1/d)}(m)\,D_m\,d^{\,1-m}\Bigl(\frac{1-d}{d}\Bigr)^{m}\frac{d}{d+1},
+  Q_m(b) = b^{\,2m-2}\,Q_m(1/b), \qquad Q_m(0) = J_m(0) = 2^mK_m \ne 0,
 \]
-so that, using $(1-d)/d = -(d-1)/d$,
+so $Q_m$ is palindromic of degree exactly $2m-2$.
+
+\emph{Conclusion.} With $b = 1/d$ one has $(1-b)^{-m} = d^m(d-1)^{-m}$ and $J_m(1/d) = \frac{d+1}{d}\,Q_m(1/d) = \frac{d+1}{d}\,d^{-(2m-2)}Q_m(d)$, so \eqref{eq:FC-Jdef} reads
+\begin{align*}
+  E^{(d)}(m) &= (-1)^{m+1}(m-1)!\,\frac{d^m}{(d-1)^m}\,\frac{d+1}{d}\,d^{-(2m-2)}Q_m(d)\\
+  &= \frac{d+1}{D_m\,d^{m-1}(d-1)^m}\,\Bigl[(-1)^{m+1}(m-1)!\,D_m\,Q_m(d)\Bigr].
+\end{align*}
+Both sides being rational functions of $d$, comparison with the defining identity of $P_m$ gives the polynomial identity
+\begin{equation}\label{eq:FC-PJ}
+  P_m(d) = (-1)^{m+1}(m-1)!\,D_m\,Q_m(d) = (-1)^{m+1}(m-1)!\,D_m\,\frac{J_m(d)}{1+d}.
+\end{equation}
+Hence $P_m\in\Q[d]$, with leading coefficient $(-1)^{m+1}(m-1)!\,D_m\,Q_m(0) = D_m\,E(m) = \num_m \ne 0$, so $\deg P_m = 2m-2$; and since $Q_m$ is palindromic,
 \[
-  \frac{P_m(d)}{P_m(1/d)} = \frac{L_m(d)}{L_m(1/d)}\cdot d^{(m-1)-(1-m)}\cdot(-1)^{m}d^{m}\cdot\frac{1}{d}
-  = (-1)^{m}d^{1-m}\cdot d^{2m-2}\cdot(-1)^{m}d^{m-1} = d^{2m-2},
+  P_m(d) = (-1)^{m+1}(m-1)!\,D_m\,d^{\,2m-2}\,Q_m(1/d) = d^{\,2m-2}\,P_m(1/d),
 \]
-which is \eqref{eq:palindromic}. (If $L_m(1/d)=0$ for some $d$, the first display shows $L_m(d)=0$ as well and \eqref{eq:palindromic} holds at that $d$ by continuity.) Hence $P_m$ is palindromic of degree $2m-2$: $P_m(d)=\sum_{j=0}^{2m-2}c_jd^{j}$ with $c_j=c_{2m-2-j}$.
+which is \eqref{eq:palindromic}. No division by a value of $P_m$ is involved. (The identity $A_d(w) = -d^{-1}A_{1/d}(w/d)$ likewise gives $[w^{2m-1}]A_d(w)^{-m} = (-1)^{m}d^{\,1-m}[w^{2m-1}]A_{1/d}(w)^{-m}$, i.e.\ $E^{(d)}(m) = (-1)^{m}d^{\,1-m}E^{(1/d)}(m)$; this relates two values of the family but, by itself, proves neither that $P_m$ is a polynomial nor \eqref{eq:palindromic}, and the earlier step of dividing by $P_m(1/d)$ is not available because $P_m(1/d)$ may vanish.)
 \end{proof}
 
 \begin{numericalobservation}[Fuss--Catalan dichotomy: the $d=2$ collapse, polynomial numerator, and sporadic denominators]\label{obs:FC-census}
@@ -352,7 +377,7 @@ $P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$ (proved in Proposition~\ref{p
 \item Contrary to naive integrality, $P_m(d)$ is \emph{not} always in $\Z[d]$: its denominator divides $\operatorname{lcm}(2,\dots,2m+1)$ and is governed by two channels:
 \begin{itemize}
 \item \textbf{Channel A (missing primes, $p \nmid D_m$, $p \le 2m+1$):} every odd prime $p \le 2m+1$ dropped from $D_m$ enters $\den(P_m)$ with $v_p = 1$ (first occurrences: $m=19: 29$, $m=22: 31$, $m=27: 23$, $m=53: 43$, and double-sporadic levels $m=58: 41\cdot 53$, $m=60: 67\cdot 103$, $m=71: 59\cdot 101$, $m=72: 109\cdot 139$).
-\item \textbf{Channel B (surplus primes, $p \mid D_m$ with $v_p(\den[w^{2m-1}]H^{-m}) > v_p(D_m)+v_p((m-1)!)$, where $\mathsf A_1(w) := \sum_{k\ge0}\frac{k+1}{k+2}w^k = \frac{1}{1-w} - \tfrac12 A(w)$ and $c_{1,m} := [w^{2m-1}]\mathsf A_1(w)^{-m}$ is the level-$1$ coefficient of the two-level Cartier/Dwork recurrence):} $45$ channel-B primes occur in the census up to $m\le800$ (with $101$ and $109$ the first observed multi-residue $K \ge 2$ examples breaking single arithmetic progressions mod $p-2$); of these, the $21$ with an onset $\le400$ occur in the exact-$c_1$ census up to $m\le400$ of \texttt{numerics/ch\_p\_adic\_ext.py}, which (anchors $23\colon\{48,69,90\}$, $29\colon\{46,73\}$, $31\colon\{51,80\}$ verified) classifies the structure as \emph{residue classes mod $(p-2)$}: a single arithmetic progression (spacing $p-2$) for $11$ primes (confirmed to $m=400$: $p=23\to m=384$, $29\to397$, $31\to399$); \emph{two interleaved classes} for $8$ primes ($101,103,109,131,137,139,151,193$) with spacings $d$ and $(p-2)-d$ (e.g.\ $101\colon \{163,262,361\}\cup\{170,269,368\}\bmod 99$); a single event for $167$ and $191$. The $12$ primes of the earlier census reproduce with identical onsets, plus $9$ new ones ($97,113,131,137,139,151,167,191,193$), all with first onset $>200$.
+\item \textbf{Channel B (surplus primes, $p \mid D_m$ with $v_p(\den[w^{2m-1}]\mathsf A_1(w)^{-m}) > v_p(D_m)+v_p((m-1)!)$, where $\mathsf A_1(w) := \sum_{k\ge0}\frac{k+1}{k+2}w^k = \frac{1}{1-w} - \tfrac12 A(w)$ and $c_{1,m} := [w^{2m-1}]\mathsf A_1(w)^{-m}$ is the level-$1$ coefficient of the two-level Cartier/Dwork recurrence):} $45$ channel-B primes occur in the census up to $m\le800$ (with $101$ and $109$ the first observed multi-residue $K \ge 2$ examples breaking single arithmetic progressions mod $p-2$); of these, the $21$ with an onset $\le400$ occur in the exact-$c_1$ census up to $m\le400$ of \texttt{numerics/ch\_p\_adic\_ext.py}, which (anchors $23\colon\{48,69,90\}$, $29\colon\{46,73\}$, $31\colon\{51,80\}$ verified) classifies the structure as \emph{residue classes mod $(p-2)$}: a single arithmetic progression (spacing $p-2$) for $11$ primes (confirmed to $m=400$: $p=23\to m=384$, $29\to397$, $31\to399$); \emph{two interleaved classes} for $8$ primes ($101,103,109,131,137,139,151,193$) with spacings $d$ and $(p-2)-d$ (e.g.\ $101\colon \{163,262,361\}\cup\{170,269,368\}\bmod 99$); a single event for $167$ and $191$. The $12$ primes of the earlier census reproduce with identical onsets, plus $9$ new ones ($97,113,131,137,139,151,167,191,193$), all with first onset $>200$.
 \end{itemize}
 \end{enumerate}
 \end{numericalobservation}
@@ -361,7 +386,7 @@ $P_m(d) \in \Q[d]$ is palindromic of degree $2m-2$ (proved in Proposition~\ref{p
 \setlength{\tabcolsep}{3pt}
 \setlength{\LTcapwidth}{\textwidth}
 \begin{longtable}{@{}p{2.9cm}p{2.9cm}p{4.6cm}p{2.2cm}p{2.3cm}@{}}
-\caption{Census ranges of Chapter~\ref{ch:padic}. A range is the extent to which a statement has been checked, not a bound of its validity; the methods are described at the references given. The Status column separates three kinds of rows: statements proved in the text (with the range the script re-checks), checks reproduced by \texttt{verify/run\_core\_checks.py} (which loads the census code of \texttt{numerics/ch\_p\_adic\_ext.py}) without a general proof, and censuses not reproduced by the script (see the Introduction).}
+\caption{Census ranges of Chapter~\ref{ch:padic}. A range is the extent to which a statement has been checked, not a bound of its validity; the methods are described at the references given. The Status column states, row by row, whether the statement is proved in the text, and by which script and over which range it is checked: by \texttt{verify/run\_core\_checks.py} (which loads the census code of \texttt{numerics/ch\_p\_adic\_ext.py}); by a separate script of the \texttt{numerics/} directory only, namely \texttt{ch\_p5\_noaccel.py} for the two $p=5$ rows so marked, the census functions of \texttt{ch\_p\_adic\_ext.py} that the script does not call (named in the rows), \texttt{ch4\_four\_families\_census.py} and \texttt{ch4\_choi\_exact\_run.py}; or by no script held in the repository (see the Introduction).}
 \label{tab:ch4-census}\\
 \toprule
 Census & Range & Statement & Reference & Status \\
@@ -374,23 +399,25 @@ Census & Range & Statement & Reference & Status \\
 \bottomrule
 \endfoot
 Onset of odd primes & every $5\le p\le113$ ($m\le60$) & $p \nmid D_m$ for $m<(p-1)/2$ and $v_p(D_{(p-1)/2})=1$; proved for all $p$ & Prop.~\ref{prop:onset} & Proved for all odd $p$ (Prop.\ref{prop:onset}); the script reproduces the check \\
-Anomalous events & $p\le113$, $m\le60$ & first events $\delta=1$ at $(p,m)=(23,6)$ (numerator), $(29,19)$, $(31,22)$ (denominator drops); first $p=23$ denominator drop at $m=27$ & after \eqref{eq:term-val} & Script ($p\le113$, $m\le60$); no general statement \\
-$p=5$ closed forms & $2\le m\le 5000$ & identity of the triplet, $B$- and greedy forms of $G_5^{\mathrm{gr}}(m)$, eq.~\eqref{eq:G5} & Obs.~\ref{obs:p5-clean} & Census only \\
-$p=5$ valuation & $m\le 60$ & $v_5(\den E(m)) = G_5^{\mathrm{gr}}(m)$ against the Nemes recurrence; no $5 \mid \num(C[2m-1])$, no $5 \mid O_m$ & Obs.~\ref{obs:p5-clean} & Census only \\
+Anomalous events & $p\le113$, $m\le60$ & first events $\delta=1$ at $(p,m)=(23,6)$ (numerator), $(29,19)$, $(31,22)$ (denominator drops); first $p=23$ denominator drop at $m=27$ & after \eqref{eq:term-val} & Script (exact $D_m$ for $m\le60$; events scanned for $p\in\{23,29,31\}$ only, the other $p\le113$ not scanned); no general statement \\
+$p=5$ closed forms & $2\le m\le 5000$ & identity of the triplet, $B$- and greedy forms of $G_5^{\mathrm{gr}}(m)$, eq.~\eqref{eq:G5} & Obs.~\ref{obs:p5-clean} & Separate script only ($m\le5000$) \\
+$p=5$ valuation & $m\le 60$ & $v_5(\den E(m)) = G_5^{\mathrm{gr}}(m)$ against the Nemes recurrence; no $5 \mid \num(C[2m-1])$, no $5 \mid O_m$ & Obs.~\ref{obs:p5-clean} & Census function only (\texttt{q2\_vdenE}, $m\le300$), not run by the script (which checks the numerator conditions for $m\le6$ and for $2m-1\ge2p+1$) \\
 $p=5$ cohort & $m\le 60$ & the greedy max-$G$ cohort is a singleton & Obs.~\ref{obs:p5-clean}, Conj.~\ref{conj:p5-clean} & Script ($m\le60$) \\
-$p=5$ coupling bounds & $m\le 200$, $1\le r<q$ & $2X\le q$, $2Y+2\ge r+1$; factorial embedding $v_5(X!)-v_5(Y!) \le v_5(q!)-v_5(r!)$ & Obs.~\ref{obs:p5-clean} & Census only \\
-Greedy identity, $p\in\{7,11,13,17,19\}$ & $2\le m\le 300$ & $v_p(\den E(m)) = G_p(\text{greedy})$; zero numerator events & Rem.~\ref{rem:greedy-general} & Script: exact ground truth for $m\le12$; census to $m\le300$ \\
+$p=5$ coupling bounds & $m\le 200$, $1\le r<q$ & $2X\le q$, $2Y+2\ge r+1$; factorial embedding $v_5(X!)-v_5(Y!) \le v_5(q!)-v_5(r!)$ & Obs.~\ref{obs:p5-clean} & Separate script only ($m\le200$) \\
+Greedy identity, $p\in\{7,11,13,17,19\}$ & $2\le m\le 300$ & $v_p(\den E(m)) = G_p(\text{greedy})$; zero numerator events & Rem.~\ref{rem:greedy-general} & Script: the term-level identity $v_p(T(\mathcal M))=-v_p((m-1)!)-G_p(\mathcal M)$ and the maximality of the greedy multiset on exact ground truth ($m\le12$), the no-beater inequality to $m\le300$; the comparison with the exact $D_m$ and the numerator events by the census function \texttt{q2\_vdenE} only, not run by the script \\
 Cohort census, $p\in\{7,19\}$ & $2\le m\le 120$ & greedy is a max-$G$ maximizer (zero violations); $48/119$ ($p=7$) and $98/119$ ($p=19$) multi-cohort; all-tie criterion of the remark & Rem.~\ref{rem:greedy-general} & Script ($m\le120$) \\
-No-beater inequality & $2\le m\le 300$, $p\in\{7,11,13,17,19\}$ & $C_p(\text{greedy}) \le k + C_p(\mathcal M)$ for every competitor $\mathcal M$ & Rem.~\ref{rem:greedy-general} & Script: exact ground truth for $m\le12$; census to $m\le300$ \\
-Four irregularity families & $p\le 523$ ($98$ odd primes); Choi predicate by modular $(v,u)$-adic reversion through $K=360$ & pairwise distinct; incidence counts, exclusively-Choi primes, pairwise and triple intersections & Obs.~\ref{obs:four-families} & Census only \\
-Nemes-irregular density & $p\le 10^4$ & density $0.621 \to 1-e^{-1}$; drop multiplicities $\mathrm{Poisson}(1)|_{\ge1}$ & Obs.~\ref{obs:four-families} & Census only \\
-Numerator law & $2\le m\le 300$ & $v_2(\num_m) = m+1$, $\sgn(\num_m) = (-1)^{\lfloor m/2\rfloor}$, $\gcd(O_m,D_m) = 1$ & Obs.~\ref{obs:Om-bridge} & Proved (Thm.\ref{thm:Om-bridge}); the script reproduces $m\le12$ \\
-Coprimality & $m\le 80$ & $\gcd(O_m,(m-1)!) = 1$ & Obs.~\ref{obs:Om-coprime} & Census only \\
+No-beater inequality & $2\le m\le 300$, $p\in\{7,11,13,17,19\}$ & $C_p(\text{greedy}) \le k + C_p(\mathcal M)$ for every competitor $\mathcal M$ & Rem.~\ref{rem:greedy-general} & Script: $m\le300$ (through the census code, cross-checked on exact ground truth for $m\le12$) \\
+Four irregularity families & $p\le 523$ ($97$ odd primes); Choi predicate by exact rational reversion through $K=280$ (scripts cited in the observation; the run to $K=360$ is incomplete); a prime without a drop is regular through $K=280$ only & pairwise distinct; incidence counts, exclusively-Choi primes, pairwise and triple intersections & Obs.~\ref{obs:four-families} & Separate scripts only (see the Introduction) \\
+Nemes-irregular density & $p\le 10^4$ & density $0.621 \to 1-e^{-1}$; drop multiplicities $\mathrm{Poisson}(1)|_{\ge1}$ & Obs.~\ref{obs:four-families} & Census only; no run to $10^4$ is recorded in the repository (the census script accepts a larger prime bound as an argument) \\
+Numerator law & $2\le m\le 300$ & $v_2(\num_m) = m+1$, $\sgn(\num_m) = (-1)^{\lfloor m/2\rfloor}$, $\gcd(O_m,D_m) = 1$ & Obs.~\ref{obs:Om-bridge} & Proved for $v_2(\num_m)=m+1$ and $\gcd(O_m,D_m)=1$ (Thm.~\ref{thm:Om-bridge}) and for the sign law (Thm.~\ref{thm:triple}(iii)); the script reproduces $m\le6$ ($v_2$, $O_m$), the explicit sign check for $m\le8$ and the identity \eqref{eq:Om-bridge} for $m\le12$ \\
+
+Coprimality & $m\le 80$ & $\gcd(O_m,(m-1)!) = 1$ & Obs.~\ref{obs:Om-coprime} & Census only; no script in the repository \\
 Catalan collapse $d=2$ & $m\le 200$ (census); $m\le10$ in the script & $E^{(2)}(m) = (-1)^m 4$ (proved for all $m$) & Prop.~\ref{prop:FC-core}(iii), Obs.~\ref{obs:FC-census}(i) & Proved for all $m$ (Prop.\ref{prop:FC-core}(iii)); script $m\le10$ \\
-Palindromic numerator & $m\le 60$ & $P_m(d)$ palindromic of degree $2m-2$ & Obs.~\ref{obs:FC-census}(ii) & Script: $m\le4$, $d\in\{2,3,5\}$; census to $m\le60$ \\
-$2$-adic denominator law (Fuss--Catalan) & no separate range recorded & trichotomy in $d \bmod 4$ for $v_2(\den E^{(d)}(m))$ & Obs.~\ref{obs:FC-census}(ii) & Census; range not recorded \\
-Sporadic denominators & $m\le 800$ ($p\le 503$); exact $c_{1,m}$ levels $m\le 400$ & channels A and B; residue classes mod $p-2$ & Obs.~\ref{obs:FC-census}(iii) & Census only \\
-No odd numerator event & $5\le p\le 500$, $m\le 800$ & no $p \mid \num(C[2m-1])$ with $2m-1 \ge 2p+1$ & Problem~\ref{prob:frob-cartier} & Census only (open problem) \\
+Palindromic numerator & $m\le 60$ (census; range in $d$ not recorded); $m\le 4$, $d\in\{2,3,5\}$ (script); $2\le m\le 10$, $2\le d\le 4m+1$ (independent exact re-check) & $P_m(d)$ palindromic of degree $2m-2$ & Obs.~\ref{obs:FC-census}(ii) & Proved for all $m$, $d$ (Prop.~\ref{prop:palindromic}); script: $m\le4$, $d\in\{2,3,5\}$; census to $m\le60$ (range in $d$ not recorded) \\
+
+$2$-adic denominator law (Fuss--Catalan) & $2\le m\le 12$, $2\le d\le 40$ (independent exact re-check; the range of the original census is not recorded) & trichotomy in $d \bmod 4$ for $v_2(\den E^{(d)}(m))$ & Obs.~\ref{obs:FC-census}(ii) & Census; exact re-check over the stated range \\
+Sporadic denominators & $m\le 800$ ($p\le 503$); exact $c_{1,m}$ levels $m\le 400$ & channels A and B; residue classes mod $p-2$ & Obs.~\ref{obs:FC-census}(iii) & Census only (the exact-$c_{1,m}$ levels to $m\le400$ by the \texttt{q5} functions, not run by the script; no run to $m\le800$ is recorded in the repository) \\
+No odd numerator event & $5\le p\le 500$, $m\le 800$ & no $p \mid \num(C[2m-1])$ with $2m-1 \ge 2p+1$ & Problem~\ref{prob:frob-cartier} & Script (exact Nemes recurrence, $5\le p\le500$, $m\le300$); census to $m\le800$ (open problem) \\
 \bottomrule
 \end{longtable}
 }
@@ -398,8 +425,9 @@ No odd numerator event & $5\le p\le 500$, $m\le 800$ & no $p \mid \num(C[2m-1])$
 \begin{problem}[Frobenius/Cartier no-acceleration]\label{prob:frob-cartier}
 Under the Cartier/Dwork decomposition $A(u) = \sum_{v\ge0} p^{-v}\tfrac{2}{u^2}M_{p^v}(u)$, where $M_{p^v}(u) := \sum_{j\ge1,\;p\,\nmid\,j,\;p^v j\ge2}u^{p^v j}/j$, so that $p^{-v}\tfrac{2}{u^2}M_{p^v}(u) = \sum_{n\ge0,\;v_p(n+2)=v}\frac{2}{n+2}u^n$ collects exactly the terms of $A$ whose denominator has $p$-valuation $v$ (level $v$; level $0$ is $\tilde A_p$, cf.\ Observation~\ref{obs:p5-clean}, and for $p=5$ the level-$\ge1$ part is $\tfrac15(u^8A(u^5)+2u^3)$), put $S_0 := [u^{2m-1}]\tilde A_p(u)^{-m}$ ($p$-integral, though not always a $p$-unit) and $S_{\ge 1} := K_m - S_0$, so that $[u^{2m-1}]A(u)^{-m} = S_0 + S_{\ge 1}$, with the conventions $v_p(0) = +\infty$ for the separate levels and $v_p(x+y) \ge \min(v_p(x), v_p(y))$.
 \begin{enumerate}[label=(\roman*)]
-\item \emph{Level domination.} Does $v_p(S_{\ge 1}) < v_p(S_0)$ hold for all odd primes $p$ and all $m \ge p+1$ (verified over the range of Table~\ref{tab:ch4-census})? It \emph{implies} $v_p(K_m) = v_p(S_{\ge 1})$ but is not equivalent to it: at equal valuations $v_p(S_{\ge 1}) = v_p(S_0)$ the sum $K_m$ may still fail to cancel (or may cancel to any order), so domination is sufficient, not necessary. By itself the inequality does not even give $v_p(K_m) \le 0$ when $v_p(S_0) > 0$; the numerator of $C[2m-1]$ is free of $p$ only under the stronger requirement $v_p(K_m) \le 0$, and the numerator of $E(m)$ (equivalently $O_m$) under $v_p(K_m) + v_p((m-1)!) \le 0$.
-\item \emph{No odd numerator events.} Does $p \nmid \num\bigl(C[2m-1]\bigr)$ (equivalently $v_p(K_m) \le 0$), and the stronger $p \nmid \num(E(m))$ (equivalently $v_p(K_m) + v_p((m-1)!) \le 0$), hold for every odd prime $p$ and every $m\ge2$ with $2m-1 \ge 2p+1$? A positive answer gives $\min\mathrm{pf}(O_m) \to \infty$ (with the convention $\min\mathrm{pf}(1) = +\infty$, needed if $O_m = 1$) and the all-$m$ sporadic-prime law.
-\item \emph{Channel-B structure.} Does the residue-class pattern $m \equiv m^* \pmod{p-2}$ of the denominator events, observed in the census (Observation~\ref{obs:FC-census}(iii)), persist for all $m$? Neither level domination nor the absence of numerator events implies it, and it is not implied by the $2$-adic law of Theorem~\ref{thm:Om-bridge}.
+\item \emph{Level domination.} Does $v_p(S_{\ge 1}) < v_p(S_0)$ hold for all odd primes $p$ and all $m \ge p+1$ (verified over the range of Table~\ref{tab:ch4-census})? It \emph{implies} $v_p(K_m) = v_p(S_{\ge 1})$ but is not equivalent to it: at equal valuations $v_p(S_{\ge 1}) = v_p(S_0)$ the sum $K_m$ may still fail to cancel (or may cancel to any order), so domination is sufficient, not necessary. By itself the inequality does not even give $v_p(K_m) \ge 0$ when $v_p(S_0) > 0$: it determines the valuation $v_p(K_m)$ but not its sign. The numerator of $C[2m-1]$ is free of $p$ only under the additional requirement $v_p(K_m) \ge 0$ (since $C[2m-1] = -K_m$), and the numerator of $E(m)$ (equivalently $O_m$) only under $v_p(K_m) + v_p((m-1)!) \ge 0$, which the first of these two requirements implies. Domination implies neither of them, and neither of them involves $S_0$ or $S_{\ge 1}$.
+\item \emph{No odd numerator events at the level of $C[2m-1]$.} Does $p \nmid \num\bigl(C[2m-1]\bigr)$ (equivalently $v_p(K_m) \ge 0$) hold for every odd prime $p$ and every $m\ge2$ with $2m-1 \ge 2p+1$?
+\item \emph{No odd numerator events at the level of $E(m)$.} Does the weaker $p \nmid \num(E(m))$ (equivalently $p \nmid O_m$, or $v_p(K_m) + v_p((m-1)!) \ge 0$), which the previous item implies, hold on the same range? A positive answer gives $\min\mathrm{pf}(O_m) \to \infty$ (with the convention $\min\mathrm{pf}(1) = +\infty$, needed since $O_m = 1$ for $m = 2, 3, 4$) and the all-$m$ sporadic-prime law.
+\item \emph{Channel-B structure.} Does the residue-class pattern $m \equiv m^* \pmod{p-2}$ of the denominator events, observed in the census (Observation~\ref{obs:FC-census}(iii)), persist for all $m$? It is implied by none of the three hypotheses above, and it is not implied by the $2$-adic law of Theorem~\ref{thm:Om-bridge}.
 \end{enumerate}
 \end{problem}
