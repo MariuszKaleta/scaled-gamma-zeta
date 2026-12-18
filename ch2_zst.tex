@@ -130,6 +130,40 @@ Equivalently, with $\mathsf j_s(x) := x^{x-1+s}e^{-x}/\Gamma(x+1) = \frac{1}{\sq
 \end{equation}
 (where the final split holds directly in the strip $0 < \ReE s < \tfrac12$ and elsewhere by analytic continuation).
 
+\begin{remark}[Local series of the density $\rho$: the Nemes coefficients]\label{rem:rho-Cn}
+With $A$ as in Definition~\ref{def:Cn} and $u := \sqrt{2t}$, the density $\rho$ of Proposition~\ref{prop:zst-G} admits a convergent expansion in powers of $u$ at $u=0$, namely
+\begin{equation}\label{eq:rho-Cn}
+\begin{aligned}
+  \rho(t) &= \sum_{j\ge0}(-1)^jC[j]\,u^{j-1}
+  = \frac{1}{u} - \frac23 + \sum_{k=1}^{\infty}(-1)^{k+1}C[k+1]\,u^k \\
+  &= \frac{1}{u} - \frac23 + \frac{u}{12} + \frac{2u^2}{135} + \frac{u^3}{864} - \frac{u^4}{2835} - \frac{139\,u^5}{777600} + O(u^6).
+\end{aligned}
+\end{equation}
+The series converges for $|u| < \sqrt{4\pi}$: the branch points of $\rho$ nearest to $t=0$ are $t = \pm2\pi i$, where the argument $-e^{-1-t}$ of $W_0$ reaches the branch point $-1/e$ of $W$. The coefficients are identified in two independent ways: through the residues and values of $\zst$ (which cross-checks the expansion against Theorem~\ref{thm:triple}), and directly by Lagrange--B\"urmann inversion, which uses only Definition~\ref{def:Cn}.
+\end{remark}
+
+\begin{proof}
+The direct identification. With $u = w\sqrt{A(w)}$ as in the proof of Lemma~\ref{lem:zst-hadamard} (so $\dd t = u\,\dd u$ and $\rho = \frac{\dd w}{\dd t} = \frac1u\frac{\dd w}{\dd u}$), Lagrange--B\"urmann inversion applied to $u = w\,A(w)^{-1/2}$ and the extraction \eqref{eq:Cn-LB} give
+\[
+  [u^{j+1}]\,w(u) = \frac{1}{j+1}\,[w^j]\,A(w)^{-(j+1)/2} = \frac{(-1)^j}{j+1}\,C[j] \qquad (j\ge0),
+\]
+whence $w(u) = \sum_{j\ge0}\frac{(-1)^jC[j]}{j+1}\,u^{j+1}$ and $\rho(t) = \frac1u\frac{\dd w}{\dd u} = \sum_{j\ge0}(-1)^jC[j]\,u^{j-1}$, which is the first form of \eqref{eq:rho-Cn}; the second form is the same sum with $j = k+1$, and the displayed numerics are the values $C[1]=\tfrac23$, $C[2]=\tfrac1{12}$, $C[3]=-\tfrac2{135}$, $C[4]=\tfrac1{864}$, $C[5]=\tfrac1{2835}$, $C[6]=-\tfrac{139}{777600}$ of Definition~\ref{def:Cn}. This derivation is independent of the values of $\zst$; it also yields \eqref{eq:rho-Osqrt} (the terms $j=0,1$). The identification through $\zst$ now follows as a cross-check.
+
+Since $A(0)=1$, the map $w\mapsto w\sqrt{A(w)}$ is invertible near $0$; its inverse $w(u)$ is analytic with $w(u) = u+O(u^2)$, and $u = w\sqrt{A(w)}$ is equivalent to $2t = w^2A(w)$, i.e.\ $t = h(w)$, so $\rho(t(u)) = \frac{1}{w(u)}-1$. Hence $\rho(t) = \frac1u - \frac23 + \sum_{k\ge1}\alpha_k u^k$ with some $\alpha_k$ (the value $-\frac23$ of the constant term follows from $w = u - \frac{u^2}{3} + O(u^3)$, which gives $\frac1w = \frac1u + \frac13 + O(u)$). We identify the $\alpha_k$ through the values of $\zst$.
+
+\emph{Odd coefficients.} Fix $m\ge0$ and split $r(t) = \sum_{k\le2m+1}\alpha_k u^k + R(t)$ with $R(t) = O(t^{m+1})$, so that $\int_0^{\varepsilon} t^{s-3/2}R(t)\dd t$ converges for $\ReE s > -m-\tfrac12$ (the integrand is $O(t^{s+m-1/2})$), in particular near $s=-m$; the monomial $\alpha_k u^k = \alpha_k 2^{k/2}t^{k/2}$ contributes $\alpha_k 2^{k/2}\frac{\varepsilon^{s+k/2-1/2}}{s+k/2-1/2}$, a pole at $s = \tfrac12 - \tfrac{k}{2}$. Hence \eqref{eq:zst-hadamard} is meromorphic near $s=-m$ and its pole there is produced by $k = 2m+1$ alone:
+\[
+  \Res_{s=-m}\zst(s) = \frac{\sqrt{2\pi}}{\Gamma(\tfrac12-m)}\cdot\Bigl(-m-\frac12\Bigr)\cdot\alpha_{2m+1}\,2^{m+1/2} = (-1)^{m+1}\frac{(2m+1)!}{2^m\,m!}\,\alpha_{2m+1},
+\]
+using $\Gamma(\tfrac12-m) = \frac{(-4)^m m!\sqrt{\pi}}{(2m)!}$. By Theorem~\ref{thm:zst-J}(ii) the residue equals $d_{m+1} = (-1)^{m+1}(2m+1)!!\,C[2m+2]$, and $(2m+1)!/(2^m m!) = (2m+1)!!$; hence $\alpha_{2m+1} = C[2m+2]$.
+
+\emph{Even coefficients.} Fix $m\ge2$ and $s_0 := \tfrac32-m$. The bracket in \eqref{eq:zst-hadamard} has a simple pole at $s_0$, produced by $k = 2m-2$ alone, of residue $(s_0-\tfrac12)\,\alpha_{2m-2}\,2^{m-1} = (1-m)\,2^{m-1}\,\alpha_{2m-2}$, while $\frac{1}{\Gamma(s+\tfrac12)} = \frac{1}{\Gamma(2-m+\delta)} = (-1)^{m-2}(m-2)!\,\delta + O(\delta^2)$ has a simple zero there. Hence
+\[
+  \zst\Bigl(\frac32-m\Bigr) = \sqrt{2\pi}\,(-1)^{m-2}(m-2)!\,(1-m)\,2^{m-1}\,\alpha_{2m-2},
+\]
+and comparison with Theorem~\ref{thm:triple}, $\zst(\tfrac32-m) = \frac{\sqrt{2\pi}}{2}\,E(m)$ and $E(m) = (-1)^m(m-1)!\,2^m\,C[2m-1]$, gives $\alpha_{2m-2} = -C[2m-1]$. (For $m=1$ there is no pole, the factor $s-\tfrac12$ removes the apparent singularity, and \eqref{eq:zst-hadamard} gives $\zst(\tfrac12) = -\tfrac23\sqrt{2\pi} = -\sqrt{2\pi}\,C[1]$, as in Theorem~\ref{thm:triple}.)
+\end{proof}
+
 \begin{theorem}[Triple unification and rationality of the two half-integer branches]\label{thm:triple}
 One density governs both half-integer branches of $\zst$:
 \begin{enumerate}[label=(\roman*)]
@@ -159,7 +193,7 @@ For (ii), the residue at $u=0$ of $(u+\log(1-u))^{-m} = (-\tfrac12 u^2 A(u))^{-m
 \[
   (-1)^m\Bigl(\int_{|w|=R\ \mathrm{ccw}}h(w)^{-m}\dd w \;-\; 2\pi i\,\Res_{w=0}h(w)^{-m}\Bigr) \;-\; \Phi(m) \;\longrightarrow\; 0 .
 \]
-For $m\ge2$ the outer integral is $O(R^{1-m})$, so $\Phi(m) = (-1)^{m+1}\,2\pi i\,\Res_{w=0}h(w)^{-m}$, i.e.\ $E(m) = (-1)^{m+1}\Gamma(m)\Res_{w=0}(-w-\Log(1-w))^{-m}$. For $m=1$ the outer integral does not vanish: $h(w)/w\to-1$ as $w\to\infty$ in $\mathbb{D}$ (as $\Log(1-w) = O(\log|w|)$), so $h(w)^{-1}+w^{-1} = O(\log|w|\,|w|^{-2})$ is integrable on $|w|=R$ and $\int_{|w|=R\ \mathrm{ccw}}h(w)^{-1}\dd w\to-2\pi i$. Since $\Res_{w=0}h(w)^{-1} = 2[w]A(w)^{-1} = -2C[1]$ by \eqref{eq:Cn-LB} with $m=1$, this gives $\Phi(1) = -\bigl(-2\pi i+4\pi i C[1]\bigr) = 2\pi i\bigl(1-2C[1]\bigr)$ and $E(1) = \Gamma(1)\bigl(1-2C[1]\bigr) = 1-\tfrac43 = -\tfrac13$. Since $h(w) = \tfrac12w^2A(w)$ with $A$ as in Definition~\ref{def:Cn}, the residue equals $2^m[w^{2m-1}]A(w)^{-m} = -2^mC[2m-1]$ by \eqref{eq:Cn-LB}, which is the middle equality in \eqref{eq:triple}. For the first equality in \eqref{eq:triple} we evaluate $\zst(\tfrac32-m)$ through Proposition~\ref{prop:zst-G}. Fix $\varepsilon\in(0,\tfrac12)$ so small that the series \eqref{eq:rho-Cn} of Remark~\ref{rem:rho-Cn} converges absolutely for $u=\sqrt{2\varepsilon}$, and continue $G(s)=\int_0^\infty t^{s-3/2}\rho(t)\dd t$ meromorphically to $\C$ by splitting the integral at $\varepsilon$ and integrating \eqref{eq:rho-Cn} term by term on $(0,\varepsilon)$:
+For $m\ge2$ the outer integral is $O(R^{1-m})$, so $\Phi(m) = (-1)^{m+1}\,2\pi i\,\Res_{w=0}h(w)^{-m}$, i.e.\ $E(m) = (-1)^{m+1}\Gamma(m)\Res_{w=0}(-w-\Log(1-w))^{-m}$. For $m=1$ the outer integral does not vanish: $h(w)/w\to-1$ as $w\to\infty$ in $\mathbb{D}$ (as $\Log(1-w) = O(\log|w|)$), so $h(w)^{-1}+w^{-1} = O(\log|w|\,|w|^{-2})$ is integrable on $|w|=R$ and $\int_{|w|=R\ \mathrm{ccw}}h(w)^{-1}\dd w\to-2\pi i$. Since $\Res_{w=0}h(w)^{-1} = 2[w]A(w)^{-1} = -2C[1]$ by \eqref{eq:Cn-LB} with $m=1$, this gives $\Phi(1) = -\bigl(-2\pi i+4\pi i C[1]\bigr) = 2\pi i\bigl(1-2C[1]\bigr)$ and $E(1) = \Gamma(1)\bigl(1-2C[1]\bigr) = 1-\tfrac43 = -\tfrac13$. Since $h(w) = \tfrac12w^2A(w)$ with $A$ as in Definition~\ref{def:Cn}, the residue equals $2^m[w^{2m-1}]A(w)^{-m} = -2^mC[2m-1]$ by \eqref{eq:Cn-LB}, which is the middle equality in \eqref{eq:triple}. For the first equality in \eqref{eq:triple} we evaluate $\zst(\tfrac32-m)$ through Proposition~\ref{prop:zst-G}. Fix $\varepsilon\in(0,\tfrac12)$ so small that the series \eqref{eq:rho-Cn} converges absolutely for $u=\sqrt{2\varepsilon}$, and continue $G(s)=\int_0^\infty t^{s-3/2}\rho(t)\dd t$ meromorphically to $\C$ by splitting the integral at $\varepsilon$ and integrating \eqref{eq:rho-Cn} term by term on $(0,\varepsilon)$:
 \[
   G(s) = \int_{\varepsilon}^{\infty} t^{s-3/2}\rho(t)\dd t + \sum_{j\ge0}(-1)^jC[j]\,2^{(j-1)/2}\,\frac{\varepsilon^{s+j/2-1}}{s+j/2-1},
 \]
@@ -220,40 +254,6 @@ the terms from $(0,1)$ being $O(1/m)$ and the remainder of $\gstar(-i\xi)-1-i/(1
   d_j=-\frac{(j-1)!}{\pi(2\pi)^j}\Bigl[\sin\frac{\pi j}{2}+\frac{\pi\cos(\pi j/2)}{6(j-1)}+O(j^{-2})\Bigr],
 \]
 which is \eqref{eq:dj-asym-thm}. For odd $j$ the first term dominates the others, for even $j$ the second term dominates the third, and $-\sgn\sin(\pi j/2)=(-1)^{(j+1)/2}$, $-\sgn\cos(\pi j/2)=(-1)^{j/2+1}$, which is $(-1)^{\lfloor j/2\rfloor+1}$ in both cases.
-\end{proof}
-
-\begin{remark}[Local series of the density $\rho$: the Nemes coefficients]\label{rem:rho-Cn}
-With $A$ as in Definition~\ref{def:Cn} and $u := \sqrt{2t}$, the density $\rho$ of Proposition~\ref{prop:zst-G} admits a convergent expansion in powers of $u$ at $u=0$, namely
-\begin{equation}\label{eq:rho-Cn}
-\begin{aligned}
-  \rho(t) &= \sum_{j\ge0}(-1)^jC[j]\,u^{j-1}
-  = \frac{1}{u} - \frac23 + \sum_{k=1}^{\infty}(-1)^{k+1}C[k+1]\,u^k \\
-  &= \frac{1}{u} - \frac23 + \frac{u}{12} + \frac{2u^2}{135} + \frac{u^3}{864} - \frac{u^4}{2835} - \frac{139\,u^5}{777600} + O(u^6).
-\end{aligned}
-\end{equation}
-The series converges for $|u| < \sqrt{4\pi}$: the branch points of $\rho$ nearest to $t=0$ are $t = \pm2\pi i$, where the argument $-e^{-1-t}$ of $W_0$ reaches the branch point $-1/e$ of $W$. The coefficients are identified in two independent ways: through the residues and values of $\zst$ (which cross-checks the expansion against Theorem~\ref{thm:triple}), and directly by Lagrange--B\"urmann inversion, which uses only Definition~\ref{def:Cn}.
-\end{remark}
-
-\begin{proof}
-The direct identification. With $u = w\sqrt{A(w)}$ as in the proof of Lemma~\ref{lem:zst-hadamard} (so $\dd t = u\,\dd u$ and $\rho = \frac{\dd w}{\dd t} = \frac1u\frac{\dd w}{\dd u}$), Lagrange--B\"urmann inversion applied to $u = w\,A(w)^{-1/2}$ and the extraction \eqref{eq:Cn-LB} give
-\[
-  [u^{j+1}]\,w(u) = \frac{1}{j+1}\,[w^j]\,A(w)^{-(j+1)/2} = \frac{(-1)^j}{j+1}\,C[j] \qquad (j\ge0),
-\]
-whence $w(u) = \sum_{j\ge0}\frac{(-1)^jC[j]}{j+1}\,u^{j+1}$ and $\rho(t) = \frac1u\frac{\dd w}{\dd u} = \sum_{j\ge0}(-1)^jC[j]\,u^{j-1}$, which is the first form of \eqref{eq:rho-Cn}; the second form is the same sum with $j = k+1$, and the displayed numerics are the values $C[1]=\tfrac23$, $C[2]=\tfrac1{12}$, $C[3]=-\tfrac2{135}$, $C[4]=\tfrac1{864}$, $C[5]=\tfrac1{2835}$, $C[6]=-\tfrac{139}{777600}$ of Definition~\ref{def:Cn}. This derivation is independent of the values of $\zst$; it also yields \eqref{eq:rho-Osqrt} (the terms $j=0,1$). The identification through $\zst$ now follows as a cross-check.
-
-Since $A(0)=1$, the map $w\mapsto w\sqrt{A(w)}$ is invertible near $0$; its inverse $w(u)$ is analytic with $w(u) = u+O(u^2)$, and $u = w\sqrt{A(w)}$ is equivalent to $2t = w^2A(w)$, i.e.\ $t = h(w)$, so $\rho(t(u)) = \frac{1}{w(u)}-1$. Hence $\rho(t) = \frac1u - \frac23 + \sum_{k\ge1}\alpha_k u^k$ with some $\alpha_k$ (the value $-\frac23$ of the constant term follows from $w = u - \frac{u^2}{3} + O(u^3)$, which gives $\frac1w = \frac1u + \frac13 + O(u)$). We identify the $\alpha_k$ through the values of $\zst$.
-
-\emph{Odd coefficients.} Fix $m\ge0$ and split $r(t) = \sum_{k\le2m+1}\alpha_k u^k + R(t)$ with $R(t) = O(t^{m+1})$, so that $\int_0^{\varepsilon} t^{s-3/2}R(t)\dd t$ converges for $\ReE s > -m-\tfrac12$ (the integrand is $O(t^{s+m-1/2})$), in particular near $s=-m$; the monomial $\alpha_k u^k = \alpha_k 2^{k/2}t^{k/2}$ contributes $\alpha_k 2^{k/2}\frac{\varepsilon^{s+k/2-1/2}}{s+k/2-1/2}$, a pole at $s = \tfrac12 - \tfrac{k}{2}$. Hence \eqref{eq:zst-hadamard} is meromorphic near $s=-m$ and its pole there is produced by $k = 2m+1$ alone:
-\[
-  \Res_{s=-m}\zst(s) = \frac{\sqrt{2\pi}}{\Gamma(\tfrac12-m)}\cdot\Bigl(-m-\frac12\Bigr)\cdot\alpha_{2m+1}\,2^{m+1/2} = (-1)^{m+1}\frac{(2m+1)!}{2^m\,m!}\,\alpha_{2m+1},
-\]
-using $\Gamma(\tfrac12-m) = \frac{(-4)^m m!\sqrt{\pi}}{(2m)!}$. By Theorem~\ref{thm:zst-J}(ii) the residue equals $d_{m+1} = (-1)^{m+1}(2m+1)!!\,C[2m+2]$, and $(2m+1)!/(2^m m!) = (2m+1)!!$; hence $\alpha_{2m+1} = C[2m+2]$.
-
-\emph{Even coefficients.} Fix $m\ge2$ and $s_0 := \tfrac32-m$. The bracket in \eqref{eq:zst-hadamard} has a simple pole at $s_0$, produced by $k = 2m-2$ alone, of residue $(s_0-\tfrac12)\,\alpha_{2m-2}\,2^{m-1} = (1-m)\,2^{m-1}\,\alpha_{2m-2}$, while $\frac{1}{\Gamma(s+\tfrac12)} = \frac{1}{\Gamma(2-m+\delta)} = (-1)^{m-2}(m-2)!\,\delta + O(\delta^2)$ has a simple zero there. Hence
-\[
-  \zst\Bigl(\frac32-m\Bigr) = \sqrt{2\pi}\,(-1)^{m-2}(m-2)!\,(1-m)\,2^{m-1}\,\alpha_{2m-2},
-\]
-and comparison with Theorem~\ref{thm:triple}, $\zst(\tfrac32-m) = \frac{\sqrt{2\pi}}{2}\,E(m)$ and $E(m) = (-1)^m(m-1)!\,2^m\,C[2m-1]$, gives $\alpha_{2m-2} = -C[2m-1]$. (For $m=1$ there is no pole, the factor $s-\tfrac12$ removes the apparent singularity, and \eqref{eq:zst-hadamard} gives $\zst(\tfrac12) = -\tfrac23\sqrt{2\pi} = -\sqrt{2\pi}\,C[1]$, as in Theorem~\ref{thm:triple}.)
 \end{proof}
 
 % ---------------------------------------------------------------------------

@@ -42,11 +42,12 @@ z repozytoryjnego miejsca skrypt kończy się `CERTIFICATE PASSED`.
 - **`thm:pf3-strict`:** `numerics/ch3_pf3_certificate.py` (samodzielny; arytmetyka przedziałowa i dokładna wymierna).
 - **Spisy z `tab:ch4-census`:** czterorodzinny spis $p\le 523$: `numerics/ch4_four_families_census.py` (predykaty Kummera i Nemesa dokładnymi rekurencjami mod $p$; moduł ma stałą `NPREC = 200`, co wystarcza dla trajektorii $p$-adycznych tylko w ograniczonym zakresie — według szacunku z audytu przy $K=360$ dla $p=5$ potrzeba ok. $18\,100$ cyfr, dlatego części Choi nie wolno odtwarzać trajektorią $p$-adyczną z modułu) oraz `numerics/ch4_choi_exact_run.py` (dokładne współczynniki wymierne, punkty kontrolne; dostępne: `_choi_cfrac_K60.txt`, `_census_p101_K60.json`, `_census_p101_K100.json`). Wiersze Tablicy 3 „independent exact re-check" nie mają skryptu w repozytorium (skrypty sprawdzające leżą poza nim). **Nie odtworzone:** spis kanału B do $m\le800$ (liczby 45/21/11/8/2 w `obs:FC-census`), „no odd numerator event" do $m\le800$ oraz zakres $p\le10^4$; skrypt autora odwołuje się do punktu kontrolnego `numerics/_q5_c1levels_ckpt.json`, który nie istnieje — do uzupełnienia lub oznaczenia zakresu przez autora.
 
-## D. Propozycje strukturalne (niezastosowane — do decyzji autora)
+## D. Propozycje strukturalne — **zastosowane 2026-12-18** (decyzją autora)
 
-- Zamiana kolejności twierdzeń 2.11 i 2.12; przeniesienie `rem:rho-Cn` na koniec §2.2;
-- `prop:yo-constants` nad `obs:yo-ladder`; przeniesienie Uwagi 2.10;
-- rozdz. 1: zmiana kolejności bloków; równanie (86) przed twierdzeniem 2.6; podział akapitu po lemacie 2.14; kolejność w rozdz. 3.
+- Zamiana kolejności twierdzeń o zliczaniu luk i o zerach rzeczywistych (`thm:gap-counts` jest teraz 2.11, `thm:zst-realzeros` 2.12);
+- Uwaga `rem:rho-Cn` (szereg $\rho$, dawne równanie (86)) przeniesiona w całości, razem z dowodem, bezpośrednio przed twierdzenie `thm:triple` (które przenumerowało się z 2.6 na 2.7); wskaźnik „of Remark" w dowodzie usunięty jako zbędny;
+- `prop:yo-constants` (3.2) nad `obs:yo-ladder` (3.3); zdanie numeryczne przeniesione na koniec obserwacji;
+- rozdz. 1: zmiana kolejności bloków; podział akapitu po lemacie 2.14 już istniał; kolejność w rozdz. 3.
 
 ## C. Potencjał badawczy (poza zakresem napraw)
 
