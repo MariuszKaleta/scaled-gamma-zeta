@@ -19,7 +19,7 @@ celom historycznym.
 
 Uwaga do certyfikatu $\sigma_0$ (audyt $\sigma_0$, 2026-12-18): skrypt certyfikujący autora z ZetaProofV2
 zawiera błąd znaku przy $\zeta''$; poprawne stałe to $\lvert F_{\mathrm L}''\rvert\le\zeta''(L)\le57632$,
-$F_{\mathrm L}'(\sigma_0)\in[1.453040,\,1.454258]$, margines $\ge9.4\cdot10^{-6}$. Skrypt nie został
+$F_{\mathrm L}'(\sigma_0)\in[1.453040,\,1.454258]$, margines $\ge9.4\cdot10^{-6}$. Drugi błąd w tym skrypcie: ograniczenie ogonu transformacji Eulera dla $\eta(x)$ jest za małe dla $x\gtrsim5$ (1{,}8$\times$ przy $x=7$); poprawne jest $2^{-64}$, a zmiana obwiedni $F_{\mathrm L}$ jest mniejsza niż $10^{-26}$. Skrypt nie został
 skopiowany do repozytorium; tekst (`rem:E-status`) odnotowuje konieczność korekty jego logu.
 Do decyzji autora: margines $9.4\cdot10^{-6}$ dotyczy promienia $R=2^{-17}$ (certyfikat autora);
 dla $R=2^{-27}$ margines wynosi tylko $8.4\cdot10^{-9}$, a monografia nie podaje promienia.
