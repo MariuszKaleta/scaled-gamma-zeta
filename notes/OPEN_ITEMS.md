@@ -59,3 +59,63 @@ z repozytoryjnego miejsca skrypt kończy się `CERTIFICATE PASSED`.
 
 Prawo znaku licznika $\num_m$ jest udowodnione (`thm:triple`(iii)) i nie jest już punktem badawczym.
 Uwaga 2.17 (`rem:conjC`): słaba jednoimodalność w dużych nieparzystych lukach jest **fałszywa** — $\zst'$ ma co najmniej trzy zera w każdej nieparzystej luce o numerze $k\ge80705$ (przemienne punkty $161408$, $161409$); tekst został poprawiony, dowód negacji do przejrzenia przez autora.
+
+### E. Reprezentacje stałych $\gamma_n^*$ poza tekstem (analiza 2026-12-18, decyzja autora: punkt 1 w tekście, reszta tutaj)
+
+Punkt 1 (funkcja Bineta i pełna monotoniczność $\log\gstar$) **został dodany do tekstu** jako `rem:binet` w `ch1_master.tex`
+(bezpośrednio po dowodzie `thm:bernstein`). Poniższe punkty są zweryfikowane numerycznie, ale nie zostały wpisane do monografii;
+skrypty sprawdzające leżą poza repozytorium (`%TEMP%\opencode\stieltjes_final.py`, `stieltjes_final2.py`, `binet2.py`, `em_deriv.py`, `hyp5b.py`).
+Oznaczenia: $w:=1/\gstar$, $R(s):=\zst(s)-\zeta(s)=\sum_{k\ge1}k^{-s}(w(k)-1)$ (holomorficzna dla $\Re s>0$), $\gamma_n^*=(-1)^nR^{(n)}(1)+\gamma_n$.
+
+2. **Abel–Plana dla $R(s)$ i $\gamma_n^*$** (odpowiednik wzoru Jensen–Franela dla $\gamma_n$):
+   $$R(s)=G(s)+\frac{w(1)-1}{2}+i\int_0^\infty\frac{(w(1+iy)-1)(1+iy)^{-s}-(w(1-iy)-1)(1-iy)^{-s}}{e^{2\pi y}-1}\,dy,\qquad G(s)=\int_1^\infty x^{-s}(w(x)-1)\,dx,$$
+   $$\gamma_n^*=\gamma_n+\delta_{n0}\frac{w(1)-1}{2}+I_1(n)-I_2(n),\quad I_1(n)=\int_1^\infty(w(x)-1)(\log x)^n\frac{dx}{x},\quad I_2(n)=-i\int_0^\infty\frac{\ImE\big[(w(1+iy)-1)(\log(1+iy))^n/(1+iy)\big]}{e^{2\pi y}-1}\,dy .$$
+   (Należy pamiętać: $(-1)^n$ siedzi już w $R^{(n)}(1)$, więc wzór nie ma dodatkowego $(-1)^n$.)
+   Zgodność: $1.1\cdot10^{-17}$ ($n=0$) … $3.7\cdot10^{-14}$ ($n=4$). Całka $I_1$ w zmiennej $x=e^t$ plus analityczny ogon ($d_1=-1/12$, $d_2=1/288$, $d_3=139/51840$);
+   $I_1(n)$ to dokładnie „drabina” \eqref{eq:gamstar-ladder} po wymianie sumy i całki: $I_1(n)=n!\sum_jd_jj^{-n-1}$ (szereg Stirlinga w $G$), stąd `eq:gamstar-gevrey`.
+   Ocena: poprawne i użyteczne, ale korygujące tylko istniejące już w tekście odpowiedniki $R(s)$.
+
+3. **Jawny wniosek z `cor:diff-unpacked` (typu Bose–Stieltjes):**
+   $$\gamma_n^*=\gamma_n-\frac{(-1)^n}{\pi}\ReE\int_0^\infty e^{-2\pi\xi}\,\gstar(-i\xi)\,S_n(\xi)\,d\xi,\qquad S_n(\xi)=\sum_{k\ge1}\frac{(-\log k)^n}{k(k-i\xi)},$$
+   ze zgodnością $4\cdot10^{-12}$ ($n=0$) … $2\cdot10^{-10}$ ($n=2$). Jądro nie zależy od $n$, a $S_n$ resumuje $\zeta^{(n)}(j+2)$.
+   Ocena: formalnie ładne, ale to tylko pochodna istniejącego wniosku; nie wnosi nowej struktury.
+
+4. **Postać „piłokształtna” Eulera–Maclaurina:** $R(s)=G(s)+\frac{w(1)-1}{2}+A(s)-sB(s)$, gdzie $A,B$ to całki z resztą EM
+   (wariant pochodny: $\gamma_n^*=\gamma_n+\delta_{n0}\frac{w(1)-1}{2}+I_1(n)+A_n-B_n+nB_{n-1}$); zgodność $1.6\cdot10^{-13}$ ($s=2$),
+   $3.3\cdot10^{-12}$ ($s=1.5$), $10^{-11}$…$10^{-9}$ dla pochodnych. Ocena: poprawne, ale mało interesujące (powolna zbieżność, brak struktury).
+
+5. **Hipoteza (CM dla $u=1-1/\gstar$):** $u(x)=1-w(x)$ jest całkowicie monotoniczna na $(0,\infty)$, tj. $w=1/\gstar$ jest funkcją Bernsteina,
+   $$u(x)=\int_0^\infty e^{-xt}\,d\mu(t),\qquad\text{więc}\qquad R(s)=-\int_0^\infty \Li_s(e^{-t})\,d\mu(t)\quad(\Re s>1),$$
+   gdzie $\Li_s(e^{-t})=\sum_{k\ge1}e^{-kt}k^{-s}$; $\gamma_n^*$ byłyby wtedy momentami $(-\log)^n$ odpowiednio przesuniętej miary $\mu$.
+   Dowód analityczny: brak; miara $\mu$ nie jest jawna. **Numerycznie:** $(-1)^ku^{(k)}(x)>0$ dla $k\le6$, $x\in[0.05,30]$;
+   nowy test z 2026-12-18 (`hyp5b.py`, dps 80): dla każdego $x\in\{1/16,1/4,0.4,0.7,1,2,4\}$ ciąg $n_k(x)=(-1)^kx^ku^{(k)}(x)$ jest dodatni
+   oraz macierze Hankela $H=(n_{i+j})$, $H'=(n_{i+j+1})$ rozmiaru $25\times25$ są PSD (minimalne pivoty $2\cdot10^{-2}$…$1.5\cdot10^{-1}$, dobrze uwarunkowane),
+   co jest warunkiem koniecznym istnienia miary na $[0,\infty)$. Kontrola metody: $u=1/(1+x)$ (CM) przechodzi, $u=1-e^{-1/x}$ w $x=1$ (nie CM, $u''<0$) jest wykrywane.
+   Dla $x=10$ macierze są źle uwarunkowane numerycznie w dps 80 (pivoty rzędu $10^{38}$) — wynik nierozstrzygnięty, wymaga wyższej precyzji.
+   Uwaga ogólna: $u=1-e^{-\mu}$ z $\mu$ CM **nie** gwarantuje CM dla $u$ (kontraprzykład: $\mu=1/x$), więc hipoteza nie jest trywialna.
+   **Kontrola wysoko rzędowa 2026-12-18 (`hyp5f.py`, `hyp5g.py`, `hyp5e.py`, `hyp5h.py`; dps 150/300/600, macierz po normalizacji przekątnej $D H D$):**
+   dla $x\in\{1/16,\dots,4\}$, $N=25$ obie macierze $H,H'$ są PSD z pivotami $\approx3.6\cdot10^{-14}$ (skala $4^{-N}$, czyli „zdrowa” miara);
+   dla $x=10$ i $20$ przy $N=20$ macierz $H'$ ma **ujemny** pivot $-3.5\cdot10^{-10}$ (przy dodatnich pivotach rzędu $10^{-11}$),
+   stabilny co do 12 cyfr przy wzroście precyzji — to nie błąd zaokrągleń. Wszystkie minory $2\times2$ ($H$ i $H'$, $k\le57$) są jednak dodatnie ($\ge1.7\cdot10^{-2}$ względnie),
+   a momenty do $k=35$ potwierdzone niezależnie całką Cauchy'ego na okręgu $|z-10|=5$.
+   **Wniosek: numeryczne świadectwo jest przeciwko hipotezie 5** (naruszenie jest jednak malutkie i niemonotoniczne w $x$: $x=5,6,7$ i $10,20$ odpadają, $x=4,8,9$ przechodzą przy $N=20$), więc werdykt „prawie na pewno fałszywa, do potwierdzenia analitycznego”.
+   **Rodzina $u_t=1-\gstar^{-t}$:** CM dla $t\le2$ (test $N=15$, $x=1$), dla $t=3$ złamany jest już znak pewnego $u_t^{(k)}$ ($13\le k\le32$). Próg z warunku $t\mu''\le t^2\mu'^2$ (drugiej pochodnej) to $\inf_x\mu''/\mu'^2\approx2.32$; granica $x\to0^+$ daje $2$.
+
+6. **Porażki / ślepe uliczki:** tożsamość $\zst(s)=\sqrt{2\pi}\int_0^\infty b(x)x^{1/2-s}dx$ jest **fałszywa** (przemienne $\rho\ne\Lap[b]$);
+   $\sum_jd_j\zeta^{(n)}(j+1)$ po wszystkich $j$ jest rozbieżny — uczciwa jest tylko skończona drabina `eq:gamstar-ladder`.
+
+7. **Przenoszenie klasycznych reprezentacji $\gamma_n$ (Wikipedia: Jensen–Franel, Hermite, Fermi, cosh², Cauchy, Israilov, Connon–Blagouchine–Coppo, Gregory) na $\zst$** (2026-12-18):
+   każdy klasyczny wzór powstaje z formuły sumacyjnej zastosowanej do $\sum k^{-s}$; ta sama formuła działa na $R(s)=\sum k^{-s}(w(k)-1)$,
+   bo $w(k)-1=O(1/k)$. Zweryfikowane numerycznie (kontrole klasyczne: JF, cosh², Fermi, Hermite dla $a=\tfrac12,\tfrac32,\tfrac13$ — wszystkie zgodne):
+   - **Gwiazdkowy wzór Hermite'a** (nowy obiekt: stałe Hurwitza–Stieltjesa gwiazdkowe $\gamma_n^*(a)$ funkcji $\zst(s,a)=\sum_{k\ge0}(k+a)^{-s}w(k+a)$):
+     $\gamma_n^*(a)=\gamma_n(a)+\Bigl[\int_0^\infty\frac{(\log(x+a))^n(w(x+a)-1)}{x+a}dx+\frac{(\log a)^n(w(a)-1)}{2a}
+     +i\!\int_0^\infty\!\frac{g(iy)-g(-iy)}{e^{2\pi y}-1}dy\Bigr]$, $g(u)=\frac{(\log(u+a))^n(w(u+a)-1)}{u+a}$;
+     zgodność ze szeregiem $\gamma_n(a)+\sum_k\frac{(\log(k+a))^n(w(k+a)-1)}{k+a}$: $4\cdot10^{-5}$…$5\cdot10^{-4}$ ($a=1,\tfrac12,\tfrac32,\tfrac13$, $n\le2$; reszta to kwadratura).
+     Spełniają rekurencję $\gamma_n^*(a+1)=\gamma_n^*(a)-(\log a)^nw(a)/a$.
+   - **Gwiazdkowa eta** $\eta_*(s)=\sum(-1)^{k-1}k^{-s}w(k)$: naprzemienny Abel–Plana ma jądro $\tfrac1{2\sinh\pi y}$ (nie Fermiego!):
+     $\eta_*(s)=\frac{w(1)}2+i\int_0^\infty\frac{(1+iy)^{-s}w(1+iy)-(1-iy)^{-s}w(1-iy)}{2\sinh\pi y}dy$; zgodność $1.3\cdot10^{-10}$ ($s=1.3$), $7\cdot10^{-10}$ ($s=1.1$).
+     Uwaga strukturalna: $\eta_*\ne(1-2^{1-s})\zst$, bo $w(2m)\ne c\,w(m)$ — tożsamość duplikacji nie przenosi się.
+   - **Cauchy na okręgu $\lvert s-1\rvert=1$ nie przenosi się**: biegun $\zst$ w $s=0$ leży na okręgu (promień zbieżności $=1$).
+     Wersja z odjętym biegunem ($r<1$, $d_1=-1/12$): $\gamma_n^*=d_1n!+\frac{(-1)^nn!}{2\pi r^n}\int_0^{2\pi}e^{-nix}\bigl[\zst(1+re^{ix})-\frac{d_1}{1+re^{ix}}\bigr]dx$ (nie liczona).
+   - **cosh² (Blagouchine) nie przenosi się przez proste podstawienie** $w(\tfrac12+ix)$: różnice $7.6\cdot10^{-2}$ ($n=0$), $8.2\cdot10^{-2}$ ($n=1$).
+   - Szeregi dwumianowe/Gregory'ego/Hardy'ego: formalnie przenoszą się, nie testowane (wolna zbieżność, silna kancelacja).
