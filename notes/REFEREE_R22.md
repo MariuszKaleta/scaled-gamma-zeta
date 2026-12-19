@@ -1,7 +1,9 @@
 # Referee audit R22 — pełny audyt monografii (2026-12-19)
 
 Zakres: `main.tex`, `ch1_master.tex`, `ch2_zst.tex`, `ch3_prob.tex`, `ch4_padic.tex`, `app_tables.tex`, `bibliography.tex`.
-Stan tekstu: HEAD `de8439d` oraz niezacommitowane zmiany (nowa Uwaga 1.31 `rem:binet`, sekcja E w `notes/OPEN_ITEMS.md`).
+Stan tekstu: HEAD `de8439d` oraz niezacommitowane zmiany autora (nowa Uwaga 1.31 `rem:binet`, sekcja E w `notes/OPEN_ITEMS.md`), zacommitowane później jako `a1fad30`.
+
+**Status napraw: wszystkie pozycje z tabeli poniżej zostały zastosowane w kolejnym commicie po `a1fad30`; lista odstępstw od zaproponowanych napraw jest na końcu raportu (sekcja „Status napraw").**
 Kompilacja bieżącego drzewa: czysta (128 stron, 0 błędów, 0 nieokreślonych odwołań, 0 overfull >= 20 pt).
 
 Każde ustalenie sprawdziłem niezależnie w tekście, a liczby także własnym obliczeniem, chyba że zaznaczono inaczej.
@@ -11,7 +13,7 @@ Każde ustalenie sprawdziłem niezależnie w tekście, a liczby także własnym 
 | Nr | Priorytet | Miejsce | Problem | Naprawa |
 |---|---|---|---|---|
 | K1 | Krytyczny (otwarty) | Uw. 1.31 `rem:binet`(ii), `ch1_master.tex` l. 844 | fałszywa tożsamość Bernoulliego w dowodzie | prawa strona: $(-1)^k B_{2k+2}/(2k+2)$ |
-| K2 | Krytyczny (usunięty) | Uw. 1.32 `rem:prodlog-branch`, l. 847 | brak linii `\begin{remark}`; książka nie kompilowała się | linia przywrócona; zmiana niezacommitowana |
+| K2 | Krytyczny (usunięty) | Uw. 1.32 `rem:prodlog-branch`, l. 847 | brak linii `\begin{remark}`; książka nie kompilowała się | linia przywrócona (commit `a1fad30`) |
 | I1 | Istotny | Tw. 2.33 `thm:E-nonvanishing` | twierdzenie „dla każdego $t$", a $|t|\le3$ pod niesprawdzonym warunkiem (H) | rozdzielić część dowiedzioną od warunkowej |
 | I2 | Istotny | Prop. 2.20 `prop:Flambda-zero`, l. 659 i 945 | certyfikat poza repozytorium; notatki redakcyjne w tekście książki | uczciwy opis statusu; notatki do `OPEN_ITEMS.md` |
 | I3 | Istotny | Tw. 2.11 `thm:gap-counts` wobec Uw. 2.16 | dwa sprzeczne opisy statusu danych liczbowych | w twierdzeniu nazwać certyfikat przedziałowy |
@@ -37,6 +39,8 @@ Każde ustalenie sprawdziłem niezależnie w tekście, a liczby także własnym 
 | R15 | Redakcyjny | `bibliography.tex` | niecytowany wpis `Bohr1913`; kolejność alfabetyczna | usunąć lub zacytować; przebudować |
 | R16 | Redakcyjny | etykiety `conj:bohr-zeros`, `conj:g-positive` | nazwy „conj" przy twierdzeniach | zmienić nazwy etykiet |
 | R17 | Redakcyjny | cała książka | przeciążenia symboli | patrz sekcja 2 |
+
+Numery linii w raporcie odnoszą się do stanu sprzed napraw (`a1fad30`).
 
 ## 1. Dowody
 
@@ -180,4 +184,27 @@ Liczba podana w tekście jest współczynnikiem przy $z^{-(2k+1)}$ w szeregu Sti
 ## Moje własne poprawki w tej rundzie
 
 - **de8439d** (`ch2_zst.tex`): przywrócenie $1{,}006$, $0{,}374$, $0{,}2012$ w certyfikacie krótkiego odstępu. W poprzedniej rundzie zmieniłem te stałe w złą stronę ($1{,}007$, $0{,}375$, $0{,}2013$); poprawne są zaokrąglenia w górę wartości $1{,}0059837$, $0{,}373972$, $0{,}2011967$.
-- **`ch1_master.tex` l. 847**: przywrócona linia `\begin{remark}` Uwagi 1.32 (patrz K2); niezacommitowana.
+- **`ch1_master.tex` l. 847**: przywrócona linia `\begin{remark}` Uwagi 1.32 (patrz K2); zacommitowana w `a1fad30`.
+
+## Status napraw (2026-12-19)
+
+Zastosowano wszystko z tabeli priorytetów: K1, I1–I8, R1–R8, R10, R11, R13–R16 oraz R17 (tylko punkty (i)–(iii)). Po naprawach kompilacja jest czysta (0 błędów, 0 nieokreślonych odwołań, 0 overfull >= 20 pt).
+
+Odstępstwa od zaproponowanych napraw:
+
+- **R17 (ii).** $M_k$ w dowodzie Twierdzenia 1.36 przemianowano na $\mathfrak M_k$, nie na $\mathcal M_k$, bo $\mathcal M_\sigma(\lambda)$ już oznacza wielomian z Lematu `lem:bohr-apollonius`. $M(s)$ (`ch2_zst.tex`, dowód Propozycji `prop:Flambda-zero`) zostaje bez zmiany: nazwa $\mathcal M_E(s)$ kolidowałaby z $\mathcal E$ i nie usunęłaby kolizji z $M_m$.
+- **R17 (iii).** $\widetilde w_n$ wprowadzono w Uwadze `rem:wiener-strict`, nie w dowodzie Propozycji 2.25 (tam $a_n$ już nie występuje).
+- **R17 (iv), (v).** Nie zastosowano (poza zakresem zatwierdzonej listy: zmiana nazw tylko w punktach 1–3 tabeli symboli). $\kappa(\mathcal M)$ w rozdziale 4 i tabela „Notation" pozostają do decyzji autora.
+- **R9.** Bez zmiany: $a_n$ jest definiowane przy pierwszym użyciu w rozdziale 1 (l. 807; wersja znormalizowana $a_n^{\mathrm N}$ w l. 612), więc nie jest użyte przed definicją.
+- **R7.** „Pierwsza wersja" argumentu o zaniku nie została usunięta: przeniesiono ją dosłownie do nowej uwagi `rem:Yo-decay-early` (bezpośrednio po dowodzie Propozycji 1.28). Nowa uwaga ma numer 1.31; Uwaga `rem:binet` jest teraz Uwagą 1.32, a `rem:prodlog-branch` — Uwagą 1.33 (numery w tekście raportu odnoszą się do stanu sprzed napraw).
+- **R8.** W nowym sformułowaniu użyto „last retained term" zamiast „smallest term".
+- **R12.** Zdanie o wcześniejszym spisie (mianownik 98 przy 97 liczbach pierwszych) zostaje w tekście bez zmiany; kwestia zapisana jako otwarta w `notes/OPEN_ITEMS.md` (pozycja A7, razem z brakiem zarejestrowanego przebiegu Nemesa do $10^4$).
+- **R15.** Wpis `Bohr1913` nie został usunięty (nie usuwamy treści); poprawiono tylko kolejność alfabetyczną.
+- **I1.** Streszczenie i Wnioski miały już odpowiednio przeskalowane sformułowania; zmieniono tylko treść twierdzenia.
+- **I2.** Notatki redakcyjne przeniesiono do `notes/OPEN_ITEMS.md` (pozycja A6). Poprawiony skrypt certyfikatu nie został dodany do `numerics/`: pozostaje do autorstwa autora skryptu.
+- **I4, I6.** Skrypty nie zostały dodane do `numerics/`; w I4 zmieniono tylko opis statusu, w I6 rachunek wyświetlono w tekście (sprawdzony niezależnie).
+- **R14.** Podpis osłabiono (kolumna $\den P_m$ sprawdzona ręcznie dla $m\le7$); skrypt `verify/run_core_checks.py` nie został rozszerzony.
+- **R3.** Dodany nawias „the counting law (i) does not" jest zgodny z treścią Uwagi `rem:realzeros-status`.
+- **I7.** Nazwę etykiety `eq:Theta-cert` zmieniono na `eq:Theta-envelope` (razem z odwołaniami).
+
+Typografia: w trzech miejscach dopiski spowodowały overfull >= 20 pt; usunięto je przeniesieniem dopisków poza wzory wyświetlane (Przykład 2.57, Uwaga 2.24) i punktem złamania wewnątrz interwału $S_N$ (dowód Propozycji 2.29).

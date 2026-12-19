@@ -51,12 +51,13 @@ The constants $C$ and $q$ of the zero-ladder asymptotics \eqref{eq:yo-ladder} of
   q = \frac{1}{2\pi}\log\frac{3\sqrt{2\pi}}{4} = 0.10046758608751775821\ldots,
 \end{gathered}
 \end{equation}
-More precisely, for $s_n=-n-\delta_n+i\,\ImE_n$ ($\ImE s_n>0$) the complex zeros $s_n$ of $\Upsilon$ (Observation~\ref{obs:yo-ladder} below) satisfy
+More precisely, for all $n\ge N_0$ (with an $N_0$ that is not made explicit) the strip $-n-1<\ReE s<-n$ contains exactly one zero $s_n=-n-\delta_n+i\,\ImE_n$ of $\Upsilon$ with $\ImE s_n>0$, and it satisfies
 \begin{equation}\label{eq:yo-zero-asym}
   s_n = -n-\frac14+\frac{B}{2\pi\sqrt n}
   + i\Bigl(\frac{\log n}{4\pi}-\frac{\log B}{2\pi}\Bigr)
   + O\Bigl(\frac{\log n}{n}\Bigr) \qquad (n\to\infty).
 \end{equation}
+For $n<N_0$ the presence of exactly one such zero in each strip is a numerical observation (Observation~\ref{obs:yo-ladder} below), as is the existence of the zero ladder itself.
 \end{proposition}
 
 \begin{proof}[Sketch]
@@ -133,7 +134,7 @@ here the equalities are exact algebra, not interpolations: the second uses $\gst
 
 Put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so that $H(0) = 0$, $H'(0) = \tfrac23$ and $H'(\infty) = \tfrac12$ (Theorem~\ref{thm:triple}(ii)), and define $g(x) := -6 H''(x)$.
 
-\begin{theorem}[Positivity of $g$ and complete monotonicity of $\theta_s - \tfrac13$: Watson's theorem, hyperbolic proof]\label{conj:g-positive}
+\begin{theorem}[Positivity of $g$ and complete monotonicity of $\theta_s - \tfrac13$: Watson's theorem, hyperbolic proof]\label{thm:g-positive}
 $g(x) > 0$ on $(0,\infty)$ (equivalently $H'' < 0$, so that $H$ is concave and $H'(x) > \tfrac12$ on $(0,\infty)$). The sign is read off the hyperbolic parameters of Theorem~\ref{thm:branch-parity}: with $q = p\coth p - 1$, $\tau := p + q$ and $\varepsilon := p - q$ one has
 \begin{equation}\label{eq:g-hyperbolic}
   g = 3\Bigl(\frac{1+\tau}{\tau^{3}}-\frac{1-\varepsilon}{\varepsilon^{3}}\Bigr)
@@ -164,9 +165,9 @@ Finally $\sinh(2y)+\sinh y-3y\cosh y=\displaystyle\sum_{j\ge0}\frac{2^{2j+1}+1-3
 \end{proof}
 
 \begin{theorem}[The density $g = -6H''$: Laplace transform, derivatives at $0$, heavy tail]\label{thm:median-density}
-With $H$ and $g = -6H''$ as above (Theorem~\ref{conj:g-positive}), $g$ is continuous on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
+With $H$ and $g = -6H''$ as above (Theorem~\ref{thm:g-positive}), $g$ is continuous on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
 \begin{enumerate}[label=(\roman*)]
-\item \emph{Laplace transform:} $6\bigl(\theta_s - \tfrac13\bigr) = \int_0^\infty e^{-sx} g(x)\dd x$ for all $s > 0$; by Theorem~\ref{conj:g-positive}, $g$ is a probability density, so this is the Laplace transform of a probability density and is completely monotone.
+\item \emph{Laplace transform:} $6\bigl(\theta_s - \tfrac13\bigr) = \int_0^\infty e^{-sx} g(x)\dd x$ for all $s > 0$; by Theorem~\ref{thm:g-positive}, $g$ is a probability density, so this is the Laplace transform of a probability density and is completely monotone.
 \item \emph{Exact derivatives at $0$:} for every $j \ge 0$,
 \begin{equation}\label{eq:g-derivs}
 \begin{aligned}
@@ -174,12 +175,12 @@ With $H$ and $g = -6H''$ as above (Theorem~\ref{conj:g-positive}), $g$ is contin
   g(0) &= \frac{8}{45}.
 \end{aligned}
 \end{equation}
-\item \emph{Heavy tail and non-CM density:} let $X$ have density $g$ (positive by Theorem~\ref{conj:g-positive}). Its survival function satisfies $\Prob(X > x) = 6\bigl(H'(x) - \tfrac12\bigr) \sim 3/x$ as $x \to \infty$ ($g(x) \sim 3/x^2$ by \eqref{eq:g-hyperbolic}, and $\E[X] = \infty$). Moreover, $g$ is \emph{not} completely monotone ($g''(0) = -\tfrac{32}{2835} < 0$), even though its Laplace transform $6(\theta_s - \tfrac13)$ is completely monotone (Theorem~\ref{conj:g-positive}).
+\item \emph{Heavy tail and non-CM density:} let $X$ have density $g$ (positive by Theorem~\ref{thm:g-positive}). Its survival function satisfies $\Prob(X > x) = 6\bigl(H'(x) - \tfrac12\bigr) \sim 3/x$ as $x \to \infty$ ($g(x) \sim 3/x^2$ by \eqref{eq:g-hyperbolic}, and $\E[X] = \infty$). Moreover, $g$ is \emph{not} completely monotone ($g''(0) = -\tfrac{32}{2835} < 0$), even though its Laplace transform $6(\theta_s - \tfrac13)$ is completely monotone (Theorem~\ref{thm:g-positive}).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) is the integration by parts performed at the end of the proof of Theorem~\ref{conj:g-positive} (its boundary term at infinity vanishes for $s>0$ because $H'(x)\to\tfrac12$ is bounded). The normalisation of $g$ needs no limit $s\downarrow0$ in this identity (no dominated convergence is needed, since $g$ is positive by Theorem~\ref{conj:g-positive} but its integrability is not assumed in advance): the improper integral $\int_0^\infty g(x)\dd x = -6\int_0^\infty H''(x)\dd x = 6\bigl(H'(0)-H'(\infty)\bigr) = 6\bigl(\tfrac23-\tfrac12\bigr) = 1$ converges directly, and then $\theta_{0^+} = \tfrac12$ follows from (i) by Abel's theorem ($\int_0^\infty e^{-sx}g(x)\dd x \to \int_0^\infty g(x)\dd x$ as $s\downarrow0$ for a convergent improper integral). Since (for $m\ge2$, by Theorem~\ref{thm:triple}(ii))
+(i) is the integration by parts performed at the end of the proof of Theorem~\ref{thm:g-positive} (its boundary term at infinity vanishes for $s>0$ because $H'(x)\to\tfrac12$ is bounded). The normalisation of $g$ needs no limit $s\downarrow0$ in this identity (no dominated convergence is needed, since $g$ is positive by Theorem~\ref{thm:g-positive} but its integrability is not assumed in advance): the improper integral $\int_0^\infty g(x)\dd x = -6\int_0^\infty H''(x)\dd x = 6\bigl(H'(0)-H'(\infty)\bigr) = 6\bigl(\tfrac23-\tfrac12\bigr) = 1$ converges directly, and then $\theta_{0^+} = \tfrac12$ follows from (i) by Abel's theorem ($\int_0^\infty e^{-sx}g(x)\dd x \to \int_0^\infty g(x)\dd x$ as $s\downarrow0$ for a convergent improper integral). Since (for $m\ge2$, by Theorem~\ref{thm:triple}(ii))
 \[
   H(x) = \sum_{m\ge1} \frac{2^{m-1}C[2m-1]}{m}\,x^m
   = \frac23 x + \sum_{m\ge2} \frac{(-1)^m E(m)}{2\,m!}\,x^m
@@ -193,7 +194,7 @@ so $\Prob(X > x) = 6\bigl(H'(x) - \tfrac12\bigr) = 3/\tau(x) + O(e^{-x}) \sim 3/
 \end{proof}
 
 \begin{numericalobservation}[Positivity of $g$]\label{obs:g-positive}
-On a dense finite sample of $(0,\infty)$ (adaptive grid, $x \in [10^{-6}, 10^6]$, $45$-digit working precision), $g(x) = -6H''(x) > 0$ throughout; positivity is classical (Watson \cite{Watson1929}; Bakan--Ruscheweyh--Salinas \cite{Bakan2016}) and Theorem~\ref{conj:g-positive} gives a hyperbolic proof.
+On a dense finite sample of $(0,\infty)$ (adaptive grid, $x \in [10^{-6}, 10^6]$, $45$-digit working precision), $g(x) = -6H''(x) > 0$ throughout; positivity is classical (Watson \cite{Watson1929}; Bakan--Ruscheweyh--Salinas \cite{Bakan2016}) and Theorem~\ref{thm:g-positive} gives a hyperbolic proof.
 \end{numericalobservation}
 
 % ---------------------------------------------------------------------------
@@ -323,5 +324,5 @@ Even with strict $\mathrm{PF}_3$ for $\varrho$ now proved (Theorem~\ref{thm:pf3-
 \end{remark}
 
 \begin{remark}[$\varrho$ is not $\mathrm{PF}_\infty$]\label{rem:rho-not-PFinf}
-The kernel $\varrho$ of \eqref{eq:phi-pf3} is not $\mathrm{PF}_\infty$ (in the sense of Karlin \cite{Karlin1968}), although its strict $\mathrm{PF}_2$ is proved (Theorem~\ref{thm:pf3}) and its strict $\mathrm{PF}_3$ is proved (Theorem~\ref{thm:pf3-strict}). Indeed, for $\sigma>1$ the tilted function $e^{\sigma p}\varrho(p)$ is integrable on $\R$ (as $p\to-\infty$, $\varrho(p)\sim\tfrac{1}{\sqrt2}e^{-p}$, and $\varrho(p)\to0$ super-exponentially as $p\to+\infty$), and the tilt preserves the sign of every minor of the difference kernel, being a product of positive row and column factors $e^{\sigma x_i}e^{-\sigma y_j}$. By Proposition~\ref{prop:zst-G}, the two-sided Laplace transform of $\varrho$ is $G(s)=\int_{\mathbb R}\varrho(p)e^{sp}\dd p=\Gamma(s-\tfrac12)\zst(s)/\sqrt{2\pi}$, so the transform of the tilted function is $G(\sigma+s)$, absolutely convergent in the strip $\ReE s>1-\sigma$. By Theorem~\ref{conj:bohr-zeros}, $\zst$ has zeros $\rho_k$ with $|\ReE\rho_k-\sigma_0|<r_0$, $|\ImE\rho_k|\to\infty$, where $\sigma_0-1=0.0326\ldots$ and $r_0<1.01\times10^{-7}$; hence $s_k:=\rho_k-\sigma$ satisfies $\ReE s_k>1-\sigma$ and $G(\sigma+s_k)=0$: the transform has zeros inside its strip of convergence. By Schoenberg's theorem \cite{Schoenberg1950}, the two-sided Laplace transform of a nonzero integrable $\mathrm{PF}_\infty$ function is, up to a factor $e^{-\gamma s^2+\delta s}$ with $\gamma\ge0$, the reciprocal of an entire function of the Laguerre--P\'olya class, and is therefore zero-free in its strip of convergence. The contradiction shows $\varrho\notin\mathrm{PF}_\infty$. By Theorem~\ref{thm:pf3-strict}, $\mathrm{PF}_3$ is the largest of the orders $\mathrm{PF}_m$ satisfied by $\varrho$: a $4\times4$ minor is negative, so $\mathrm{PF}_4$ fails. Which minor of order $4$ with the smallest spread of nodes exhibits the failure is not pursued here.
+The kernel $\varrho$ of \eqref{eq:phi-pf3} is not $\mathrm{PF}_\infty$ (in the sense of Karlin \cite{Karlin1968}), although its strict $\mathrm{PF}_2$ is proved (Theorem~\ref{thm:pf3}) and its strict $\mathrm{PF}_3$ is proved (Theorem~\ref{thm:pf3-strict}). Indeed, for $\sigma>1$ the tilted function $e^{\sigma p}\varrho(p)$ is integrable on $\R$ (as $p\to-\infty$, $\varrho(p)\sim\tfrac{1}{\sqrt2}e^{-p}$, and $\varrho(p)\to0$ super-exponentially as $p\to+\infty$), and the tilt preserves the sign of every minor of the difference kernel, being a product of positive row and column factors $e^{\sigma x_i}e^{-\sigma y_j}$. By Proposition~\ref{prop:zst-G}, the two-sided Laplace transform of $\varrho$ is $G(s)=\int_{\mathbb R}\varrho(p)e^{sp}\dd p=\Gamma(s-\tfrac12)\zst(s)/\sqrt{2\pi}$, so the transform of the tilted function is $G(\sigma+s)$, absolutely convergent in the strip $\ReE s>1-\sigma$. By Theorem~\ref{thm:bohr-zeros}, $\zst$ has zeros $\rho_k$ with $|\ReE\rho_k-\sigma_0|<r_0$, $|\ImE\rho_k|\to\infty$, where $\sigma_0-1=0.0326\ldots$ and $r_0<1.01\times10^{-7}$; hence $s_k:=\rho_k-\sigma$ satisfies $\ReE s_k>1-\sigma$ and $G(\sigma+s_k)=0$: the transform has zeros inside its strip of convergence. By Schoenberg's theorem \cite{Schoenberg1950}, the two-sided Laplace transform of a nonzero integrable $\mathrm{PF}_\infty$ function is, up to a factor $e^{-\gamma s^2+\delta s}$ with $\gamma\ge0$, the reciprocal of an entire function of the Laguerre--P\'olya class, and is therefore zero-free in its strip of convergence. The contradiction shows $\varrho\notin\mathrm{PF}_\infty$. By Theorem~\ref{thm:pf3-strict}, $\mathrm{PF}_3$ is the largest of the orders $\mathrm{PF}_m$ satisfied by $\varrho$: a $4\times4$ minor is negative, so $\mathrm{PF}_4$ fails. Which minor of order $4$ with the smallest spread of nodes exhibits the failure is not pursued here.
 \end{remark}
