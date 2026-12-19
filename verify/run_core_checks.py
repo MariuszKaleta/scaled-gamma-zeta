@@ -1497,6 +1497,47 @@ def main():
         ok("prop:zst-G: lim_{s'->3/2+m} Gamma(3/2-s') cos(pi s') = -pi/m! for m = 0,1,2 (so zeta_star(3/2+m) = sqrt(2 pi) G(3/2+m)/m!)", not _badl, f"bad={_badl}")
     # thm:psia(i): Wiener-algebra Neumann bound at c = 3/2
     ok("thm:psia(i): zeta(5/2) zeta(3/2)/(12 zeta(3)) = 0.2429... < 1", abs(mp.zeta(mp.mpf(5) / 2) * mp.zeta(mp.mpf(3) / 2) / (12 * mp.zeta(3)) - mp.mpf("0.2429")) < mp.mpf("1e-4") and mp.zeta(mp.mpf(5) / 2) * mp.zeta(mp.mpf(3) / 2) / (12 * mp.zeta(3)) < 1)
+    # 17. R22 items I4 and I6: interval-arithmetic evaluations that the text described without a
+    #     script in the repository.  Standalone scripts: numerics/ch2_R_floor_interval.py (S_N for
+    #     N = 10^6, about 15 min) and numerics/ch2_conjC_Dbound.py.  Reduced run here: S_N for
+    #     N = 2*10^4 with the Robbins tail, and the bound underline D(161409) of rem:conjC.
+    print("\n--- I4/I6: S_N enclosure (N = 2*10^4) and underline D(161409), interval arithmetic ---")
+    import os as _os17
+    import importlib.util as _ilu17
+    _num17 = _os17.path.join(_os17.path.dirname(_os17.path.abspath(__file__)), "..", "numerics")
+    def _load17(name):
+        _sp = _ilu17.spec_from_file_location(name, _os17.path.join(_num17, name + ".py"))
+        _m = _ilu17.module_from_spec(_sp)
+        _sp.loader.exec_module(_m)
+        return _m
+    _dps17 = mp.iv.dps
+    _rfi = _load17("ch2_R_floor_interval")
+    _S = _rfi.partial_sum(20000)
+    _tail = mp.mpf(20000) ** mp.mpf("-1.5") / 144
+    _mpdps17 = mp.mp.dps
+    mp.mp.dps = 50   # the endpoints of _S must not be rounded to a lower precision
+    _mpdps17 = mp.mp.dps
+    mp.mp.dps = 50   # the endpoints of _S must not be rounded to a lower precision
+    _lo, _hi = mp.mpf(_S.a), mp.mpf(_S.b)
+    _full = mp.mpf("0.00696693811039569240683")
+    ok("I4 prop:R-floor: S_N (N = 2*10^4) enclosed with width < 1e-24 (interval arithmetic)",
+       _hi - _lo < mp.mpf("1e-24"), "width = %s" % mp.nstr(_hi - _lo, 3))
+    ok("I4 eq:E1-enclosure: S_N <= E_1(1/2) <= S_N + N^-3/2/144 at N = 2*10^4, with E_1(1/2) = 0.00696693811039569...",
+       _lo <= _full and _full <= _hi + _tail and _hi <= mp.mpf("0.006966938118"),
+       "S_N = %s, tail = %s" % (mp.nstr(_lo, 16), mp.nstr(_tail, 4)))
+    _cdb = _load17("ch2_conjC_Dbound")
+    _D, _H, _Rhi, _R1, _, _ = _cdb.bounds(mp.iv.mpf(161409), mp.iv.mpf("0.0479"), mp.iv.mpf("0.0725"), mp.iv.mpf("0.968"))
+    _Dm = _cdb.bounds(mp.iv.mpf(161408), mp.iv.mpf("0.0479"), mp.iv.mpf("0.0725"), mp.iv.mpf("0.968"))[0]
+    ok("I6 rem:conjC: underline D(161409) in [1.3709e-6, 1.3711e-6] > 0 and underline D(161408) < 0 (interval arithmetic)",
+       mp.mpf(_D.a) > mp.mpf("1.3709e-6") and mp.mpf(_D.b) < mp.mpf("1.3711e-6") and mp.mpf(_Dm.b) < 0,
+       "D(161409) = %s, D(161408) = %s" % (mp.nstr(mp.mpf(_D.a), 8), mp.nstr(mp.mpf(_Dm.a), 8)))
+    ok("I6 rem:conjC: H = 4.71242..., R_hi = 9.28e-9, R_1,hi = 5.78e-8",
+       abs(mp.mpf(_H.a) - mp.mpf("4.71242")) < mp.mpf("5e-6") and abs(mp.mpf(_Rhi.b) - mp.mpf("9.28e-9")) < mp.mpf("5e-12")
+       and abs(mp.mpf(_R1.b) - mp.mpf("5.78e-8")) < mp.mpf("5e-11"),
+       "H = %s, R_hi = %s, R_1,hi = %s" % (mp.nstr(mp.mpf(_H.a), 7), mp.nstr(mp.mpf(_Rhi.b), 4), mp.nstr(mp.mpf(_R1.b), 4)))
+    mp.iv.dps = _dps17
+    mp.mp.dps = _mpdps17
+    mp.mp.dps = _mpdps17
     print("\n=== ALL CORE CHECKS PASSED ===")
 
 if __name__ == "__main__":

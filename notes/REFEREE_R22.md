@@ -202,9 +202,25 @@ Odstępstwa od zaproponowanych napraw:
 - **R15.** Wpis `Bohr1913` nie został usunięty (nie usuwamy treści); poprawiono tylko kolejność alfabetyczną.
 - **I1.** Streszczenie i Wnioski miały już odpowiednio przeskalowane sformułowania; zmieniono tylko treść twierdzenia.
 - **I2.** Notatki redakcyjne przeniesiono do `notes/OPEN_ITEMS.md` (pozycja A6). Poprawiony skrypt certyfikatu nie został dodany do `numerics/`: pozostaje do autorstwa autora skryptu.
-- **I4, I6.** Skrypty nie zostały dodane do `numerics/`; w I4 zmieniono tylko opis statusu, w I6 rachunek wyświetlono w tekście (sprawdzony niezależnie).
+- **I4, I6.** Po zatwierdzeniu przez autora dopisano skrypty `numerics/ch2_R_floor_interval.py` (przedziałowe $S_N$ dla $N=10^6$, ok. 15 min) i `numerics/ch2_conjC_Dbound.py` ($\underline D(161409)$, także $\underline D(161408)<0$); skrócone sprawdzenia ( $S_N$ dla $N=2\cdot10^4$ oraz $\underline D$) są w sekcji 17 `verify/run_core_checks.py`. Tekst w Propozycji 2.29 i Uwadze 2.17 odsyła do tych skryptów.
 - **R14.** Podpis osłabiono (kolumna $\den P_m$ sprawdzona ręcznie dla $m\le7$); skrypt `verify/run_core_checks.py` nie został rozszerzony.
 - **R3.** Dodany nawias „the counting law (i) does not" jest zgodny z treścią Uwagi `rem:realzeros-status`.
 - **I7.** Nazwę etykiety `eq:Theta-cert` zmieniono na `eq:Theta-envelope` (razem z odwołaniami).
 
 Typografia: w trzech miejscach dopiski spowodowały overfull >= 20 pt; usunięto je przeniesieniem dopisków poza wzory wyświetlane (Przykład 2.57, Uwaga 2.24) i punktem złamania wewnątrz interwału $S_N$ (dowód Propozycji 2.29).
+
+## Skrócenie tekstu (2026-12-19, po zatwierdzeniu przez autora)
+
+Pomiar przed cięciami: 528 tys. znaków, z tego dowody 43%, twierdzenia i propozycje 13%, uwagi 21% (47 uwag, 111 tys.). Zastosowano (ok. 9 tys. znaków, ok. 2,5 strony):
+
+- `rem:Yo-decay-early` (rozdz. 1) usunięta (zbyteczna własnymi słowami, z „punktem nie przeprowadzonym"); `rem:Yo-bose-alt` skrócona do trzech zdań o treści matematycznej (historia dowodu i poprawiony błąd; alternatywny wywód przez $H''$ jest teraz krokiem (c) dowodu).
+- `rem:hyperU-family`: usunięta spekulacja o przedłużeniu zespolonym i liniach Stokesa („pozostawione bez kontroli").
+- `rem:E-status`: usunięte zdanie o dwóch poprawkach do skryptu certyfikatu (jest w `notes/OPEN_ITEMS.md` A6); samo ograniczenie $|F_{\mathrm L}''|\le\zeta''(L)\le57632$ zostaje.
+- `ex:analogs-values`: akapit księgowy („który skrypt sprawdza co do jakiej tolerancji") zastąpiony dwoma zdaniami.
+- `rem:realzeros-status`: opis strategii podziału komórek skryptu certyfikatu skrócony (skrypt jest w repozytorium); usunięte zdanie o zgodzie ze starszym obliczeniem zmiennoprzecinkowym.
+- `rem:chain-verdict`: usunięte liczby zgód numerycznych ($10^{-41}$, $10^{-37}$) i zdanie o „pointwise companion check"; dokładny wywód (ii) i prawo zbieżności zostają.
+- Wstęp: akapit „Verification" skrócony o połowę (lista odtwarzanych pozycji jest w wydruku skryptu); w punkcie (3) wkładów i w abstrakcie usunięte powtórzone statusy; usunięte drugie objaśnienie arytmetyki przedziałowej (`rem:solenoid-status`).
+
+Nie cięto: `rem:purity-outline` (13,8 tys.) — po uważnym przeczytaniu to zarys dowodu z rzeczywistymi argumentami (w tym dowód (H4) przez transformację Mellina), a nie tłucz; usunięcie fragmentów (H3) psułoby dowód (H5), który się na nie powołuje. Przekrojenie tekstu poniżej ~515 tys. znaków wymagałoby skracania dowodów.
+
+Sugestia bez zmiany objętości: tytuł sekcji 2.6 „Classical Representations of $\zeta$ and Their Analogs for $\zst$" obejmuje główne twierdzenia rozdziału (zera Bohra, nieznikanie $E$, solenoid); właściwe analogie to ostatnie ok. 25 tys. znaków — warto rozdzielić na dwie sekcje.
