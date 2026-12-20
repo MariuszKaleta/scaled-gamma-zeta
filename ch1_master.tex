@@ -1055,6 +1055,266 @@ and $1/z$ is not $O(e^{-z})$. (At the other end, $z \to 0^+$, a Dirichlet expans
 \end{remark}
 
 % ---------------------------------------------------------------------------
+\subsection{The positive kernel of the ProductLog--PolyLog identity and its recurrence}
+\label{sec:kernel}
+
+Corollary~\ref{cor:DF-apps} says more than the three identities it displays: once the change of variables $t=w-z$ is made, the right-hand sides are the action of a single \emph{positive} convolution operator on the PolyLog side, with a kernel that depends only on $t$ and whose Laplace transform is the Bose defect $1-1/\gstar$ of \eqref{eq:Mk-id}. Iterating the resulting identity gives a recurrence whose error is an explicit Dirichlet series, and the kernel has a complete asymptotic expansion at infinity obtained by a Hankel-contour argument from the product formula of $w=1/\gstar$. Throughout this subsection $w(s):=1/\gstar(s)$, $\ell(x)=W_0(e^{x-1})/(1+W_0(e^{x-1}))$, and for $y>0$ we write
+\[
+  A(y) := -\frac{W_0(-e^{-y-1})}{1+W_0(-e^{-y-1})} = \rho_{W_0}(y), \qquad B(y) := \frac{\Li_{1/2}(e^{-y})}{\sqrt{2\pi}} = \frac{1}{\sqrt{2\pi}}\sum_{n\ge1}\frac{e^{-ny}}{n^{1/2}} .
+\]
+
+\begin{lemma}[The kernel $k$]\label{lem:kernel}
+Define, for $t\in\R$,
+\begin{equation}\label{eq:k-def}
+\begin{split}
+  k(t) &:= \frac{1}{\sqrt2\,\pi}\int_0^{\infty}\ReE\!\left[\bigl(1+r+\log r-t-i\pi\bigr)^{-1/2}\right]\frac{\dd r}{(1+r)^2}\\
+  &= \frac{1}{\sqrt2\,\pi}\int_{-\infty}^{\infty}\ell'(x)\,\ReE\!\left[\bigl(x-t-i\pi\bigr)^{-1/2}\right]\dd x ,
+\end{split}
+\end{equation}
+with the principal square root, and the operator
+\begin{equation}\label{eq:K-def}
+  (Kf)(y) := \int_0^{\infty}k(t)\,f(y+t)\dd t \qquad (y>0)
+\end{equation}
+on bounded measurable functions $f$ on $(0,\infty)$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $k$ is continuous on $\R$ and $0<k(t)\le\dfrac{1}{\sqrt2\,\pi^{3/2}}$ for all $t$.
+\item \emph{(Integral equation behind Corollary~\ref{cor:DF-apps}.)} For every $y>0$, $B(y)-A(y)=(KB)(y)$, i.e.
+\begin{equation}\label{eq:A-IKB}
+  A=(I-K)B .
+\end{equation}
+\item \emph{(Laplace transform.)} For every real $s>0$,
+\begin{equation}\label{eq:k-laplace}
+  \int_0^{\infty}e^{-st}k(t)\dd t = 1-w(s), \qquad\text{whence}\qquad \int_0^{\infty}k(t)\dd t = 1 .
+\end{equation}
+\item \emph{(Fourier representation.)} For every $t\ge0$,
+\begin{equation}\label{eq:k-fourier}
+  k(t) = \frac{1}{\pi}\ReE\int_0^{\infty}e^{-2\pi\xi}\,\gstar(-i\xi)\,e^{i\xi t}\dd\xi ,
+\end{equation}
+and the integrand is absolutely integrable; in particular $k\in C^{\infty}[0,\infty)$, $k^{(j)}$ is bounded on $[0,\infty)$ for every $j\ge0$, and
+\begin{equation}\label{eq:k-derivatives}
+  k^{(j)}(0) = -d_{j+1} \qquad (j\ge0),
+\end{equation}
+where $d_j$ are the inverse Stirling coefficients of Chapter~\ref{ch:zst}, $w(s)\sim\sum_{j\ge0}d_js^{-j}$. Explicitly $k(0)=\tfrac1{12}$, $k'(0)=-\tfrac1{288}$, $k''(0)=-\tfrac{139}{51840}$, $k'''(0)=\tfrac{571}{2488320}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} Put $z=X-i\pi$ with $X\in\R$. On the principal branch $z^{-1/2}=|z|^{-1/2}e^{-\frac i2\arg z}$ with $\arg z\in(-\pi,0)$, so $\ReE z^{-1/2}=|z|^{-1/2}\cos\bigl(\tfrac12\arg z\bigr)>0$. Since $|z|\ge\pi$, the integrand of the first integral in \eqref{eq:k-def} is majorized by $\pi^{-1/2}(1+r)^{-2}$, which is integrable with integral $1$; this proves the bounds, and continuity of $k$ follows by dominated convergence. For the second form, let $x=1+r+\log r$, a strictly increasing bijection of $(0,\infty)$ onto $\R$ with inverse $r=W_0(e^{x-1})$; then $\ell(x)=r/(1+r)$, $\ell'(x)=\ell(1-\ell)^2=r/(1+r)^3$ and $\dd x=(1+r)\dd r/r$, whence $\ell'(x)\dd x=\dd r/(1+r)^2$.
+
+\emph{(b)} Fix $y>0$. The double integral
+\[
+  I(y) := \int_{-\infty}^{\infty}\ell(x)\int_0^{\infty}\Li_{1/2}(e^{-y-w})\bigl(\pi+i(x-w)\bigr)^{-3/2}\dd w\dd x
+\]
+is absolutely convergent: $0\le\ell\le1$ and, after the substitution $u=x-w$ at fixed $w$, it is bounded by $\int_0^{\infty}\Li_{1/2}(e^{-y-w})\dd w\int_{\R}(\pi^2+u^2)^{-3/4}\dd u<\infty$ (the $w$-integral is finite because $\Li_{1/2}(e^{-y-w})\le e^{-(y+w)}/(1-e^{-(y+w)})$). By Corollary~\ref{cor:DF-apps}(i) the right-hand side of item (i) there equals $\ReE\bigl[\tfrac{e^{-i\pi/4}}{4\pi^{3/2}}I(y)\bigr]$. For fixed $w$, the function $u\mapsto2i(\pi+iu)^{-1/2}$ is an antiderivative of $(\pi+iu)^{-3/2}$ (differentiate: $2i\cdot(-\tfrac12)i(\pi+iu)^{-3/2}=(\pi+iu)^{-3/2}$), it tends to $0$ as $|u|\to\infty$, and $\ell$ is bounded with $\ell'\in L^1(\R)$ ($\ell'=\ell(1-\ell)^2\le e^{-|x|}$ up to a constant, since $\ell(x)\sim e^{x-1}$ as $x\to-\infty$ and $1-\ell(x)\sim e^{-x}$ as $x\to+\infty$); hence integration by parts in $x$ gives
+\[
+  \int_{\R}\ell(x)\bigl(\pi+i(x-w)\bigr)^{-3/2}\dd x = -2i\int_{\R}\ell'(x)\bigl(\pi+i(x-w)\bigr)^{-1/2}\dd x .
+\]
+The resulting $w$-integral converges absolutely as well: $\int_{\R}\ell'(x)|\pi+i(x-w)|^{-1/2}\dd x\le C(1+|w|)^{-1/2}$ (split at $|x|=|w|/2$ and use $\ell'(x)\le e^{-|x|}$ up to a constant), which is integrable against $\Li_{1/2}(e^{-y-w})$. On the principal branch $u-i\pi=-i(\pi+iu)$ with $\arg(u-i\pi)=\arg(-i)+\arg(\pi+iu)\in(-\pi,0)$, so
+\[
+  (\pi+iu)^{-1/2} = e^{-i\pi/4}\,(u-i\pi)^{-1/2} \qquad (u\in\R).
+\]
+Since $\Li_{1/2}(e^{-y-w})$ is real and positive, the real part may be taken inside, and the two phase factors combine with the factor $-2i$ to $-2i\,e^{-i\pi/2}=-2$: collecting constants,
+\[
+  \ReE\!\left[\frac{e^{-i\pi/4}}{4\pi^{3/2}}I(y)\right] = \frac{-2i\,e^{-i\pi/2}}{4\pi^{3/2}}\int_0^{\infty}\Li_{1/2}(e^{-y-w})\int_{\R}\ell'(x)\ReE\bigl[(x-w-i\pi)^{-1/2}\bigr]\dd x\,\dd w = -(KB)(y),
+\]
+by \eqref{eq:k-def} and \eqref{eq:K-def}. The left-hand side of item (i) of the corollary is $A(y)-B(y)$, which proves \eqref{eq:A-IKB}.
+
+\emph{(c)} The computation of the proof of Theorem~\ref{thm:master-DF} is the special case of the preceding paragraph with $\Li_{1/2}(e^{-y-\cdot})$ replaced by $e^{-s\cdot}$ ($s>0$ real): \eqref{eq:Mk-id} reads $\ReE\bigl[\tfrac{e^{-i\pi/4}}{4\pi^{3/2}}\mathfrak M_s\bigr]=\tfrac{1}{\sqrt{2\pi}}\bigl(w(s)-1\bigr)$, while integration by parts, as above, gives $\ReE\bigl[\tfrac{e^{-i\pi/4}}{4\pi^{3/2}}\mathfrak M_s\bigr]=-\tfrac{1}{\sqrt{2\pi}}\int_0^{\infty}e^{-st}k(t)\dd t$; this is \eqref{eq:k-laplace}. Letting $s\downarrow0$ and using monotone convergence together with $w(0^+)=0$ gives $\int_0^{\infty}k=1$.
+
+\emph{(d)} From $|\Gamma(-i\xi)|^2=\pi/(\xi\sinh\pi\xi)$ (\cite[\S5.4]{DLMF}) and $|(-i\xi)^{1/2+i\xi}|=\xi^{1/2}e^{\pi\xi/2}$ we get the exact identity
+\begin{equation}\label{eq:gstar-imag-modulus}
+  \bigl|\gstar(-i\xi)\bigr|^2 = \frac{1}{1-e^{-2\pi\xi}} \qquad (\xi>0),
+\end{equation}
+so that $e^{-2\pi\xi}|\gstar(-i\xi)|\asymp\xi^{-1/2}$ near $\xi=0$ and $\sim e^{-2\pi\xi}$ at infinity. Hence the right-hand side of \eqref{eq:k-fourier} defines a bounded continuous function $k_F$ on $\R$; differentiation under the integral sign $j$ times is legitimate for $t\ge0$ because $\int_0^{\infty}\xi^je^{-2\pi\xi}|\gstar(-i\xi)|\dd\xi<\infty$, so $k_F\in C^{\infty}[0,\infty)$ with bounded derivatives. For $s>0$, Fubini's theorem (justified by the same integrability) and \eqref{eq:Mk-id} give
+\[
+  \int_0^{\infty}e^{-st}k_F(t)\dd t = \frac{1}{\pi}\ReE\int_0^{\infty}\frac{e^{-2\pi\xi}\gstar(-i\xi)}{s-i\xi}\dd\xi = 1-w(s) ,
+\]
+the last equality being \eqref{eq:Mk-id}. Since $\int_0^{\infty}e^{-st}k(t)\dd t=1-w(s)$ by (c), the two continuous functions $k$ and $k_F$ have the same Laplace transform; by the uniqueness theorem for Laplace transforms of continuous functions (\cite[\S1.14(iv)]{DLMF}) $k=k_F$ on $[0,\infty)$, which is \eqref{eq:k-fourier}. Smoothness and boundedness of $k$ and its derivatives on $[0,\infty)$ are now inherited from $k_F$. For \eqref{eq:k-derivatives}, integration by parts and $\mathcal L[k^{(j)}](s)\to0$ as $s\to\infty$ (bounded by $\|k^{(j)}\|_{\infty}/s$) give
+\[
+  s^{j}\bigl(1-w(s)\bigr) - \sum_{i=0}^{j-1}s^{j-1-i}k^{(i)}(0) = \mathcal L[k^{(j)}](s) \longrightarrow 0 \qquad (s\to\infty).
+\]
+By the asymptotic expansion of $w$ to order $j$, the powers $s^{j-1},\dots,s^{1}$ of $s^j(1-w(s))$ are $-\sum_{i=1}^{j-1}d_is^{j-i}$, which by induction on $j$ cancel exactly against the sum (using $k^{(i)}(0)=-d_{i+1}$ for $i<j$); the constant term is $-d_j-k^{(j-1)}(0)$ and all remaining terms are $o(1)$. Hence $k^{(j-1)}(0)=-d_j$, i.e.\ \eqref{eq:k-derivatives}.
+\end{proof}
+
+\begin{proposition}[The recurrence and its error]\label{prop:recurrence}
+Let $B_0:=A$ and $B_{m+1}:=A+KB_m$ ($m\ge0$). Then for all $y>0$ and $m\ge0$,
+\begin{equation}\label{eq:recurrence-error}
+  B(y)-B_m(y) = (K^{m+1}B)(y) = \frac{1}{\sqrt{2\pi}}\sum_{n\ge1}\frac{\bigl(1-w(n)\bigr)^{m+1}}{n^{1/2}}\,e^{-ny},
+\end{equation}
+the series being absolutely convergent. Moreover, for every $y_0>0$, $K$ is a strict contraction on the space of bounded measurable functions on $(y_0,\infty)$ with norm $\|f\|_{y_0}:=\sup_{y\ge y_0}e^{y}|f(y)|$, with
+\begin{equation}\label{eq:contraction}
+  \|K\|_{y_0}\le\int_0^{\infty}k(t)e^{-y_0t}\dd t=1-w(y_0)<1,\qquad\|K\|_{1}=1-w(1)=1-\frac{\sqrt{2\pi}}{e}=0.0778629911042\ldots
+\end{equation}
+(with equality for $y_0=1$). Consequently $B=\sum_{m\ge0}K^{m}A$ (Neumann series), the series converging absolutely and uniformly on $[y_0,\infty)$ for every $y_0>0$, and $\|B-B_m\|_{y_0}\le(1-w(y_0))^{m+1}\|B\|_{y_0}$. The alternating branch has the same structure: with $L(y):=\ell(-y)$ and $G(y):=-\Li_{1/2}(-e^{-y})/\sqrt{2\pi}=\frac{1}{\sqrt{2\pi}}\sum_{n\ge1}(-1)^{n+1}n^{-1/2}e^{-ny}$, Corollary~\ref{cor:DF-apps}(ii) reads $G=L+KG$, so that for $G_0:=L$, $G_{m+1}:=L+KG_m$,
+\begin{equation}\label{eq:recurrence-error-alt}
+  G(y)-G_m(y) = \frac{1}{\sqrt{2\pi}}\sum_{n\ge1}\frac{(-1)^{n+1}\bigl(1-w(n)\bigr)^{m+1}}{n^{1/2}}\,e^{-ny}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The exponentials are eigenfunctions of $K$: by \eqref{eq:k-laplace}, $K[e^{-n\cdot}](y)=\int_0^{\infty}k(t)e^{-n(y+t)}\dd t=(1-w(n))e^{-ny}$. Since $k\ge0$ and $\int_0^{\infty}k\dd t=1$, $K$ may be applied term by term to the absolutely convergent series $B(y)=\frac{1}{\sqrt{2\pi}}\sum n^{-1/2}e^{-ny}$, which gives \eqref{eq:recurrence-error}, because $B-A=KB$ implies $B-B_m=K^{m+1}B$ by induction on $m$ ($B_{m+1}-B_m=K(B_m-B_{m-1})$). For the norm, $|f(y+t)|\le e^{-(y+t)}\|f\|_{y_0}$ for $y+t\ge y_0$, hence $|(Kf)(y)|\le e^{-y}\|f\|_{y_0}\int_0^{\infty}k(t)e^{-y_0t}\dd t$, with equality for $f=e^{-\cdot}$. The Neumann series follows from $\|K^{m}\|_{y_0}\le(1-w(y_0))^{m}\to0$. The alternating case is identical, with Corollary~\ref{cor:DF-apps}(ii) in place of (i) and the same integration by parts as in the proof of Lemma~\ref{lem:kernel}(b).
+\end{proof}
+
+\begin{remark}[The exponent $\tfrac12$ is inessential]\label{rem:kernel-exponent}
+The same integration by parts with $\Li_a$ in place of $\Li_{1/2}$ ($a>0$) gives
+$\Li_a(e^{-y})/\sqrt{2\pi}=\sum_{n\ge1}n^{-a}w(n)e^{-ny}/\sqrt{2\pi}+K[\Li_a(e^{-\cdot})/\sqrt{2\pi}](y)$,
+which is the spectral form of \eqref{eq:A-IKB}. What is specific to $a=\tfrac12$ is that the first term on the right is Hansen's series $\rho_{W_0}(y)$; for other $a$ it is the exponential series $\sum_{n\ge1}n^{-a}w(n)e^{-ny}$, in which the coefficients $w(n)=1/\gstar(n)$ are those of $\zst(s)=\sum_{n\ge1}w(n)n^{-s}$, the factor $n^{-a}e^{-ny}$ replacing $n^{-s}$.
+\end{remark}
+
+\begin{theorem}[Tail expansion of the kernel]\label{thm:k-tail}
+Let $T(t):=\int_t^{\infty}k(y)\dd y$ ($t\ge0$). Then, as $t\to\infty$,
+\begin{equation}\label{eq:tail-T}
+  T(t) = \sqrt2\,t^{-1/2} + \frac{1}{\sqrt2}\,t^{-3/2}\bigl(\log t + 2\log2 - 1\bigr) + O\bigl(t^{-5/2}\log^{2}t\bigr),
+\end{equation}
+and
+\begin{equation}\label{eq:tail-k}
+  k(t) = \frac{1}{\sqrt2}\,t^{-3/2}\left[1 + \frac{\tfrac32\log t + 3\log2 - \tfrac52}{t}\right] + O\bigl(t^{-7/2}\log^{2}t\bigr).
+\end{equation}
+More generally, there are polynomials $Q_m\in\R[X]$, $m\ge0$, with $\deg Q_m\le m$, $Q_0=1$ and $Q_1(X)=\tfrac12(X+2\log2-1)$, such that for every $N\ge0$
+\begin{equation}\label{eq:tail-full}
+  T(t) = \sqrt2\sum_{m=0}^{N}t^{-1/2-m}Q_m(\log t) + O\bigl(t^{-N-5/2}\log^{N+2}t\bigr),
+\end{equation}
+and \eqref{eq:tail-full} may be differentiated term by term, the remainder of the differentiated expansion being $O(t^{-N-7/2}\log^{N+2}t)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Laplace transform of $T$).} By Tonelli's theorem ($k\ge0$) and \eqref{eq:k-laplace},
+\[
+  \int_0^{\infty}e^{-st}T(t)\dd t = \int_0^{\infty}k(y)\int_0^{y}e^{-st}\dd t\,\dd y = \frac1s\int_0^{\infty}k(y)\bigl(1-e^{-sy}\bigr)\dd y = \frac{w(s)}s \qquad(s>0).
+\]
+
+\emph{Step 2 (The function $w$ in the slit plane).} By the Weierstrass product for $1/\Gamma$,
+\begin{equation}\label{eq:w-product}
+  w(s) = \sqrt{2\pi s}\;e^{(\gamma-1)s}\,s^{s}\prod_{n\ge1}\Bigl(1+\frac{s}{n}\Bigr)e^{-s/n} = \sqrt{2\pi s}\,e^{\Phi(s)}, \qquad
+  \Phi(s) := s\log s + (\gamma-1)s + \Psi(s),
+\end{equation}
+where $\Psi(s):=\sum_{n\ge1}\bigl[\log(1+s/n)-s/n\bigr]$. The series converges normally on compact subsets of the slit plane $\mathbb C\setminus(-\infty,0]$ (powers via the principal logarithm): for $n>2|s|$ we have $|\log(1+z)-z|\le|z|^{2}$ for $|z|\le\tfrac12$, while for $n\le2|s|$ the elementary bound $|\log(1+z)-z|\le C|z|$ ($|z|\le2$, $1+z\notin(-\infty,0]$) gives $\le C|s|/n$; hence $|\Psi(s)|\le C|s|\log(2+|s|)$, and the same estimate shows analyticity by locally uniform convergence. In particular $\Psi$ is analytic near $0$ with $\Psi(0)=0$ and $\Psi(s)=-\frac{\zeta(2)}2s^{2}+\frac{\zeta(3)}3s^{3}-\cdots$. The right-hand side of \eqref{eq:w-product} is analytic in the slit plane and coincides with $1/\gstar(s)$ for $\ReE s>0$; we denote it again by $w$. Moreover $|w|$ is bounded in the closed right half-plane $\ReE s\ge0$: by Stirling's formula with error bounds (\cite[\S5.6]{DLMF}; here $|\arg s|\le\tfrac\pi2$), $|w(\sigma+i\tau)|\le C$ for $\sigma\ge0$.
+
+\emph{Step 3 (Hankel representation).} Fix $0<\delta<1$ and let $\mathcal H=\mathcal H_\delta$ be the Hankel contour that starts at $-\infty$ below the cut, runs along the lower shore $s=-u-i0$ to the circle $|s|=\delta$, encircles the origin once counterclockwise, and returns along the upper shore $s=-u+i0$ to $-\infty$. By \eqref{eq:w-product},
+$|w(s)/s|=\sqrt{2\pi}\,|s|^{-1/2}e^{\ReE\Phi(s)}$. On the shores $s=-u\pm i0$, $\ReE\Phi(-u)=-u\log u-(\gamma-1)u+\ReE\Psi(-u)\le-u\log u+C'u\log(2+u)\le-\tfrac12u\log u$ for $u\ge u_0$, by the estimate of Step 2; hence $\int_{\mathcal H}|w(s)/s|\,e^{\ReE s\,t}\dd|s|<\infty$ for every $t\ge0$. Therefore
+\[
+  \tilde T(t):=\frac{1}{2\pi i}\int_{\mathcal H}e^{st}\,\frac{w(s)}{s}\dd s
+\]
+is a continuous function of $t\ge0$, bounded for $t\ge1$, and $|\tilde T(t)|\le C(t^{-1/2}+1)$ for $0<t\le1$. For $\sigma>\delta$, Fubini's theorem is applicable, since $\int_{\mathcal H}\frac{|w(s)|}{|s|}\cdot\frac{\dd|s|}{\sigma-\ReE s}<\infty$ (on the circle $\ReE s\le\delta<\sigma$, on the shores the factor $e^{-\frac12u\log u}$ dominates). It gives
+\[
+  \int_0^{\infty}e^{-\sigma t}\,\tilde T(t)\dd t = \frac{1}{2\pi i}\int_{\mathcal H}\frac{w(s)}{s(\sigma-s)}\dd s = \frac{w(\sigma)}{\sigma},
+\]
+where the residue theorem was applied to the closed contour consisting of the part $|s|\le R$ of $\mathcal H$ followed by the arc $\{|s|=R,\ \ReE s\ge0\}$ traversed clockwise, which is positively oriented around the slit region between them; the only pole of the integrand there is $s=\sigma$, with residue $w(\sigma)/\sigma$, and the integral over the arc is $O(R^{-1})$ by the boundedness of $w$ in $\ReE s\ge0$ and $|s(\sigma-s)|^{-1}\le 2R^{-2}$ for $R\ge\sigma$. By Step 1 and the uniqueness of Laplace transforms of locally integrable functions of exponential order on $(0,\infty)$ (both sides are continuous), $\tilde T=T$, i.e.
+\begin{equation}\label{eq:T-hankel}
+  T(t) = \frac{1}{2\pi i}\int_{\mathcal H}e^{st}\,\frac{w(s)}{s}\dd s \qquad(t>0),
+\end{equation}
+for every $\delta\in(0,1)$; we may choose $\delta$ depending on $t$.
+
+\emph{Step 4 (Termwise integration).} Hankel's formula (\cite[\S5.9.1]{DLMF}) and its $\alpha$-derivative give, for any radius of $\mathcal H$,
+\[
+  \frac{1}{2\pi i}\int_{\mathcal H}e^{st}s^{\alpha}\dd s=\frac{t^{-\alpha-1}}{\Gamma(-\alpha)},\qquad
+  \frac{1}{2\pi i}\int_{\mathcal H}e^{st}s^{\alpha}\log s\,\dd s=\frac{\partial}{\partial\alpha}\frac{t^{-\alpha-1}}{\Gamma(-\alpha)}=\frac{t^{-\alpha-1}}{\Gamma(-\alpha)}\bigl(-\log t+\psi(-\alpha)\bigr),
+\]
+with $\psi=\Gamma'/\Gamma$ (the substitution $s\mapsto s/t$ along the contour reduces both to the contour of radius $1$). Near the origin $\Phi(s)=O(\delta\log(1/\delta))$; since $\Phi(s)=s\log s+O(s)$ with $\Psi(s)=O(s^{2})$ there, Taylor's formula $e^{\Phi}=1+\Phi+\tfrac{\Phi^{2}}2e^{\theta\Phi}$ yields
+\begin{equation}\label{eq:ePhi-expansion}
+  e^{\Phi(s)} = 1 + s\log s + (\gamma-1)s + s^{2}\log^{2}s\,G(s),
+\end{equation}
+where $G$ is bounded on $\mathcal H$: on the circle and on the shores with $u\le u_1$ this follows from $|\Phi|\le C\delta\log(1/\delta)$, respectively $|\Phi(s)|\le Cu\log(2+u)$, and the remainder $\tfrac12\Phi^{2}e^{\theta\Phi}$; for $u\ge u_1$ it follows from $|e^{\Phi(s)}|=|w(s)|/\sqrt{2\pi u}\le C u^{-1/2}$ and $|\Phi(s)|\le C u\log u$, so that $|e^{\Phi}-1-\Phi|\le C(1+u\log u)\le C' u^{2}\log^{2}u$.
+
+\emph{Step 5 (Main terms and remainder).} Inserting \eqref{eq:ePhi-expansion} into \eqref{eq:T-hankel} and integrating term by term,
+\[
+  T(t)=\sqrt{2\pi}\left[\frac{t^{-1/2}}{\Gamma(1/2)}+\frac{t^{-3/2}}{\Gamma(-1/2)}\bigl(-\log t+\psi(-1/2)\bigr)+(\gamma-1)\frac{t^{-3/2}}{\Gamma(-1/2)}\right]+R(t),
+\]
+where $R(t):=\sqrt{2\pi}\,\frac{1}{2\pi i}\int_{\mathcal H}e^{st}s^{3/2}\log^{2}s\,G(s)\dd s$. With $\Gamma(1/2)=\sqrt\pi$, $\Gamma(-1/2)=-2\sqrt\pi$, $\psi(-1/2)=2-\gamma-2\log2$,
+\[
+  \sqrt{2\pi}\,\frac{t^{-3/2}}{\Gamma(-1/2)}\bigl[-\log t+\psi(-1/2)+(\gamma-1)\bigr]=-\frac{t^{-3/2}}{\sqrt2}\bigl[-\log t+1-2\log2\bigr]=\frac{t^{-3/2}}{\sqrt2}\bigl(\log t+2\log2-1\bigr),
+\]
+which is \eqref{eq:tail-T} without the remainder. To estimate the remainder we use the freedom in the radius of $\mathcal H$: for a given $t>1$ we choose $\delta=1/t$. On the circle the integrand is $O\bigl(\delta^{3/2}\log^{2}\delta\bigr)$ and $|e^{st}|\le e^{\delta t}=e$; on the shores $|s^{3/2}\log^{2}s\,G(s)|\le Cu^{3/2}\log^{2}u$ and $|e^{st}|=e^{-ut}$. Hence
+\[
+  |R(t)|\le C\Bigl[t^{-5/2}\log^{2}t+\int_{1/t}^{\infty}e^{-ut}u^{3/2}\log^{2}u\,\dd u\Bigr],
+\]
+and the substitution $u=v/t$ gives $\int_{1/t}^{\infty}e^{-ut}u^{3/2}\log^{2}u\,\dd u=t^{-5/2}\int_{1}^{\infty}e^{-v}v^{3/2}\bigl(\log v-\log t\bigr)^{2}\dd v=O\bigl(t^{-5/2}\log^{2}t\bigr)$, using $(a-b)^{2}\le2a^{2}+2b^{2}$. This is \eqref{eq:tail-T}.
+
+\emph{Step 6 (Differentiation).} For fixed $\delta$, the integrand may be differentiated under the integral sign with respect to $t$ (for $t\ge t_1>0$ the derivative is dominated by $C|w(s)/s|\,|s|\,e^{\ReE s\,t_1}\in L^{1}(\mathcal H)$). Hence $T$ is $C^{1}$ on $(0,\infty)$, $T'=-k$, and
+$-k(t)=T'(t)=\frac{1}{2\pi i}\int_{\mathcal H}e^{st}w(s)\dd s$; expanding $e^{\Phi}$ as in \eqref{eq:ePhi-expansion} and integrating the main terms $s^{1/2}$ and $s^{3/2}\log s$, $s^{3/2}$ (with $\alpha=\tfrac12,\tfrac32$) gives
+\[
+  -k(t)=\sqrt{2\pi}\left[\frac{t^{-3/2}}{\Gamma(-1/2)}+\frac{t^{-5/2}}{\Gamma(-3/2)}\bigl(-\log t+\psi(-3/2)+(\gamma-1)\bigr)\right]+O\bigl(t^{-7/2}\log^{2}t\bigr),
+\]
+with $\Gamma(-3/2)=\tfrac{4\sqrt\pi}{3}$ and $\psi(-3/2)=\psi(-1/2)+\tfrac23=2-\gamma-2\log2+\tfrac23$, so that $\psi(-3/2)+\gamma-1=\tfrac53-2\log2$, which gives \eqref{eq:tail-k}. For \eqref{eq:tail-full}, expand $e^{\Phi}$ to order $N+1$ in $\Phi$ and $\Psi$ to order $N+1$ in $s$; the terms are finite combinations of $s^{m}(\log s)^{m'}$ with $1\le m'\le m\le N+1$, each of which integrates by the $\alpha$-derivative formula to $t^{-1/2-m}$ times a polynomial of degree at most $m$ in $\log t$ (so $\deg Q_m\le m$), and the remainder is bounded on the shores by $C u^{N+3/2}\log^{N+2}u\,e^{-ut}$ and on the circle by $C\delta^{N+3/2}\log^{N+2}\delta$, which gives $O(t^{-N-5/2}\log^{N+2}t)$ with $\delta=1/t$; its derivative is treated the same way with one more power of $u$.
+\end{proof}
+
+\begin{corollary}[Eventual monotonicity]\label{cor:k-monotone}
+There is $t_{0}<\infty$ such that $k$ is strictly decreasing on $[t_{0},\infty)$; in particular $k(t)\to0$ as $t\to\infty$, $k(t)\sim\frac{1}{\sqrt2}t^{-3/2}$ and $k$ is integrable on $[0,\infty)$.
+\end{corollary}
+
+\begin{proof}
+Let $h(t)$ denote the explicit two-term function on the right-hand side of \eqref{eq:tail-k}. By \eqref{eq:tail-full} with $N=1$ and its differentiated form, $k(t)-h(t)=O(t^{-7/2}\log^{2}t)$ and $k'(t)-h'(t)=O(t^{-9/2}\log^{2}t)$. Since $h(t)=\frac{1}{\sqrt2}t^{-3/2}\bigl(1+O(t^{-1}\log t)\bigr)$ and $h'(t)=h(t)\cdot\bigl(-\tfrac{3}{2t}+O(t^{-2}\log t)\bigr)=-\tfrac{3}{2\sqrt2}t^{-5/2}\bigl(1+o(1)\bigr)$ as $t\to\infty$, the error term is dominated by $|h'|$ for large $t$, so $k'<0$ there.
+\end{proof}
+
+\begin{numericalobservation}[Tail and recurrence]\label{num:kernel}
+(i) With $k$ computed independently from \eqref{eq:k-def} and from \eqref{eq:k-fourier} (the two agree to $10^{-18}$ or better for $t\le200$), the relative error $(k(t)-h(t))/h(t)$ of the two-term formula \eqref{eq:tail-k} is $-3.65\cdot10^{-2}$, $-1.80\cdot10^{-3}$, $5.7\cdot10^{-4}$, $4.4\cdot10^{-4}$, $1.4\cdot10^{-4}$, $5.1\cdot10^{-5}$, $1.7\cdot10^{-5}$ at $t=20,50,100,200,500,1000,2000$, to be compared with the scale $\log^{2}t/t^{2}=2.2\cdot10^{-2},6.1\cdot10^{-3},2.1\cdot10^{-3},7.0\cdot10^{-4},1.5\cdot10^{-4},4.8\cdot10^{-5},1.4\cdot10^{-5}$.
+(ii) For the recurrence \eqref{eq:recurrence-error} at $y=1$, the errors $B_{m}(y)-B(y)$ for $m=0,1,2,3,4,5$ are $-1.34\cdot10^{-2}$, $-9.63\cdot10^{-4}$, $-7.21\cdot10^{-5}$, $-5.50\cdot10^{-6}$, $-4.24\cdot10^{-7}$, $-3.29\cdot10^{-8}$, with successive ratios $0.0719$, $0.0749$, $0.0764$, $0.0771$, $0.0775$, increasing towards $p=0.0778629911\ldots$ from below, as predicted by \eqref{eq:recurrence-error} (the ratios are weighted averages of the numbers $1-w(n)\le p$). The alternating version \eqref{eq:recurrence-error-alt} gives $-1.01\cdot10^{-2}$, $-8.34\cdot10^{-4}$, $-5.30\cdot10^{-6}$ ($m=3$), $-2.54\cdot10^{-9}$ ($m=6$), with ratios decreasing towards $p$ from above.
+(iii) The kernel is positive and decreasing on all of $[0,\infty)$ (computed on a grid), with $k(0)=1/12$; whether it is decreasing on the whole half-line is not proved (Corollary~\ref{cor:k-monotone} gives it only for large $t$).
+\end{numericalobservation}
+
+\begin{proposition}[The power family $1-w^{\alpha}$; positivity of $2k-k*k$]\label{prop:k-alpha}
+Let $k^{*j}$ denote the $j$-fold convolution of $k\,\mathbf 1_{[0,\infty)}$ with itself, and let $k_{2}:=2k-k*k$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $0<\alpha\le1$ the function $s\mapsto1-w(s)^{\alpha}$ is completely monotone on $(0,\infty)$, and
+\begin{equation}\label{eq:k-alpha-series}
+  1-w(s)^{\alpha}=\sum_{j\ge1}(-1)^{j+1}\binom{\alpha}{j}\,\mathcal L[k^{*j}](s),\qquad (-1)^{j+1}\binom{\alpha}{j}\ge0 .
+\end{equation}
+\item The kernel $k_{2}$ is non-negative on $[0,\infty)$, $1-w^{2}=\mathcal L[k_{2}]$, and $w^{2}$ is a Bernstein function. Consequently, for every $0<\alpha\le2$ the function $1-w^{\alpha}$ is completely monotone: there is a probability measure $\nu_\alpha$ on $[0,\infty)$ with
+\begin{equation}\label{eq:k-alpha-nu}
+  \mathcal L[\nu_\alpha](s)=1-w(s)^{\alpha}\qquad(s>0),
+\end{equation}
+namely $\dd\nu_1=k\,\dd t$ and $\dd\nu_2=k_{2}\,\dd t$.
+\item For $\alpha>2$ there is no positive measure $\nu$ on $[0,\infty)$ with $\mathcal L[\nu](s)=1-w(s)^{\alpha}$.
+\end{enumerate}
+Whenever $\nu_\alpha$ exists it has total mass $1$ and
+\begin{equation}\label{eq:k-alpha-mean}
+  \int_0^{\infty}t\,\dd\nu_\alpha(t)=\lim_{s\downarrow0}\frac{w(s)^{\alpha}}{s}
+  =\begin{cases}2\pi,&\alpha=2,\\ +\infty,&0<\alpha<2,\end{cases}
+\end{equation}
+using $w(s)\sim\sqrt{2\pi s}$ as $s\downarrow0$. Thus the family is sharp at $\alpha=2$.
+\end{proposition}
+
+\begin{proof}
+(a) For $0<x<1$ and $0<\alpha<1$, $1-(1-x)^{\alpha}=\sum_{j\ge1}(-1)^{j+1}\binom{\alpha}{j}x^{j}$, where $\binom{\alpha}{j}=\frac{\alpha(\alpha-1)\cdots(\alpha-j+1)}{j!}$ has sign $(-1)^{j-1}$ (the $j-1$ factors $\alpha-1,\dots,\alpha-j+1$ are negative), so $(-1)^{j+1}\binom{\alpha}{j}\ge0$; for $\alpha=1$ only $j=1$ occurs. By the convolution theorem for one-sided Laplace transforms (legitimate since $k\in L^{1}(0,\infty)$, Lemma~\ref{lem:kernel}(c)), $\mathcal L[k]^{j}=\mathcal L[k^{*j}]$, which is completely monotone because $k^{*j}\ge0$. With $x=\mathcal L[k](s)=1-w(s)\in(0,1)$ the partial sums of \eqref{eq:k-alpha-series} are bounded by $1$, and so are those of every termwise derivative, since for a positive $f\in L^{1}(0,\infty)$ and $0<\varepsilon<s$,
+$\bigl|\frac{\dd^{n}}{\dd s^{n}}\mathcal L[f](s)\bigr|=\int_0^{\infty}t^{n}f(t)e^{-st}\dd t\le n!\,\varepsilon^{-n}\mathcal L[f](s-\varepsilon)$.
+Hence the sum in \eqref{eq:k-alpha-series} is completely monotone.
+
+(b) Write $w(s)=\sqrt{2\pi s}\;b(s)$ with $b(s):=e^{-s}s^{s-1}/\Gamma(s)$, and put
+$h(t):=\tfrac12-\tfrac1t+\frac1{e^{t}-1}$ ($t>0$), so that $\log\gstar(s)=\int_0^{\infty}h(t)\frac{e^{-st}}{t}\dd t$ by \eqref{eq:binet-laplace}. Then
+\[
+  \frac{w'}{w}=-(\log\gstar)'=\int_0^{\infty}h(t)e^{-st}\dd t=:\mathcal L[h](s).
+\]
+\emph{Step 1: $b^{\alpha}$ is completely monotone for every $\alpha>0$.} Since $h(0^{+})=0$ and $h(t)\to\tfrac12$ as $t\to\infty$, the function $\tilde h:=\tfrac12-h$ satisfies $\tilde h(0^{+})=\tfrac12$ and $\tilde h\ge0$; as $\int_0^\infty e^{-st}\dd t=1/s$,
+\[
+  (\log b)'=\frac{w'}{w}-\frac1{2s}=\mathcal L[h](s)-\mathcal L\bigl[\tfrac12\bigr](s)
+  =-\int_0^{\infty}\tilde h(t)e^{-st}\dd t=:-\mathcal L[\tilde h](s),
+\]
+with $\tilde h\in L^{1}(0,\infty)$. Hence $\frac{\dd}{\dd s}b^{\alpha}=-\alpha\,b^{\alpha}\mathcal L[\tilde h]$, and by Leibniz' rule and induction on $n$, the $n$-th derivative of $b^{\alpha}$ is $-\alpha$ times a sum of products of non-negative derivatives of $b^{\alpha}$ and of $\mathcal L[\tilde h]$, so $(-1)^{n}\frac{\dd^{n}}{\dd s^{n}}b^{\alpha}\ge0$.
+
+\emph{Step 2: $(w^{2})'$ is completely monotone.} Since $h(0^{+})=0$ and $h'\in L^{1}(0,\infty)$, integration by parts gives $\mathcal L[h](s)=\frac1s\mathcal L[h'](s)$; moreover $h'(t)=\frac1{t^{2}}-\frac{e^{t}}{(e^{t}-1)^{2}}=\frac1{t^{2}}-\frac1{4\sinh^{2}(t/2)}\ge0$ because $\sinh u\ge u$ for $u\ge0$. Therefore
+\[
+  (w^{2})'=2ww'=2w^{2}\mathcal L[h](s)=4\pi\,b(s)^{2}\,s\,\mathcal L[h](s)
+  =4\pi\,b^{2}\,\mathcal L[h'](s),
+\]
+a product of completely monotone functions, hence completely monotone.
+
+\emph{Step 3: Conclusion.} Since $(w^{2})'\ge0$ is completely monotone and $w^{2}$ is positive, $w^{2}$ is a Bernstein function \cite[Ch.~3]{SSV2012}; so is $(w^{2})^{\alpha/2}=w^{\alpha}$ for $0<\alpha\le2$, because $u\mapsto u^{\beta}$ is a Bernstein function for $0<\beta\le1$ and Bernstein functions are closed under composition \cite[Ch.~3]{SSV2012}. Since $w^{\alpha}(0^{+})=0$ and $w^{\alpha}$ is bounded, its L\'evy--Khintchine representation has the form $w^{\alpha}(s)=\int_0^{\infty}(1-e^{-st})\dd\nu_\alpha(t)$ with a positive measure $\nu_\alpha$; letting $s\to\infty$ gives $\nu_\alpha([0,\infty))=1$, and $1-w^{\alpha}(s)=\int_0^{\infty}e^{-st}\dd\nu_\alpha(t)$ is completely monotone, i.e. \eqref{eq:k-alpha-nu}. For $\alpha=2$, $1-w^{2}=2(1-w)-(1-w)^{2}=2\mathcal L[k]-\mathcal L[k]^{2}=\mathcal L[2k-k*k]$ by the convolution theorem, so $\nu_2$ has density $k_{2}$ by the uniqueness of Laplace transforms; in particular $k_{2}\ge0$. (For $0<\alpha\le1$, \eqref{eq:k-alpha-nu} follows also from (a), which needs no information on $k_{2}$.)
+
+(c) Suppose $\mathcal L[\nu]=1-w^{\alpha}$ with $\nu\ge0$. Then $\nu([0,\infty))=\lim_{s\to\infty}(1-w(s)^{\alpha})=1$, hence $w(s)^{\alpha}=\int_0^{\infty}(1-e^{-st})\dd\nu(t)$ and
+$\frac{w(s)^{\alpha}}{s}=\int_0^{\infty}\frac{1-e^{-st}}{s}\dd\nu(t)\to\int_0^{\infty}t\,\dd\nu(t)$ as $s\downarrow0$ by monotone convergence (the integrand increases to $t$). But $w(s)\sim\sqrt{2\pi s}$, so $w(s)^{\alpha}/s\sim(2\pi)^{\alpha/2}s^{\alpha/2-1}\to0$ for $\alpha>2$; hence $\int_0^{\infty}t\,\dd\nu(t)=0$, $\nu$ is concentrated at $\{0\}$, and $1-w^{\alpha}\equiv0$, a contradiction. The same monotone-convergence argument gives \eqref{eq:k-alpha-mean} whenever $\nu_\alpha$ exists.
+\end{proof}
+
+\begin{remark}[What the exponent $2$ means for the recurrence]\label{rem:k2-meaning}
+Since $1-w^{2}=\mathcal L[k_{2}]$ with $k_{2}\ge0$, the operator $2K-K^{2}=K(2I-K)$ is itself a positive kernel operator, i.e.\ $(K^{2}f)(y)\le2(Kf)(y)$ for every non-negative $f$. By \eqref{eq:k-alpha-mean} the measure $\nu_2$ (with density $k_{2}$) has a finite first moment $2\pi$, whereas $\nu_1$ (with density $k$, $k(t)\sim\tfrac1{\sqrt2}t^{-3/2}$ by Theorem~\ref{thm:k-tail}) has an infinite first moment: the positivity of $k_{2}$ is thus the analytic reason why the first moment of $1-w^{\alpha}$ diverges for $\alpha<2$ but not at $\alpha=2$.
+\end{remark}
+
+\begin{numericalobservation}[The density $k_{2}$]\label{num:k2}
+Numerically, $k_{2}(t)=2k(t)-(k*k)(t)$ is positive on $[0,\infty)$, e.g.\ $k_{2}(t)=0.1630,\ 0.1506,\ 0.1314,\ 0.0749,\ 0.0260$ at $t=\tfrac14,1,2,5,10$ (the convolution by Simpson's rule with $400$ nodes, $k$ from \eqref{eq:k-def}), and the complete monotonicity of $1-w^{2}$ is confirmed by $(-1)^{n}\frac{\dd^{n}}{\dd s^{n}}(1-w^{2})>0$ for $n\le6$ on $s\in[0.05,8]$ (\texttt{numerics/inv\_L5\_alpha.py}). The identities used in the proof of Proposition~\ref{prop:k-alpha}(b), $\frac{w'}{w}=\mathcal L[h]$, $(\log b)'=\log s-\psi(s)-\frac1s$ and $(w^{2})'=4\pi b^{2}\mathcal L[h']$, agree numerically to $10^{-8}$ or better (quadrature accuracy).
+\end{numericalobservation}
+
+
+
+% ---------------------------------------------------------------------------
 \subsection{Hypergeometric-$\mathcal{U}$ representations of $\Ye$ and $\Yo$}
 \label{sec:hyperU}
 

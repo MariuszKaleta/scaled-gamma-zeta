@@ -65,7 +65,7 @@ Uwaga 2.17 (`rem:conjC`): słaba jednoimodalność w dużych nieparzystych lukac
 ### E. Reprezentacje stałych $\gamma_n^*$ poza tekstem (analiza 2026-12-18, decyzja autora: punkt 1 w tekście, reszta tutaj)
 
 Punkt 1 (funkcja Bineta i pełna monotoniczność $\log\gstar$) **został dodany do tekstu** jako `rem:binet` w `ch1_master.tex`
-(bezpośrednio po dowodzie `thm:bernstein`). Poniższe punkty są zweryfikowane numerycznie, ale nie zostały wpisane do monografii;
+(bezpośrednio po dowodzie `thm:bernstein`). Punkty 2–6 poniżej są zweryfikowane numerycznie, ale nie zostały wpisane do monografii; punkt 7 został wpisany do tekstu 2026-12-20 (patrz niżej);
 skrypty sprawdzające leżą poza repozytorium (`%TEMP%\opencode\stieltjes_final.py`, `stieltjes_final2.py`, `binet2.py`, `em_deriv.py`, `hyp5b.py`).
 Oznaczenia: $w:=1/\gstar$, $R(s):=\zst(s)-\zeta(s)=\sum_{k\ge1}k^{-s}(w(k)-1)$ (holomorficzna dla $\Re s>0$), $\gamma_n^*=(-1)^nR^{(n)}(1)+\gamma_n$.
 
@@ -106,18 +106,38 @@ Oznaczenia: $w:=1/\gstar$, $R(s):=\zst(s)-\zeta(s)=\sum_{k\ge1}k^{-s}(w(k)-1)$ (
 6. **Porażki / ślepe uliczki:** tożsamość $\zst(s)=\sqrt{2\pi}\int_0^\infty b(x)x^{1/2-s}dx$ jest **fałszywa** (przemienne $\rho\ne\Lap[b]$);
    $\sum_jd_j\zeta^{(n)}(j+1)$ po wszystkich $j$ jest rozbieżny — uczciwa jest tylko skończona drabina `eq:gamstar-ladder`.
 
-7. **Przenoszenie klasycznych reprezentacji $\gamma_n$ (Wikipedia: Jensen–Franel, Hermite, Fermi, cosh², Cauchy, Israilov, Connon–Blagouchine–Coppo, Gregory) na $\zst$** (2026-12-18):
-   każdy klasyczny wzór powstaje z formuły sumacyjnej zastosowanej do $\sum k^{-s}$; ta sama formuła działa na $R(s)=\sum k^{-s}(w(k)-1)$,
-   bo $w(k)-1=O(1/k)$. Zweryfikowane numerycznie (kontrole klasyczne: JF, cosh², Fermi, Hermite dla $a=\tfrac12,\tfrac32,\tfrac13$ — wszystkie zgodne):
-   - **Gwiazdkowy wzór Hermite'a** (nowy obiekt: stałe Hurwitza–Stieltjesa gwiazdkowe $\gamma_n^*(a)$ funkcji $\zst(s,a)=\sum_{k\ge0}(k+a)^{-s}w(k+a)$):
-     $\gamma_n^*(a)=\gamma_n(a)+\Bigl[\int_0^\infty\frac{(\log(x+a))^n(w(x+a)-1)}{x+a}dx+\frac{(\log a)^n(w(a)-1)}{2a}
-     +i\!\int_0^\infty\!\frac{g(iy)-g(-iy)}{e^{2\pi y}-1}dy\Bigr]$, $g(u)=\frac{(\log(u+a))^n(w(u+a)-1)}{u+a}$;
-     zgodność ze szeregiem $\gamma_n(a)+\sum_k\frac{(\log(k+a))^n(w(k+a)-1)}{k+a}$: $4\cdot10^{-5}$…$5\cdot10^{-4}$ ($a=1,\tfrac12,\tfrac32,\tfrac13$, $n\le2$; reszta to kwadratura).
-     Spełniają rekurencję $\gamma_n^*(a+1)=\gamma_n^*(a)-(\log a)^nw(a)/a$.
-   - **Gwiazdkowa eta** $\eta_*(s)=\sum(-1)^{k-1}k^{-s}w(k)$: naprzemienny Abel–Plana ma jądro $\tfrac1{2\sinh\pi y}$ (nie Fermiego!):
-     $\eta_*(s)=\frac{w(1)}2+i\int_0^\infty\frac{(1+iy)^{-s}w(1+iy)-(1-iy)^{-s}w(1-iy)}{2\sinh\pi y}dy$; zgodność $1.3\cdot10^{-10}$ ($s=1.3$), $7\cdot10^{-10}$ ($s=1.1$).
-     Uwaga strukturalna: $\eta_*\ne(1-2^{1-s})\zst$, bo $w(2m)\ne c\,w(m)$ — tożsamość duplikacji nie przenosi się.
-   - **Cauchy na okręgu $\lvert s-1\rvert=1$ nie przenosi się**: biegun $\zst$ w $s=0$ leży na okręgu (promień zbieżności $=1$).
-     Wersja z odjętym biegunem ($r<1$, $d_1=-1/12$): $\gamma_n^*=d_1n!+\frac{(-1)^nn!}{2\pi r^n}\int_0^{2\pi}e^{-nix}\bigl[\zst(1+re^{ix})-\frac{d_1}{1+re^{ix}}\bigr]dx$ (nie liczona).
-   - **cosh² (Blagouchine) nie przenosi się przez proste podstawienie** $w(\tfrac12+ix)$: różnice $7.6\cdot10^{-2}$ ($n=0$), $8.2\cdot10^{-2}$ ($n=1$).
-   - Szeregi dwumianowe/Gregory'ego/Hardy'ego: formalnie przenoszą się, nie testowane (wolna zbieżność, silna kancelacja).
+7. **Przenoszenie klasycznych reprezentacji $\gamma_n$ (Wikipedia: Jensen–Franel, Hermite, Fermi, cosh², Cauchy, Israilov, Connon–Blagouchine–Coppo, Gregory) na $\zst$** (analiza 2026-12-18; korekta błędów i wpisanie do tekstu 2026-12-20):
+    każdy klasyczny wzór powstaje z formuły sumacyjnej zastosowanej do $\sum k^{-s}$; ta sama formuła działa na $R(s)=\sum k^{-s}(w(k)-1)$, bo $w(k)-1=O(1/k)$.
+    **Stan:** materiał **został wpisany do monografii** jako `sec:muphi-star`, `sec:divisor-star`, `sec:growth-star` i `sec:hurst` na końcu `ch2_zst.tex`
+    (oraz nowe wiersze `tab:analogs`). Poniższe punkty odnotowują błędy pierwotnej analizy i ich korekty; obowiązują wartości z tekstu.
+    - **Gwiazdkowy wzór Hermite'a i stałe Hurwitza–Stieltjesa gwiazdkowe $\gamma_n^*(a)$** (`prop:hurst-stieltjes`, `eq:gamstar-a-hermite`):
+      $\gamma_n^*(a)=\gamma_n(a)+\int_0^\infty f_a(u)\,du+\frac{f_a(0)}2+i\int_0^\infty\frac{f_a(iy)-f_a(-iy)}{e^{2\pi y}-1}dy$, $f_a(u)=\frac{(\log(u+a))^n(w(u+a)-1)}{u+a}$.
+      Zgodność szeregu `eq:gamstar-a-series`, drabiny `eq:gamstar-a-ladder` i wzoru Hermite'a: co najmniej $15$ cyfr dla $a\in\{\tfrac13,\tfrac12,1,\tfrac32,2\}$, $n\le3$.
+      Pierwotna rozbieżność $10^{-4}$…$10^{-3}$ **nie była cechą wzoru**, lecz błędem `mp.quad` na przedziale $[10,\infty]$ (całka Abel–Plany);
+      po całkowaniu z jawnym ogonem zgodność $\le5.2\cdot10^{-16}$. Rekurencja $\gamma_n^*(a+1)=\gamma_n^*(a)-(\log a)^nw(a)/a$ to `eq:gamstar-a-recurrence`.
+    - **Wzór Cauchy'ego na okręgu $|s-1|=1$ nie przenosi się** (biegun $\zst$ w $s=0$ leży na okręgu, promień zbieżności $=1$).
+      Wersja z odjętym biegunem na okręgu $r<1$ **jest liczona i zgodna** (to jedna z dróg w `ex:hurst-values` i `ex:hurst-c-values`).
+    - **Odpowiednik Lercha**: tożsamość $\partial_s\zeta(0,a)=\log\Gamma(a)-\tfrac12\log2\pi$ żyje w **$c_1(a)$** (współczynnik przy $s$ w rozwinięciu Laurentego w $s=0$),
+      **nie** w $c_0(a)$; poprawki to $\gamma_1(a)/12$ i suma resztowa (`prop:hurst-laurent`, `eq:hurst-c1`). Dla dużego $a$:
+      $\Delta(a)=c_1(a)-\partial_s\zeta(0,a)=-\frac{(\log a)^2}{24}+\frac{11\log a-1}{288a}+O\bigl(\frac{(\log a)^2}{a^2}\bigr)$ (`eq:hurst-delta-asym`).
+    - **Brak wzoru duplikacji**: $w(2x)=w(x)^2\sqrt x\,\Gamma(x)/\Gamma(x+\tfrac12)$ (`eq:hurst-w2x`), więc
+      $\zst(s,a)-2^{-s}[\zst(s,\tfrac a2)+\zst(s,\tfrac{a+1}2)]=\tfrac1{12}\zeta(s+1,a)+O(\zeta(\sigma+2,a))\ne0$ (`rem:hurst-duplication`).
+    - **Gwiazdkowa eta przesunięta** $\eta_*(s,a)=\sum_{k\ge0}(-1)^k(k+a)^{-s}w(k+a)$ (dla $a=1$ daje dokładnie `eta_*` z tekstu, bez zmiany znaku);
+      naprzemienny Abel–Plana ma jądro $\tfrac1{2\sinh\pi y}$ (nie Fermiego). **Tożsamość $\eta_*(s)=(1-2^{1-s})\zst(s)$ jest fałszywa.**
+      Poprawna jest wersja z dwuskalowym defektem $D(s)=\sum_{k\ge1}(w(k)-w(2k))k^{-s}$ (meromorficzna, bieguny $1-j$, $j\ge1$, o resztach $d_j(1-2^{-j})$):
+      $\eta_*(s)=(1-2^{1-s})\zst(s)+2^{1-s}D(s)$, $D(1)=-0.06353687332431569145\ldots$, $\eta_*(1)=\log2+D(1)=0.62961030723562961766\ldots$ (`prop:hurst-eta`).
+    - **Sumy $\sum(\zst(n)-1)$ rozbiegają się** (bo $\zst(n)\to w_1\ne1$). Poprawna rodzina odejmuje $w_1=w(1)=\sqrt{2\pi}/e=0.92213700889578911688\ldots$:
+      $\sum_{n\ge2}(\zst(n)-w_1)=0.97111365994778011851\ldots$, $\sum_{n\ge2}(-1)^n(\zst(n)-w_1)=0.48818175484801108579\ldots$,
+      $\sum_{n\ge1}(\zst(2n)-w_1)=0.72964770739789560215\ldots$ (`prop:hurst-sums`, `ex:hurst-sums`).
+    - **cosh² (Blagouchine) nie przenosi się przez proste podstawienie** $w(\tfrac12+ix)$: różnice $7.6\cdot10^{-2}$ ($n=0$), $8.2\cdot10^{-2}$ ($n=1$).
+    - Szeregi dwumianowe/Gregory'ego/Hardy'ego: formalnie przenoszą się, nie testowane (wolna zbieżność, silna kancelacja).
+
+8. **Punkty otwarte pozostawione w nowych podrozdziałach (2026-12-20)**, do ewentualnej dalszej pracy:
+     - `thm:divisor-mellin` (tozamosc iloczynowa Mellina) **jest udowodniona dla Re s > 1** (2026-12-20; dowod przez tw. Tonellego: iloczyn dwoch całek Mellina, podstawienie v = t u, zamiana rzedu calkowania, wszystko nieujemne i skonczone). Poprzednia wersja byla oznaczona jako formalna, bo subagent szedl przez rozwiniecie (e^{v/h}-1)^{-1} = suma e^{-mv/h}, ktore nie jest potrzebne.
+       **Otwarta pozostaje** tylko asymptotyka jadra W(v) przy v -> 0+ (`conj:divisor-Q-asym`; kappa_W = gamma*_0 - gamma - 2 log 2, c^W_{1/2} = -(2/3) sqrt(pi) zeta(1/2)): kappa_W nie ma wyprowadzenia, c^W_{1/2} pochodzi heurystycznie od rho(t) = (2t)^{-1/2} - 2/3 + O(t^{1/2}).
+    - `cor:muphi-phi` ($\Phi^*(x)=\Omega_\pm(x^b)$) jest warunkowe wobec hipotezy (H): $\zst$ bez zer w pasie $0<\Re s\le\Theta_*-1$; numerycznie brak zer dla $|\Im s|\le300$ (`obs:muphi-H`), bez dowodu.
+    - Pełna uniwersalność Voronina dla $\zst$ nie jest udowodniona; udowodniona jest tylko wersja z ustaloną tolerancją (`rem:growth-universality`).
+    - Problem dywizorów gwiazdkowych: jedyna udowodniona ocena to $O(\sqrt x\log x)$; brak wzoru sumacyjnego Voronoi dla $\sigma_*$ (`thm:divisor-star`(v)).
+     - W `prop:growth-lindelof-moments` klasyczne wyniki sa teraz cytowane: dodano pozycje `Titchmarsh1986`, `Ingham1926`, `HardyLittlewood1923`, a takze `Voronin1975`, `Bagchi1981`, `Landau1909`, `Hurwitz1882` (2026-12-20).
+     - Skrypty liczbowe dla nowych podrozdzialow **zostaly skopiowane do numerics/** (prefiks `ch2_`: `ch2_zst_common.py`, `ch2_star_*.py`, `ch2_prod_*.py`, `ch2_lindelof_grid.py`, `ch2_meansquare*.py`, `ch2_afe_*.py`, `ch2_stieltjes_check.py`, `ch2_left_halfplane.py`, `ch2_hurst_*.py`), uruchomione i odwzorowane na liczby w tekscie. Przy przenoszeniu poprawiono bledy skryptow roboczych (klasyczne sito tylko do sqrt(N), waga w(n) w float64, falszywy ogon e_1 <= 1/(180 n^3), D(1), suma naprzemienna, przesuniecie o 1 w szeregu Eulera-Hassego `eq:hurst-eta-hasse`) i zaktualizowano wartosci w tekscie (m.in. M(10^7) = 1037, M*(10^7) = 2254.66...).
+    - Skrypty liczbowe dla nowych podrozdziałów leżą poza repozytorium (`%TEMP%\opencode\`) **zostały skopiowane do `numerics/`** (prefiks `ch2_`: `ch2_zst_common.py`, `ch2_star_*.py`, `ch2_prod_*.py`, `ch2_lindelof_grid.py`, `ch2_meansquare*.py`, `ch2_afe_*.py`, `ch2_stieltjes_check.py`, `ch2_left_halfplane.py`, `ch2_hurst_*.py`) i przetestowane; uwagi liczbowe w tekście wskazują skrypty. Przy przenoszeniu poprawiono błędy skryptów roboczych (sito klasyczne, float64 waga w(n), błędny ogon e₁, D(1), suma naprzemienna, przesunięcie o 1 w szeregu Eulera–Hassego `eq:hurst-eta-hasse`) i zaktualizowano wartości w tekście.
