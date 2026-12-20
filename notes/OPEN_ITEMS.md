@@ -134,7 +134,7 @@ Oznaczenia: $w:=1/\gstar$, $R(s):=\zst(s)-\zeta(s)=\sum_{k\ge1}k^{-s}(w(k)-1)$ (
 
 8. **Punkty otwarte pozostawione w nowych podrozdziałach (2026-12-20)**, do ewentualnej dalszej pracy:
      - `thm:divisor-mellin` (tozamosc iloczynowa Mellina) **jest udowodniona dla Re s > 1** (2026-12-20; dowod przez tw. Tonellego: iloczyn dwoch całek Mellina, podstawienie v = t u, zamiana rzedu calkowania, wszystko nieujemne i skonczone). Poprzednia wersja byla oznaczona jako formalna, bo subagent szedl przez rozwiniecie (e^{v/h}-1)^{-1} = suma e^{-mv/h}, ktore nie jest potrzebne.
-       **Otwarta pozostaje** tylko asymptotyka jadra W(v) przy v -> 0+ (`conj:divisor-Q-asym`; kappa_W = gamma*_0 - gamma - 2 log 2, c^W_{1/2} = -(2/3) sqrt(pi) zeta(1/2)): kappa_W nie ma wyprowadzenia, c^W_{1/2} pochodzi heurystycznie od rho(t) = (2t)^{-1/2} - 2/3 + O(t^{1/2}).
+       **Otwarta pozostaje** tylko asymptotyka jadra W(v) przy v -> 0+ (`conj:divisor-Q-asym`; kappa_W = gamma*_0 - gamma - 2 log 2, c^W_{1/2} = -(2/3) sqrt(pi) zeta(1/2)): kappa_W nie ma wyprowadzenia, c^W_{1/2} pochodzi heurystycznie od rho_{W_0}(t) = (2t)^{-1/2} - 2/3 + O(t^{1/2}).
     - `cor:muphi-phi` ($\Phi^*(x)=\Omega_\pm(x^b)$) jest warunkowe wobec hipotezy (H): $\zst$ bez zer w pasie $0<\Re s\le\Theta_*-1$; numerycznie brak zer dla $|\Im s|\le300$ (`obs:muphi-H`), bez dowodu.
     - Pełna uniwersalność Voronina dla $\zst$ nie jest udowodniona; udowodniona jest tylko wersja z ustaloną tolerancją (`rem:growth-universality`).
     - Problem dywizorów gwiazdkowych: jedyna udowodniona ocena to $O(\sqrt x\log x)$; brak wzoru sumacyjnego Voronoi dla $\sigma_*$ (`thm:divisor-star`(v)).

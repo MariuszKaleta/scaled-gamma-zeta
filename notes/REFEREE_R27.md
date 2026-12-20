@@ -63,7 +63,9 @@ Bez zarzutu: promień $\sqrt{1+\pi^2}$ i punkt (iii) Tw. 2.57; reszta AFE (`eq:g
 
 Uwaga: $\eta_*(-2),\eta_*(-4),\eta_*(-6)\ne0$ używane w Tw. 2.61(ii) są sprawdzone tylko numerycznie; dowodu w tekście nie ma (nie jest to błąd, bo tekst sam mówi „numerically" — ale patrz propozycja P3).
 
-## 5. Propozycje dla autora (odchudzenie; nie wprowadzałem)
+## 5. Propozycje dla autora (odchudzenie) — WPROWADZONE w R28
+
+*Status (2026-12-20): propozycje P1–P4 zostały wprowadzone w rundzie R28 (`notes/REFEREE_R28.md`); poniżej oryginalne brzmienie propozycji. P4 zrealizowano przez istniejącą nazwę $\rho_{W_0}$ zamiast nowej $\rho_{\mathrm{st}}$; `num:kernel` pozostał bez zmian (wszystkie liczby są nośne).*
 
 - **P1.** `rem:muphi-numerics`, `rem:growth-numerics`, `rem:divisor-mellin-status`, `num:kernel` — długie opisy błędów numerycznych; część można przenieść do `numerics/` jako docstringi skryptów. Podwójne statusy: Tw. 2.75(iv)/(v) i `rem:Q-status` powtarzają to samo zdanie o statusie.
 - **P2.** Sekcja 2.6 jest teraz bardzo długa; sugerowany podział (z R22): „Classical Representations of $\zeta$ and Their Analogs for $\zst$" jako osobna sekcja.
