@@ -14,6 +14,26 @@ From Definition~\ref{def:Yfamily} and Theorem~\ref{thm:C0-tetra}, dividing $\Ye(
 \end{equation}
 and equivalently $\Yo(1/s)/\Ye(1/s) = 2Q(1+s,s) - 1 = 2\,\Prob(\mathrm{Pois}(s) \le s) - 1$ for $s \in \N$ (since $Q(1+n,n) = e^{-n}\sum_{k=0}^n n^k/k!$).
 
+\begin{lemma}[Convergence of the canonical product]\label{lem:phiW-conv}
+Let $H_n:=\{-n-1<\ReE s<-n,\ \ImE s>0\}$ and let $(s_n)_{n\ge1}$ be any sequence with $s_n\in H_n$ (no simplicity, no exhaustiveness, no asymptotics assumed). Then $\sum_{n\ge1}|s_n|^{-2}\le\tfrac{\pi^2}6<\infty$, and
+\[
+  \Phi_{\mathrm{W}}(s):=e^{-2s}\prod_{n\ge1}g_n(s),\qquad g_n(s):=\Bigl(1-\frac{s}{s_n}\Bigr)e^{s/s_n}\Bigl(1-\frac{s}{\overline{s_n}}\Bigr)e^{s/\overline{s_n}},
+\]
+converges absolutely and locally uniformly on $\C$ to an entire function of order $1$, real on $\R$, whose zeros are exactly the points $s_n$ and $\overline{s_n}$ (with multiplicities), with $\Phi_{\mathrm{W}}(0)=1$ and $\Phi_{\mathrm{W}}'(0)=-2$.
+\end{lemma}
+
+\begin{proof}
+Since $\ReE s_n\in(-n-1,-n)$ we have $|s_n|\ge|\ReE s_n|>n$; in particular $s_n\ne0$ and $\sum_n|s_n|^{-2}\le\sum_n n^{-2}=\pi^2/6$. Put $E(u):=(1-u)e^{u}$. For $|u|\le\tfrac12$,
+\[
+  \Log E(u)=\Log(1-u)+u=-\sum_{k\ge2}\frac{u^k}{k},\qquad |\Log E(u)|\le\frac{|u|^2}{2(1-|u|)}\le|u|^2,
+\]
+and, since $E(u)=e^{u}(1-u)=1-\sum_{k\ge2}\frac{k-1}{k!}u^k$, also $|E(u)-1|\le\frac12\sum_{k\ge2}|u|^k\le|u|^2$. Hence for $|s|\le|s_n|/2$ both $E(s/s_n)$ and $E(s/\overline{s_n})$ lie in the disc $\{|z-1|\le\tfrac14\}$, so the sum of their arguments has modulus $<\pi$ and the principal logarithm of $g_n(s)$ is the sum of the principal logarithms:
+\begin{equation}\label{eq:logbound}
+  |\Log g_n(s)|\le\frac{2|s|^2}{|s_n|^2},\qquad |g_n(s)-1|\le\frac{2|s|^2}{|s_n|^2}.
+\end{equation}
+Fix $R>0$. For $n\ge N_R:=\lceil2R\rceil$ we have $|s_n|>n\ge2R$, so \eqref{eq:logbound} applies for all $|s|\le R$ and $\sum_{n\ge N_R}\sup_{|s|\le R}|\Log g_n(s)|\le2R^2\sum_{n\ge N_R}n^{-2}<\infty$. Thus $\sum_{n\ge N_R}\Log g_n(s)$ converges absolutely and uniformly on $|s|\le R$, to a holomorphic function $L_R$, and the tail product $\prod_{n\ge N_R}g_n(s)=e^{L_R(s)}$ converges locally uniformly and does not vanish on $|s|\le R$. Multiplying by the finite entire product $e^{-2s}\prod_{n<N_R}g_n(s)$, the partial products converge locally uniformly on $|s|\le R$; as $R$ is arbitrary, $\Phi_{\mathrm{W}}$ is entire, and $\sum_n|g_n(s)-1|\le2|s|^2\sum_n|s_n|^{-2}<\infty$ locally uniformly, i.e.\ the convergence is absolute. Each $g_n$ is entire with simple zeros exactly at $s_n$ and $\overline{s_n}$, and the tail product does not vanish on $|s|\le R$; hence the zeros of $\Phi_{\mathrm{W}}$ in $|s|\le R$ are exactly the $s_n,\overline{s_n}$ with $n<N_R$, and, $R$ being arbitrary, this holds on $\C$. Since $E(u)=1+O(u^2)$, \eqref{eq:logbound} gives $g_n(s)=1+O(s^2)$ uniformly in $n$ for small $|s|$, whence $\Phi_{\mathrm{W}}(s)=e^{-2s}\exp(O(s^2))=1-2s+O(s^2)$, i.e.\ $\Phi_{\mathrm{W}}(0)=1$ and $\Phi_{\mathrm{W}}'(0)=-2$; for real $s$ the two factors of $g_n(s)$ are conjugate, so $\Phi_{\mathrm{W}}$ is real on $\R$. Finally $|s_n|\asymp n$ (from $|s_n|>n$ and \eqref{eq:yo-ladder}), so the exponent of convergence of $(s_n)$ is $1$ and $\sum|s_n|^{-1}=\infty$; the genus-$1$ canonical product of such a sequence is an entire function of order $1$ (Boas, \emph{Entire Functions}, \S2.1), and genus $1$ is the minimal genus for absolute convergence.
+\end{proof}
+
 \begin{theorem}[Zeros of $\Yo$ as Gamma-median fixed points and Hadamard obstruction]\label{thm:yo-zeros}
 Let $\Upsilon(s) := \Yo(1/s)/\Ye(1/s) = 2Q(1+s,s) - 1$, with $Q$ analytically continued in the principal branch. Then:
 \begin{enumerate}[label=(\roman*)]
@@ -26,14 +46,14 @@ Consequently $\Upsilon$ admits no Hadamard product representation: let
 \[
   \Phi_{\mathrm{W}}(s) := e^{-2s}\prod_{n \ge 1}\bigl[(1-s/s_n)e^{s/s_n}\,(1-s/\overline{s_n})e^{s/\overline{s_n}}\bigr],
 \]
-where the $s_n$ are the points of \eqref{eq:yo-ladder} paired with their conjugates (legitimate since $\Upsilon(\overline{s}) = \overline{\Upsilon(s)}$). Assume that the $s_n,\overline{s_n}$ exhaust the zeros of $\Upsilon$ (a numerical observation, Observation~\ref{obs:yo-ladder}, not proved here) and that the product converges; then $\Phi_{\mathrm{W}}$ is an entire function with the same zeros and the same $1$-jet ($\Upsilon(0)=1$, $\Upsilon'(0)=-2$) as $\Upsilon$, yet $\Phi_{\mathrm{W}}(s) \ne \Upsilon(s)$. The same obstruction applies to $\Yo$ itself, for which the additional factor $\gstar(s)$ in $\Yo(1/s)=\gstar(s)\Upsilon(s)$ has to be taken into account.
+where the $s_n$ are the points of \eqref{eq:yo-ladder} paired with their conjugates (legitimate since $\Upsilon(\overline{s}) = \overline{\Upsilon(s)}$); the product converges to an entire function of order $1$ for any choice of $s_n\in H_n$ (Lemma~\ref{lem:phiW-conv}). Assume that the $s_n,\overline{s_n}$ exhaust the zeros of $\Upsilon$ (a numerical observation, Observation~\ref{obs:yo-ladder}, not proved here); then $\Phi_{\mathrm{W}}$ is an entire function with the same zeros and the same $1$-jet ($\Upsilon(0)=1$, $\Upsilon'(0)=-2$) as $\Upsilon$, yet $\Phi_{\mathrm{W}}(s) \ne \Upsilon(s)$. The same obstruction applies to $\Yo$ itself, for which the additional factor $\gstar(s)$ in $\Yo(1/s)=\gstar(s)\Upsilon(s)$ has to be taken into account.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 (i) The identification of the zeros with $Q(1+s,s) = \tfrac12$ is \eqref{eq:closure-P} (for real $s>0$, these are the fixed points of the median by definition of $m_\Gamma$). The value at the negative integers: $Q(1-n,-n) = \Gamma(1-n,-n)/\Gamma(1-n) = 0$, since $\Gamma(1-n,-n) = (-n)^{1-n}\mathrm{E}_n(-n)$ is finite, where $\mathrm{E}_n(z)=\int_1^\infty e^{-zt}t^{-n}\dd t$ is the generalised exponential integral (DLMF \cite[Eq.~(8.4.13)]{DLMF}) while $\Gamma(1-n)$ has a pole; equivalently, with $\gamma^{*}(a,z) = \sum_{k\ge0}\frac{(-z)^k}{k!\,(a+k)\,\Gamma(a)}$ (entire in $a$, real for real $a,z$) one has $P(a,z) = z^a\gamma^{*}(a,z)$, in particular $\gamma^{*}(-n,z) = z^n$ (DLMF \cite[Eq.~(8.4.12)]{DLMF}), so $P(1-n,-n) = (-n)^{1-n}(-n)^{n-1} = 1$ and $\Upsilon(-n) = 1 - 2P(1-n,-n) = -1$. Absence of real zeros on the cut: for $s = -x < 0$ with $x \notin \Z$ the principal branch ($\log s = \log x + i\pi$) gives $P(1-x,-x) = x^{1-x}\,e^{i\pi(1-x)}\,\gamma^{*}(1-x,-x)$ with $\gamma^{*}(1-x,-x) \in \R$. If $\Upsilon(-x) = 1 - 2P(1-x,-x) = 0$, then $P(1-x,-x) = \tfrac12$, so $\ImE P = x^{1-x}\,\gamma^{*}(1-x,-x)\,\sin(\pi(1-x)) = 0$; since $\sin(\pi(1-x)) \neq 0$, this forces $\gamma^{*}(1-x,-x) = 0$ and hence $P(1-x,-x) = 0$, a contradiction.
 
-(ii) Expanding $\gamma(1+s,s) = s^{1+s}\sum_{k\ge0}\frac{(-s)^k}{k!(1+s+k)}$ and dividing by $\Gamma(1+s) = 1 - \gamma s + O(s^2)$ gives $P(1+s,s) = s + s^2\log s + (\gamma - \tfrac32)s^2 + O(s^3\log^2 s)$ (the $s^3$ term carries $s^3\log^2 s$ from the second order of $s^{1+s} = s\,e^{s\log s}$); substituting into $\Upsilon = 1 - 2P$ yields \eqref{eq:phi-jet}. For the product, each factor $(1-s/s_n)e^{s/s_n}$ has value $1$ and derivative $-1/s_n+1/s_n=0$ at $s=0$, so, with the $-2$ coming entirely from the prefactor $e^{-2s}$, $\Phi_{\mathrm{W}}(0)=1$ and $\Phi_{\mathrm{W}}'(0)=-2$; under the stated exhaustion and convergence assumptions $\Phi_{\mathrm{W}}$ is thus an entire function with the same zeros and the same $1$-jet as $\Upsilon$ (by \eqref{eq:phi-jet}). Since $\Phi_{\mathrm{W}}$ is entire whereas $\Upsilon''(s) = -4\log s + O(1)$ diverges at $s=0$, $\Upsilon \neq \Phi_{\mathrm{W}}$.
+(ii) Expanding $\gamma(1+s,s) = s^{1+s}\sum_{k\ge0}\frac{(-s)^k}{k!(1+s+k)}$ and dividing by $\Gamma(1+s) = 1 - \gamma s + O(s^2)$ gives $P(1+s,s) = s + s^2\log s + (\gamma - \tfrac32)s^2 + O(s^3\log^2 s)$ (the $s^3$ term carries $s^3\log^2 s$ from the second order of $s^{1+s} = s\,e^{s\log s}$); substituting into $\Upsilon = 1 - 2P$ yields \eqref{eq:phi-jet}. For the product, each factor $(1-s/s_n)e^{s/s_n}$ has value $1$ and derivative $-1/s_n+1/s_n=0$ at $s=0$, so, with the $-2$ coming entirely from the prefactor $e^{-2s}$, $\Phi_{\mathrm{W}}(0)=1$ and $\Phi_{\mathrm{W}}'(0)=-2$; by Lemma~\ref{lem:phiW-conv} $\Phi_{\mathrm{W}}$ is entire with zeros exactly $s_n,\overline{s_n}$, so under the exhaustion assumption it has the same zeros and the same $1$-jet as $\Upsilon$ (by \eqref{eq:phi-jet}). Since $\Phi_{\mathrm{W}}$ is entire whereas $\Upsilon''(s) = -4\log s + O(1)$ diverges at $s=0$, $\Upsilon \neq \Phi_{\mathrm{W}}$.
 \end{proof}
 
 \begin{remark}[Heuristic: the erfc--Stokes balance; not used below]\label{rem:erfc-stokes}

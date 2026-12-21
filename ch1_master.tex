@@ -70,8 +70,70 @@ Define $q(p) := p\coth p - 1$ and the \emph{master action}
   = \sum_{n=1}^{\infty}\frac{2^{2n}B_{2n}}{(2n)!}\left(1 + \frac{1}{2n}\right)p^{2n}
   = \frac{p^2}{2} - \frac{p^4}{36} + \frac{p^6}{405} - \cdots \qquad (|p| < \pi).
 \end{equation}
-Note that $\G'(p) = \frac{q(p)}{p} + q'(p)$ and $\G$ is strictly increasing on $(0,\infty)$ with $\G(0)=0$. On the imaginary axis $p = i\pi t$ ($|t|<1$), $G_{\mathrm{e}}(t) := -\G(i\pi t) = 1 - \pi t\cot(\pi t) - \log\bigl(\tfrac{\sin\pi t}{\pi t}\bigr)$ is the classical even phase of Laplace's method for $1/\Gamma$.
+Note (Lemma~\ref{lem:master-monotone}) that $\G'(p) = \frac{q(p)}{p} + q'(p) > 0$ and $\G$ is a strictly increasing bijection of $(0,\infty)$ onto itself, extended by $\G(0)=0$. On the imaginary axis $p = i\pi t$ ($|t|<1$), $G_{\mathrm{e}}(t) := -\G(i\pi t) = 1 - \pi t\cot(\pi t) - \log\bigl(\tfrac{\sin\pi t}{\pi t}\bigr)$ is the classical even phase of Laplace's method for $1/\Gamma$.
 \end{definition}
+
+\begin{lemma}[Monotonicity of the master action; the two axes of $\G$]\label{lem:master-monotone}
+Let $\G$ and $q$ be as in Definition~\ref{def:master-action}.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Real axis.} $\G$ is even, real analytic on $|p|<\pi$ with $\G(0)=0$ and $\G(p)\sim\tfrac12p^2$ as $p\to0$, and real analytic on $(0,\infty)$ with
+\begin{equation}\label{eq:Gprime}
+  \G'(p) = 2\coth p - \frac{p}{\sinh^{2}p} - \frac1p = \frac{q(p)}{p} + q'(p)
+  = \frac{p\cosh p - \sinh p}{p\,\sinh p} + \frac{\sinh p\cosh p - p}{\sinh^{2}p} > 0 \qquad (p > 0),
+\end{equation}
+because, with positive coefficients,
+\begin{equation}\label{eq:Gprime-series}
+  p\cosh p - \sinh p = \sum_{n\ge1}\frac{2n}{(2n+1)!}\,p^{2n+1}, \qquad
+  \sinh p\cosh p - p = \tfrac12\bigl(\sinh 2p - 2p\bigr) = \sum_{n\ge1}\frac{2^{2n}}{(2n+1)!}\,p^{2n+1};
+\end{equation}
+equivalently $\tanh p < p$ and $\sinh 2p > 2p$ for $p>0$, and
+$p\sinh^{2}p\,\G'(p) = p\sinh 2p - p^{2} - \sinh^{2}p = \sum_{n\ge1}\frac{(2n-1)\,2^{2n-1}}{(2n)!}\,p^{2n} > 0$.
+Moreover
+\begin{equation}\label{eq:G-asymptotics}
+  \G(p) = 2p - \log p - 1 - \log 2 + o(1) \quad (p\to\infty),
+\end{equation}
+and $e^{\G(p)} = e^{p\coth p}\,\frac{\sinh p}{p}\big/e$.
+\item \emph{Bijection.} $\G\colon(0,\infty)\to(0,\infty)$ is a strictly increasing bijection and extends to an increasing homeomorphism of $[0,\infty)$ onto $[0,\infty)$. Its inverse $\X = \G^{-1}$ is real analytic and strictly increasing on $(0,\infty)$, with $\X'(z) = 1/\G'(\X(z)) > 0$, $\X(0^{+}) = 0$, $\X(z)\to\infty$ as $z\to\infty$, and
+\[
+  \X(z) \sim \sqrt{2z} \quad (z\to0^{+}), \qquad \X(z) = \tfrac{z}{2} + O(\log z) \quad (z\to\infty).
+\]
+In particular, for every $z>0$ the equation $\G(p) = z$ has exactly one positive solution $p=\X(z)$, and $q\circ\X$ is a strictly increasing bijection of $(0,\infty)$ onto itself.
+\item \emph{Imaginary axis.} For $k\ge0$ and $y\in(2k\pi,(2k{+}1)\pi)$ one has $\frac{\sin y}{y}>0$, so $\G(iy) = y\cot y + \log\frac{\sin y}{y} - 1 = -G_{\mathrm e}(y/\pi)$ is real, and
+\begin{equation}\label{eq:Gimag-decreasing}
+  \frac{\dd}{\dd y}\G(iy) = -\pi\,G_{\mathrm e}'\!\left(\tfrac{y}{\pi}\right)
+  = \frac{y\sin 2y - y^{2} - \sin^{2}y}{y\,\sin^{2}y}
+  = -\frac{(y - \sin y\cos y)^{2} + \sin^{4}y}{y\,\sin^{2}y} < 0 .
+\end{equation}
+Hence $G_{\mathrm e}$ is a strictly increasing bijection of $[0,1)$ onto $[0,\infty)$ (with $G_{\mathrm e}(0)=0$, $G_{\mathrm e}(t)\to\infty$ as $t\to1^{-}$), and on each period $(2k\pi,(2k{+}1)\pi)$ the function $\G(iy)$ drops strictly from $+\infty$ to $-\infty$; on the complementary periods $\frac{\sin y}{y}<0$ and $\G(iy)$ is not real.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) That $\G$ is even is read off the closed form, since $p\coth p$ and $\frac{\sinh p}{p}$ are even; it is real analytic for $|p|<\pi$ by the series \eqref{eq:master-action} (poles of $\coth$ at $p=\pm i\pi$), and the leading term of that series gives $\G(p)\sim\frac12p^{2}$. For $p>0$, $\sinh p$ and $\tanh p$ are positive and $\G$ is real analytic on $(0,\infty)$ by the closed form. Differentiating it,
+\[
+  \G'(p) = \Bigl(\coth p - \frac{p}{\sinh^{2}p}\Bigr) + \Bigl(\coth p - \frac1p\Bigr) = q'(p) + \frac{q(p)}{p},
+\]
+which is \eqref{eq:Gprime} once the two terms are written over common denominators:
+$\coth p - \frac1p = \frac{p\cosh p-\sinh p}{p\sinh p}$ and $\coth p - \frac{p}{\sinh^2p} = \frac{\sinh p\cosh p - p}{\sinh^{2}p}$.
+Both numerators have positive Taylor series: from $\cosh p = \sum_{n\ge0}\frac{p^{2n}}{(2n)!}$ and $\sinh p = \sum_{n\ge0}\frac{p^{2n+1}}{(2n+1)!}$,
+\[
+  p\cosh p - \sinh p = \sum_{n\ge0}\Bigl(\frac{1}{(2n)!} - \frac{1}{(2n+1)!}\Bigr)p^{2n+1} = \sum_{n\ge1}\frac{2n}{(2n+1)!}\,p^{2n+1} > 0,
+\]
+(the term $n=0$ cancels) and, by $\sinh p\cosh p = \tfrac12\sinh 2p$,
+\[
+  \sinh p\cosh p - p = \tfrac12\sum_{m\ge0}\frac{(2p)^{2m+1}}{(2m+1)!} - p = \tfrac12\sum_{m\ge1}\frac{2^{2m+1}}{(2m+1)!}\,p^{2m+1} = \sum_{m\ge1}\frac{2^{2m}}{(2m+1)!}\,p^{2m+1} > 0,
+\]
+(the term $m=0$ is $\tfrac12\cdot 2p = p$). This proves \eqref{eq:Gprime-series}, hence $\G'(p)>0$. The first of these numerators says $\sinh p < p\cosh p$, i.e.\ $\tanh p < p$; the second says $\sinh 2p > 2p$. For the last claim of (i), multiplying \eqref{eq:Gprime} by $p\sinh^{2}p > 0$ gives $p\sinh^{2}p\,\G'(p) = 2p\sinh p\cosh p - p^{2} - \sinh^{2}p = p\sinh 2p - p^{2} - \sinh^{2}p$, and expanding $p\sinh 2p = \sum_{m\ge0}\frac{2^{2m+1}}{(2m+1)!}p^{2m+2}$ and $\sinh^{2}p = \frac{\cosh 2p - 1}{2} = \sum_{m\ge1}\frac{2^{2m-1}}{(2m)!}p^{2m}$, the coefficient of $p^{2n}$ is $\frac{2^{2n-1}}{(2n-1)!} - \frac{2^{2n-1}}{(2n)!} = \frac{(2n-1)\,2^{2n-1}}{(2n)!} > 0$ for every $n\ge1$, whence the displayed series. For \eqref{eq:G-asymptotics}, write $\sinh p = \frac{e^{p}}{2}(1 - e^{-2p})$, so that $\log\frac{\sinh p}{p} = p - \log p - \log 2 + \log(1 - e^{-2p})$ with $\log(1-e^{-2p}) = o(1)$, and $p\coth p = p\,\frac{1+e^{-2p}}{1-e^{-2p}} = p + O(p e^{-2p})$, whence \eqref{eq:G-asymptotics}. Finally, exponentiating the closed form gives $e^{\G(p)} = e^{p\coth p}\frac{\sinh p}{p}e^{-1}$.
+
+(ii) By (i), $\G$ is strictly increasing and continuous on $(0,\infty)$, with $\G(0^{+}) = 0$ (from $\G(p)\sim\frac12p^{2}$) and $\G(p)\to\infty$ as $p\to\infty$ (from \eqref{eq:G-asymptotics}); hence $\G$ maps $(0,\infty)$ bijectively onto $(0,\infty)$, and extends continuously by $\G(0)=0$ to an increasing homeomorphism of $[0,\infty)$ onto itself. Its inverse $\X$ is strictly increasing and, $\G$ being real analytic on $(0,\infty)$ with $\G'>0$ there, real analytic on $(0,\infty)$ by the inverse function theorem (in its real-analytic form), with $\X'(z) = 1/\G'(\X(z)) > 0$; the limits $\X(0^{+}) = 0$ and $\X(\infty) = \infty$ follow from the bijection. As $z\to0^{+}$, $\G(p)\sim\frac12p^{2}$ gives $\X(z)\sim\sqrt{2z}$; as $z\to\infty$, \eqref{eq:G-asymptotics} with $p = \X(z)$ reads $z = 2p - \log p + O(1)$, so $p = \frac{z}{2} + \frac{\log p}{2} + O(1)$; since $z \le 2p + O(1)$, one has $p \ge z/4$ for large $z$, so $\log p = O(\log z)$ and $\X(z) = \frac{z}{2} + O(\log z)$. The uniqueness of the positive solution of $\G(p)=z$ is the bijectivity, and $q\colon(0,\infty)\to(0,\infty)$ is a strictly increasing bijection ($q'(p)>0$ by \eqref{eq:Gprime-series}, $q(0^{+}) = 0$, $q(\infty) = \infty$), so $q\circ\X$ is one as well.
+
+(iii) For $p = iy$, $\coth(iy) = -i\cot y$, $\sinh(iy) = i\sin y$ and $\frac{\sinh(iy)}{iy} = \frac{\sin y}{y}$, which is positive on $(2k\pi,(2k{+}1)\pi)$, so the closed form \eqref{eq:master-action} gives the real value $\G(iy) = y\cot y + \log\frac{\sin y}{y} - 1 = -G_{\mathrm e}(y/\pi)$ (the closed form of $G_{\mathrm e}$ being read beyond its Taylor disc, as in Remark~\ref{rem:saddle-branches}). Differentiating in $y$, exactly as in (i) but with $\sin$, $\cos$ in place of $\sinh$, $\cosh$,
+\[
+  \frac{\dd}{\dd y}\G(iy) = 2\cot y - \frac{y}{\sin^{2}y} - \frac1y
+  = \frac{y\sin 2y - y^{2} - \sin^{2}y}{y\,\sin^{2}y},
+\]
+and $y^{2} - 2y\sin y\cos y + \sin^{2}y\cos^{2}y + \sin^{4}y = (y - \sin y\cos y)^{2} + \sin^{4}y$, so the numerator is $-\bigl[(y-\sin y\cos y)^{2} + \sin^{4}y\bigr] < 0$, which is \eqref{eq:Gimag-decreasing} (the first equality is the chain rule $\frac{\dd}{\dd y}\G(iy) = i\G'(iy)$ together with $-i\G'(iy) = \pi G_{\mathrm e}'(y/\pi)$, which also shows $G_{\mathrm e}' > 0$ on $(0,1)$). Hence $G_{\mathrm e}$ is strictly increasing on $[0,1)$ with $G_{\mathrm e}(0) = 0$; as $t\to1^{-}$, $G_{\mathrm e}(t) = \frac{1}{1-t} + \log\frac{1}{1-t} + O(1)\to\infty$ (proof of Corollary~\ref{cor:saddle-measure}), so $G_{\mathrm e}\colon[0,1)\to[0,\infty)$ is an increasing bijection. On $(2k\pi,(2k{+}1)\pi)$, $y\cot y\to+\infty$ as $y\to2k\pi^{+}$ and $y\cot y\to-\infty$ as $y\to(2k{+}1)\pi^{-}$, while $\log\frac{\sin y}{y}$ stays bounded; so $\G(iy)$ decreases strictly from $+\infty$ to $-\infty$ there. On the complementary periods $\frac{\sin y}{y}<0$ and the logarithm is not real.
+\end{proof}
 
 Let $W_0$ and $W_{-1}$ be the two real branches of the Lambert $W$ function on $[-e^{-1},0)$. Following Watson \cite{Watson1929} (the branch form is Volkmer's \cite{Volkmer2008}), write
 \begin{equation}\label{eq:Uu-def}
