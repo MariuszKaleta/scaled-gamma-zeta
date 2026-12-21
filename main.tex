@@ -137,7 +137,7 @@ and the Borel$(1)$ / critical Galton--Watson total-progeny law \cite{Borel1942,D
 \setlength{\tabcolsep}{4pt}
 \setlength{\LTcapwidth}{\textwidth}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
-\caption{Status of the results of items (3) and (4). The Status column states, row by row, whether the statement is proved in full, conditional on hypotheses stated at the reference, certified in interval arithmetic (the script being named where the repository holds one), observed numerically only, or a conjecture with a proof outline.}
+\caption{Status of the results of items (3) and (4) (Certificate as defined in the text).}
 \label{tab:contributions}\\
 \toprule
 Result & Status & Notes \\
@@ -157,10 +157,10 @@ Triple unification connecting $E(m)$, $\zst(\tfrac32-m)$ and $C[2m-1]$ (Theorem~
 Real-zero law $N_{\R}(T)=\tfrac32 T+O(1)$ with its short spacing statement (Theorem~\ref{thm:zst-realzeros}) & Theorem & \\
 Truncated Perron formula for $\psi_a$ (Theorem~\ref{thm:psia}) & Theorem & \\
 Solenoid non-invertibility of the tree measure (Theorem~\ref{thm:solenoid}) & Theorem & \\
-Residue form of the explicit formula for $\psi_a$ (Theorem~\ref{thm:psia-residue}(i)) & Conditional (unproved hypotheses stated there) & An identity only under the contour-shift and convergence hypotheses stated there, which are not proved (Theorem~\ref{thm:psia-residue}(ii)). \\
+Residue form of the explicit formula for $\psi_a$ (Theorem~\ref{thm:psia-residue}(i)) & Conditional (unproved hypotheses stated there) & Contour-shift and convergence hypotheses; see (ii). \\
 Per-gap zero counts (Theorem~\ref{thm:gap-counts}) & Certificate (interval arithmetic) & Numerical for the gaps $n\le4$; Remark~\ref{rem:realzeros-status}. \\
 Enclosure of $\sigma_0$ (Proposition~\ref{prop:Flambda-zero}) & Certificate (interval arithmetic) & Interval-arithmetic certificate \path{numerics/ch2_sigma0_cert.py} of the repository, with its report; on it rest the Bohr zeros of $\zst$ in $\ReE s>1$ and the exact zero abscissa $\Theta_*=\sigma_0=1.0326194784\ldots$ (Theorems~\ref{thm:bohr-zeros} and~\ref{thm:Theta-exact}). \\
-$E(\tfrac14+it)\neq 0$ (Theorem~\ref{thm:E-nonvanishing}) & Certificate (interval arithmetic) & Computer-assisted on $|t|\le3$; the finite grid check on $|t|\le3$ of its proof is certified in interval arithmetic by \path{numerics/ch2_E_nonvanishing_cert.py} of the repository, with its report; Remark~\ref{rem:E-status}. \\
+$E(\tfrac14+it)\neq 0$ (Theorem~\ref{thm:E-nonvanishing}) & Certificate (interval arithmetic) & Computer-assisted on $|t|\le3$; certified by \path{numerics/ch2_E_nonvanishing_cert.py} of the repository (with its report); Remark~\ref{rem:E-status}. \\
 Lehmer cluster-Rouch\'e transport (Observation~\ref{obs:cluster-rouche}) & Numerical observation & Not certified. \\
 Trans-series purity of $\operatorname{Log}\F$ (Conjecture~\ref{conj:purity-F}) & Conjecture with proof outline & \\
 \midrule

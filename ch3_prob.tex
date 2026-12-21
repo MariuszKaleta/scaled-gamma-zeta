@@ -190,17 +190,6 @@ Finally $\sinh(2y)+\sinh y-3y\cosh y=\displaystyle\sum_{j\ge0}\frac{2^{2j+1}+1-3
 that is, $\mathcal{L}[g](s) = 6\bigl(\theta_s-\tfrac13\bigr)$ for $s>0$. Since $g\ge0$, Bernstein's theorem shows that $\theta_s-\tfrac13$ is completely monotone on $(0,\infty)$.
 \end{proof}
 
-\begin{lemma}[Asymptotics of the two branches]\label{lem:tau-eps-asym}
-For $x > 0$ let $\tau(x) > 0$ and $\varepsilon(x) \in (0,1)$ be the two branches defined by \eqref{eq:eps-tau} at $z = x$, i.e.\ $\tau = x+\log(1+\tau)$ and $-\varepsilon-\log(1-\varepsilon) = x$. Then $x<\tau(x)\le 2x+2$ for $x > 0$, and as $x \to \infty$
-\[
-  \tau(x) = x+\log x+O(\log x/x) \sim x, \qquad 1-\varepsilon(x) \sim e^{-x-1}, \qquad \varepsilon(x)\to1, \qquad 1/\varepsilon(x) = 1+O(e^{-x}).
-\]
-\end{lemma}
-
-\begin{proof}
-The asymptotics follow by iteration: as $F(t) := t-\log(1+t)$ is increasing on $(0,\infty)$ and $F(2x+2) = 2x+2-\log(2x+3) \ge x$ for $x\ge0$, one has $x<\tau(x)\le 2x+2$, hence $\log(1+\tau(x)) = \log x+O(1)$ and $\tau(x) = x+\log x+O(1)$; re-inserting this into $\log(1+\tau(x)) = \log x+\log\bigl(1+\frac{1+\log x+O(1)}{x}\bigr) = \log x+O(\log x/x)$ gives $\tau(x) = x+\log x+O(\log x/x) \sim x$; and with $u := 1-\varepsilon(x)\in(0,1)$ the equation $u-\log u = x+1$ gives $u = e^{u-x-1}$ with $u<e^{-x}$, hence $u = e^{-x-1}(1+O(u))$ and $1-\varepsilon(x) = u \sim e^{-x-1}$, in particular $\varepsilon(x)\to1$ and $1/\varepsilon(x) = 1+O(e^{-x})$.
-\end{proof}
-
 \begin{theorem}[The density $g = -6H''$: Laplace transform, derivatives at $0$, heavy tail]\label{thm:median-density}
 With $H$ and $g = -6H''$ as above (Theorem~\ref{thm:g-positive}), $g$ is continuous on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
 \begin{enumerate}[label=(\roman*)]

@@ -144,6 +144,17 @@ so that $U$ and $u$ are the two real solutions $v$ of $e^{-z} = v\,e^{1-v}$ (the
   -\varepsilon - \log(1-\varepsilon) = z, \qquad \tau - \log(1+\tau) = z.
 \end{equation}
 
+\begin{lemma}[Asymptotics of the two branches]\label{lem:tau-eps-asym}
+For $x > 0$ let $\tau(x) > 0$ and $\varepsilon(x) \in (0,1)$ be the two branches defined by \eqref{eq:eps-tau} at $z = x$, i.e.\ $\tau = x+\log(1+\tau)$ and $-\varepsilon-\log(1-\varepsilon) = x$. Then $x<\tau(x)\le 2x+2$ for $x > 0$, and as $x \to \infty$
+\[
+  \tau(x) = x+\log x+O(\log x/x) \sim x, \qquad 1-\varepsilon(x) \sim e^{-x-1}, \qquad \varepsilon(x)\to1, \qquad 1/\varepsilon(x) = 1+O(e^{-x}).
+\]
+\end{lemma}
+
+\begin{proof}
+The asymptotics follow by iteration: as $F(t) := t-\log(1+t)$ is increasing on $(0,\infty)$ and $F(2x+2) = 2x+2-\log(2x+3) \ge x$ for $x\ge0$, one has $x<\tau(x)\le 2x+2$, hence $\log(1+\tau(x)) = \log x+O(1)$ and $\tau(x) = x+\log x+O(1)$; re-inserting this into $\log(1+\tau(x)) = \log x+\log\bigl(1+\frac{1+\log x+O(1)}{x}\bigr) = \log x+O(\log x/x)$ gives $\tau(x) = x+\log x+O(\log x/x) \sim x$; and with $u := 1-\varepsilon(x)\in(0,1)$ the equation $u-\log u = x+1$ gives $u = e^{u-x-1}$ with $u<e^{-x}$, hence $u = e^{-x-1}(1+O(u))$ and $1-\varepsilon(x) = u \sim e^{-x-1}$, in particular $\varepsilon(x)\to1$ and $1/\varepsilon(x) = 1+O(e^{-x})$.
+\end{proof}
+
 \begin{theorem}[Two-sheet uniformization and branch parity split]\label{thm:branch-parity}
 For $z > 0$, let $\X(z) := \G^{-1}(z) > 0$ be the unique positive solution of $\G(p) = z$, and set $G_{\mathrm{o}}^{-1}(z) := q(\X(z)) = \X(z)\coth\X(z) - 1$. Then:
 \begin{enumerate}[label=(\roman*)]
@@ -947,7 +958,7 @@ and \eqref{eq:W-puiseux} ($\varepsilon(x) = \sqrt{2x}\,(1 - \tfrac{\sqrt{2x}}{3}
 $\tau(x) = \sqrt{2x}\,(1 + \tfrac{\sqrt{2x}}{3} + \cdots)$) this yields the boundary behaviour
 $\rhoadd(0^+) = \tfrac43 = 2C[1]$ and $\rhoeven(x) \sim \sqrt{2/x}$ as $x \downarrow 0$, and
 $\rhoeven, \rhoadd \to 1$, $\rho_{\mathrm{full}} \to 2$ as $x \to \infty$, with
-$\mathsf R_{-1}(x) - 1 = 1/\tau(x) \sim 1/(x + \log x)$ approaching its limit logarithmically; this relaxation is algebraic: $\tau = x + \log(1+\tau)$ gives $\tau/x \to 1$, hence $\log(1+\tau) = \log x + o(1)$ and $\tau = x + \log x + o(1)$.
+$\mathsf R_{-1}(x) - 1 = 1/\tau(x) \sim 1/(x + \log x)$ approaching its limit logarithmically; this relaxation is algebraic: $\tau(x) = x+\log x+o(1)$ (Lemma~\ref{lem:tau-eps-asym}).
 Two conventions must not be conflated: the composites $\mathsf R_\pm(x)$ are pointwise branch
 combinations, not the extended Gamma functions \eqref{eq:Y-exact} (in earlier notes they were
 denoted $Y_e(x) = 1 - 1/\varepsilon$, $Y(x) = 1 + 1/\tau$, a notation avoided here); and the
@@ -1105,7 +1116,7 @@ All three items are \eqref{eq:DF-master} with the stated $c_k$; the one-line ide
 \begin{remark}[No direct $W_{-1}$ branch counterpart]\label{rem:W-1-obstruction}
 Two independent obstructions prevent a direct real-integral counterpart of Corollary~\ref{cor:DF-apps}(i) for the secondary branch $W_{-1}$:
 \begin{enumerate}[label=(\alph*)]
-\item \emph{Target side:} $\rho_{W_{-1}}(z) := -W_{-1}(-e^{-1-z})/(1+W_{-1}(-e^{-1-z})) = -1 - 1/\tau(z) = -\mathsf R_{-1}(z)$ (the negative of the composite \eqref{eq:YeY-branch} of Remark~\ref{rem:prodlog-branch}; likewise $\rho_{W_0} = -\mathsf R_0$; the subscript names the Lambert branch, so these branch densities are not Ramanujan's residues $\rho_r$) $\to -1$ logarithmically (algebraically, $\tau = x + \log(1+\tau)$ gives $\tau = x+\log x+o(1)$) as $z\to\infty$, so $\rho_{W_{-1}}$ has no convergent Dirichlet series in $e^{-kz}$ on $\ReE z > 0$. It is reached only by analytic continuation around $z=0$, which simultaneously moves $\Li_{1/2}(e^{-z})$ across its branch cut $[1,\infty)$ (picking up $-2\sqrt{\pi}\,z^{-1/2}$).
+\item \emph{Target side:} $\rho_{W_{-1}}(z) := -W_{-1}(-e^{-1-z})/(1+W_{-1}(-e^{-1-z})) = -1 - 1/\tau(z) = -\mathsf R_{-1}(z)$ (the negative of the composite \eqref{eq:YeY-branch} of Remark~\ref{rem:prodlog-branch}; likewise $\rho_{W_0} = -\mathsf R_0$; the subscript names the Lambert branch, so these branch densities are not Ramanujan's residues $\rho_r$) $\to -1$ logarithmically (Lemma~\ref{lem:tau-eps-asym}) as $z\to\infty$, so $\rho_{W_{-1}}$ has no convergent Dirichlet series in $e^{-kz}$ on $\ReE z > 0$. It is reached only by analytic continuation around $z=0$, which simultaneously moves $\Li_{1/2}(e^{-z})$ across its branch cut $[1,\infty)$ (picking up $-2\sqrt{\pi}\,z^{-1/2}$).
 \item \emph{Kernel side:} replacing the full-line kernel $\ell(x)$ by the half-line $W_{-1}$ density $\mathsf R_{-1}(x)$ ($x > 0$) produces the Laplace transform $\int_0^\infty(\mathsf R_{-1}(x))e^{-sx}\dd x = e^s s^{-s-1}\Gamma(1+s,s) = \sqrt{\pi/(2s)}\,Y(1/s)$ (proof of Theorem~\ref{thm:bernstein}), which lacks the $\sin(\pi s)$ reflection factor of Lemma~\ref{lem:ell-laplace} and therefore does not generate the Bose defect $1/\gstar(k)-1$.
 \end{enumerate}
 Precisely, what these obstructions exclude is the following class of target-side expansions, into which the target sides of Corollary~\ref{cor:DF-apps}(i)--(ii) fall. A \emph{Dirichlet expansion in $e^{-z}$} of a function $g$ defined for $z > 0$ is a representation
@@ -1116,7 +1127,7 @@ with the series converging absolutely for every $z > 0$ (equivalently, $g(z) - c
 \[
   \Bigl|\sum_{k\ge1} c_k e^{-kz}\Bigr| \le e^{-z} \sum_{k\ge1} |c_k|\,e^{-(k-1)} ,
 \]
-so the series part is $O(e^{-z})$ as $z \to +\infty$ and $c_0$ is its limit. The lower-branch target admits no such expansion, even if a constant term is allowed: by (a), $\rho_{W_{-1}}(z) = -1 - 1/\tau(z)$ with $\tau(z) = z + \log z + o(1)$, hence
+so the series part is $O(e^{-z})$ as $z \to +\infty$ and $c_0$ is its limit. The lower-branch target admits no such expansion, even if a constant term is allowed: by (a), $\rho_{W_{-1}}(z) = -1 - 1/\tau(z)$ with $\tau(z) = z + \log z + o(1)$ (Lemma~\ref{lem:tau-eps-asym}), hence
 \[
   \rho_{W_{-1}}(z) = -1 - \frac1z + o\bigl(\tfrac1z\bigr) \qquad (z \to +\infty),
 \]
