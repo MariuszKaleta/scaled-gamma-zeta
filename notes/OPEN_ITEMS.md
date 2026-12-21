@@ -7,6 +7,24 @@ do archiwum jako rejestr tego, co było sprawdzane. `archive/RESEARCH_PLAN.md` t
 jest nieaktualny wobec treści monografii (stare wartości $\sigma_0$, $\Theta_*<1.09$, T1/P1) i służy tylko
 celom historycznym.
 
+**Runda 30 (2026-12-20):** rozdział 4 ($p$-adyczny) został przeniesiony z monografii do katalogu `work/padic/`
+(szkic osobnego artykułu, sterownik `work/padic/main_padic.tex`), a sekcja 2.12 o funkcji Hurwitza $\zst(s,a)$ — do `work/hurwitz/`
+(uwaga uzupełniająca; w monografii pozostało jej podsumowanie w uwadze kończącej rozdział 2). Punkty poniżej odnoszące się do „rozdz. 4"
+dotyczą teraz tekstu `work/padic/ch4_padic.tex`; numeracja wyników w tym szkicu jest lokalna (rozdział 1), a odwołania do wyników monografii
+są czytane z `main.aux` (xr-hyper).
+
+**Runda 30, cd. (2026-12-21):** dalsze odchudzanie monografii za zgoda autora. Do `work/` przeniesiono: sekcje 2.5
+(dwa wyniki graniczne dla defektu $\F$; w monografii zostaly ich sformułowania - `conj:purity-F`, `thm:solenoid` - a dowod i zarys dowodu
+sa w notatce `work/defect/`, sterownik `work/defect/main_defect.tex`), sekcje 2.6-2.11 (analogie klasycznych
+reprezentacji $\zeta$; notatka `work/analogs/`, sterownik `work/analogs/main_analogs.tex`; w monografii zostalo
+podsumowanie oraz twierdzenie `thm:omega`, ktore jest uzywane w rozdziale 2) oraz sekcje 1.8 (reprezentacje
+hipergeometryczne $\mathcal U$; notatka `work/hyperU/`, sterownik `work/hyperU/main_hyperU.tex`; w monografii
+zostala uwaga `rem:hyperU-pointer`). Etykiety powtórzonych sformułowań mają w notatkach sufiks `-note`.
+Pytanie otwarte $\Theta_*=\sigma_0$ (`prob:Theta-exact`) zastapiono twierdzeniem `thm:Theta-exact` (dowod w rozdziale 2,
+niezaleznie sprawdzony skryptem `numerics/ch2_theta_step5.py`); w `main.tex` katalog statusow w punkcie (3) kontrybucji
+zostal skrocony, a w konkluzji pytanie (i) dotyczy teraz ulozenia zer przy $\sigma_0$ (czy $m(\sigma)>0$ dokladnie dla
+$\sigma>\sigma_0$).
+
 ## A. Do zrobienia w tekście
 
 | nr | Miejsce | Co brakuje | Rodzaj pracy |

@@ -1,0 +1,78 @@
+% Common preamble of the standalone notes in work/ (copy of the preamble of main.tex).
+% The notes are compiled from the repository root, e.g.
+%     tectonic --keep-logs work/padic/main_padic.tex
+% after main.tex has been compiled (cross-references to the monograph are read from main.aux).
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\emergencystretch=1.5em\relax
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\pdfstringdefDisableCommands{%
+  \def\tfrac#1#2{#1/#2}%
+  \def\ReE{Re\,}\def\ImE{Im\,}%
+  \def\zst{zeta(Gamma*)}\def\gstar{Gamma*}\def\zeta{zeta}%
+  \def\Ye{Y_e}\def\Yo{Y_o}\def\X{X}\def\G{G}\def\F{F}%
+}
+
+% ---------------------------------------------------------------------------
+% Theorem environments
+% ---------------------------------------------------------------------------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{numericalobservation}[theorem]{Numerical Observation}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+% ---------------------------------------------------------------------------
+% Macros
+% ---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\Mellin}{\mathcal{M}}
+\newcommand{\Lap}{\mathcal{L}}
+
+\newcommand{\gstar}{\Gamma^{*}}
+\newcommand{\Ye}{Y_{\mathrm{e}}}
+\newcommand{\Yo}{Y_{\mathrm{o}}}
+\newcommand{\Yeev}{Y_{\mathrm{e},\mathrm{ev}}}
+\newcommand{\Yeod}{Y_{\mathrm{e},\mathrm{od}}}
+\newcommand{\rhoeven}{\rho_{\mathrm{even}}}
+\newcommand{\rhoadd}{\rho_{\mathrm{odd}}}
+\newcommand{\zst}{\zeta_{\Gamma^*}}
+
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ReE}{\operatorname{Re}}
+\newcommand{\ImE}{\operatorname{Im}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\Log}{\operatorname{Log}}

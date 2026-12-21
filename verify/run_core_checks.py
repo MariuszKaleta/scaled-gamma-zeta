@@ -3,7 +3,7 @@
 Standalone verification suite for:
   Extended Gamma Functions from Lambert W (V4_arXiv)
 Checks the headline algebraic, analytic, probabilistic, and p-adic theorems
-of Chapters 1-4 deterministically (exact Fraction + mpmath dps 30).
+of Chapters 1-3 and of the p-adic companion note (work/padic/) deterministically (exact Fraction + mpmath dps 30).
 No nsimplify / identify / RH assertions.
 """
 
@@ -787,7 +787,7 @@ def main():
     iv.dps = 15
 
     # ======================================================================
-    # 17. ch2, closing section (sec:zst-analogs): star-Stieltjes constants via the J=3 ladder, the pole
+    # 17. ch2, supplementary note work/analogs/ (former sec:zst-analogs of Chapter 2): star-Stieltjes constants via the J=3 ladder, the pole
     #     ladder at s=0, star-theta, star-eta (Euler-Hasse series by direct binomial sums),
     #     star prime-power coefficients c^(a)_n by Dirichlet convolution, the limit
     #     c_{p^k} -> [1-(1-gamma*(1))^k]/k (eq:c-pk), and the defect D on and off the
