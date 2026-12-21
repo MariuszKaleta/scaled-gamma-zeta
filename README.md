@@ -18,7 +18,8 @@ The compiled monograph is [`main.pdf`](main.pdf) (99 pages).
 
 ### Supplementary notes (`supplementary/`)
 
-Five standalone notes, each with LaTeX sources and a compiled PDF; see `supplementary/README.md`.
+Six standalone notes, each with LaTeX sources and a compiled PDF; see `supplementary/README.md`. Five of them were
+part of an earlier version of the monograph; `scaled/` is a work in progress on a new topic.
 
 | Folder | PDF | Content |
 |---|---|---|
@@ -27,6 +28,7 @@ Five standalone notes, each with LaTeX sources and a compiled PDF; see `suppleme
 | `supplementary/defect/` | `main_defect.pdf` | The Euler--Maclaurin defect 𝓕: proof of the solenoid non-invertibility theorem, proof outline of the trans-series purity conjecture |
 | `supplementary/hurwitz/` | `main_hurwitz.pdf` | The Hurwitz-type star zeta function ζ_Γ*(s, a) |
 | `supplementary/hyperU/` | `main_hyperU.pdf` | Hypergeometric-𝒰 representations of Y_e and Y_o |
+| `supplementary/scaled/` | `main_scaled.pdf` | The scaled Gamma-star zeta family ζ_Γ*,α(s) = Σ n⁻ˢ/Γ*(n)ᵅ (α = 0: ζ; α = 1: ζ_Γ*): definition, elementary properties, pole ladder, programme of study (work in progress) |
 
 - `supplementary/OPEN_PROBLEMS.md` — consolidated list of the open problems of the monograph and the notes
 - `supplementary/work_preamble.tex` — common preamble of the notes; the notes are compiled from the repository root after `main.tex`, cross-references to the monograph being read from `main.aux` (xr-hyper)

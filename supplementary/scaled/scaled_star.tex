@@ -1,0 +1,257 @@
+% Supplementary note: the scaled Gamma-star zeta family zeta_{Gamma*,alpha} (work in progress).
+% Driver: supplementary/scaled/main_scaled.tex (compile from the repository root).
+\section{The Scaled Gamma-Star Zeta Family \texorpdfstring{$\zstalpha$}{zeta(Gamma*,alpha)}}\label{sec:scaled}
+
+The Gamma-star zeta function $\zst(s)=\sum_{n\ge1}n^{-s}/\gstar(n)$ of the monograph is one member of a one-parameter
+family: raising the weight $1/\gstar(n)$ to a power $\alpha$ interpolates between $\zeta$ ($\alpha=0$) and $\zst$
+($\alpha=1$), and the exponent $\alpha$ becomes a second variable next to $s$. This note prepares the study of that
+family. It records the definition, the elementary properties and the pole ladder of the family with complete proofs,
+and it lists the directions of study. The rules of the monograph apply throughout: proved results, numerical observations
+and conjectures are kept strictly apart, and no statement about the Riemann Hypothesis is made.
+
+\subsection{Definition and elementary properties}\label{sec:scaled-def}
+
+Throughout, $\gstar$ is the normalized Gamma function of the monograph,
+\[
+  \gstar(x)=\frac{\Gamma(x)}{\sqrt{2\pi}\,x^{x-1/2}e^{-x}}\qquad(x>0),
+\]
+and $\vartheta_n:=\log\gstar(n)$ for $n\ge1$, so that $\gstar(n)^{\alpha}=e^{\alpha\vartheta_n}$. Robbins' bounds
+\cite{Robbins1955}
+\[
+  \sqrt{2\pi}\,x^{x-1/2}e^{-x+1/(12x+1)}<\Gamma(x)<\sqrt{2\pi}\,x^{x-1/2}e^{-x+1/(12x)}\qquad(x>0)
+\]
+for $\Gamma$ give
+\begin{equation}\label{eq:theta-bounds}
+  \frac1{12n+1}<\vartheta_n<\frac1{12n},
+\end{equation}
+so that $\vartheta_n\to0$; in particular $\vartheta_1=1-\tfrac12\log(2\pi)=0.0810614\ldots$ and $\gstar(1)=e/\sqrt{2\pi}$.
+
+\begin{definition}[Scaled Gamma-star zeta function]\label{def:zst-alpha}
+For $\alpha\in\C$ and $\ReE s>1$, define
+\begin{equation}\label{eq:zst-alpha-def}
+  \zstalpha(s) := \sum_{n=1}^{\infty}\frac{n^{-s}}{\gstar(n)^{\alpha}}
+  = \sum_{n=1}^{\infty}n^{-s}e^{-\alpha\vartheta_n},
+  \qquad \gstar(n)^{\alpha} := e^{\alpha\log\gstar(n)},
+\end{equation}
+with the weights $w_n(\alpha):=\gstar(n)^{-\alpha}=e^{-\alpha\vartheta_n}$. Thus $w_n(0)=1$, $w_n(1)=1/\gstar(n)$;
+the value $\alpha=0$ gives $\zeta$ and the value $\alpha=1$ gives $\zst$.
+\end{definition}
+
+\begin{proposition}[Convergence, analyticity and the distance from $\zeta$]\label{prop:alpha-basic}
+\begin{enumerate}[label=(\roman*)]
+\item The series \eqref{eq:zst-alpha-def} converges absolutely and locally uniformly on $\{\ReE s>1\}\times\C$, in the
+two variables $s$ and $\alpha$, and $\zstalpha(s)$ is holomorphic there. For real $\sigma>1$ and real $\alpha$,
+$\zstalpha(\sigma)>0$.
+\item For real $\alpha$, the series
+\begin{equation}\label{eq:R-alpha}
+  R_\alpha(s) := \zstalpha(s)-\zeta(s) = \sum_{n\ge1}n^{-s}\bigl(e^{-\alpha\vartheta_n}-1\bigr)
+\end{equation}
+converges absolutely and locally uniformly on $\ReE s>0$; hence it defines a holomorphic function $R_\alpha$ on
+$\ReE s>0$, and
+\begin{equation}\label{eq:R-alpha-bound}
+  \sup_{\ReE s\ge\sigma}|R_\alpha(s)| \le \frac{|\alpha|}{12}\,e^{|\alpha|/12}\,\zeta(\sigma+1)
+  \qquad(\sigma>0).
+\end{equation}
+\item For real $\alpha\to0$, $R_\alpha\to0$ locally uniformly on $\ReE s>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For $\ReE s\ge\sigma>1$ and $|\alpha|\le A$,
+$|n^{-s}e^{-\alpha\vartheta_n}|=n^{-\ReE s}e^{-\ReE(\alpha)\vartheta_n}\le n^{-\sigma}e^{A\vartheta_n}\le e^{A/12}n^{-\sigma}$,
+so the series converges normally on the compact subsets of $\{\ReE s>1\}\times\C$; each term is entire in $\alpha$ and
+holomorphic in $s$, and so is the sum. For real $\sigma>1$ and real $\alpha$ every term is positive.
+(ii) For real $x$, $|e^{-x}-1|\le e^{|x|}-1\le|x|\,e^{|x|}$ (the second inequality is $e^y-1=y\int_0^1e^{ty}\dd t\le y e^y$
+for $y\ge0$). With \eqref{eq:theta-bounds},
+$|e^{-\alpha\vartheta_n}-1|\le|\alpha|\vartheta_ne^{|\alpha|\vartheta_n}\le\frac{|\alpha|}{12}e^{|\alpha|/12}\,\frac1n$,
+so $\sum n^{-\sigma}|e^{-\alpha\vartheta_n}-1|\le\frac{|\alpha|}{12}e^{|\alpha|/12}\zeta(\sigma+1)<\infty$ for $\sigma>0$:
+this is the normal convergence on the compact subsets of $\ReE s>0$, and \eqref{eq:R-alpha-bound} follows from the same
+estimate with $n^{-\ReE s}\le n^{-\sigma}$. The identity $\zstalpha-\zeta=R_\alpha$ holds on $\ReE s>1$ by subtraction
+of the two absolutely convergent series.
+(iii) is \eqref{eq:R-alpha-bound}.
+\end{proof}
+
+\begin{proposition}[A zero-free half-plane for small $\alpha$]\label{prop:alpha-free}
+Let $\alpha\ge0$ be real and $\sigma>1$. Then
+\begin{equation}\label{eq:alpha-free}
+  |\zstalpha(s)| \;\ge\; \frac{\zeta(2\sigma)}{\zeta(\sigma)}-\frac{\alpha}{12}\,e^{\alpha/12}\,\zeta(\sigma+1)
+  \qquad\text{for all }s\text{ with }\ReE s\ge\sigma.
+\end{equation}
+Hence $\zstalpha$ has no zero in the half-plane $\ReE s\ge\sigma$ whenever the right-hand side of \eqref{eq:alpha-free}
+is positive; if $\sigma_{\mathrm{free}}(\alpha)$ denotes the infimum of those $\sigma>1$, then $1\le\sigma_{\mathrm{free}}(\alpha)\to1$
+as $\alpha\to0^+$.
+\end{proposition}
+
+\begin{proof}
+For $\ReE s\ge\sigma>1$, $1/\zeta(s)=\sum_{n\ge1}\mu(n)n^{-s}$, where $\mu$ is the M\"obius function, so
+$|1/\zeta(s)|\le\sum_{n\ge1}|\mu(n)|n^{-\sigma}=\zeta(\sigma)/\zeta(2\sigma)$, because $|\mu(n)|=1$ exactly on the
+squarefree integers and $\sum_{n\ \mathrm{squarefree}}n^{-\sigma}=\prod_p(1+p^{-\sigma})=\zeta(\sigma)/\zeta(2\sigma)$.
+Hence $|\zeta(s)|\ge\zeta(2\sigma)/\zeta(\sigma)$, and \eqref{eq:alpha-free} follows from
+$\zstalpha=\zeta+R_\alpha$ and \eqref{eq:R-alpha-bound} with $\alpha\ge0$. For the last statement, fix $\sigma>1$:
+the right-hand side of \eqref{eq:alpha-free} is positive for all sufficiently small $\alpha\ge0$, since
+$\zeta(2\sigma)/\zeta(\sigma)>0$; hence $\sigma_{\mathrm{free}}(\alpha)\le\sigma$ for all small $\alpha$, and
+$\sigma_{\mathrm{free}}(\alpha)\ge1$ by definition.
+\end{proof}
+
+\subsection{The pole ladder: the coefficients \texorpdfstring{$d_j(\alpha)$}{dj(alpha)}}\label{sec:scaled-ladder}
+
+Let $d_j$ be the inverse Stirling coefficients of the monograph (Section~\ref{sec:zst-def}), defined by
+\begin{equation}\label{eq:inverse-stirling}
+  \frac1{\gstar(x)}\;\sim\;\sum_{j\ge0}d_jx^{-j}
+  =1-\frac1{12x}+\frac1{288x^2}+\frac{139}{51840x^3}-\frac{571}{2488320x^4}+\cdots
+  \qquad(x\to+\infty),
+\end{equation}
+so that $d_0=1$, $d_1=-\frac1{12}$, $d_2=\frac1{288}$ and $d_3=\frac{139}{51840}$.
+
+\begin{definition}[Coefficients of the $\alpha$-th power]\label{def:dj-alpha}
+For $\alpha\in\C$, the coefficients $d_j(\alpha)$ are defined by the formal identity in the ring $\Q[\alpha][[x]]$
+of formal power series
+\begin{equation}\label{eq:dj-alpha}
+  \Bigl(\sum_{j\ge0}d_jx^j\Bigr)^{\alpha} =:\sum_{j\ge0}d_j(\alpha)\,x^{j},
+\end{equation}
+the $\alpha$-th power being $\exp\bigl(\alpha\log(1+u)\bigr)$ with $u:=\sum_{j\ge1}d_jx^j$, i.e.
+$(1+u)^{\alpha}=\sum_{k\ge0}\binom{\alpha}{k}u^{k}$ with the binomial series.
+\end{definition}
+
+\begin{lemma}[First coefficients]\label{lem:dj-alpha}
+Each $d_j(\alpha)$ is a polynomial in $\alpha$ of degree at most $j$, with $d_0(\alpha)=1$, $d_j(0)=0$ for $j\ge1$
+and $d_j(1)=d_j$. Explicitly,
+\begin{equation}\label{eq:dj-alpha-first}
+  d_1(\alpha)=-\frac{\alpha}{12},\qquad
+  d_2(\alpha)=\frac{\alpha^2}{288},\qquad
+  d_3(\alpha)=\frac{\alpha\,(144-5\alpha^2)}{51840}.
+\end{equation}
+In particular $d_1(\alpha)=0$ only for $\alpha=0$, and $d_3(\alpha)=0$ exactly for $\alpha\in\{0,\pm\sqrt{144/5}\}$.
+\end{lemma}
+
+\begin{proof}
+Only the terms $k\le j$ contribute to the coefficient of $x^j$ in \eqref{eq:dj-alpha}, and each is a polynomial in
+$\alpha$ of degree $k$; this gives the degree bound. At $\alpha=0$ only the term $k=0$ survives, at $\alpha=1$ the
+series is $1+u$. For $j\le3$ write $u=d_1x+d_2x^2+d_3x^3+O(x^4)$, so that $u^2=d_1^2x^2+2d_1d_2x^3+O(x^4)$ and
+$u^3=d_1^3x^3+O(x^4)$. Then
+\[
+  d_1(\alpha)=\alpha d_1=-\frac{\alpha}{12},\qquad
+  d_2(\alpha)=\alpha d_2+\binom{\alpha}{2}d_1^2=\frac{\alpha}{288}+\frac{\alpha(\alpha-1)}{288}=\frac{\alpha^2}{288},
+\]
+and
+\[
+\begin{gathered}
+  d_3(\alpha)=\alpha d_3+\binom{\alpha}{2}\,2d_1d_2+\binom{\alpha}{3}d_1^3
+  =\frac{139\alpha}{51840}-\frac{\alpha(\alpha-1)}{3456}-\frac{\alpha(\alpha-1)(\alpha-2)}{10368}\\
+  =\frac{\alpha\bigl(278-30(\alpha-1)-10(\alpha-1)(\alpha-2)\bigr)}{103680},
+\end{gathered}
+\]
+because $2\cdot\tfrac1{288}\cdot\bigl(-\tfrac1{12}\bigr)\cdot\tfrac{\alpha(\alpha-1)}2=-\tfrac{\alpha(\alpha-1)}{3456}$
+and $\bigl(-\tfrac1{12}\bigr)^3\tfrac{\alpha(\alpha-1)(\alpha-2)}6=-\tfrac{\alpha(\alpha-1)(\alpha-2)}{10368}$;
+finally $278-30(\alpha-1)-10(\alpha-1)(\alpha-2)=288-10\alpha^2=2(144-5\alpha^2)$.
+\end{proof}
+
+\begin{theorem}[Finite-$J$ representation and meromorphic continuation of $\zstalpha$]\label{thm:zst-alpha-J}
+For every integer $J\ge0$, every $\alpha\in\C$ and all $s\in\C$ with $\ReE s>-J$,
+\begin{equation}\label{eq:zst-alpha-J}
+  \zstalpha(s) = \sum_{j=0}^{J}d_j(\alpha)\,\zeta(s+j) + \sum_{n=1}^{\infty}n^{-s}e_{J,\alpha}(n),
+  \qquad
+  e_{J,\alpha}(x) := \gstar(x)^{-\alpha}-\sum_{j=0}^{J}d_j(\alpha)x^{-j}\quad(x>0),
+\end{equation}
+where
+\begin{equation}\label{eq:eJ-alpha}
+  e_{J,\alpha}(x)=O_{J,\alpha}\bigl(x^{-J-1}\bigr)\qquad(x\to+\infty),
+\end{equation}
+and the right-hand side of \eqref{eq:zst-alpha-J} is independent of $J$. Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item $\zstalpha$ extends to a function of $(s,\alpha)$ holomorphic on $\C^2\setminus\bigl(\{1-j:j\ge0\}\times\C\bigr)$;
+for fixed $\alpha$ it is meromorphic in $s$, its only possible poles are the points $s=1-j$ ($j\ge0$), and the point
+$s=1-j$ is a simple pole of residue $d_j(\alpha)$ if $d_j(\alpha)\ne0$ and a removable singularity if $d_j(\alpha)=0$.
+\item Near $s=0$, $\zstalpha(s)=-\dfrac{\alpha}{12s}+O_\alpha(1)$.
+\item For real $\alpha$, $\zstalpha(s)-\zeta(s)=R_\alpha(s)$ is holomorphic on $\ReE s>0$, with the bound
+\eqref{eq:R-alpha-bound}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the asymptotic expansion of $\gstar(x)^{-\alpha}$.} Fix $J\ge0$ and $\alpha$. Put
+$u(x):=1/\gstar(x)-1$, so that, by \eqref{eq:inverse-stirling},
+\begin{equation}\label{eq:u-expansion}
+  u(x)=P_J(x)+r_J(x),\qquad r_J(x)=O(x^{-J-1}),\qquad P_J(x):=\sum_{1\le j\le J}d_jx^{-j},
+\end{equation}
+and $|u(x)|\le\tfrac1{6x}$ for $x\ge x_0$. For $x\ge x_0$,
+\begin{equation}\label{eq:binomial-alpha}
+  \gstar(x)^{-\alpha}=(1+u(x))^{\alpha}=\sum_{k\ge0}\binom{\alpha}{k}u(x)^{k},
+\end{equation}
+the binomial series converging absolutely for $|u|<1$ (it terminates for $\alpha\in\N_0$). Since
+$\binom{\alpha}{k}=(-1)^k\alpha(1-\alpha)\cdots(k-1-\alpha)/k!$ grows at most polynomially in $k$, there are $C_\alpha>0$
+and $k_1(\alpha)$ with $|\binom{\alpha}{k}|\le C_\alpha$ for $k\ge k_1(\alpha)$. Choose $K\ge\max\{k_1(\alpha),J+1\}$
+with $C_\alpha\sum_{k\ge K}6^{-k}\le1$. For $x\ge\max\{x_0,1\}$ the tail of \eqref{eq:binomial-alpha} is then bounded by
+\[
+  \sum_{k\ge K}\Bigl|\binom{\alpha}{k}\Bigr|\,|u(x)|^{k}
+  \le\sum_{k\ge K}C_\alpha\Bigl(\frac1{6x}\Bigr)^{k}\le x^{-K}\,C_\alpha\sum_{k\ge K}6^{-k}\le x^{-K}\le x^{-J-1}.
+\]
+For the terms $k\le K$, expanding $(P_J+r_J)^{k}$ and using $P_J(x)=O(x^{-1})$ and $r_J(x)=O(x^{-J-1})$, we get
+$u(x)^{k}=P_J(x)^{k}+O(x^{-J-1})$: the terms containing at least one factor $r_J$ are
+$O\bigl(x^{-(k-i)-i(J+1)}\bigr)$, and $(k-i)+i(J+1)\ge J+1$ for $k\ge i\ge1$ (if $J=0$ then $k\ge1$; if $J\ge1$ then
+$i(J+1)\ge J+1$). Since $P_J$ is a polynomial in $x^{-1}$ without constant term, so is $P_J^{k}$, and its terms of
+degree at most $J$ in $x^{-1}$ are the corresponding terms of $u_1^{k}$, where $u_1:=\sum_{j\ge1}d_jx^{-j}$; the terms of
+degree $>J$ are $O(x^{-J-1})$. Hence
+\[
+  u(x)^{k}=\sum_{j\le J}\bigl([x^{j}]\,u_1(x)^{k}\bigr)x^{-j}+O(x^{-J-1}),
+\]
+with constants depending on $J$ and $\alpha$ only, and summing over $k\le K$,
+\[
+  \gstar(x)^{-\alpha}=\sum_{j\le J}\Bigl(\sum_{k\le K}\binom{\alpha}{k}[x^{j}]u_1^{k}\Bigr)x^{-j}+O_{J,\alpha}(x^{-J-1})
+  =\sum_{j\le J}\Bigl(\sum_{k\ge0}\binom{\alpha}{k}[x^{j}]u_1^{k}\Bigr)x^{-j}+O_{J,\alpha}(x^{-J-1}),
+\]
+because $[x^{j}]u_1^{k}=0$ for $k>j$. By Definition~\ref{def:dj-alpha} the inner sum is $d_j(\alpha)$; this proves
+\eqref{eq:eJ-alpha}.
+
+\emph{Step 2: the identity.} For $\ReE s>1$ the series \eqref{eq:zst-alpha-def} converges absolutely; inserting
+$\gstar(n)^{-\alpha}=\sum_{j\le J}d_j(\alpha)n^{-j}+e_{J,\alpha}(n)$ and summing over $j$ first (absolute convergence of
+$\sum_j\sum_n|d_j(\alpha)|n^{-j-\ReE s}$, since $\ReE s>1$) gives
+$\zstalpha(s)=\sum_{j\le J}d_j(\alpha)\zeta(s+j)+\sum_n n^{-s}e_{J,\alpha}(n)$. By \eqref{eq:eJ-alpha},
+$|e_{J,\alpha}(n)|\le C_{J,\alpha}n^{-J-1}$ for $n\ge n_1$, so the remainder series converges normally on
+$\{\ReE s\ge\sigma_0\}$ for every $\sigma_0>-J$; its terms are entire in $s$ and, by the uniformity of
+\eqref{eq:eJ-alpha} in $\alpha$ on compact sets (the constants above are continuous functions of $\alpha$), the series
+defines a function holomorphic in $(s,\alpha)$ on $\{\ReE s>-J\}\times\C$. The functions $\zeta(s+j)$ are meromorphic
+in $s$ with the single pole $s=1-j$ of residue $1$, and $d_j(\alpha)$ is a polynomial in $\alpha$. Hence the right-hand
+side of \eqref{eq:zst-alpha-J} is holomorphic in $(s,\alpha)$ on $\{\ReE s>-J\}\times\C$ away from $\{1-j:0\le j\le J\}\times\C$;
+as it agrees with $\zstalpha$ on $\ReE s>1$, it is independent of $J$ there, hence everywhere on $\ReE s>-J$.
+Letting $J\to\infty$ proves (i): a point $s=1-j$ is a pole only through the term $d_j(\alpha)\zeta(s+j)$, of residue
+$d_j(\alpha)$, and the residue vanishes exactly when $d_j(\alpha)=0$, in which case the point is a removable singularity.
+(ii) Take $J\ge1$; at $s=0$ the terms $d_j(\alpha)\zeta(s+j)$ with $j\ne1$ and the remainder series are holomorphic
+($\zeta$ is holomorphic at $s=0,2,3,\ldots$, and $\ReE s>-1$ contains $0$), while
+$d_1(\alpha)\zeta(s+1)=-\frac{\alpha}{12}\bigl(\tfrac1s+\gamma+O(s)\bigr)$.
+(iii) is Proposition~\ref{prop:alpha-basic}(ii).
+\end{proof}
+
+\subsection{Programme}\label{sec:scaled-programme}
+
+Nothing in this subsection is proved in this note, and no numerical observation is recorded; the items are the
+directions of study, in the notation of the monograph.
+
+\begin{enumerate}[label=\arabic*.]
+\item \emph{Bohr zeros of $\zstalpha$.} The Liouville surrogate of the monograph,
+$F_{\mathrm L}(\sigma)=\sum_{n\ge1}\lambda_{\mathrm L}(n)n^{-\sigma}/\gstar(n)$ (Proposition~\ref{prop:Flambda-zero}),
+is the member $\alpha=1$ of the family
+\[
+  F_{\mathrm L,\alpha}(\sigma):=\sum_{n\ge1}\lambda_{\mathrm L}(n)\,w_n(\alpha)\,n^{-\sigma}\qquad(\sigma>1),
+\]
+which is absolutely convergent by Proposition~\ref{prop:alpha-basic}(ii). For which $\alpha$ does $F_{\mathrm L,\alpha}(1)$
+fall below $0$, and does the route of the monograph from Proposition~\ref{prop:Flambda-zero} through
+Proposition~\ref{prop:abscissae} to Theorem~\ref{thm:bohr-zeros} (zeros of $\zst$ with $\ReE s>1$) carry over to every
+such $\alpha$? Is it so for every $\alpha>0$? For those $\alpha$, what is the zero abscissa $\Theta_{*,\alpha}$ of
+$\zstalpha$, and does the counterpart of Theorem~\ref{thm:Theta-exact} hold?
+\item \emph{The functions $\sigma_0(\alpha)$ and $\Theta_{*,\alpha}$.} Where they are defined: continuity, monotonicity
+and analyticity in $\alpha$; the asymptotics as $\alpha\to0^+$ (do the zeros with $\ReE s>1$ escape to infinity as
+$\alpha\to0^+$, as Proposition~\ref{prop:alpha-free} suggests?) and as $\alpha\to\infty$.
+\item \emph{The zero-free half-plane.} Sharpen Proposition~\ref{prop:alpha-free}; compare $\sigma_{\mathrm{free}}(\alpha)$
+with $\sigma_0(\alpha)$.
+\item \emph{Real zeros.} For $\alpha=1$ the real zeros of $\zst$ obey $N_{\R}(T)=\tfrac32T+O(1)$
+(Theorem~\ref{thm:zst-realzeros}) and the gap pattern of Theorem~\ref{thm:gap-counts}. Which of these survive for
+$\alpha\ne1$, and does the density $3/2$ depend on $\alpha$?
+\item \emph{Bridges between $\zeta$ and $\zstalpha$.} The remainder $R_\alpha$ of \eqref{eq:R-alpha} as an
+Abel--Plany-type remainder; the Stieltjes constants of $\zstalpha$ (the Laurent coefficients at $s=1$, in the
+normalization of the monograph); the counterpart of the first-order deformation
+$\partial_\alpha\zstalpha|_{\alpha=0}=-\sum_{n\ge1}\vartheta_n n^{-s}$.
+\item \emph{Numerics.} A script in \texttt{numerics/} computing the weights $w_n(\alpha)$, the coefficients $d_j(\alpha)$
+and $\zstalpha(s)$ through \eqref{eq:zst-alpha-J} (with $J>-\ReE s$), with reference values; an interval-arithmetic
+certificate of the sign of $F_{\mathrm L,\alpha}(1)$ on a grid of $\alpha$.
+\end{enumerate}

@@ -58,3 +58,11 @@ $\ReE\rho > 1$ satisfies $\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ with $r_0 < 1.
 12. In the note `padic`, the four-family incidence census runs through $p \le 523$ with the Choi predicate verified
     through $K = 300$ only (the run to $K = 360$ is incomplete); the remaining census counts of its table are
     exact finite computations not reproduced by the verification script.
+
+## 7. The scaled Gamma-star zeta family $\zst_\alpha$ (note `scaled`)
+
+13. The family $\zst_\alpha(s)=\sum_{n\ge1}n^{-s}\Gamma^*(n)^{-\alpha}$ interpolates between $\zeta$ and $\zst$. The note
+    proves the elementary properties and the pole ladder of the family and lists the directions of study in its
+    Section 3: Bohr zeros of $\zst_\alpha$ for $\alpha\ne1$ and the counterpart of the Liouville surrogate, the functions
+    $\sigma_0(\alpha)$ and $\Theta_{*,\alpha}$, the real zeros away from $\alpha=1$, and the bridges between $\zeta$ and
+    $\zst_\alpha$. None of these questions is answered there, and no numerical observation about the family is recorded.

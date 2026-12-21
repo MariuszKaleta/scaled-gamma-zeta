@@ -1,8 +1,9 @@
 # Supplementary notes
 
 Standalone notes that accompany the monograph *Extended Gamma Functions from Lambert W: Master Action, Parity Split,
-and the Gamma-Star Zeta Function* (`../main.pdf`). Each note was part of an earlier, longer version of the monograph;
-the monograph keeps a short summary of each and states the results that it uses. Each folder contains the LaTeX
+and the Gamma-Star Zeta Function* (`../main.pdf`). The first five notes were part of an earlier, longer version of the monograph;
+the monograph keeps a short summary of each and states the results that it uses. The sixth note is a work
+in progress on a new topic and is not used by the monograph. Each folder contains the LaTeX
 sources, a driver `main_<note>.tex`, the local bibliography `references.tex` and the compiled PDF `main_<note>.pdf`.
 
 | Folder | PDF | Pages | Content | Status of its results |
@@ -12,6 +13,7 @@ sources, a driver `main_<note>.tex`, the local bibliography `references.tex` and
 | `defect/` | `main_defect.pdf` | 11 | Two delimiting results for the Euler--Maclaurin defect $\F$: the proof of the solenoid non-invertibility of the tree measure and the proof outline of the trans-series purity conjecture | theorem proved; conjecture open |
 | `hurwitz/` | `main_hurwitz.pdf` | 11 | The Hurwitz-type star zeta function $\zst(s,a)$: series representation, meromorphic continuation, poles, star-Stieltjes constants $\gamma_n^*(a)$ | proved |
 | `hyperU/` | `main_hyperU.pdf` | 5 | Hypergeometric-$\mathcal U$ representations of $Y_{\mathrm e}$ and $Y_{\mathrm o}$ | proved |
+| `scaled/` | `main_scaled.pdf` | 7 | The scaled Gamma-star zeta family $\zst_\alpha(s)=\sum_{n\ge1}n^{-s}\Gamma^*(n)^{-\alpha}$ ($\alpha=0$: $\zeta$; $\alpha=1$: $\zst$): definition, elementary properties, zero-free half-plane, pole ladder; programme of study (work in progress) | Sections 1-2 proved; programme open |
 
 `work_preamble.tex` is the common preamble of the notes. The open problems are listed in `OPEN_PROBLEMS.md`.
 
@@ -35,6 +37,7 @@ tectonic --keep-logs supplementary/padic/main_padic.tex
 tectonic --keep-logs supplementary/defect/main_defect.tex
 tectonic --keep-logs supplementary/hurwitz/main_hurwitz.tex
 tectonic --keep-logs supplementary/hyperU/main_hyperU.tex
+tectonic --keep-logs supplementary/scaled/main_scaled.tex
 ```
 
 The numerical checks of the notes are part of `../verify/run_core_checks.py`.
