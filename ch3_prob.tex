@@ -152,12 +152,12 @@ here the equalities are exact algebra, not interpolations: the second uses $\gst
 Put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so that $H(0) = 0$, $H'(0) = \tfrac23$ and $H'(\infty) = \tfrac12$ (Theorem~\ref{thm:triple}(ii)), and define $g(x) := -6 H''(x)$.
 
 \begin{theorem}[Positivity of $g$ and complete monotonicity of $\theta_s - \tfrac13$: Watson's theorem, hyperbolic proof]\label{thm:g-positive}
-$g(x) > 0$ on $(0,\infty)$ (equivalently $H'' < 0$, so that $H$ is concave and $H'(x) > \tfrac12$ on $(0,\infty)$). The sign is read off the hyperbolic parameters of Theorem~\ref{thm:branch-parity}: with $q = p\coth p - 1$, $\tau := p + q$ and $\varepsilon := p - q$ one has
+$g(x) > 0$ on $(0,\infty)$ (equivalently $H'' < 0$, so that $H$ is concave and $H'(x) > \tfrac12$ on $(0,\infty)$). In the hyperbolic parameters of Theorem~\ref{thm:branch-parity}, with $q = p\coth p - 1$, $\tau := p + q$ and $\varepsilon := p - q$, one has
 \begin{equation}\label{eq:g-hyperbolic}
   g = 3\Bigl(\frac{1+\tau}{\tau^{3}}-\frac{1-\varepsilon}{\varepsilon^{3}}\Bigr)
       = \frac{3(1-\varepsilon)}{\tau^{3}\varepsilon^{3}}\bigl(e^{2p}\varepsilon^{3}-\tau^{3}\bigr),
 \end{equation}
-with a positive prefactor, and $g > 0$ is equivalent to $q/p < \tanh(p/3)$, which the power series of $\sinh(2y)+\sinh y-3y\cosh y$ proves (proof below). Consequently $6(\theta_s-\tfrac13)$ is the Laplace transform of the probability density $g$, and $\theta_s - \tfrac13$ is completely monotone on $(0,\infty)$.
+with a positive prefactor; equivalently, $g > 0$ if and only if $q/p < \tanh(p/3)$. Consequently $6(\theta_s-\tfrac13)$ is the Laplace transform of the probability density $g$, and $\theta_s - \tfrac13$ is completely monotone on $(0,\infty)$.
 \end{theorem}
 
 \begin{remark}[Priority]\label{rem:g-priority}
@@ -190,6 +190,17 @@ Finally $\sinh(2y)+\sinh y-3y\cosh y=\displaystyle\sum_{j\ge0}\frac{2^{2j+1}+1-3
 that is, $\mathcal{L}[g](s) = 6\bigl(\theta_s-\tfrac13\bigr)$ for $s>0$. Since $g\ge0$, Bernstein's theorem shows that $\theta_s-\tfrac13$ is completely monotone on $(0,\infty)$.
 \end{proof}
 
+\begin{lemma}[Asymptotics of the two branches]\label{lem:tau-eps-asym}
+For $x > 0$ let $\tau(x) > 0$ and $\varepsilon(x) \in (0,1)$ be the two branches defined by \eqref{eq:eps-tau} at $z = x$, i.e.\ $\tau = x+\log(1+\tau)$ and $-\varepsilon-\log(1-\varepsilon) = x$. Then $x<\tau(x)\le 2x+2$ for $x > 0$, and as $x \to \infty$
+\[
+  \tau(x) = x+\log x+O(\log x/x) \sim x, \qquad 1-\varepsilon(x) \sim e^{-x-1}, \qquad \varepsilon(x)\to1, \qquad 1/\varepsilon(x) = 1+O(e^{-x}).
+\]
+\end{lemma}
+
+\begin{proof}
+The asymptotics follow by iteration: as $F(t) := t-\log(1+t)$ is increasing on $(0,\infty)$ and $F(2x+2) = 2x+2-\log(2x+3) \ge x$ for $x\ge0$, one has $x<\tau(x)\le 2x+2$, hence $\log(1+\tau(x)) = \log x+O(1)$ and $\tau(x) = x+\log x+O(1)$; re-inserting this into $\log(1+\tau(x)) = \log x+\log\bigl(1+\frac{1+\log x+O(1)}{x}\bigr) = \log x+O(\log x/x)$ gives $\tau(x) = x+\log x+O(\log x/x) \sim x$; and with $u := 1-\varepsilon(x)\in(0,1)$ the equation $u-\log u = x+1$ gives $u = e^{u-x-1}$ with $u<e^{-x}$, hence $u = e^{-x-1}(1+O(u))$ and $1-\varepsilon(x) = u \sim e^{-x-1}$, in particular $\varepsilon(x)\to1$ and $1/\varepsilon(x) = 1+O(e^{-x})$.
+\end{proof}
+
 \begin{theorem}[The density $g = -6H''$: Laplace transform, derivatives at $0$, heavy tail]\label{thm:median-density}
 With $H$ and $g = -6H''$ as above (Theorem~\ref{thm:g-positive}), $g$ is continuous on $(0,\infty)$, $\int_0^\infty g(x)\dd x = 1$, and:
 \begin{enumerate}[label=(\roman*)]
@@ -213,7 +224,7 @@ Continuity of $g$: by Theorem~\ref{thm:saddle-param}, $H = G_{\mathrm{o}}^{-1} =
   = \frac23 x + \sum_{m\ge2} \frac{(-1)^m E(m)}{2\,m!}\,x^m
 \]
 differentiating $j+2$ times at $x=0$ yields $g^{(j)}(0) = -6 H^{(j+2)}(0) = 3(-1)^{j+1} E(j+2)$, giving (ii).
-For (iii), recall $\rhoadd = \mathsf R_0 + \mathsf R_{-1}$ with $\mathsf R_{-1}(x) = 1 + 1/\tau(x)$ and $\mathsf R_0(x) = 1 - \tfrac1{\varepsilon(x)} = -\rho_{W_0}(x)$, where $\rho_{W_0}(x) = \sum_{n\ge1} n a_n e^{-nx} \to 0$ exponentially. The asymptotics of $\tau(x)$ and $\varepsilon(x)$ (defined by \eqref{eq:eps-tau} at $z=x$, i.e.\ $\tau = x+\log(1+\tau)$ and $-\varepsilon-\log(1-\varepsilon) = x$) follow by iteration: as $F(t) := t-\log(1+t)$ is increasing on $(0,\infty)$ and $F(2x+2) = 2x+2-\log(2x+3) \ge x$ for $x\ge0$, one has $x<\tau(x)\le 2x+2$, hence $\log(1+\tau(x)) = \log x+O(1)$ and $\tau(x) = x+\log x+O(1)$; re-inserting this into $\log(1+\tau(x)) = \log x+\log\bigl(1+\frac{1+\log x+O(1)}{x}\bigr) = \log x+O(\log x/x)$ gives $\tau(x) = x+\log x+O(\log x/x) \sim x$; and with $u := 1-\varepsilon(x)\in(0,1)$ the equation $u-\log u = x+1$ gives $u = e^{u-x-1}$ with $u<e^{-x}$, hence $u = e^{-x-1}(1+O(u))$ and $1-\varepsilon(x) = u \sim e^{-x-1}$, in particular $\varepsilon(x)\to1$ and $1/\varepsilon(x) = 1+O(e^{-x})$. In particular $H'(x) = \tfrac12 + \frac{1}{2\tau(x)} + O(e^{-x})$; hence
+For (iii), recall $\rhoadd = \mathsf R_0 + \mathsf R_{-1}$ with $\mathsf R_{-1}(x) = 1 + 1/\tau(x)$ and $\mathsf R_0(x) = 1 - \tfrac1{\varepsilon(x)} = -\rho_{W_0}(x)$, where $\rho_{W_0}(x) = \sum_{n\ge1} n a_n e^{-nx} \to 0$ exponentially. By Lemma~\ref{lem:tau-eps-asym}, $\tau(x) \sim x$ and $1/\varepsilon(x) = 1+O(e^{-x})$; hence
 \[
   H'(x) = \tfrac12\rhoadd(x) = \tfrac12\bigl(-\rho_{W_0}(x) + 1 + 1/\tau(x)\bigr) = \tfrac12 + \tfrac{1}{2\tau(x)} + O(e^{-x}),
 \]
