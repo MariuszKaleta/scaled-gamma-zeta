@@ -6,7 +6,14 @@
 \documentclass[11pt]{article}
 \input{../work_preamble.tex}
 \usepackage{xr-hyper}
+% The \bibcite entries of main.aux are skipped: the literature cited here is listed in the local
+% bibliography references.tex (verify/make_note_bibliographies.py).
+\makeatletter
+\let\XR@bibcite\bibcite
+\def\bibcite#1#2{}
 \externaldocument{../../main}
+\let\bibcite\XR@bibcite
+\makeatother
 \hypersetup{
   pdftitle={$p$-Adic Arithmetic of the Nemes, Choi, and Fuss--Catalan Sequences},
   pdfauthor={Mariusz Kaleta}
@@ -22,7 +29,8 @@
 This text is the $p$-adic chapter of the monograph \emph{Extended Gamma Functions from Lambert $W$: Master Action, Parity Split, and the Gamma-Star Zeta Function},
 kept as a separate draft. The sequences $C[n]$, $\mathsf c_k$ and the functions $E$, $Y_{\mathrm e}$, $Y_{\mathrm o}$ are those of the monograph,
 whose numbering is used for references to its results (Theorem~\ref{thm:triple}, Proposition~\ref{def:Cn}); the references to results of
-Theorem~\ref{thm:v3}--Proposition~\ref{prop:palindromic} and of Table~\ref{tab:ch4-census} are local to this note, and the literature citations refer to the bibliography of the monograph.
+Theorem~\ref{thm:v3}--Proposition~\ref{prop:palindromic} and of Table~\ref{tab:ch4-census} are local to this note, and the literature citations are listed in the local bibliography (\texttt{references.tex}, generated from the monograph's
+bibliography by \texttt{verify/make\_note\_bibliographies.py}).
 
 \emph{Theorems and propositions} (complete proofs): the exact $v_3$ theorem (Theorem~\ref{thm:v3}); the onset law of the odd primes in $D_m$
 (Proposition~\ref{prop:onset}); the oddness of $D_m$ together with the exact law $v_2(\num_m)=m+1$, which gives the divisibility
@@ -52,5 +60,8 @@ The remaining census counts of Table~\ref{tab:ch4-census} are not reproduced by 
 \tableofcontents
 \clearpage
 \input{ch4_padic.tex}
+
+\clearpage
+\input{references.tex}
 
 \end{document}

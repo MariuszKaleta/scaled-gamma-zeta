@@ -252,6 +252,8 @@ with $\varphi(1) = 0$ the unique zero of $\varphi$ on $(0,\infty)$.
 The integral evaluates elementarily: $\int_0^{\infty}e^{-z(t-1-\log t)}\dd t = e^z\int_0^{\infty}t^z e^{-zt}\dd t = e^z\,\Gamma(z+1)/z^{\,z+1}$, and multiplying by $\sqrt{z/2\pi}$ gives $\gstar(z) = \Ye(1/z)$ by \eqref{eq:gstar}.
 \end{proof}
 
+\subsubsection{Integral representation of $Y$ and the even--odd decomposition}\label{sss:Y-int}
+
 \begin{theorem}[Integral representation of $Y(z)$ for $z>0$]\label{thm:Y-int}
 For $z>0$,
 \begin{equation}\label{eq:Y-int}
@@ -336,6 +338,8 @@ The representation \eqref{eq:saddle-ye-real} extends to a Hankel contour integra
 \end{equation}
 where the contour starts at $-\infty$ on the lower lip, encircles the origin once counterclockwise and returns to $-\infty$ on the upper lip (Whittaker--Watson \cite[\S12.22]{WhittakerWatson}: $\frac1{\Gamma(z)} = \frac{1}{2\pi i}\int_{-\infty}^{(0^+)} t^{-z}e^{t}\dd t$, equivalently $-\frac{1}{2\pi i}\int_{\infty}^{(0^+)}(-t)^{-z}e^{-t}\dd t$ with $|\arg(-t)|<\pi$). \emph{Orientation matters}: with the lips at $\arg t = \pm\pi$ the contour integral equals $+2i\sin(\pi z)\,e^{-z}z^{\,z-1}\Gamma(1-z)$, and the prefactor $-\sqrt{-z/2\pi}$ with $\sqrt{-z}=i\sqrt z$ together with the reflection formula $\Gamma(1-z)\sin\pi z = \pi/\Gamma(z)$ produces exactly \eqref{eq:saddle-ye}; the reverse orientation changes the overall sign.
 \end{remark}
+
+\subsubsection{The odd side: parametrization by the master action and saddle representations}\label{sss:odd-side}
 
 \begin{theorem}[Odd saddle parametrization]\label{thm:saddle-param}
 The maps $q(p) = p\coth p - 1$ and the master action $\G$ of Definition~\ref{def:master-action} satisfy, for $p > 0$,
@@ -517,6 +521,8 @@ every reciprocal factors cleanly through $1/\gstar(s)$ as $1/Y(1/s) = \frac{1}{2
 Equations \eqref{eq:C0-tetra} and \eqref{eq:Yo-signed} follow immediately from \eqref{eq:gstar}--\eqref{eq:Y-exact} and, for real $s>0$, $\Gamma(1+s,s)-\gamma(1+s,s) = \int_0^\infty t^s e^{-t}\sgn(t-s)\dd t$. At $s=-n$, $Q(1-n,-n)=0$ gives $2Q-1 = -1$, and $\Res_{s=-n}\gstar(s) = \frac{i}{2\pi\gstar(n)}$, from $\Res_{s=-n}\Gamma(s) = (-1)^n/n!$ and $(-n)^{n+\frac12} = (-1)^n i\,n^{n+\frac12}$ on the upper lip.
 \end{proof}
 
+\subsubsection{Uncrossed Bose integrals}\label{sss:bose-uncrossed}
+
 \begin{theorem}[Uncrossed Bose resurgence representation {\cite{Nemes2016}}]\label{thm:bose-uncrossed}
 For $\ReE s > 0$ the two-term forms below hold for all such $s$, and the real-part forms (second lines) for real $s > 0$, the two terms then being conjugate:
 \begin{equation}\label{eq:bose-Ye}
@@ -588,6 +594,8 @@ In \eqref{eq:bose-Ye}, the pairing $(s+it)\leftrightarrow\gstar(it)$ is \emph{un
 so each term of the first form of \eqref{eq:bose-Ye} is literally the crossed pairing with the Bose weight $e^{-2\pi t}$ (whose two terms form a conjugate pair for real $s$, giving the second form of \eqref{eq:bose-Ye}, which displays this pairing as it stands).
  What does produce a different function is the uncrossed pairing \emph{without} the reciprocal, i.e.\ keeping $\gstar(it)$ at $s+it$ while replacing $(e^{2\pi t}-1)^{-1}$ by $e^{-2\pi t}$ (equivalently, the crossed pairing \emph{with} the reciprocal but with the weight $(e^{2\pi t}-1)^{-1}$ in place of $e^{-2\pi t}$): $1+\tfrac1\pi\ReE\int_0^\infty e^{-2\pi t}\gstar(it)(s+it)^{-1}\dd t$ differs from $\gstar(s)$ by $6.6\times10^{-3}$ at $s=1$ (relative error $6\times10^{-3}$), and the error is exactly $2-1/\gstar(s)-\gstar(s) = -\frac{1}{144s^2}+O(s^{-3})$ (the $1/s$ terms cancel).
 \end{remark}
+
+\subsubsection{A unified Bose integral for $C[n]$ and its sign law}\label{sss:Cnbose}
 
 \begin{theorem}[{Unified Bose integral for every $C[n]$, parity specializations, and period-$8$ sign law}]\label{thm:Cnbose}
 For $y > 0$, set $\theta(y) := -\ImE\log\gstar(iy)$. Then $|\gstar(iy)|^{-1} = \sqrt{1-e^{-2\pi y}}$ and $0 < \theta(y) < \tfrac{\pi}{4}$ on $(0,\infty)$, and for every integer $n \ge 2$ the Nemes coefficient $C[n]$ admits the single absolutely convergent Bose integral
@@ -670,6 +678,8 @@ is not a numerical finding but a consequence of Theorem~\ref{thm:triple}(ii) and
 $\tfrac z4[1-\mathcal B(-\tfrac z2)] = \tfrac z4\bigl(1-E(1)\bigr) - \tfrac z4\sum_{m\ge2}(-1)^m2^mC[2m-1]\bigl(\tfrac{-z}{2}\bigr)^{m-1} = \tfrac{C[1]}2z + \tfrac z2\sum_{m\ge2}C[2m-1]z^{m-1} = \sum_{i\ge1}\tfrac{C[2i-1]}2z^i$ 
 coefficient for coefficient, whereas the derivation of this identity through the divergent $k$-ladder is only formal. The series is \emph{convergent} with radius $4\pi$ in $z$: the factorial growth $|E(m)|\sim\sqrt2\,(m-1)!\,(2\pi)^{-m}m^{-1/2}$ (Theorem~\ref{thm:dj-asym} for the residues gives the same law for the coefficients of $\mathcal B$) is exactly cancelled by the factor $(m-1)!$ in the denominator of $\mathcal B(w)$, leaving $E(m)/(m-1)!=O((2\pi)^{-m})$; (iii) the outer $k$-ladder of the first identity remains \emph{formal/Gevrey-$1$} (two-step ratios $|t_{k+2}/t_k|^{1/2}\to(k+1)/(2\pi)$ (the ratios of consecutive terms alternate), optimal truncation $K^\ast=6\approx2\pi$, errors $3$--$4\times$ the last retained term, alternating) — the correction fixes the algebra, not convergence, consistently with Remark~\ref{rem:formal-halfzeta}. As an application, Corollary~\ref{cor:DF-apps}(iii) realizes $(\zst(s)-\zeta(s))/\sqrt{2\pi}$ as a convergent double integral with coefficients $c_k=k^{-s}$ satisfying $\sum|c_k|/k<\infty$; the Bose moments $2^kC[2k]\Gamma(\tfrac12+k)\sim k!/(2\pi)^k$ of the $k$-ladder fail that condition, so the convergent reading of the ladder requires the Borel completion (Remark~\ref{rem:formal-halfzeta}).
 \end{remark}
+
+\subsubsection{The Bose integral for $\Yo$ and its inverse Laplace transform}\label{sss:Yo-bose}
 
 \begin{proposition}[{Bose integral for $\Yo$ and its explicit lower-gamma inverse Laplace transform}]\label{prop:Yo-bose-ILT}
 For $\ReE z > 0$, the odd extension function admits the uncrossed Bose representation
@@ -787,6 +797,8 @@ The first version of the proof of Proposition~\ref{prop:Yo-bose-ILT} established
 
 
 Note that \eqref{eq:F2-ILT} is a single absolutely convergent integral (no half-zeta ladder is summed); the lower incomplete gamma $\gamma(\nu,\pm ist)$ enters here via the Cauchy-kernel convolution at $\alpha=\pm it$, distinct from the single-prefactor split $\Gamma(1+s,s)-\gamma(1+s,s)$ of Theorem~\ref{thm:C0-tetra}. Re-expanding the Cauchy kernels $(iz\pm t)^{-1}$ in powers of $t/z$ recovers only the formal, Gevrey-$1$ divergent half-zeta ladders (cf.\ Remark~\ref{rem:formal-halfzeta}).
+
+\subsubsection{Bernstein asymmetry and the Stieltjes representation of $\gstar$}\label{sss:bernstein}
 
 \begin{theorem}[Bernstein asymmetry and the Stieltjes representation of $\gstar$]\label{thm:bernstein}
 Define the two branch densities on $(0,\infty)$ by
