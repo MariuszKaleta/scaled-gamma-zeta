@@ -1,0 +1,32 @@
+% Standalone driver for the supplementary note on the Hurwitz-type star zeta function, extracted from
+% the monograph main.tex. Compile from the repository root, after main.tex:
+%     tectonic --keep-logs supplementary/hurwitz/main_hurwitz.tex
+% Cross-references to results of the monograph (Theorem 2.x, Section 2.x) are read from main.aux through
+% xr-hyper; references to results of this note are resolved locally.
+\documentclass[11pt]{article}
+\input{../work_preamble.tex}
+\usepackage{xr-hyper}
+\externaldocument{../../main}
+\externaldocument{../analogs/main_analogs}
+\hypersetup{
+  pdftitle={The Hurwitz-Type Star Zeta Function},
+  pdfauthor={Mariusz Kaleta}
+}
+\title{\bfseries The Hurwitz-Type Star Zeta Function $\zst(s,a)$}
+\author{Mariusz Kaleta}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\paragraph{Status of this note.}
+This supplementary note is the former Section~2.12 of the monograph \emph{Extended Gamma Functions from Lambert $W$: Master Action, Parity Split,
+and the Gamma-Star Zeta Function}; it is summarized in a closing remark of Chapter~2 of the monograph. The functions $w=1/\gstar$, $\zst$, $E$,
+the coefficients $d_j$, $C[n]$, $\mathsf c_k$ and the star-Stieltjes constants $\gamma_n^*$ are those of the monograph, whose numbering is used for
+references to its results (e.g.\ Theorem~\ref{thm:zst-J}, Proposition~\ref{prop:pi-a}); the references to results of this note are resolved locally, and the literature citations refer to the bibliography of the monograph.
+
+\tableofcontents
+\clearpage
+\input{hurwitz_star.tex}
+
+\end{document}

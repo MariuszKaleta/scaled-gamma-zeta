@@ -1,0 +1,38 @@
+# Supplementary notes
+
+Standalone notes that accompany the monograph *Extended Gamma Functions from Lambert W: Master Action, Parity Split,
+and the Gamma-Star Zeta Function* (`../main.pdf`). Each note was part of an earlier, longer version of the monograph;
+the monograph keeps a short summary of each and states the results that it uses. Each folder contains the LaTeX
+sources, a driver `main_<note>.tex` and the compiled PDF `main_<note>.pdf`.
+
+| Folder | PDF | Pages | Content | Status of its results |
+|---|---|---|---|---|
+| `analogs/` | `main_analogs.pdf` | 45 | Classical analogs: the analogs of the classical representations of $\zeta$ for $\zst$ (star-Stieltjes constants, pole ladder, functional-equation defect, star-theta, star-eta, prime-power counting, Lambert index swaps, Möbius-, Liouville- and totient-star functions, the star divisor problem and the small-$v$ asymptotics of the kernel $\mathcal W$, Lindelöf exponent, moments, universality) | proved, except `prob:cumulant` (open) |
+| `padic/` | `main_padic.pdf` | 18 | $p$-Adic arithmetic of the Nemes, Choi and Fuss--Catalan sequences (exact $3$-adic valuation theorem, Kummer carries, four-family incidence census through $p \le 523$, the numerator bridge $O_m$, the Fuss--Catalan sporadic-prime law); a draft of a separate paper | proved, except `conj:p5-clean`, `conj:Om-nonDfinite`, `prob:frob-cartier` (open) |
+| `defect/` | `main_defect.pdf` | 10 | Two delimiting results for the Euler--Maclaurin defect $\F$: the proof of the solenoid non-invertibility of the tree measure and the proof outline of the trans-series purity conjecture | theorem proved; conjecture open |
+| `hurwitz/` | `main_hurwitz.pdf` | 10 | The Hurwitz-type star zeta function $\zst(s,a)$: series representation, meromorphic continuation, poles, star-Stieltjes constants $\gamma_n^*(a)$ | proved |
+| `hyperU/` | `main_hyperU.pdf` | 4 | Hypergeometric-$\mathcal U$ representations of $Y_{\mathrm e}$ and $Y_{\mathrm o}$ | proved |
+
+`work_preamble.tex` is the common preamble of the notes. The open problems are listed in `OPEN_PROBLEMS.md`.
+
+## Reading order and notation
+
+The notes use the notation of the monograph and the numbering of its results: a reference of the form
+"Theorem 2.x" or "Proposition 1.x" points to `../main.pdf`; results of a note are numbered locally within that
+note. Literature citations refer to the bibliography of the monograph.
+
+## Building the PDFs
+
+The notes read the labels of the monograph from `main.aux`, so the monograph must be compiled first with the
+intermediates kept. From the repository root:
+
+```
+tectonic --keep-intermediates --keep-logs main.tex
+tectonic --keep-logs supplementary/analogs/main_analogs.tex
+tectonic --keep-logs supplementary/padic/main_padic.tex
+tectonic --keep-logs supplementary/defect/main_defect.tex
+tectonic --keep-logs supplementary/hurwitz/main_hurwitz.tex
+tectonic --keep-logs supplementary/hyperU/main_hyperU.tex
+```
+
+The numerical checks of the notes are part of `../verify/run_core_checks.py`.
