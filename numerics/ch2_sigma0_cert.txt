@@ -1,0 +1,47 @@
+Certificate for Proposition prop:Flambda-zero (ch2_zst.tex)
+Python 3.10.2, mpmath 1.3.0, 50-digit interval arithmetic (mpmath iv, outward rounding), platform Windows-10-10.0.26300-SP0
+C = 277191681/2^28 = 1.032619480043649673461914
+L = C - 2^-28      = 1.032619476318359375   (> 1.032619476318: True)
+U = C + 2^-28      = 1.032619483768939971923828   (1.032619483768 < U < 1.032619483769: True)
+
+Euler-Maclaurin (N_EM = 40, K_EM = 8) cross-check against mp.zeta(s, derivative = j) at 60 digits:
+  zeta^0(L) in [31.2361171123, 31.2361171123]  width 2.0e-26  mp.zeta inside: True
+  zeta^1(L) in [-939.750418797, -939.750418797]  width 1.4e-25  mp.zeta inside: True
+  zeta^2(L) in [57623.4118032, 57623.4118032]  width 9.9e-25  mp.zeta inside: True
+  zeta^0(C - 2^-17) in [31.243285014, 31.243285014]  width 2.0e-26  mp.zeta inside: True
+  zeta^1(C - 2^-17) in [-940.189990013, -940.189990013]  width 1.4e-25  mp.zeta inside: True
+  zeta^2(C - 2^-17) in [57663.8437231, 57663.8437231]  width 9.9e-25  mp.zeta inside: True
+  zeta^0(C) in [31.2361136115, 31.2361136115]  width 2.0e-26  mp.zeta inside: True
+  zeta^1(C) in [-939.750204134, -939.750204134]  width 1.4e-25  mp.zeta inside: True
+  zeta^2(C) in [57623.3920607, 57623.3920607]  width 9.9e-25  mp.zeta inside: True
+  zeta^0(1+L) in [1.61537644844, 1.61537644844]  width 7.9e-27  mp.zeta inside: True
+  zeta^1(1+L) in [-0.87571774945, -0.87571774945]  width 4.9e-26  mp.zeta inside: True
+  zeta^2(1+L) in [1.80566608551, 1.80566608551]  width 3.0e-25  mp.zeta inside: True
+  zeta^0(2L) in [1.58774204398, 1.58774204398]  width 7.6e-27  mp.zeta inside: True
+  zeta^1(2L) in [-0.81951162515, -0.81951162515]  width 4.7e-26  mp.zeta inside: True
+  zeta^2(2L) in [1.64385807046, 1.64385807046]  width 2.8e-25  mp.zeta inside: True
+
+e(n), n <= 100000: 54.3 s;  e(1) = [0.0054703422291225, 0.0054703422291225],  e(2) = [0.0011688424111582, 0.0011688424111582]
+consistency with Robbins: 0 < e(n) < 1/(96 n^2) for all n <= N (used only for the tail n > N): True
+F_L(L) in [-2.9625849593013e-9, -2.9618809063904e-9]
+F_L(C) in [2.4534093304858e-9, 2.4541133833652e-9]
+F_L(U) in [7.8694035553658e-9, 7.8701076082137e-9]
+F_L(1) in [-0.050069398298855, -0.050069398297814]
+F_L'(C) in [1.4538448881543, 1.4538448881587]
+zeta''(L) in [57623.411803232, 57623.411803232]
+zeta''(C - 2^-17) in [57663.843723122, 57663.843723122]
+
+Checks (interval must be contained in the paper's bracket, or satisfy the stated inequality):
+  F_L(1)     in paper bracket [-0.0500702316, -0.0500685649]: True
+  F_L(L)     in paper bracket [-2.9735e-9, -2.9513e-9]: True
+  F_L(U)     in paper bracket [7.8584e-9, 7.8807e-9]: True
+  F_L(C)     in paper bracket [2.4424e-9, 2.4647e-9]: True
+  F_L'(C)    in paper bracket [1.453255, 1.454042]: True
+  F_L(L) < 0 < F_L(U) and F_L(1) < 0: True
+  zeta''(L) <= 57632 and zeta''(C - 2^-17) <= 57664: True
+  F_L' on [L,U] in [[1.453630224217361597844962278522275819486624446443173723, 1.453630224217361597844962278522275819486624446443176395], [1.454059552095605498186888230114738305996652392312160152, 1.454059552095605498186888230114738305996652392312162825]]  (paper: [1.453040, 1.454258]): True
+  F_L' > 0 on [L,U] (zero in (L,U) is simple and unique there): True
+  Taylor-Rouche margin F_L'(C) 2^-17 - |F_L(C)| - zeta''(C-2^-17) 2^-34 >= 9.4e-6: True   (margin lower end 9.4112634e-6)
+  numerical Newton estimate of sigma_0 from the certified values: 1.03261947835611798
+
+ALL CHECKS PASSED: True   (95.2 s)

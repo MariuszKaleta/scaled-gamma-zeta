@@ -6,7 +6,8 @@ The Gamma-star zeta function $\zst(s)=\sum_{n\ge1}n^{-s}/\gstar(n)$ of the monog
 family: raising the weight $1/\gstar(n)$ to a power $\alpha$ interpolates between $\zeta$ ($\alpha=0$) and $\zst$
 ($\alpha=1$), and the exponent $\alpha$ becomes a second variable next to $s$. This note prepares the study of that
 family. It records the definition, the elementary properties and the pole ladder of the family with complete proofs,
-and it lists the directions of study. The rules of the monograph apply throughout: proved results, numerical observations
+it lists the directions of study, and it records numerical observations bearing on items 1 and 6 of that programme
+(Section~\ref{sec:scaled-numerics}). The rules of the monograph apply throughout: proved results, numerical observations
 and conjectures are kept strictly apart, and no statement about the Riemann Hypothesis is made.
 
 \subsection{Definition and elementary properties}\label{sec:scaled-def}
@@ -224,8 +225,9 @@ $d_1(\alpha)\zeta(s+1)=-\frac{\alpha}{12}\bigl(\tfrac1s+\gamma+O(s)\bigr)$.
 
 \subsection{Programme}\label{sec:scaled-programme}
 
-Nothing in this subsection is proved in this note, and no numerical observation is recorded; the items are the
-directions of study, in the notation of the monograph.
+Nothing in this subsection is proved in this note; the items are the directions of study, in the notation of the
+monograph. The numerical observations concerning items 1 and 6 are recorded in Section~\ref{sec:scaled-numerics}; they
+settle none of the questions raised below.
 
 \begin{enumerate}[label=\arabic*.]
 \item \emph{Bohr zeros of $\zstalpha$.} The Liouville surrogate of the monograph,
@@ -255,3 +257,96 @@ $\partial_\alpha\zstalpha|_{\alpha=0}=-\sum_{n\ge1}\vartheta_n n^{-s}$.
 and $\zstalpha(s)$ through \eqref{eq:zst-alpha-J} (with $J>-\ReE s$), with reference values; an interval-arithmetic
 certificate of the sign of $F_{\mathrm L,\alpha}(1)$ on a grid of $\alpha$.
 \end{enumerate}
+
+\subsection{Numerical observations}\label{sec:scaled-numerics}
+
+The observations of this subsection concern items 1 and 6 of the Programme. They were produced by the script
+\texttt{numerics/scaled\_family.py} of this repository (\texttt{mpmath}, $50$-digit floating point, no interval arithmetic),
+whose report \texttt{numerics/scaled\_family.txt} is reproduced with it; every number below is copied from that report.
+They are numerical observations, not proofs, and no conjecture is asserted on their basis.
+
+\begin{numericalobservation}[Reference values, and the sign of $F_{\mathrm L,\alpha}(1)$ on a grid]\label{obs:scaled-family}
+\emph{(a) Weights and coefficients.} With $\vartheta_n=\log\gstar(n)$ computed from $\log\Gamma(n)$, Robbins' bounds
+\eqref{eq:theta-bounds} hold for all $n\le3\cdot10^{4}$, and $\vartheta_1=0.0810614667953272582196\ldots$. The weights satisfy
+$w_1(\alpha)=(\sqrt{2\pi}/e)^{\alpha}$ to all digits computed, and at $\alpha=1$ the non-multiplicativity example of the
+monograph is reproduced, $w_6(1)=0.9862197008919233\ldots$ against $w_2(1)w_3(1)=0.9333093001662044\ldots$ (at $\alpha=4$:
+$0.9460077521592881\ldots$ against $0.7587564115000971\ldots$). The polynomials $d_j(\alpha)$ of Definition~\ref{def:dj-alpha},
+computed in exact rational arithmetic for $j\le6$ from the inverse Stirling series \eqref{eq:inverse-stirling}, agree exactly
+with \eqref{eq:dj-alpha-first} for $j=1,2,3$, satisfy $d_j(0)=0$ for $j\ge1$ and $d_j(1)=d_j$ for $j\le6$ (with $d_0,\ldots,d_4$
+equal to the coefficients quoted in \eqref{eq:inverse-stirling}), and $d_3$ vanishes at $\alpha=\sqrt{144/5}=5.3665631459994954\ldots$
+as stated in Lemma~\ref{lem:dj-alpha}. For $J\in\{3,6\}$, $\alpha\in\{1,4\}$ and $n\in\{10,100,1000,10^{4}\}$ the scaled remainder
+$n^{J+1}|e_{J,\alpha}(n)|$ stays bounded (between $2.29\cdot10^{-4}$ and $5.93\cdot10^{-4}$ at $\alpha=1$, between $2.07\cdot10^{-3}$
+and $3.44\cdot10^{-3}$ at $\alpha=4$), consistent with \eqref{eq:eJ-alpha}, and $n^{J+1}|e_{J,\alpha}(n)|\le C_{J,\alpha}$ (the constant
+below) at all the tested points.
+
+\emph{(b) Reference values.} The script evaluates $\zstalpha(s)$ through \eqref{eq:zst-alpha-J} with $J=6$ and the remainder
+series truncated at $N=2000$, using the tail estimate $|e_{J,\alpha}(n)|\le C_{J,\alpha}\,n^{-J-1}$ with
+\[
+  C_{J,\alpha} := e^{|\alpha|B_2}+|\alpha|\,\beta\,e^{|\alpha|(B_1+\beta)},\qquad
+  B_1=\sum_{k\le3}|b_k|=\frac{73}{840},\quad B_2=\sum_{k\le3}|b_k|\,2^{2k-1}=\frac3{14},\quad \beta=|b_4|=\frac1{1680},
+\]
+valid for $J\le6$, where $b_k=B_{2k}/(2k(2k-1))$ are the coefficients of the Stirling series
+$\vartheta(1/t)=\sum_{k\ge1}b_kt^{2k-1}$ of $\log\gstar(1/t)$; it follows from Binet's bound
+$|\vartheta(1/t)-\Theta_3(t)|\le\beta t^{7}$ for the truncation $\Theta_3=b_1t+b_2t^3+b_3t^5$, and from the fact that
+$h(t):=\exp(-\alpha\Theta_3(t))$ is entire with Taylor coefficients $d_j(\alpha)$ for $j\le6$ (the first term of $C_{J,\alpha}$
+bounds the Taylor remainder of $h$ on $0<t\le1$: on the disc $|t|\le2$ one has $|h|\le e^{|\alpha|B_2}$, so Cauchy's estimate
+gives $|a_k|\le e^{|\alpha|B_2}2^{-k}$ for its Taylor coefficients $a_k$, and the remainder of degree $J$ is at most
+$e^{|\alpha|B_2}\sum_{k>J}(t/2)^k\le e^{|\alpha|B_2}t^{J+1}$; the second bounds $|e^{-\alpha\vartheta}-e^{-\alpha\Theta_3}|
+\le|\alpha|\beta t^{7}e^{|\alpha|(B_1+\beta)}$ by the mean-value form of the exponential). Hence the tail of the remainder series is at most
+$C_{J,\alpha}N^{-\sigma-J}/(\sigma+J)$ for $\sigma=\ReE s>-J$; for the direct series \eqref{eq:zst-alpha-def}
+($\sigma>1$) the script uses $|w_n(\alpha)|\le e^{|\alpha|/12}$, so that its tail is at most $e^{|\alpha|/12}N^{1-\sigma}/(\sigma-1)$.
+These bounds are rigorous for the truncated series; the rounding is not enclosed. The reference values are
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$\alpha$ & $s$ & $\zstalpha(s)$ \\
+\midrule
+$\tfrac12$ & $2$ & $1.596913199382713244\ldots$ \\
+$1$ & $2$ & $1.550608490377254377\ldots$ \\
+$2$ & $2$ & $1.462889257554806038\ldots$ \\
+$4$ & $2$ & $1.305340144218194456\ldots$ \\
+$1$ & $\tfrac12$ & $-1.671085516420667002\ldots$ \\
+$1$ & $-\tfrac12$ & $-0.074270467396474089\ldots$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+(tail bounds below $1.2\cdot10^{-27}$). As checks: the direct series with $N=3\cdot10^{4}$ and the finite-$J$
+representation with $J=6$ agree at $s=4$ and at $s=4+2i$ for $\alpha\in\{\tfrac12,1,2,4\}$ to $1.23\cdot10^{-14}$ and
+$1.03\cdot10^{-14}$ respectively, within the tail bound $e^{|\alpha|/12}N^{-3}/3\le1.7\cdot10^{-14}$ of the direct series;
+at $s=\tfrac12$, $\alpha=1$, the values obtained for $J=1,\ldots,6$ agree within their tail bounds, the deviation from the
+$J=6$ value being $2.6\cdot10^{-8}$, $6.0\cdot10^{-12}$, $1.8\cdot10^{-16}$, $2.4\cdot10^{-19}$ and $8.9\cdot10^{-24}$
+for $J=1,\ldots,5$; at $\alpha=0$ the direct series at $s=4$ gives $1.082323233711125846454\ldots$ against
+$\zeta(4)=1.082323233711138191516\ldots$ (difference $1.23\cdot10^{-14}$, within the tail bound), and the finite-$J$
+representation gives $\zeta$ identically ($d_j(0)=0$ for $j\ge1$, $e_{J,0}=0$); at $\alpha=1$ the symmetric average of
+$\zst(s)+\tfrac1{12s}$ at $s=\pm10^{-6}$, which extracts the constant term of Theorem~\ref{thm:zst-alpha-J}(ii) up to
+$O(s^{2})$, equals $-0.53989281565840343618\ldots$, agreeing to $10$ digits with the constant
+$c_{\zst,0}=-0.5398928156574044\ldots$ of Theorem~\ref{thm:zst-J}(ii) (the difference $1.0\cdot10^{-12}$ being of the order of
+the $O(s^{2})$ error of the extraction); the same extraction gives
+$-0.52128348513342924592\ldots$ ($\alpha=\tfrac12$), $-0.56939299494312561535\ldots$ ($\alpha=2$) and
+$-0.59950053202097899639\ldots$ ($\alpha=4$).
+
+\emph{(c) The sign of $F_{\mathrm L,\alpha}(1)$.} By Theorem~\ref{thm:zst-alpha-J} the remainder series converges absolutely for
+$\ReE s>-J$, and so does its Liouville twist $\sum_n\lambda_{\mathrm L}(n)n^{-\sigma}e_{J,\alpha}(n)$, since
+$|\lambda_{\mathrm L}(n)|=1$. Hence, taking
+$\sigma\to1^{+}$ in $F_{\mathrm L,\alpha}(\sigma)$ as in the proof of Proposition~\ref{prop:Flambda-zero},
+\[
+  F_{\mathrm L,\alpha}(1)=\sum_{j=1}^{J}d_j(\alpha)\,\frac{\zeta(2j+2)}{\zeta(j+1)}
+  +\sum_{n=1}^{\infty}\frac{\lambda_{\mathrm L}(n)}{n}\,e_{J,\alpha}(n),
+\]
+the term $j=0$ being $\lim_{\sigma\to1^{+}}\zeta(2\sigma)/\zeta(\sigma)=0$; the script evaluates this with $J=6$ and
+$N=2000$, the tail being at most $C_{J,\alpha}N^{-J-1}/(J+1)<3\cdot10^{-24}$ on the grid. On the grid
+$\alpha\in\{0.05,\,0.1,\,0.2,\,0.3,\ldots,\,0.9,\,1.0,\,1.1,\,1.25,\,1.5,\,1.75,\,2.0,\,2.25,\,2.5,\,3.0,\,3.5,\,4.0\}$
+($21$ points, all values in the report), $F_{\mathrm L,\alpha}(1)$ is \emph{negative at every grid point} and strictly
+decreasing along the grid; the values at $\alpha=0.05$, $0.5$, $1$, $2$, $4$ are
+\[
+  -0.0026305414154608471186\ldots,\quad -0.025694572842101131667\ldots,\quad -0.050069398298334335676\ldots,\quad
+  -0.09508821725588255504\ldots,\quad -0.17167278134882209027\ldots,
+\]
+and the value at $\alpha=1$ lies inside the certified enclosure $[-0.050069398299,\,-0.050069398297]$ of
+Proposition~\ref{prop:Flambda-zero}. For comparison, the leading term of the expansion is $-\alpha\pi^{2}/180$
+($-0.0548311355616\ldots$ at $\alpha=1$); at every grid point the computed value is larger than this leading term
+(at $\alpha=1$, by $0.004761737263\ldots$); no point of the grid with $F_{\mathrm L,\alpha}(1)\ge0$ was found.
+Whether $F_{\mathrm L,\alpha}(1)<0$ for every
+$\alpha>0$ is not decided by these computations, which are a grid scan and do not exclude a sign change between consecutive
+grid points.
+\end{numericalobservation}

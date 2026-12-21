@@ -1,0 +1,114 @@
+Numerical observations for the scaled Gamma-star zeta family zeta_{Gamma*,alpha}(s) (supplementary/scaled/scaled_star.tex)
+Python 3.10.2, mpmath 1.3.0, 50-digit floating point (no interval arithmetic), platform Windows-10-10.0.26300-SP0
+parameters: J = 6, K = 3 (remainder bound valid for J <= 2K), N_direct = 30000, N_series = 2000
+
+theta_n = log Gamma*(n), n <= 30000: 2.4 s;  theta_1 = 0.08106146679532725821967026  (1 - log(2 pi)/2 = 0.08106146679532725821967026)
+Robbins' bounds 1/(12n+1) < theta_n < 1/(12n) for all n <= 30000 (eq:theta-bounds): True
+
+(i) weights w_n(alpha) = Gamma*(n)^(-alpha) = exp(-alpha theta_n)
+  n | alpha = 1/2  | alpha = 1    | alpha = 2    | alpha = 4   
+  1 | 0.9602796514015014 | 0.9221370088957891 | 0.8503366631752727 | 0.7230724407400571
+  2 | 0.9795418192933325 | 0.9595021757444916 | 0.9206444252584132 | 0.847586157759394
+  3 | 0.986256355395312 | 0.972701598557644 | 0.946148399836596 | 0.8951967945133512
+  4 | 0.9896585087142705 | 0.9794239638705539 | 0.9592713010039081 | 0.9202014289297304
+  5 | 0.9917121892531374 | 0.9834930663132507 | 0.9672586114862401 | 0.9355892214942891
+  6 | 0.9930859483911366 | 0.9862197008919233 | 0.9726292984273547 | 0.9460077521592881
+  w_n(0) = 1 identically (alpha = 0 gives zeta);  w_1(alpha) = (sqrt(2 pi)/e)^alpha:  0.9221370088957891168791517 vs 0.9221370088957891168791517
+  non-multiplicativity at alpha = 1 (Theorem thm:zst-J(iv)):  w_6(1) = 0.9862197008919233,  w_2(1) w_3(1) = 0.9333093001662044,  difference 0.052910401
+  non-multiplicativity at alpha = 4:                            w_6(4) = 0.9460077521592881,  w_2(4) w_3(4) = 0.7587564115000971,  difference 0.18725134
+
+(ii) coefficients d_j(alpha) (Definition def:dj-alpha), exact rational arithmetic
+  d_j from the Stirling series, j = 0..6: ['1', '-1/12', '1/288', '139/51840', '-571/2488320', '-163879/209018880', '5246819/75246796800']
+  agreement with the monograph's d_0..d_4 (eq:inverse-stirling): True
+  d_j(1) = d_j exactly for j = 0..6: True
+  d_j(0) = 0 for j >= 1: True
+  d_1(alpha) = -1/12*alpha   (Lemma lem:dj-alpha: agrees)
+  d_2(alpha) = 1/288*alpha^2   (Lemma lem:dj-alpha: agrees)
+  d_3(alpha) = 1/360*alpha - 1/10368*alpha^3   (Lemma lem:dj-alpha: agrees)
+  d_4(alpha) = -1/4320*alpha^2 + 1/497664*alpha^4
+  d_5(alpha) = -1/1260*alpha + 1/103680*alpha^3 - 1/29859840*alpha^5
+  d_6(alpha) = 127/1814400*alpha^2 - 1/3732480*alpha^4 + 1/2149908480*alpha^6
+  d_3(alpha) = 0 at alpha = 0 and at alpha = +-sqrt(144/5) = +-5.3665631459994954 (Lemma lem:dj-alpha):  d_3(sqrt(144/5)) = 0.0
+
+(ii) remainder e_{J,alpha}(n) of Theorem thm:zst-alpha-J (eq:eJ-alpha): n^{J+1} |e_{J,alpha}(n)|
+  constants of the bound C_{J,alpha} = exp(|alpha| B_2) + |alpha| beta exp(|alpha|(B_1+beta)) with K = 3:
+  B_1 = 73/840 = 0.086904761905,  B_2 = 3/14 = 0.214285714286,  beta = |b_4| = 1/1680 = 0.000595238095
+  C_{J,1/2} = 1.113404185355
+  C_{J,1} = 1.239626265556
+  C_{J,2} = 1.536481159513
+  C_{J,4} = 2.359797174642
+  J = 3, alpha = 1.0: n=10: 3.066e-04, n=100: 2.373e-04, n=1000: 2.303e-04, n=10000: 2.296e-04   (bound C n^{-J-1}: all n^{J+1}|e_J| <= C: True)
+  J = 3, alpha = 4.0: n=10: 3.436e-03, n=100: 3.215e-03, n=1000: 3.192e-03, n=10000: 3.190e-03   (bound C n^{-J-1}: all n^{J+1}|e_J| <= C: True)
+  J = 6, alpha = 1.0: n=10: 5.789e-04, n=100: 5.916e-04, n=1000: 5.921e-04, n=10000: 5.922e-04   (bound C n^{-J-1}: all n^{J+1}|e_J| <= C: True)
+  J = 6, alpha = 4.0: n=10: 2.079e-03, n=100: 2.181e-03, n=1000: 2.189e-03, n=10000: 2.190e-03   (bound C n^{-J-1}: all n^{J+1}|e_J| <= C: True)
+
+(iii) zeta_{Gamma*,alpha}(s): direct series against the finite-J representation (J = 6)
+  direct tail <= exp(|alpha|/12) N^{1-sigma}/(sigma-1);  finite-J tail <= C_{J,alpha} N^{-sigma-J}/(sigma+J)
+  alpha = 1/2  s = 4.0       direct = 1.041089876196605830904   finite-J = 1.041089876196618175952   |diff| = 1.23e-14   (tails 1.3e-14, 1.1e-34)
+  alpha = 1/2  s = 4.0 + 2.0 i direct = 0.9581352645550750538487 + -0.07005988383859651681812 i   finite-J = 0.9581352645550677892723 + -0.07005988383860377862014 i   |diff| = 1.03e-14   (tails 1.3e-14, 1.1e-34)
+  alpha = 1    s = 4.0       direct = 1.001463308728822172231   finite-J = 1.001463308728834517267   |diff| = 1.23e-14   (tails 1.3e-14, 1.2e-34)
+  alpha = 1    s = 4.0 + 2.0 i direct = 0.9199185248218374141254 + -0.06868645874246794355618 i   finite-J = 0.9199185248218301495561 + -0.06868645874247520534913 i   |diff| = 1.03e-14   (tails 1.3e-14, 1.2e-34)
+  alpha = 2    s = 4.0       direct = 0.9267800850119359319697   finite-J = 0.92678008501194827698   |diff| = 1.23e-14   (tails 1.5e-14, 1.5e-34)
+  alpha = 2    s = 4.0 + 2.0 i direct = 0.847978344345463113202 + -0.06602052895445973328972 i   finite-J = 0.8479783443454558486469 + -0.06602052895446699506452 i   |diff| = 1.03e-14   (tails 1.5e-14, 1.5e-34)
+  alpha = 4    s = 4.0       direct = 0.7940746628170449340128   finite-J = 0.7940746628170572789716   |diff| = 1.23e-14   (tails 1.7e-14, 2.3e-34)
+  alpha = 4    s = 4.0 + 2.0 i direct = 0.7204659203559492776521 + -0.06099754753913958678086 i   finite-J = 0.7204659203559420131252 + -0.06099754753914684851934 i   |diff| = 1.03e-14   (tails 1.7e-14, 2.3e-34)
+
+  independence of J at s = 1/2 (Re s > -J for J = 1..6), N = 2000:
+    J = 1: -1.6710855422973719739   tail 9.2e-06   |value - J=6 value| = 2.59e-08
+    J = 2: -1.671085516426658701897   tail 2.8e-09   |value - J=6 value| = 5.99e-12
+    J = 3: -1.671085516420666818272   tail 9.9e-13   |value - J=6 value| = 1.83e-16
+    J = 4: -1.671085516420667001367   tail 3.8e-16   |value - J=6 value| = 2.43e-19
+    J = 5: -1.671085516420667001611   tail 1.6e-19   |value - J=6 value| = 8.85e-24
+    J = 6: -1.671085516420667001611   tail 6.7e-23   |value - J=6 value| = 0.00e+00
+
+(iii) reference values zeta_{Gamma*,alpha}(s) through the finite-J representation (J = 6, N = 2000):
+  alpha = 1/2  s = 2.0   :  1.59691319938271324401   (tail bound 5.4e-28)
+  alpha = 1    s = 2.0   :  1.550608490377254377427   (tail bound 6.1e-28)
+  alpha = 2    s = 2.0   :  1.462889257554806037639   (tail bound 7.5e-28)
+  alpha = 4    s = 2.0   :  1.30534014421819445585   (tail bound 1.2e-27)
+  alpha = 1    s = 0.5   :  -1.671085516420667001611   (tail bound 6.7e-23)
+  alpha = 1    s = -0.5  :  -0.07427046739647408896054   (tail bound 1.6e-19)
+
+(v) reductions
+  alpha = 0: direct series at s = 4 gives 1.082323233711125846454, zeta(4) = 1.082323233711138191516, |diff| = 1.23e-14 (tail 1.2e-14)
+  alpha = 0: finite-J at s = 4 gives 1.082323233711138191516 (d_j(0) = 0 for j >= 1 and e_{J,0} = 0 identically: zeta by construction)
+  alpha = 1/2 : zeta_{Gamma*,alpha}(s) + alpha/(12 s) -> c_alpha = -0.52128348513342924592   (at s = +-1e-6, symmetric average)
+  alpha = 1   : zeta_{Gamma*,alpha}(s) + alpha/(12 s) -> c_alpha = -0.53989281565840343618   (at s = +-1e-6, symmetric average)
+  alpha = 2   : zeta_{Gamma*,alpha}(s) + alpha/(12 s) -> c_alpha = -0.56939299494312561535   (at s = +-1e-6, symmetric average)
+  alpha = 4   : zeta_{Gamma*,alpha}(s) + alpha/(12 s) -> c_alpha = -0.59950053202097899639   (at s = +-1e-6, symmetric average)
+  alpha = 1 against the monograph's c_{zst,0} = -0.5398928156574044... (Theorem thm:zst-J(ii)): |diff| = 9.99e-13
+
+(iv) F_{L,alpha}(1) = sum_n lambda_L(n) w_n(alpha) / n on a grid of alpha in (0, 4]  (J = 6, N = 2000)
+  alpha = 0.05   F_{L,alpha}(1) = -0.0026305414154608471186   tail 1.1e-24   sign: -
+  alpha = 0.1    F_{L,alpha}(1) = -0.0052473469033340061046   tail 1.1e-24   sign: -
+  alpha = 0.2    F_{L,alpha}(1) = -0.010439994147226842545   tail 1.2e-24   sign: -
+  alpha = 0.3    F_{L,alpha}(1) = -0.015578427264024309884   tail 1.2e-24   sign: -
+  alpha = 0.4    F_{L,alpha}(1) = -0.020663127698618187851   tail 1.2e-24   sign: -
+  alpha = 0.5    F_{L,alpha}(1) = -0.025694572842101131667   tail 1.2e-24   sign: -
+  alpha = 0.6    F_{L,alpha}(1) = -0.03067323606514725955   tail 1.3e-24   sign: -
+  alpha = 0.7    F_{L,alpha}(1) = -0.035599586751120656441   tail 1.3e-24   sign: -
+  alpha = 0.8    F_{L,alpha}(1) = -0.040474090328914000962   tail 1.3e-24   sign: -
+  alpha = 0.9    F_{L,alpha}(1) = -0.045297208305519504757   tail 1.4e-24   sign: -
+  alpha = 1.0    F_{L,alpha}(1) = -0.050069398298334335676   tail 1.4e-24   sign: -
+  alpha = 1.1    F_{L,alpha}(1) = -0.054791114067202678641   tail 1.4e-24   sign: -
+  alpha = 1.25   F_{L,alpha}(1) = -0.061780031743041117577   tail 1.5e-24   sign: -
+  alpha = 1.5    F_{L,alpha}(1) = -0.073182176858229039075   tail 1.5e-24   sign: -
+  alpha = 1.75   F_{L,alpha}(1) = -0.084282673281786955525   tail 1.6e-24   sign: -
+  alpha = 2.0    F_{L,alpha}(1) = -0.09508821725588255504   tail 1.7e-24   sign: -
+  alpha = 2.25   F_{L,alpha}(1) = -0.10560536456390884773   tail 1.8e-24   sign: -
+  alpha = 2.5    F_{L,alpha}(1) = -0.11584053340791613932   tail 1.9e-24   sign: -
+  alpha = 3.0    F_{L,alpha}(1) = -0.13548993746292663985   tail 2.1e-24   sign: -
+  alpha = 3.5    F_{L,alpha}(1) = -0.15408512911764367206   tail 2.4e-24   sign: -
+  alpha = 4.0    F_{L,alpha}(1) = -0.17167278134882209027   tail 2.6e-24   sign: -
+  negative at alpha in [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 3.0, 3.5, 4.0]
+  positive at alpha in []
+  strictly decreasing along the grid (in the order of the grid): True
+  minimum -0.171672781349 at alpha = 4.0;  maximum -0.00263054141546 at alpha = 0.05
+  alpha = 1: F_L(1) = -0.05006939829833433567553, inside the certified enclosure [-0.050069398299, -0.050069398297] (Prop. prop:Flambda-zero): True
+  alpha = 1.0: |F_J - F_6| for J = 1..5: ['4.9e-12', '1.4e-15', '5.0e-20', '6.9e-23', '2.5e-27']
+  alpha = 4.0: |F_J - F_6| for J = 1..5: ['7.8e-11', '2.7e-15', '6.9e-19', '2.3e-22', '3.8e-26']
+  leading term -alpha pi^2/180 at alpha = 1: -0.0548311355616;  at alpha = 0.05: -0.00274155677808
+  F_{L,alpha}(1) + alpha pi^2/180 (excess over the leading term) at alpha = 0.05, 0.5, 1, 2, 4: 0.00011101536262, 0.0017209949387, 0.00476173726327, 0.0145740538673, 0.0476517608976
+  F_{L,alpha}(1) > -alpha pi^2/180 at every grid point: True
+
+All computations done (27.1 s).  Floating-point evaluation; the tail estimates are rigorous bounds of the truncated series, the rounding is not enclosed.

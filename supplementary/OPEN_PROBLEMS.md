@@ -19,8 +19,9 @@ $\ReE\rho > 1$ satisfies $\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ with $r_0 < 1.
 3. **Residue form of the explicit formula for $\psi_a$.** Under which hypotheses does the zero-sum identity of
    `thm:psia-residue` hold as an identity with a convergent sum? Neither of the two hypotheses stated there is proved.
 4. **Certificates for the remaining numerical inputs.** Can (a) the census of the first four gaps
-   (`obs:gap-census`) and (b) the grid check on $|t| \le 3$ in the proof of $E(\tfrac14 + it) \ne 0$
-   (`thm:E-nonvanishing`) be replaced by interval-arithmetic certificates?
+   (`obs:gap-census`) be replaced by an interval-arithmetic certificate? [(b) the grid check on $|t| \le 3$ in the
+   proof of $E(\tfrac14 + it) \ne 0$ (`thm:E-nonvanishing`) is now certified by
+   `numerics/ch2_E_nonvanishing_cert.py`.]
 
 ## 2. The Euler--Maclaurin defect $\F$ (monograph, Section 2.5; note `defect`)
 
