@@ -147,16 +147,6 @@ Kryterium: zdanie jest „usuwalne", jeśli jego usunięcie nie zmienia zbioru h
 | R22 | `ch3_prob.tex` L60 | „For $n<N_0$ the presence of exactly one such zero in each strip is a numerical observation" | w treści propozycji. |
 | R23 | `ch3_prob.tex` L30 | „granting the zero structure of Observation~\ref{obs:yo-ladder}" | Twierdzenie nie może „grantować" obserwacji. |
 
----
-
-## Część 2 (uzupełnienie). Zdania do usunięcia, bo twierdzą coś niesprawdzonego
-
-| Nr | Lokalizacja | Cytat | Powód |
-|---|---|---|---|
-| R21 | `ch3_prob.tex` L211 | wyraz $-\frac{20182528}{15345358875\,n^4}$ oraz „$+O(n^{-5})$" | „the $O(n^{-5})$ is a conjectural status". |
-| R22 | `ch3_prob.tex` L60 | „For $n<N_0$ the presence of exactly one such zero in each strip is a numerical observation" | w treści propozycji. |
-| R23 | `ch3_prob.tex` L30 | „granting the zero structure of Observation~\ref{obs:yo-ladder}" | Twierdzenie nie może „grantować" obserwacji. |
-
 Uwaga ogólna: po usunięciu R1–R10, R16, R21 praca traci wyłącznie potwierdzenia numeryczne, które i tak są zarejestrowane w sekcjach „numerical observation" lub w skryptach `verify/`, `numerics/`.
 
 ---
@@ -518,3 +508,15 @@ Jedyna realna wada to redakcyjna: ścieżka „along $v=t\sqrt{2\pi}(1+i)$" leż
 | `eq:Yo-refix` | **Otwarte** — cztery próby agentów; rotacja konturu rozbiega na łuku łączącym. Zostaje jako jawnie nieudowodniona tożsamość. |
 | `thm:branch-parity` | Teza potwierdzona dokładnie (promień $2\pi$ dla obu połówek). Pierwotna flaga co do lokalizacji pierwiastka kwadratowego **wycofana** — dowód był poprawny, błąd był w numeryce recenzenta (zła gałąź $W$ w mpmath na dolnym brzegu cięcia). Jedyna zmiana: ścieżka „along $v=t\sqrt{2\pi}(1+i)$" (na cięciu, poza dziedziną $F_+$) zastąpiona przez „as $z\to2\pi i$ from inside the disc". |
 | `supplementary/scaled` | Punkt 6 programu wykonany jako **obserwacja numeryczna** (nie dowód): `numerics/scaled_family.py` (+`.txt`), sekcja „Numerical observations" w notatce. $F_{\mathrm L,\alpha}(1)<0$ na całej siadce $\alpha\in[0.05,4]$. |
+
+## Status napraw — czwarta tura (pełny rejestr poz. 1–39 po ponownym sprawdzeniu w źródłach)
+
+**Naprawione w źródłach (28):** 1, 2, 3, 5, 7, 8, 11, 12, 13, 15, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 (poz. 26–31 i 38 w tej turze; szczegóły powyżej).
+**Wycofane jako fałszywe (10):** 4, 6, 9, 10, 14, 16, 17, 18, 19, 39.
+**Otwarte matematycznie (1):** 28 (`prop:yo-constants`) — jawne $N_0$ wymaga stałej w reszcie DLMF 8.12.8; propozycja przepisana na wynik **warunkowy** z jawnym założeniem (R). Do tego `eq:Yo-refix` (poz. 5) pozostaje jawnie nieudowodnioną tożsamością; sprawdzone grepem we wszystkich 24 plikach `.tex`, że żaden dowód twierdzenia od niej nie zależy.
+
+**Nowe ustalenia w tej turze:**
+- poz. 30: algebra w `thm:g-positive` uzupełniona (4 linie; $H=(\tau-\varepsilon)/2$, $x=\tau-\log(1+\tau)$, $\tau'=(1+\tau)/\tau$, $\varepsilon'=(1-\varepsilon)/\varepsilon$; tożsamość potwierdzona symbolicznie w sympy).
+- poz. 31: $\tau(x),\varepsilon(x)$ z `eq:eps-tau` (inne niż w `thm:g-positive`!): udowodnione $x<\tau\le2x+2$, $\tau=x+\log x+O(1/x)$, $1-\varepsilon\sim e^{-x-1}$.
+- **Błąd wprowadzony przez recenzenta w drugiej turze i wykryty teraz:** w kroku Rouchégo `prop:yo-constants` zdanie „$e^{2\pi i s_n^0}=-i(B/\sqrt n)e^{iB/\sqrt n}$, the model vanishes exactly at $s_n^0-B/(2\pi\sqrt n)$" było fałszywe. Dokładnie $e^{2\pi i s_n^0}=-iB/\sqrt n$, więc model $e^{2\pi i s}+iB/\sqrt n$ znika **w samym środku** $s_n^0$, a jego dolne oszacowanie na okręgu to po prostu $cB/\sqrt n$. Zweryfikowane ręcznie i w mpmath (residuum $10^{-30}$; model w $s_n^0-B/(2\pi\sqrt n)$ równy $-2{,}8\cdot10^{-3}\neq0$ dla $n=100$). Poprawione; wniosek (jedno proste zero w dysku) bez zmian.
+- `thm:median-density`: $\G'>0$ jest w pracy tylko *stwierdzone* (`def:master-action`, `thm:branch-parity`), nie udowodnione; dopisano elementarny powód ($\tanh p<p$, $\sinh 2p>2p$).
