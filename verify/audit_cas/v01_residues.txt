@@ -1,0 +1,180 @@
+====================================================================================================
+verify/audit_cas/v01_residues.py  --  residue of gstar(s) at s = -n  (numerical + symbolic)
+====================================================================================================
+mpmath 1.3.0, dps = 30;  sympy 1.13.1
+
+[1] Statement audited (quoted from ch1_master.tex)
+----------------------------------------------------------------------------------------------------
+  Theorem thm:C0-tetra (l. 590): '... has simple poles at s=-n (n>=1) with residues
+     Res_{s=-n} Yo(1/s) = - i/(2*pi*gstar(n)) -> -i/(2*pi).'
+  Proof (l. 594): 'At s=-n, Q(1-n,-n)=0 gives 2Q-1 = -1, and
+     Res_{s=-n} gstar(s) = i/(2*pi*gstar(n)), from Res_{s=-n} Gamma(s) = (-1)^n/n!
+     and (-n)^{n+1/2} = (-1)^n i n^{n+1/2} on the upper lip.'
+  Definition (l. 25-26, eq:gstar): gstar(s) := e^s s^{1/2-s} Gamma(s)/sqrt(2*pi);
+  equivalently (l. 580-582) gstar(s) = C_0(s) Gamma(1+s), C_0(s) = e^s/(sqrt(2*pi) s^{s+1/2}).
+  Competing preliminary estimate of the audit:
+     Res_{s=-n} gstar(s) = - i e^{-n} n^{-n+1/2} / ((n-1)! sqrt(2*pi))  (upper lip),
+     opposite sign on the lower lip.
+
+[2] NUMERICAL RESIDUES (principal branch of s**(s+1/2); mpmath)
+----------------------------------------------------------------------------------------------------
+  One-sided (valid):  R_up = (s+n)*gstar(-n+i*eta),  R_dn = (s+n)*gstar(-n-i*eta).
+  Symmetric jump (INVALID here, see docstring): R_jump = (i*eta/2)*(g(-n+i eta)-g(-n-i eta)).
+  |dR_up|/|R_up| is the relative change when eta -> eta/100 (expect O(eta)).
+
+  n = 1:  gstar(n) = 1.084437551419227546611577
+  eta      R_up = (s+n)g(-n+i eta)                        R_dn = (s+n)g(-n-i eta)                        R_jump                         |dR_up|/|R_up|
+  1.0e-6   (1.133241222141938055018e-8+0.146763124242737375566j) (1.133241222141938055018e-8-0.146763124242737375566j) (1.133241222141938055018e-8+0.0j) nan           
+  1.0e-8   (1.13323769756971514766e-10+0.146762667784424993676j) (1.13323769756971514766e-10-0.146762667784424993676j) (1.13323769756971514766e-10+0.0j) 3.111e-6      
+  1.0e-10  (1.133237662324020840878e-12+0.146762663219846750344j) (1.133237662324020840878e-12-0.146762663219846750344j) (1.133237662324020840878e-12+0.0j) 3.111e-8      
+
+  n = 2:  gstar(n) = 1.042207120816673057605326
+  eta      R_up = (s+n)g(-n+i eta)                        R_dn = (s+n)g(-n-i eta)                        R_jump                         |dR_up|/|R_up|
+  1.0e-6   (3.109610006793788898927e-9+0.1527099939287560712374j) (3.109610006793788898927e-9-0.1527099939287560712374j) (3.109610006793788898927e-9+0.0j) nan           
+  1.0e-8   (3.109600335377980196979e-11+0.1527095189746752435328j) (3.109600335377980196979e-11-0.1527095189746752435328j) (3.109600335377980196979e-11+0.0j) 3.11e-6       
+  1.0e-10  (3.109600238663916348125e-13+0.1527095142251394232141j) (3.109600238663916348125e-13-0.1527095142251394232141j) (3.109600238663916348125e-13+0.0j) 3.11e-8       
+
+  n = 3:  gstar(n) = 1.028064517918789304509227
+  eta      R_up = (s+n)g(-n+i eta)                        R_dn = (s+n)g(-n-i eta)                        R_jump                         |dR_up|/|R_up|
+  1.0e-6   (1.41826573228250049596e-9+0.154810753915146498541j) (1.41826573228250049596e-9-0.154810753915146498541j) (1.41826573228250049596e-9+0.0j) nan           
+  1.0e-8   (1.418261321234769104606e-11+0.1548102724273454966852j) (1.418261321234769104606e-11-0.1548102724273454966852j) (1.418261321234769104606e-11+0.0j) 3.11e-6       
+  1.0e-10  (1.418261277124336496949e-13+0.1548102676124725328533j) (1.418261277124336496949e-13-0.1548102676124725328533j) (1.418261277124336496949e-13+0.0j) 3.11e-8       
+
+[3] COMPARISON WITH THE CANDIDATE CLOSED FORMS (eta = 1e-10)
+----------------------------------------------------------------------------------------------------
+  (i)  C_paper   =  i/(2*pi*gstar(n))                                      [paper]
+  (ii) C_est     = -i e^{-n} n^{-n+1/2}/((n-1)! sqrt(2*pi))               [audit estimate, upper lip]
+       -C_est    =  opposite sign                                          [audit estimate, lower lip]
+  (iii)C_derived =  i e^{-n} n^{n-1/2}/((n-1)! sqrt(2*pi))                 [symbolic derivation, see [4]]
+       and  |C_derived - C_paper|/|C_paper| is printed to confirm C_derived = C_paper.
+
+  n = 1
+    C_paper   = (0.0+0.1467626631737398998943j)
+    C_est     = (0.0-0.1467626631737398998943j)
+    C_derived = (0.0+0.1467626631737398998943j)    |C_derived-C_paper|/|C_paper| = 1.6797e-31
+                vs C_paper      vs C_est        vs -C_est       vs C_derived    
+    R_up        3.143e-10       2.0             3.143e-10       3.143e-10       
+    R_dn        2.0             3.143e-10       2.0             2.0             
+    R_jump      1.0             1.0             1.0             1.0             
+
+  n = 2
+    C_paper   = (0.0+0.1527095141771643144219j)
+    C_est     = (0.0-0.01908868927214553930273j)
+    C_derived = (0.0+0.1527095141771643144219j)    |C_derived-C_paper|/|C_paper| = 3.2286e-31
+                vs C_paper      vs C_est        vs -C_est       vs C_derived    
+    R_up        3.142e-10       9.0             7.0             3.142e-10       
+    R_dn        2.0             7.0             9.0             2.0             
+    R_jump      1.0             1.0             1.0             1.0             
+
+  n = 3
+    C_paper   = (0.0+0.1548102675638374529203j)
+    C_est     = (0.0-0.0006370792903861623576967j)
+    C_derived = (0.0+0.1548102675638374529203j)    |C_derived-C_paper|/|C_paper| = 1.5924e-31
+                vs C_paper      vs C_est        vs -C_est       vs C_derived    
+    R_up        3.142e-10       244.0           242.0           3.142e-10       
+    R_dn        2.0             242.0           244.0           2.0             
+    R_jump      1.0             1.0             1.0             1.0             
+
+  Auxiliary identity of the proof, (-n)^{n+1/2} = (-1)^n i n^{n+1/2} (principal value):
+    n = 1:  lhs = (0.0-1.0j),  rhs = (0.0-1.0j),  rel.diff = 0.0
+    n = 2:  lhs = (0.0+5.656854249492380195207j),  rhs = (0.0+5.656854249492380195207j),  rel.diff = 0.0
+    n = 3:  lhs = (0.0-46.76537180435968692524j),  rhs = (0.0-46.76537180435968692524j),  rel.diff = 0.0
+
+[4] SYMBOLIC DERIVATION (sympy)
+----------------------------------------------------------------------------------------------------
+  Write s = -n + w, so that -s = n - w > 0 near w = 0 and
+     upper lip:  Log s = log(n-w) + I*pi      lower lip:  Log s = log(n-w) - I*pi
+     gstar(-n+w) = e^{-n+w}/sqrt(2*pi) * exp(-(w+1/2-n)*Log s) * Gamma(1-n+w).
+  Exact identity Gamma(1+w) = w(w-1)...(w-m) Gamma(w-m)  =>  residue of Gamma(w-m) at w=0
+  is (-1)^m/m!.  The analytic factor is evaluated at w = 0.
+  n = 1, upper lip:  Res = sqrt(2)*I*exp(-1)/(2*sqrt(pi))
+      identity Gamma(1+w) = w..(w-m) Gamma(w-m) check at w=0.3: |diff| = 5.43e-166
+      Res Gamma(w-m) = 1  (expected (-1)^m/m! = 1: OK)
+      |Res - i/(2 pi gstar(n))| simplifies to 0;   |Res - C_derived| simplifies to 0
+  n = 1, lower lip:  Res = -sqrt(2)*I*exp(-1)/(2*sqrt(pi))
+      identity Gamma(1+w) = w..(w-m) Gamma(w-m) check at w=0.3: |diff| = 5.43e-166
+      Res Gamma(w-m) = 1  (expected (-1)^m/m! = 1: OK)
+      |Res - i/(2 pi gstar(n))| simplifies to -sqrt(2)*I*exp(-1)/sqrt(pi);   |Res - C_derived| simplifies to -sqrt(2)*I*exp(-1)/sqrt(pi)
+      Res_upper + Res_lower = 0  (conjugate lips)
+
+  n = 2, upper lip:  Res = 2*I*exp(-2)/sqrt(pi)
+      identity Gamma(1+w) = w..(w-m) Gamma(w-m) check at w=0.3: |diff| = 5.43e-166
+      Res Gamma(w-m) = -1  (expected (-1)^m/m! = -1: OK)
+      |Res - i/(2 pi gstar(n))| simplifies to 0;   |Res - C_derived| simplifies to 0
+  n = 2, lower lip:  Res = -2*I*exp(-2)/sqrt(pi)
+      identity Gamma(1+w) = w..(w-m) Gamma(w-m) check at w=0.3: |diff| = 5.43e-166
+      Res Gamma(w-m) = -1  (expected (-1)^m/m! = -1: OK)
+      |Res - i/(2 pi gstar(n))| simplifies to -4*I*exp(-2)/sqrt(pi);   |Res - C_derived| simplifies to -4*I*exp(-2)/sqrt(pi)
+      Res_upper + Res_lower = 0  (conjugate lips)
+
+  n = 3, upper lip:  Res = 9*sqrt(6)*I*exp(-3)/(4*sqrt(pi))
+      identity Gamma(1+w) = w..(w-m) Gamma(w-m) check at w=0.3: |diff| = 5.43e-166
+      Res Gamma(w-m) = 1/2  (expected (-1)^m/m! = 1/2: OK)
+      |Res - i/(2 pi gstar(n))| simplifies to 0;   |Res - C_derived| simplifies to 0
+  n = 3, lower lip:  Res = -9*sqrt(6)*I*exp(-3)/(4*sqrt(pi))
+      identity Gamma(1+w) = w..(w-m) Gamma(w-m) check at w=0.3: |diff| = 5.43e-166
+      Res Gamma(w-m) = 1/2  (expected (-1)^m/m! = 1/2: OK)
+      |Res - i/(2 pi gstar(n))| simplifies to -9*sqrt(6)*I*exp(-3)/(2*sqrt(pi));   |Res - C_derived| simplifies to -9*sqrt(6)*I*exp(-3)/(2*sqrt(pi))
+      Res_upper + Res_lower = 0  (conjugate lips)
+
+  n = 4, upper lip:  Res = 32*sqrt(2)*I*exp(-4)/(3*sqrt(pi))
+      identity Gamma(1+w) = w..(w-m) Gamma(w-m) check at w=0.3: |diff| = 5.43e-166
+      Res Gamma(w-m) = -1/6  (expected (-1)^m/m! = -1/6: OK)
+      |Res - i/(2 pi gstar(n))| simplifies to 0;   |Res - C_derived| simplifies to 0
+  n = 4, lower lip:  Res = -32*sqrt(2)*I*exp(-4)/(3*sqrt(pi))
+      identity Gamma(1+w) = w..(w-m) Gamma(w-m) check at w=0.3: |diff| = 5.43e-166
+      Res Gamma(w-m) = -1/6  (expected (-1)^m/m! = -1/6: OK)
+      |Res - i/(2 pi gstar(n))| simplifies to -64*sqrt(2)*I*exp(-4)/(3*sqrt(pi));   |Res - C_derived| simplifies to -64*sqrt(2)*I*exp(-4)/(3*sqrt(pi))
+      Res_upper + Res_lower = 0  (conjugate lips)
+
+  General-n closed form (from the derivation):
+     Res_{s=-n} gstar(s)|upper = e^{-n} exp((n-1/2)(log n + I*pi)) (-1)^{n-1}/(n-1)!/sqrt(2*pi)
+                              = i e^{-n} n^{n-1/2} / (sqrt(2*pi) (n-1)!) = i/(2 pi gstar(n)),
+     since exp(i pi (n-1/2)) = (-1)^n (-i) = (-1)^{n+1} i and (-1)^{n+1}(-1)^{n-1} = 1.
+     Lower lip: exp(-i pi (n-1/2)) = (-1)^n i, giving the opposite sign.
+     Numerical check of the general closed form i e^{-n} n^{n-1/2}/(sqrt(2 pi)(n-1)!) against
+     one-sided residues at eta = 1e-10:
+       n = 1:  R_up = (1.133237662324021e-12+0.1467626632198468j),  C_derived = (0.0+0.1467626631737399j),  rel.diff = 3.14e-10
+       n = 2:  R_up = (3.109600238663916e-13+0.1527095142251394j),  C_derived = (0.0+0.1527095141771643j),  rel.diff = 3.14e-10
+       n = 3:  R_up = (1.418261277124336e-13+0.1548102676124725j),  C_derived = (0.0+0.1548102675638375j),  rel.diff = 3.14e-10
+       n = 4:  R_up = (8.069437118316859e-14+0.1558801652816278j),  C_derived = (0.0+0.1558801652326566j),  rel.diff = 3.14e-10
+       n = 5:  R_up = (5.197104328635145e-14+0.1565277830495337j),  C_derived = (0.0+0.1565277830003591j),  rel.diff = 3.14e-10
+       n = 6:  R_up = (3.623410706850634e-14+0.1569617404208711j),  C_derived = (0.0+0.1569617403715601j),  rel.diff = 3.14e-10
+       n = 7:  R_up = (2.669299848209577e-14+0.1572727411516694j),  C_derived = (0.0+0.1572727411022607j),  rel.diff = 3.14e-10
+       n = 8:  R_up = (2.047685321045458e-14+0.1575065347096479j),  C_derived = (0.0+0.1575065346601657j),  rel.diff = 3.14e-10
+
+[5] BONUS: the residue of Yo(1/s) = gstar(s)(2Q(1+s,s)-1) stated in the theorem
+----------------------------------------------------------------------------------------------------
+  mpmath.gammainc signature: (z, a=0, b=None, regularized=False)
+  self-check Q(3,1) = 0.91969860292860580399  (expected 5e^-1/2 = 0.91969860292860580399)
+  n = 1:  claimed Res Yo(1/s) = -i/(2 pi gstar(n)) = (0.0-0.1467626631737398998943j)
+    eta = 1.0e-6:  2Q-1 = (-0.99999371683208-3.7902237253583e-6j),  Res Yo = (5.449327344945597319673e-7-0.1467622021054265818077j),  rel.diff vs claim = 4.86e-6
+    eta = 1.0e-8:  2Q-1 = (-0.99999993716815-3.7902355136381e-8j),  Res Yo = (5.449326992491366745536e-9-0.1467626585630548745284j),  rel.diff vs claim = 4.86e-8
+  n = 2:  claimed Res Yo(1/s) = -i/(2 pi gstar(n)) = (0.0-0.1527095141771643144219j)
+    eta = 1.0e-6:  2Q-1 = (-0.99999371683372-2.5194046981213e-6j),  Res Yo = (3.816286856855791543843e-7-0.1527090344264797814831j),  rel.diff vs claim = 4.01e-6
+    eta = 1.0e-8:  2Q-1 = (-0.99999993716815-2.5194125339235e-8j),  Res Yo = (3.816286760142217134147e-9-0.1527095093796534760333j),  rel.diff vs claim = 4.01e-8
+  n = 3:  claimed Res Yo(1/s) = -i/(2 pi gstar(n)) = (0.0-0.1548102675638374529203j)
+    eta = 1.0e-6:  2Q-1 = (-0.99999371683407-2.0138482161643e-6j),  Res Yo = (3.103471037939861947653e-7-0.1548097812134944022215j),  rel.diff vs claim = 3.73e-6
+    eta = 1.0e-8:  2Q-1 = (-0.99999993716815-2.0138544795947e-8j),  Res Yo = (3.103470993829612769281e-9-0.1548102627003295057549j),  rel.diff vs claim = 3.73e-8
+
+[6] CONCLUSION
+----------------------------------------------------------------------------------------------------
+  n = 1:  R_up = (1.133237662324020840878e-12+0.146762663219846750344j)
+           matches  i/(2 pi gstar(n))                (rel.diff 3.14e-10)
+           vs audit estimate  -i e^-n n^(-n+1/2)/...  (rel.diff 2.0)
+           and its negative (rel.diff 3.14e-10)
+           R_dn = (1.133237662324020840878e-12-0.146762663219846750344j) = conjugate of R_up;  R_jump = (1.133237662324020840878e-12+0.0j) ~ 0 (estimator not applicable)
+  n = 2:  R_up = (3.109600238663916348125e-13+0.1527095142251394232141j)
+           matches  i/(2 pi gstar(n))                (rel.diff 3.14e-10)
+           vs audit estimate  -i e^-n n^(-n+1/2)/...  (rel.diff 9.0)
+           and its negative (rel.diff 7.0)
+           R_dn = (3.109600238663916348125e-13-0.1527095142251394232141j) = conjugate of R_up;  R_jump = (3.109600238663916348125e-13+0.0j) ~ 0 (estimator not applicable)
+  n = 3:  R_up = (1.418261277124336496949e-13+0.1548102676124725328533j)
+           matches  i/(2 pi gstar(n))                (rel.diff 3.14e-10)
+           vs audit estimate  -i e^-n n^(-n+1/2)/...  (rel.diff 244.0)
+           and its negative (rel.diff 242.0)
+           R_dn = (1.418261277124336496949e-13-0.1548102676124725328533j) = conjugate of R_up;  R_jump = (1.418261277124336496949e-13+0.0j) ~ 0 (estimator not applicable)
+  The paper's formula Res_{s=-n} gstar(s) = i/(2 pi gstar(n)) on the upper lip is CORRECT;
+  the audit's preliminary estimate has the wrong sign and the wrong power of n
+  (it amounts to using s^{s+1/2} instead of its reciprocal; n^{-n+1/2} should read n^{n-1/2}).
+  No correction of the paper is needed.

@@ -1,0 +1,162 @@
+====================================================================================================
+1. Abel--Plana form of eq:E-ramanujan and the origin of the integral term and of sin(pi r)
+====================================================================================================
+Text (eq:E-ramanujan, lines 127-130):
+  E(s) = 1/(2e) + i Int_0^inf [j_s(1+it) - j_s(1-it)]/(e^{2 pi t} - 1) dt - Int_0^1 j_s(x) dx
+      = zst(3/2 - s)/sqrt(2 pi) - Int_0^inf j_s(x) dx
+Text (line 126): Abel--Plana  sum_{n>=1} F(n) = Int_1^inf F + F(1)/2 + i Int_0^inf [F(1+it)-F(1-it)]/(e^{2 pi t}-1) dt
+          with F = j_s, j_s(1) = 1/e, sum_n j_s(n) = zst(3/2 - s)/sqrt(2 pi).
+
+Reading: E(s) is the Abel--Plana discrepancy  E = sum_{n>=1} j_s(n) - Int_0^inf j_s(x) dx.
+Inserting Abel--Plana for the sum gives the first form (the remainder term is the
+i Int_0^inf [...] dt integral; the elementary pieces are Int_1^inf j_s + 1/(2e) - Int_0^1 j_s = - Int_0^1 j_s + ... ),
+and sum_n j_s(n) = zst(3/2 - s)/sqrt(2 pi) gives the second.  Thus the integral term is simply
+the defining 'minus integral' of the discrepancy, NOT a remainder of Abel--Plana itself.
+
+  s = 0.25: Abel--Plana form E = (-2.838983861083443 + 0.0j)   zeta+R-J form E = (-2.838983867293178 + 0.0j)   |diff| = 6.21e-9
+  s = (0.25 + 1.0j): Abel--Plana form E = (0.3073604798295567 + 0.4204431433981953j)   zeta+R-J form E = (0.3073604796500247 + 0.4204431401287399j)   |diff| = 3.27e-9
+
+Fourier form of J.  x = e^u in J(1/4 + it) = Int_0^inf x^{-5/4+it}/gamma*(x) dx gives
+  J(1/4 + it) = Int_{-inf}^{inf} e^{itu} h(u) du,   h(u) := e^{-u/4}/gamma*(e^u),
+with h analytic in the strip |Im u| < pi (width 2 pi): 1/gamma*(z) = sqrt(2 pi) z^{z+1/2} e^{-z}/Gamma(1+z)
+is analytic on C minus the negative real axis, whose image in u is the two lines Im u = +-pi.
+
+(a) The boundary values across the cut.  Reflection formula Gamma(1+r) Gamma(1-r) = pi r / sin(pi r):
+    1/gamma*(-r +- i0) = 2 gamma*(r) sin(pi r) e^{+- i pi (1/2 - r)}   (r > 0).
+    Numerical check (direct evaluation at -r +- i*1e-15 vs formula):
+      r=0.3 +i0: direct (1.6575512626758 + 1.2042814846829j)  formula (1.6575512626758 + 1.2042814846829j)  rel.err 3.5e-15
+      r=0.3 -i0: direct (1.6575512626758 - 1.2042814846829j)  formula (1.6575512626758 - 1.2042814846829j)  rel.err 3.5e-15
+      r=0.7 +i0: direct (1.466003765 - 1.0651140814885j)  formula (1.466003765 - 1.0651140814885j)  rel.err 4.0e-15
+      r=0.7 -i0: direct (1.466003765 + 1.0651140814885j)  formula (1.466003765 + 1.0651140814885j)  rel.err 4.0e-15
+      r=1.3 +i0: direct (1.3941316039024 + 1.0128958998714j)  formula (1.3941316039024 + 1.0128958998714j)  rel.err 3.9e-15
+      r=1.3 -i0: direct (1.3941316039024 - 1.0128958998714j)  formula (1.3941316039024 - 1.0128958998714j)  rel.err 3.9e-15
+      r=2.5 +i0: direct (2.0674377819306 + 2.7153916437976e-17j)  formula (2.0674377819306 + 7.0114486705649e-31j)  rel.err 3.1e-15
+      r=2.5 -i0: direct (2.0674377819306 - 2.7153916437976e-17j)  formula (2.0674377819306 - 7.0114486705649e-31j)  rel.err 3.1e-15
+      r=7.2 +i0: direct (0.69902178095708 + 0.96212094132488j)  formula (0.69902178095708 + 0.96212094132489j)  rel.err 5.3e-15
+      r=7.2 -i0: direct (0.69902178095708 - 0.96212094132488j)  formula (0.69902178095708 - 0.96212094132489j)  rel.err 5.3e-15
+    Jump across the cut: 1/gamma*(-r+i0) - 1/gamma*(-r-i0) = 2i gamma*(r) sin(2 pi r):
+      r=0.3: jump (0.0 + 2.4085629693658j)  formula (0.0 + 2.4085629693658j)  abs.err 1.3e-14  (the jump vanishes at integer and half-integer r: integer powers z^(z+1/2) have no cut)
+      r=1.3: jump (0.0 + 2.0257917997428j)  formula (0.0 + 2.0257917997428j)  abs.err 1.3e-14  (the jump vanishes at integer and half-integer r: integer powers z^(z+1/2) have no cut)
+      r=2.3: jump (0.0 + 1.9718651886895j)  formula (0.0 + 1.9718651886895j)  abs.err 1.2e-14  (the jump vanishes at integer and half-integer r: integer powers z^(z+1/2) have no cut)
+
+(b) Where the +- i pi (NOT 2 pi) in the phase comes from: the cut of the logarithm at -r,
+    log(-r +- i0) = log r +- i pi, so (-r +- i0)^{1/2-r} = r^{1/2-r} e^{+- i pi (1/2-r)} (modulus 1).
+      r=0.3: (-r+i0)^(1/2-r)/r^(1/2-r) = (0.80901699437495 + 0.58778525229247j)   e^(i pi (1/2-r)) = (0.80901699437495 + 0.58778525229247j)
+      r=1.3: (-r+i0)^(1/2-r)/r^(1/2-r) = (-0.80901699437495 - 0.58778525229247j)   e^(i pi (1/2-r)) = (-0.80901699437495 - 0.58778525229247j)
+    The sine does NOT come from a 2 pi shift of the logarithm: a 2 pi shift, log x -> log x + 2 pi i,
+    multiplies x^{x-1+s} by e^{2 pi i (x-1+s)}, which is 1 only at integer x and produces no sine;
+    e.g. x = 0.3, s = 1/4: e^(2 pi i (x-1+s)) = (-0.9510565163 - 0.3090169944j).
+    The 'strip of width 2 pi' of the text is the strip |Im u| < pi (between the two boundary lines
+    Im u = +-pi, i.e. z = e^u on the cut); the contour is shifted by +- i pi, which gives e^{-pi |t|}.
+    The factor sin(pi r) comes from the reflection formula (the pole of Gamma at -r cancelled by the
+    zero of z^{z+1/2}... exactly: 1/Gamma(1-r) = Gamma(1+r) sin(pi r)/(pi r)), i.e. from the two
+    gamma*-factors, one of which rewrites Gamma(1+r) e^r r^{r+1/2} = sqrt(2 pi) gamma*(r).
+    Hence the integrand on the shifted contour has modulus 2 e^{-u/4} gamma*(e^u) |sin(pi e^u)| and
+    |J(1/4+it)| <= e^{-pi t} * 2 Int_0^inf r^{-5/4} gamma*(r) |sin(pi r)| dr: gamma*(r) in the NUMERATOR.
+
+    Exact contour-shift identity checked numerically:
+    J(1/4+it) = e^{-pi t} Int_{-inf}^{inf} e^{itu} e^{-i pi/4} e^{-u/4}/gamma*(-e^u + i0) du
+                          = e^{-pi t} Int_{-inf}^{inf} e^{itu} e^{-u/4} 2 gamma*(e^u) sin(pi e^u) e^{i pi(1/2 - e^u)} du
+          t                           J direct       e^(-pi t) x shifted integral    |diff|    e^(pi t)|J|
+        0.5 (1.045271185985885267927722342189377 - 1.29789834009452050449655646585711j) (1.008980072342160638350970472748383 - 1.26559002392689780679084260761584j)     0.049  8.01653023047
+        1.0 (-0.02510238975203039298051652687781709 - 0.210322026933904973158290423976554j) (-0.02172732532189197382509600250751982 - 0.2093572761683621429636441526143903j)    0.0035  4.90153984279
+        2.0 (-0.005145627252596535063084379362522651 - 0.001110658220399768683925427049322086j) (-0.00528046410657286389340578425462891 - 0.001204884715651819912708457767950347j)   0.00016  2.81889651105
+        3.0 (-0.0001300094668617856763370952268450242 + 0.00009601405296194511693628990520882997j) (-0.0001270733242313897980445799936040793 + 0.0000989544886875328571410302200378086j)    4.2e-6   2.0027433109
+
+====================================================================================================
+2. The two candidate constants  M1 = 2 Int r^{-5/4} gamma*(r)|sin(pi r)| dr,  M2 = 2 Int r^{-5/4} |sin(pi r)|/gamma*(r) dr
+====================================================================================================
+  M1 pieces:  (0,1/2]: 10.0417640201   [1/2,1]: 1.21238245034   [1,400]: 4.01141349483   tail(>=400, averaged): 1.13886751
+  M2 pieces:  (0,1/2]: 2.84097649104   [1/2,1]: 0.948115362851   [1,400]: 3.85014305067   tail(>=400, averaged): 1.138772608
+  crude rigorous tail bound (|sin| <= 1): M1 tail <= 1.7889289,  M2 tail <= 1.7887798  (the averaged tails above are consistent with these)
+
+  M1 = 16.404427474728
+  M2 = 8.7780075123981
+  sqrt(2 pi) Int_0^inf x^(-5/4)/gamma*(x) dx = sqrt(2 pi) * J(1/4) = (29.066587967976 + 0.0j)   (J(1/4) = (11.595890887433 + 0.0j), so |J(0)| <= M1 and <= M2 both hold trivially)
+  Int_0^inf x^(-5/4) |log x|/gamma*(x) dx = 53.076036799095   (text bound 16 + 16 sqrt(2 pi) = 56.1060523941)
+
+  Sub-bounds of the text (all three use gamma* in the NUMERATOR, i.e. they bound the pieces of M1):
+    2 Int_1^inf     <= 8 e^(1/12) = 8.695232396  (< 9 ? True)      actual M1 piece [1,inf) = 5.150281004   actual M2 piece = 4.988915659
+    2 Int_1/2^1     <= 8 e 2^(3/2) (2^(1/4)-1)/sqrt(2 pi) = 4.642768102  (< 5 ? True)   actual M1 piece = 1.21238245   actual M2 piece = 0.9481153629
+    2 Int_0^1/2     <= 4 sqrt(2 pi) 2^(-1/4) e^(1/2+1/e) = 20.08203311  (< 21 ? True)  actual M1 piece = 10.04176402   actual M2 piece = 2.840976491
+    sum of the three bounds = 33.42003361  (< 36 ? True)
+  Note: the small-r piece of M1 uses gamma*(r) <= e^{1/2+1/e} r^{-1/2}/sqrt(2 pi) (which BLOWS UP as r^-1/2),
+        and the large-r piece uses gamma*(r) <= e^{1/12}; neither would be the natural bound for 1/gamma*.
+
+  Which constant is < 36 ?  M1 < 36 : True;   M2 < 36 : True.  (Both are, but only M1 is derived above.)
+  Piecewise comparison of the sub-bounds: they bound M1's pieces (gamma* numerator). For M2 the
+  same three numbers also happen to dominate the pieces (they are larger), but the derivations quoted
+  in the text (Robbins gamma* <= e^{1/12} etc.) are bounds for gamma*(r), not for 1/gamma*(r).
+
+  Check of the resulting bound |J(1/4+it)| <= M1 e^(-pi t):
+          t              |J|    e^(pi t)|J|   <= M1 <= M2 (for comparison)
+        0.0  11.595890887433  11.5958908874    True                  False
+        0.5 1.666472908112355  8.01653023047    True                   True
+        1.0 0.2118147421329523  4.90153984279    True                   True
+        1.5 0.03208426859907039  3.57154950492    True                   True
+        2.0 0.005264127800994743  2.81889651105    True                   True
+        2.5 0.0009070940883665048  2.33664760927    True                   True
+        3.0 0.0001616204190065876   2.0027433109    True                   True
+
+====================================================================================================
+3. |E(1/4+it)| and |E'(1/4+it)| from the split sqrt(2 pi) E = zeta(5/4 - it) + R(5/4 - it) - J(1/4+it)
+====================================================================================================
+  Derivative chain of the text: sqrt(2 pi)|E'| <= |zeta'(5/4-it)| + |R'(5/4-it)| + |J'(1/4+it)|
+     -zeta'(5/4) = 15.9296650029   (text: < 16)
+     sum_n (1 - 1/gamma*(n)) log n n^(-5/4) = (0.04770349803 + 0.0j)   (text: <= (1/12) sum log n n^(-9/4) < 0.05)
+     |R'(5/4)| actual = 0.047679002129
+     Int r^-5/4 |log r|/gamma*(r) dr = 53.0760367991 <= 16 + 16 sqrt(2 pi) = 56.1060523941
+     |J'(1/4)| actual = 21.1808937737  (J' = d/ds Int x^(s-3/2)/gamma*(x) dx, i.e. the derivative of J WITH the sqrt(2 pi) absorbed)
+     total rigorous: 16 + 0.05 + 16 + 16 sqrt(2 pi) = 72.1560523941 < 73.2 ? True
+     73.2 / sqrt(2 pi) = 29.2025749254   (so |E'| <= 29.18 <= 30: the division by sqrt(2 pi) is where the prefactor is accounted for)
+     Audit's reading (an extra sqrt(2 pi) on the J' term): 16 + 0.05 + sqrt(2 pi)(16 + 16 sqrt(2 pi)) = 156.6870173,
+       hence |E'| <= 156.6870173/sqrt(2 pi) = 62.50907599.  Checked below against the actual max of |E'|.
+
+      t               Re E               Im E     |E| (zeta+R-J)    |E| (Abel--Plana) abs(E s-prime)
+    0.0 -2.83898386729317778                0.0 2.83898386729317778 2.8389838610834425021  14.8239921151
+    0.5 0.097587236434900349 1.13399629023060791 1.13818753066960906 1.1381875287014119211  2.93092405043
+    1.0 0.307360479650024676 0.420443140128739887 0.520809848727929143 0.52080985147327114807 0.707572805195
+    1.5 0.263394132726788073 0.215473681402495627 0.340301890285730035 0.34030188996523285447 0.252616429773
+    2.0 0.244669592046023437 0.132256590372359067 0.278127695436627663 0.27812769459807163937 0.134975086955
+    2.5 0.241224977985698418 0.0809743671214961659 0.254453017539441897 0.25445301952575241708 0.0957034767922
+    3.0 0.243960680047303316 0.0424800447261418851 0.247631515783184821 0.24763152032976637697 0.0771019232856
+
+  max |E'| on [0,3], fine grid (step 0.01, 301 points):
+      max |E'(1/4+it)| = 14.8239921151 at t = 0.0
+      Is |E'| <= 30 plausible? True.  Ratio max/30 = 0.494133; the rigorous bound is 73.2/sqrt(2 pi) = 29.18.
+
+  Grid hypothesis (H): t_k = k/200, k = 0..600, step h = 0.005:
+      min_k |E(1/4+it_k)| = 0.247631515783 at k = 600 (t = 3.0)
+      grid min >= 0.2476 ? True;  text: 0.2476002 at t = 3
+      on [0,2] (k = 0..400): min = 0.278127695437 at t = 2.0  (text: 0.2781045 at t = 2)
+      E(1/4) = (-2.838983867293178 + 0.0j)
+
+====================================================================================================
+4. Verdict
+====================================================================================================
+  (i)  The correct constant is M1 = 2 Int r^-5/4 gamma*(r) |sin(pi r)| dr = 16.40442747 (< 36): gamma*(r) in the
+       numerator.  The identity 1/gamma*(-r +- i0) = 2 gamma*(r) sin(pi r) e^{+-i pi(1/2-r)} (reflection formula) is the
+       reason; the sine is NOT produced by a 2 pi shift of the logarithm (that would give e^{2 pi i (x-1+s)}), but by
+       Gamma(1+r) Gamma(1-r) = pi r/sin(pi r) on the cut Im u = +-pi (a +-pi shift of log).  The three sub-bounds
+       (<9, <5, <21) bound the pieces of M1 (5.15028, 1.21238, 10.0418), not of M2.
+  (ii) |J'(1/4+it)| <= Int r^-5/4 |log r|/gamma*(r) dr = 53.0760368 <= 16 + 16 sqrt(2 pi) = 56.10605239
+       is the bound for J' itself, J being defined WITH sqrt(2 pi): sqrt(2 pi) Int j_s log x dx = Int x^{s-3/2} log x/gamma*(x) dx.
+       Hence sqrt(2 pi)|E'| < 16 + 0.05 + 56.106052 = 72.156052 < 73.2,
+       |E'| <= 73.2/sqrt(2 pi) = 29.202575 <= 30.  No extra sqrt(2 pi) is missing; the audit's
+       reading double counts the prefactor (it would be right only if J' were defined WITHOUT sqrt(2 pi)).
+  (iii) Lipschitz constant: rigorous 30 (73.2/sqrt(2 pi) = 29.18); numerically max |E'| on [0,3] = 14.823992 at t = 0.0.
+  (iv) Covering argument with h = 0.005: 0.24 - 30 h/2 = 0.165 > 0 ? True
+       with the certified grid min 0.2476002: 0.2476002 - 30 h/2 = 0.1726002 > 0
+       with the audit's claimed constant 50: 0.24 - 50 h/2 = 0.115 > 0 (still positive, but unnecessary)
+       with the numerically observed max |E'| = 14.824: 0.24 - 14.824 h/2 = 0.20294002 > 0
+       (and the actually used hypothesis is 0.24, with the certified 0.2476002 as the true grid minimum at t = 3).
+
+Corrected formulas the paper should print (the text is consistent as it stands; only the parenthetical
+explanation of the sine should be made explicit):
+  J(s) = sqrt(2 pi) Int_0^inf j_s(x) dx = Int_0^inf x^{s-3/2}/gamma*(x) dx,
+  J(1/4+it) = Int_{-inf}^{inf} e^{itu} h(u) du with h(u) = e^{-u/4}/gamma*(e^u) analytic in |Im u| < pi,
+  J(1/4+it) = e^{-pi t} Int_{-inf}^{inf} e^{itu} e^{-u/4} 2 gamma*(e^u) sin(pi e^u) e^{i pi(1/2 - e^u)} du  (t > 0),
+  |J(1/4+it)| <= M e^{-pi|t|},  M := 2 Int_0^inf r^{-5/4} gamma*(r) |sin(pi r)| dr = 16.4042... < 36,
+  |J'(s)| <= Int_0^inf r^{-5/4} |log r| / gamma*(r) dr <= 16 + 16 sqrt(2 pi),
+  sqrt(2 pi) |E'(1/4+it)| < 16 + 0.05 + 16 + 16 sqrt(2 pi) = 72.32 < 73.2,  hence |E'| <= 73.2/sqrt(2 pi) = 29.18 <= 30.
+  (J' constant: Int r^-5/4 |log r|/gamma* = 53.0760368; -zeta'(5/4) = 15.929665.)

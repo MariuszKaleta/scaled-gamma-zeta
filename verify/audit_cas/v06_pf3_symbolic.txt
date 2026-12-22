@@ -1,0 +1,116 @@
+==============================================================================
+AUDIT v06_pf3_symbolic.py -- thm:pf3 / obs:pf3-Q / thm:pf3-strict (ch3_prob.tex)
+sympy 1.13.1, mpmath 1.3.0
+==============================================================================
+
+------------------------------------------------------------------------------
+TASK 1: Lambda''(p) formula and  w^2[1-2t rho (1+rho)] = g_L(1-w)
+------------------------------------------------------------------------------
+[1.0] parametrisation checks (exact):
+    d/dw (-w - log(1-w)) = w/(1-w)  : OK
+    W e^W = -e^{-1-t} with W = w-1, t=-w-log(1-w) : OK
+    rho = L/(1-L) = (1-w)/w          : OK
+
+[1.1] Lambda' from the definition (route A, variable w):
+    Lambda'(p) = -1/2 - t(1+rho)^2          : OK (identically 0)
+[1.2] Lambda'' from the definition (route A):
+    Lambda'' = -t(1+rho)^2[1-2t rho (1+rho)] : OK (identically 0)
+[1.3] Lambda'' via LambertW (route B):
+    residual LambertW terms after substitution W -> w-1 : 0
+    residual exp terms after substitution             : 0
+    Lambda''(from LambertW) - claimed formula       : OK (identically 0)
+
+[1.4] g_L identity  w^2[1-2t rho(1+rho)] = g_L(1-w):
+    difference                                      : OK (identically 0)
+    (g_L(1)=0 and g_L'(u)=2(1-u+log u)<0 on (0,1) so g_L>0 there,
+     hence the bracket [1-2t rho(1+rho)] is positive on (0,1))
+
+------------------------------------------------------------------------------
+TASK 2: Q = 2L2^3 + L2*L4 - L3^2 = -2 t^3 (1+rho)^5 C_PF(w)
+------------------------------------------------------------------------------
+[2.0] operator checks:
+    D t = t (i.e. d/dp of t=e^p)                     : OK
+    D w = t(1-w)/w  (i.e. dw/dp)                    : OK
+[2.1] sizes: Lambda'' has 6 monomials, Lambda''' 12, Lambda'''' 20,
+      Q has 34 monomials (in w, u).
+
+[2.2] exact check  w^12 * Q + 2 t^3 * N(w) = 0  (polynomial identity in
+      w and u=log(1-w), hence valid identically on the path):
+      -> OK (identically 0)
+      (uses (1+rho)^5 = w^-5, checked: OK)
+      w^12 Q / (-2 t^3) = N(w)  (poly. division)    : OK (remainder 0, quotient = N)
+
+------------------------------------------------------------------------------
+TASK 3: power series C_PF(w) = N(w)/w^7 = sum c_n w^n  (exact)
+------------------------------------------------------------------------------
+series of t = sum_{{k>=2}} w^k/k truncated at degree 40;
+N(w) truncated at degree 40, so c_n is exact for n <= 33.
+low-order structure of N: coefficient of w^7 = 0, of w^8 = 0
+
+    n      c_n (exact)                     paper's value      match
+    2      1/72                             1/72                OK
+    3      13/360                           13/360              OK
+    4      1/20                             1/20                OK
+    5      47/840                           47/840              OK
+    6      191/3360                         -                   -
+    7      923/16800                        -                   -
+    8      5579/108000                      -                   -
+    9      56807/1188000                    -                   -
+    10     10319/235200                     -                   -
+    11     60635737/1513512000              -                   -
+    12     5022259/137592000                -                   -
+    (c_0 = 0, c_1 = 0, so the series starts at n=2)
+    all computed coefficients c_n, 2 <= n <= 33, are positive: True
+    no negative coefficient found up to n = 33
+
+------------------------------------------------------------------------------
+TASK 4: numerics (mpmath)
+------------------------------------------------------------------------------
+[4.1] N(w) on a grid of 2000 points in (0,1):
+      min N(w) = 2.70400836266e-32
+      attained at w = 0.000499750124938
+      N(w) > 0 on the whole grid: True
+      min C_PF(w) = N/w^7 on the grid = 3.47326284776e-9 at w = 0.000499750124938
+      C_PF at w = 1-1e-3, 1-1e-6, 1-1e-12, 1-1e-24:
+        w = 1-1e-3    N = 0.972746075258446   C_PF = 0.97958261659076
+        w = 1-1e-6    N = 1.00003208608295   C_PF = 1.00003908633555
+        w = 1-1e-12   N = 1.0000000004389   C_PF = 1.0000000004459
+        w = 1-1e-24   N = 1.0   C_PF = 1.0
+      (consistent with C_PF(1^-) = 1 and N(1^-) = 1)
+
+[4.2] Q(p) at sample points, from the exact expressions for
+      Lambda'' , Lambda''' , Lambda'''' (equivalently Q = -2t^3 N/w^12):
+      p        Q(p)                          Q via N(w)                    Lambda''(p)            Lambda'' by mp.diff    checks
+      -20      -9.19217809164e-16            -9.19217809164e-16            -1.07014386264e-5      -1.07014386264e-5    Q<0:True  Q=N-form:True  L2:True
+      -10      -3.10893240581e-9             -3.10893240581e-9             -0.00160081586583      -0.00160081586583    Q<0:True  Q=N-form:True  L2:True
+      -5       -8.19252246315e-6             -8.19252246315e-6             -0.0213227578997       -0.0213227578997     Q<0:True  Q=N-form:True  L2:True
+      0        -0.822342047063               -0.822342047063               -0.779659255921        -0.779659255921      Q<0:True  Q=N-form:True  L2:True
+      3        -16206.1702306                -16206.1702306                -20.0855363895         -20.0855363895       Q<0:True  Q=N-form:True  L2:True
+      8        -52978244259.7                -52978244259.7                -2980.95798704         -2980.95798704       Q<0:True  Q=N-form:True  L2:True
+      Q(p) < 0 at all 6 sample points: True
+      (for p=8 one has 1-w ~ e^{-1-e^8} ~ 1e-1295, so the working
+       precision is raised to ~1300 digits there)
+
+[4.3] sign of c_819 (first claimed negative coefficient,
+      c_819 ~ -3.79e-9): OUT OF REACH for this audit -- computing it
+      exactly requires the series of N up to order 819+7 = 826;
+      the order-40 series computed here says nothing about it.
+
+==============================================================================
+VERDICT
+==============================================================================
+  parametrisation:                 HOLDS EXACTLY
+  Lambda':                         HOLDS EXACTLY
+  Lambda''(route A):               HOLDS EXACTLY
+  Lambda''(route B, LambertW):     HOLDS EXACTLY
+  g_L identity:                    HOLDS EXACTLY
+  Q identity:                      HOLDS EXACTLY
+  coefficients:                    HOLDS EXACTLY
+  Q(p) < 0 at the 6 sampled p                 : YES (numerically)
+  N > 0 on the 2000-point grid in (0,1)       : YES (numerically)
+  (numerical evidence only; the analytic proof of N > 0 on (0,1) is in
+  thm:pf3-strict(ii) and is not re-proved here; the sign of c_819 is
+  out of reach of this order-40 series.)
+
+  All symbolic identities flagged for verification hold exactly,
+  and the tabulated coefficients c_2..c_5 agree with the paper.

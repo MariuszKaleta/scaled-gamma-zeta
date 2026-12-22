@@ -1,0 +1,173 @@
+Audit v10 — Schoenberg's theorem as invoked in Remark rem:rho-not-PFinf (ch3_prob.tex, line 345)
+==========================================================================================
+Date: 2026-12-22
+
+1. THE SENTENCE UNDER AUDIT (ch3_prob.tex, line 345, Remark rem:rho-not-PFinf)
+-------------------------------------------------------------------------------
+"By Schoenberg's theorem \cite{Schoenberg1950}, the two-sided Laplace transform of a
+nonzero integrable $\mathrm{PF}_\infty$ function is, up to a factor $e^{-\gamma s^2+\delta s}$
+with $\gamma\ge0$, the reciprocal of an entire function of the Laguerre--P\'olya class, and is
+therefore zero-free in its strip of convergence."
+
+Context: the paper's Laplace convention is G(s) = \int_R \varrho(p) e^{sp} dp (variable s,
+kernel e^{+sp}), and the tilted function is e^{\sigma p}\varrho(p), whose transform is
+G(\sigma+s), absolutely convergent for Re s > 1 - \sigma, with zeros s_k = \rho_k - \sigma
+satisfying Re s_k > 1 - \sigma (inside the strip). The contradiction with Schoenberg's theorem
+is then used to conclude \varrho \notin PF_\infty.
+
+2. BIBLIOGRAPHIC ENTRY CITED (bibliography.tex, lines 105-106)
+---------------------------------------------------------------
+\bibitem{Schoenberg1950}
+I.~J. Schoenberg, On P\'olya frequency functions, II. Variation-diminishing integral
+operators of the convolution type, \emph{Acta Sci. Math. (Szeged)} \textbf{12} (1950), no.~B,
+97--106.
+
+NOTE: This is Schoenberg's paper "II", which characterises PF functions by the
+variation-diminishing property of the convolution operator. The theorem on the Laplace
+transform actually used in the remark is in Schoenberg's paper "I":
+I. J. Schoenberg, On P\'olya frequency functions. I. The totally positive functions and
+their Laplace transforms, J. d'Analyse Math. 1 (1951), 331-374 (DOI 10.1007/BF02790092),
+announced in I. J. Schoenberg, On totally positive functions, Laplace integrals and entire
+functions of the Laguerre-P\'olya-Schur type, Proc. Natl. Acad. Sci. USA 33 (1947), 11-17.
+(The venues "Pacific J. Math. 1951 / Duke Math. J. 1948" suggested in the audit request are
+not correct for this theorem; the venue is J. d'Analyse Math\'ematique 1 (1951).)
+
+3. PRECISE STATEMENT OF THE THEOREM (with sources)
+---------------------------------------------------
+Primary source: Schoenberg 1951, paper I, Theorems 1 and 2 (paywalled at Springer; statement
+below quoted from two open-access secondary sources that cite those theorem numbers).
+
+(a) K. Gr\"ochenig, "Schoenberg's Theory of Totally Positive Functions and the Riemann Zeta
+    Function", arXiv:2007.12889, Theorem 1 (citing [31] = Schoenberg I, 1951):
+    https://arxiv.org/html/2007.12889v1
+
+    "(i) If \Lambda is a P\'olya frequency function, then its (two-sided) Laplace transform
+     converges in a vertical strip {z \in \mathbb{C} : \alpha < Re z < \beta}, \alpha < 0 < \beta,
+     and
+        \int_{-\infty}^{\infty} \Lambda(x) e^{-sx} dx = 1/\Psi(s)
+     is the reciprocal of a function \Psi in the Laguerre-P\'olya class with \Psi(0) > 0.
+    (ii) Conversely, if \Psi is in the Laguerre-P\'olya class with \Psi(0) > 0, then its
+     reciprocal 1/\Psi is the Laplace transform of a P\'olya frequency function \Lambda."
+
+    with the Laguerre-P\'olya class defined by Eq. (2)-(3) of that paper:
+        \Psi(s) = C s^m e^{-\gamma s^2 + \delta s} \prod_{j=1}^{\infty} (1 + \delta_j s) e^{-\delta_j s},
+        \delta_j^{-1} \in \mathbb{R} (zeros of \Psi), m = order of the zero at 0, \gamma \ge 0,
+        \delta \in \mathbb{R}, 0 < \gamma + \sum_j \delta_j^2 < \infty.
+
+    The Fourier form, Eq. (5) of the same paper:
+        \hat{\Lambda}(\tau) = \int \Lambda(x) e^{-2\pi i x\tau} dx
+                            = C e^{-\gamma \tau^2 + 2\pi i \delta\tau}
+                              \prod_j (1 + 2\pi i \delta_j \tau)^{-1} e^{2\pi i \delta_j \tau},
+        C > 0, \gamma \ge 0, \delta, \delta_j \in \mathbb{R}, \sum_j \delta_j^2 < \infty.
+
+    Also used: the exponential tilt. Same paper: "If \Lambda is totally positive and not equal
+    to e^{ax+b}, there exist an exponential e^{cx}, such that \Lambda_1(x) = e^{cx}\Lambda(x)
+    is a P\'olya frequency function [31, Lemma 4]." Also "[31, Lemma 2]: a PF function decays
+    exponentially".
+
+(b) Belton, Guillot, Khare, Putinar, "Preservers of totally positive kernels and P\'olya
+    frequency functions", arXiv:2110.08206, Theorem 2.2 (Schoenberg, [69] = Schoenberg I, 1951):
+    https://arxiv.org/html/2110.08206v3
+
+    "Given a P\'olya frequency function \Lambda, its bilateral Laplace transform
+        \mathcal{B}\{\Lambda\}(s) := \int_{\mathbb{R}} e^{-xs} \Lambda(x) dx
+     converges for complex s in an open strip containing the imaginary axis, and equals 1/\Psi
+     on this strip, for an entire function \Psi in the Laguerre-P\'olya class. Conversely, any
+     function \Psi of the above form agrees with the reciprocal of the bilateral Laplace
+     transform of some P\'olya frequency function on its strip of convergence."
+
+    with the explicit form, Eq. (2.3) of that paper (two-sided PF functions):
+        \Psi(s) = C e^{-\gamma s^2 + \delta s} \prod_{j=1}^{\infty} (1 + \alpha_j s) e^{-\alpha_j s},
+        C > 0, \gamma \ge 0, \delta, \alpha_j \in \mathbb{R}, \sum_j \alpha_j^2 < \infty,
+    and (2.2) for one-sided PF functions: \Psi(s) = C e^{\delta s} \prod_j (1 + \alpha_j s),
+    \alpha_j \ge 0, \sum_j \alpha_j < \infty.
+
+(c) Belton, Guillot, Khare, Putinar, "Totally positive kernels, P\'olya frequency functions,
+    and their transforms", J. d'Analyse Math. 150 (2023), 83-158; arXiv:2006.16213v4,
+    Theorem 8.2 ([58, Theorems 1 and 2] = Schoenberg I):
+    https://arxiv.org/html/2006.16213v4
+
+    "If \Lambda is a P\'olya frequency function then the map z \mapsto 1/\mathcal{B}\{\Lambda\}(z)
+     is, up to an exponential factor, the restriction of an entire function of genus zero or
+     one, with purely real zeros."
+    Preceding text: the bilateral Laplace transform \mathcal{B}\{\Lambda\}(z) = \int e^{-xz}\Lambda(x)dx
+    is analytic in the vertical strip \alpha < Re z < \beta, with \alpha = lim_{x\to+\infty}
+    log \Lambda(x)/x < 0 and \beta = lim_{x\to-\infty} log \Lambda(x)/x > 0 [58, Lemma 10].
+
+(d) Karlin, Total Positivity, Vol. I, Stanford University Press, 1968, Chapter 7 treats PF_\infty
+    functions and their transforms; Gr\"ochenig cites "[19, Ch. 7]" for a "comprehensive
+    treatment". I could NOT verify Karlin's internal theorem number (e.g. "Theorem 7.2") from an
+    online source, so no number is asserted here; cite Schoenberg I (1951) directly.
+
+4. ANALYSIS
+-----------
+(4a) Sign of the Gaussian factor.
+Schoenberg's theorem puts e^{-\gamma s^2 + \delta s} INSIDE \Psi, i.e. inside the RECIPROCAL of
+the Laplace transform. The transform itself is 1/\Psi and therefore carries e^{+\gamma s^2 -
+\delta s} (convention e^{-sx}). Sanity check with the Gaussian PF function \Lambda(x) = e^{-x^2}:
+    \int e^{-x^2} e^{-sx} dx = \sqrt{\pi}\, e^{+s^2/4}   (complete the square),
+so \gamma = 1/4 > 0 with a PLUS sign in the exponent of the transform. This holds in either
+convention: with the paper's kernel e^{+sp}, F(s) = \int f(p) e^{sp} dp = 1/\Psi(-s) = C^{-1}
+(-s)^{-m} e^{\gamma s^2 + \delta s} \prod_j (1 - \delta_j s)^{-1} e^{-\delta_j s}, i.e. the
+factor is e^{+\gamma s^2 + \delta s}. Consistency check via the Fourier form: s = -2\pi i\tau
+gives e^{-\gamma\tau^2} = e^{+\gamma s^2/(4\pi^2)}, so the decaying Gaussian in the Fourier
+variable becomes a GROWING Gaussian e^{+\gamma s^2} in the Laplace variable — exactly as the
+audit suspected.
+Therefore the printed factor "e^{-\gamma s^2+\delta s}" is wrong for the Laplace transform: it
+is the factor of \Psi = 1/F, not of F. The sentence conflates the transform with its reciprocal
+("up to a factor e^{-\gamma s^2+\delta s}, the reciprocal of an entire function of the
+Laguerre–P\'olya class" — the Laguerre–P\'olya function already contains that factor).
+(The same sign slip appears in the Introduction of arXiv:2602.20313v1, which writes the
+transform of a PF_\infty function as "C e^{-\gamma s^2+\beta s}\prod(1+\alpha_k s)^{-1}e^{\alpha_k s}";
+that statement is not authoritative and should not be used to defend the printed sign.)
+
+(4b) Zero-freeness in the strip of convergence — VALID.
+F = 1/\Psi. The entire function \Psi has only real zeros (-1/\delta_j and possibly 0), so 1/\Psi
+is holomorphic and zero-free on \mathbb{C} minus those real points. The Laplace integral of
+an integrable PF function converges absolutely in a strip containing s = 0 (in the e^{-sx}
+convention; in the paper's e^{sp} convention for the tilted function, Re s > 1-\sigma also
+contains 0) and is holomorphic there; by the identity theorem it coincides with 1/\Psi on the
+whole (connected) strip, so no zero of \Psi can lie in the strip — the real poles of 1/\Psi lie
+outside it. Hence F has no zeros in its strip of convergence. (Direct check: 1/F = \Psi extends
+entirely, so a zero of F inside the strip would be a pole of \Psi, impossible for an entire
+function.) The zero-free conclusion used in the remark is correct.
+
+(4c) Applicability to the tilted function — VALID.
+The remark tilts \varrho by e^{\sigma p} (\sigma > 1) to make it integrable, notes that
+multiplication of a difference kernel by e^{\sigma x_i}e^{-\sigma y_j} multiplies every minor by
+a positive factor and hence preserves PF_\infty, and applies Schoenberg's theorem to the tilted
+function. This is precisely the reduction Schoenberg himself uses ([31, Lemma 4] as quoted by
+Gr\"ochenig: a totally positive function not equal to e^{ax+b} can be made a PF function by an
+exponential tilt). The theorem requires f \ge 0, integrable, nonzero, with the Toeplitz kernel
+TN of all orders — all satisfied by e^{\sigma p}\varrho(p) if \varrho were PF_\infty. (The
+"small correction to Schoenberg's classification of discontinuous PF functions" mentioned by
+Belton et al. concerns discontinuous functions, which is not relevant to the smooth kernel
+\varrho.) One wording point: Karlin's PF_\infty (integrable PF functions of all orders) vs. Schoenberg's
+"totally positive" non-integrable functions — the remark correctly handles this via the tilt.
+
+5. VERDICT
+----------
+* The reference \cite{Schoenberg1950} points to Schoenberg's paper II (variation-diminishing
+  operators), not to the paper (I, 1951) that contains the Laplace-transform representation
+  theorem. The citation should be to Schoenberg I (1951), J. d'Analyse Math. 1, 331-374.
+* The printed Gaussian factor e^{-\gamma s^2+\delta s} is WRONG as a factor of the Laplace
+  transform: in the variable s (any sign convention for the kernel), the transform carries
+  e^{+\gamma s^2} (e.g. \int e^{-p^2}e^{sp}dp = \sqrt{\pi}e^{s^2/4}). The factor e^{-\gamma s^2
+  +\delta s} belongs to the Laguerre–P\'olya function \Psi = 1/F. The correct statement is:
+  the RECIPROCAL of the transform is (a constant times) a Laguerre–P\'olya entire function
+  \Psi(-s) with the e^{-\gamma s^2} factor, equivalently the transform is e^{+\gamma s^2+\delta s}
+  times the reciprocal of a canonical product of real linear factors.
+* The zero-free conclusion is VALID and the contradiction argument of the remark stands.
+
+6. CORRECTED SENTENCE (replace the audited sentence in ch3_prob.tex line 345)
+------------------------------------------------------------------------------
+By Schoenberg's theorem \cite{Schoenberg1951}, the two-sided Laplace transform $F(s)=\int_{\mathbb R}f(p)e^{sp}\dd p$ of a nonzero integrable $\mathrm{PF}_\infty$ function $f$ converges absolutely in a vertical strip containing the origin and equals $1/\Psi(-s)$ there, where $\Psi(s)=Cs^{m}e^{-\gamma s^{2}+\delta s}\prod_{j}(1+\delta_j s)e^{-\delta_j s}$ (with $\gamma\ge0$, $\delta,\delta_j\in\R$, $\sum_j\delta_j^2<\infty$, and $C\neq0$) is an entire function of the Laguerre--P\'olya class, having only real zeros; equivalently, $F$ is, up to the zero-free factor $e^{\gamma s^{2}+\delta s}$, the reciprocal of a product of real linear factors. Since $1/F=\Psi(-s)$ extends to an entire function, $F$ has no zeros in its strip of convergence.
+
+New bibliography entry required (bibliography.tex, in place of or in addition to Schoenberg1950):
+
+\bibitem{Schoenberg1951}
+I.~J. Schoenberg, On P\'olya frequency functions, I. The totally positive functions and their Laplace transforms, \emph{J. d'Analyse Math.} \textbf{1} (1951), 331--374.
+
+Optional short form of the corrected sentence (if the long form is too heavy):
+
+By Schoenberg's theorem \cite{Schoenberg1951}, the reciprocal of the two-sided Laplace transform of a nonzero integrable $\mathrm{PF}_\infty$ function is, in its strip of convergence, the restriction of an entire function $Ce^{-\gamma s^{2}+\delta s}\prod_{j}(1+\delta_j s)e^{-\delta_j s}$ of the Laguerre--P\'olya class ($\gamma\ge0$, $\delta_j\in\R$, $\sum_j\delta_j^2<\infty$), up to the reflection $s\mapsto-s$ dictated by the kernel $e^{sp}$; hence the transform is, up to the zero-free factor $e^{\gamma s^{2}+\delta s}$, the reciprocal of a product of real linear factors and is therefore zero-free in its strip of convergence.

@@ -1,0 +1,328 @@
+verify/audit_cas/v08_Yo.py -- audit report on Y_o  (mpmath 1.3.0, sympy 1.13.1, python 3.10.2)
+Working directory: C:\Users\marja\Desktop\MATH\ScaledGammaZeta\verify\audit_cas
+
+====================================================================================================
+(1) eq:F2-ILT  --  the inverse Laplace pair used in the proof of prop:Yo-bose-ILT
+====================================================================================================
+
+QUOTED (ch1_master.tex, proof of eq:F2-ILT):
+  \Lap^{-1}_{z\to s}\bigl[\frac{z^{-\nu}}{z-\alpha}\bigr](s) = e^{\alpha s}\frac{\gamma(\nu,\alpha s)}{\Gamma(\nu)\,\alpha^\nu}
+  (valid for every \ReE\nu > 0, s > 0, without continuation),  alpha in C \ (-inf,0].
+  It is applied at alpha = +-i t under the t-integral of eq:Yo-bose:
+  e^{ist} gamma(nu, i s t)/(i t)^nu  and  e^{-ist} gamma(nu,-i s t)/(-i t)^nu   [these factors are L^{-1}[z^-nu/(z -+ i t)](s)].
+
+-- (1a) symbolic: sympy inverse_laplace_transform for rational nu
+  symbolic nu : inverse_laplace_transform fails (TypeError); using rational values of nu.
+  nu = 1/2 : sympy ILT = exp(alpha*s)*erf(sqrt(alpha)*sqrt(s))/sqrt(alpha)
+      max relative difference to printed RHS e^{alpha s} gamma(nu,alpha s)/(Gamma(nu) alpha^nu) over 9 points: 3.2651e-51
+  nu = 1 : sympy ILT = exp(alpha*s)/alpha - 1/alpha
+      max relative difference to printed RHS e^{alpha s} gamma(nu,alpha s)/(Gamma(nu) alpha^nu) over 9 points: 2.6034e-51
+  nu = 3/2 : sympy ILT = -(2*sqrt(alpha)*sqrt(s)*exp(-alpha*s)/sqrt(pi) - erf(sqrt(alpha)*sqrt(s)))*exp(alpha*s)/alpha**(3/2)
+      max relative difference to printed RHS e^{alpha s} gamma(nu,alpha s)/(Gamma(nu) alpha^nu) over 9 points: 1.4888e-50
+  nu = 2 : sympy ILT = -s/alpha + exp(alpha*s)/alpha**2 - 1/alpha**2
+      max relative difference to printed RHS e^{alpha s} gamma(nu,alpha s)/(Gamma(nu) alpha^nu) over 9 points: 1.2522e-50
+  nu = 5/2 : sympy ILT = -((4*alpha**(3/2)*s**(3/2)/(3*sqrt(pi)) + 2*sqrt(alpha)*sqrt(s)/sqrt(pi))*exp(-alpha*s) - erf(sqrt(alpha)*sqrt(s)))*exp(alpha*s)/alpha**(5/2)
+      max relative difference to printed RHS e^{alpha s} gamma(nu,alpha s)/(Gamma(nu) alpha^nu) over 9 points: 5.5626e-50
+  nu = 3 : sympy ILT = -s**2/(2*alpha) - s/alpha**2 + exp(alpha*s)/alpha**3 - 1/alpha**3
+      max relative difference to printed RHS e^{alpha s} gamma(nu,alpha s)/(Gamma(nu) alpha^nu) over 9 points: 4.5092e-49
+  VERDICT: CONFIRMED  (sympy inverse Laplace transform agrees with the printed pair for nu = 1/2,1,3/2,2,5/2,3)
+
+-- (1b) numeric forward Laplace transform for nu = 0.3, 1, 2.5 and alpha = 0.7, 2
+  I(z) = int_0^inf e^{-z s} e^{alpha s} gamma(nu, alpha s)/(Gamma(nu) alpha^nu) ds   compared with  z^{-nu}/(z-alpha).
+    nu=0.3  alpha=0.7 z=1.2  : I(z) = 1.89354496199814782   z^-nu/(z-alpha) = 1.89354496199814782   rel.diff = 0.0
+    nu=0.3  alpha=0.7 z=2.0  : I(z) = 0.62480953565864271   z^-nu/(z-alpha) = 0.62480953565864271   rel.diff = 0.0
+    nu=0.3  alpha=0.7 z=3.7  : I(z) = 0.225122150143295729   z^-nu/(z-alpha) = 0.225122150143295729   rel.diff = 1.48e-51
+    nu=0.3  alpha=0.7 z=18.7 : I(z) = 0.0230767695405064312   z^-nu/(z-alpha) = 0.0230767695405064312   rel.diff = 0.0
+    nu=0.3  alpha=2.0 z=2.5  : I(z) = 1.51931558586474775   z^-nu/(z-alpha) = 1.51931558586474775   rel.diff = 0.0
+    nu=0.3  alpha=2.0 z=3.3  : I(z) = 0.537653485669573909   z^-nu/(z-alpha) = 0.537653485669573909   rel.diff = 2.49e-51
+    nu=0.3  alpha=2.0 z=5.0  : I(z) = 0.205677954240003212   z^-nu/(z-alpha) = 0.205677954240003212   rel.diff = 0.0
+    nu=0.3  alpha=2.0 z=20.0 : I(z) = 0.0226161406409391323   z^-nu/(z-alpha) = 0.0226161406409391323   rel.diff = 1.85e-51
+    nu=1.0  alpha=0.7 z=1.2  : I(z) = 1.66666666666666667   z^-nu/(z-alpha) = 1.66666666666666667   rel.diff = 0.0
+    nu=1.0  alpha=0.7 z=2.0  : I(z) = 0.384615384615384615   z^-nu/(z-alpha) = 0.384615384615384615   rel.diff = 0.0
+    nu=1.0  alpha=0.7 z=3.7  : I(z) = 0.0900900900900900901   z^-nu/(z-alpha) = 0.0900900900900900901   rel.diff = 1.85e-51
+    nu=1.0  alpha=0.7 z=18.7 : I(z) = 0.0029708853238265003   z^-nu/(z-alpha) = 0.0029708853238265003   rel.diff = 1.76e-51
+    nu=1.0  alpha=2.0 z=2.5  : I(z) = 0.8   z^-nu/(z-alpha) = 0.8   rel.diff = 0.0
+    nu=1.0  alpha=2.0 z=3.3  : I(z) = 0.2331002331002331   z^-nu/(z-alpha) = 0.2331002331002331   rel.diff = 1.43e-51
+    nu=1.0  alpha=2.0 z=5.0  : I(z) = 0.0666666666666666667   z^-nu/(z-alpha) = 0.0666666666666666667   rel.diff = 0.0
+    nu=1.0  alpha=2.0 z=20.0 : I(z) = 0.00277777777777777778   z^-nu/(z-alpha) = 0.00277777777777777778   rel.diff = 1.88e-51
+    nu=2.5  alpha=0.7 z=1.2  : I(z) = 1.26787629052121786   z^-nu/(z-alpha) = 1.26787629052121786   rel.diff = 0.0
+    nu=2.5  alpha=0.7 z=2.0  : I(z) = 0.135982073305105293   z^-nu/(z-alpha) = 0.135982073305105293   rel.diff = 0.0
+    nu=2.5  alpha=0.7 z=3.7  : I(z) = 0.0126582723377169794   z^-nu/(z-alpha) = 0.0126582723377169794   rel.diff = 0.0
+    nu=2.5  alpha=0.7 z=18.7 : I(z) = 0.0000367386741004636077   z^-nu/(z-alpha) = 0.0000367386741004636077   rel.diff = 0.0
+    nu=2.5  alpha=2.0 z=2.5  : I(z) = 0.202385770250776277   z^-nu/(z-alpha) = 0.202385770250776277   rel.diff = 0.0
+    nu=2.5  alpha=2.0 z=3.3  : I(z) = 0.0388840773160401429   z^-nu/(z-alpha) = 0.0388840773160401429   rel.diff = 0.0
+    nu=2.5  alpha=2.0 z=5.0  : I(z) = 0.00596284793999943919   z^-nu/(z-alpha) = 0.00596284793999943919   rel.diff = 0.0
+    nu=2.5  alpha=2.0 z=20.0 : I(z) = 0.0000310564996874970791   z^-nu/(z-alpha) = 0.0000310564996874970791   rel.diff = 0.0
+  VERDICT: CONFIRMED  (forward transform reproduces z^{-nu}/(z-alpha) to ~1e-40 relative; all Re nu > 0 cases agree)
+
+-- (1c) the analytic argument: g(s) := gamma(nu,alpha s)/(Gamma(nu) alpha^nu) satisfies g'(s) = s^{nu-1} e^{-alpha s}/Gamma(nu)
+  and g(0)=0, so int_0^inf e^{-(z-alpha)s} g(s) ds = [1/(z-alpha)] int_0^inf e^{-(z-alpha)s} g'(s) ds = z^{-nu}/(z-alpha).
+  Numerical check of g'(s) = s^{nu-1} e^{-alpha s}/Gamma(nu):
+    nu=0.3  alpha=0.7 s=0.4  : g'(s) = 0.47979589584211971   s^{nu-1}e^{-alpha s}/Gamma(nu) = 0.47979589584211971   rel.diff = 0.0
+    nu=0.3  alpha=0.7 s=1.7  : g'(s) = 0.0701417018771617482   s^{nu-1}e^{-alpha s}/Gamma(nu) = 0.0701417018771617482   rel.diff = 0.0
+    nu=0.3  alpha=2.0 s=0.4  : g'(s) = 0.285248518909907297   s^{nu-1}e^{-alpha s}/Gamma(nu) = 0.285248518909907297   rel.diff = 2.34e-51
+    nu=0.3  alpha=2.0 s=1.7  : g'(s) = 0.00769459018390630719   s^{nu-1}e^{-alpha s}/Gamma(nu) = 0.00769459018390630719   rel.diff = 0.0
+    nu=2.5  alpha=0.7 s=0.4  : g'(s) = 0.143830613304248606   s^{nu-1}e^{-alpha s}/Gamma(nu) = 0.143830613304248606   rel.diff = 2.32e-51
+    nu=2.5  alpha=0.7 s=1.7  : g'(s) = 0.507255481574267643   s^{nu-1}e^{-alpha s}/Gamma(nu) = 0.507255481574267643   rel.diff = 2.63e-51
+    nu=2.5  alpha=2.0 s=0.4  : g'(s) = 0.0855102550365310057   s^{nu-1}e^{-alpha s}/Gamma(nu) = 0.0855102550365310057   rel.diff = 0.0
+    nu=2.5  alpha=2.0 s=1.7  : g'(s) = 0.0556462552917452047   s^{nu-1}e^{-alpha s}/Gamma(nu) = 0.0556462552917452047   rel.diff = 1.5e-51
+
+  Also the large-z behaviour:  I(z) ~ z^{-nu-1} (Watson), i.e. z^{nu+1} I(z) -> 1, as for z^{-nu}/(z-alpha).
+    nu=0.3  z=1000.0 : z^{nu+1} I(z) = 1.0016123529   (z/(z-alpha)) correction -> 1.0007005)
+    nu=0.3  z=1.0e+4 : z^{nu+1} I(z) = 1.0001610235   (z/(z-alpha)) correction -> 1.00007)
+    nu=2.5  z=1000.0 : z^{nu+1} I(z) = 1.00315656519   (z/(z-alpha)) correction -> 1.0007005)
+    nu=2.5  z=1.0e+4 : z^{nu+1} I(z) = 1.00031506555   (z/(z-alpha)) correction -> 1.00007)
+
+====================================================================================================
+(2) The lip computation in the proof of eq:Yo-lips (proof of prop:Yo-bose-ILT)
+====================================================================================================
+
+QUOTED (ch1_master.tex, lines 792-801, proof of eq:Yo-lips):
+  'Put w = -s+i0^{+} (s>0), so that w^{-w-1/2} = (-i) e^{i pi s} s^{s-1/2},  w^{w} e^{-w} = e^{s-i pi s} s^{-s} and e^{w} = e^{-s}.'
+  Y(-1/s+i0^{+}) = sqrt(2/pi) e^{-s} s^{s-1/2} (-i) [ e^{i pi s} Gamma(1-s) + Theta_k(s) ],
+  Theta_k(s) := (-1)^k I_k/(1-s)_k + e^s sum_{j=0}^{k-1} (-1)^j s^{1-s+j}/(1-s)_{j+1},   I_k := int_0^s u^{k-s} e^u du.
+  'The term Theta_k(s) is real, while Re[(-i)e^{i pi s}Gamma(1-s)] = Gamma(1-s) sin(pi s) = pi/Gamma(s); hence'
+  Re Y(-1/s+i0^{+}) = sqrt(2/pi) e^{-s} s^{s-1/2} Gamma(1-s) sin(pi s) = sqrt(2 pi) e^{-s} s^{s-1/2}/Gamma(s) = 1/g*(s).
+  and (eq:Yo-lips)  Y(-1/s+i0^+) + Y(-1/s-i0^-) = 2/g*(s)  (s>0).
+
+QUOTED (ch1_master.tex, Definition def:Yfamily, eq:Y-negative and the text after it):
+  Ye(-1/s) := 1/g*(s),  Yo(-1/s) := Y(-1/s+i0^+) - Ye(-1/s),
+  'z = -1/s + i0^+ means u = 1/z = -s - i0^+ ... Y(-1/s+i0^+) = 2 g*(-s-i0^+) Q(1-s-i0^+,-s-i0^+).'
+
+Note the two statements 'w = -s+i0^+' (proof) and 'u = 1/z = -s-i0^+' (definition) differ by the lip.
+We compute Y(z) = Y(1/w), w = 1/z, with principal branches (def:Yfamily) at z = -1/s +- i eta and
+compare with the printed closed form and its conjugate.
+
+
+-- s = 0.5
+  eta = 1.0e-6
+    z = -1/s + i eta : Y = (0.857764117930753087080194394963 + 0.817824971880066140663173461596j)
+    z = -1/s - i eta : Y = (0.857764117930753087080194394963 - 0.817824971880066140663173461596j)
+    series cross-check (Gamma(1+w,w) via gamma-series): |Y - Y_series| = 3.62e-71
+  eta = 1.0e-8
+    z = -1/s + i eta : Y = (0.857763887290407317700190007187 + 0.81782491448294260831470898044j)
+    z = -1/s - i eta : Y = (0.857763887290407317700190007187 - 0.81782491448294260831470898044j)
+    series cross-check (Gamma(1+w,w) via gamma-series): |Y - Y_series| = 2.02e-71
+  printed closed form  sqrt(2/pi) e^{-s} s^{s-1/2} (-i)[e^{i pi s}Gamma(1-s)+Theta_k(s)]  (k = 0):
+    = (0.857763884960706796480189641279 - 0.817824913903173894526725223993j)
+    Theta_k(s) = 1.689925331935087525441182
+  conjugate of the printed form (= the other lip): (0.857763884960706796480189641279 + 0.817824913903173894526725223993j)
+  eta = 1.0e-6 : |Y(-1/s+i eta) - printed| = 1.64   |Y(-1/s-i eta) - printed| = 2.4e-7
+               |Y(-1/s+i eta) - conj(printed)| = 2.4e-7   |Y(-1/s-i eta) - conj(printed)| = 1.64
+  eta = 1.0e-8 : |Y(-1/s+i eta) - printed| = 1.64   |Y(-1/s-i eta) - printed| = 2.4e-9
+               |Y(-1/s+i eta) - conj(printed)| = 2.4e-9   |Y(-1/s-i eta) - conj(printed)| = 1.64
+  Re Y(-1/s+i eta) = 0.857763887290407317700190007187
+  1/g*(s)          = (0.857763884960706796480189641279 + 0.0j)     rel.diff = 2.72e-9
+  Y(-1/s+i eta) + Y(-1/s-i eta) = (1.71552777458081463540038001437 + 0.0j)
+  2/g*(s)                       = (1.71552776992141359296037928256 + 0.0j)     rel.diff = 2.72e-9
+  |Im(Y(-1/s+i eta) + Y(-1/s-i eta))| = 0.0  (the sum is real)
+  sectorial Yo(-1/s) = Y(-1/s+i0^+) - 1/g*(s) = (0.00000000232970052122000036590785384481 + 0.81782491448294260831470898044j)
+    printed closed form minus 1/g*(s)        = (0.0 - 0.817824913903173894526725223993j)
+    conjugate(printed) minus 1/g*(s)         = (0.0 + 0.817824913903173894526725223993j)
+    |Re Yo(-1/s)| = 2.33e-9  (purely imaginary)
+
+-- s = 1.0
+  eta = 1.0e-6
+    z = -1/s + i eta : Y = (0.922137310793687091995482785053 + 0.556265146716281010479532978696j)
+    z = -1/s - i eta : Y = (0.922137310793687091995482785053 - 0.556265146716281010479532978696j)
+    series cross-check (Gamma(1+w,w) via gamma-series): |Y - Y_series| = 5.79e-66
+  eta = 1.0e-8
+    z = -1/s + i eta : Y = (0.922137011914768167196817027123 + 0.556265076224833856219977405372j)
+    z = -1/s - i eta : Y = (0.922137011914768167196817027123 - 0.556265076224833856219977405372j)
+    series cross-check (Gamma(1+w,w) via gamma-series): |Y - Y_series| = 1.06e-63
+  closed form at s = 1 is taken as the limit of the printed expression at s = 1 +- 1e-14 (k = 1):
+    s = 1 - 1e-14 : (0.922137008895788404844929025754 - 0.556265075512802646565968285469j)
+    s = 1 + 1e-14 : (0.922137008895789828913374469736 - 0.556265075512796608607866224559j)
+  conjugate of the printed form (= the other lip): (0.922137008895789828913374469736 + 0.556265075512796608607866224559j)
+  eta = 1.0e-6 : |Y(-1/s+i eta) - printed| = 1.11   |Y(-1/s-i eta) - printed| = 3.1e-7
+               |Y(-1/s+i eta) - conj(printed)| = 3.1e-7   |Y(-1/s-i eta) - conj(printed)| = 1.11
+  eta = 1.0e-8 : |Y(-1/s+i eta) - printed| = 1.11   |Y(-1/s-i eta) - printed| = 3.1e-9
+               |Y(-1/s+i eta) - conj(printed)| = 3.1e-9   |Y(-1/s-i eta) - conj(printed)| = 1.11
+  Re Y(-1/s+i eta) = 0.922137011914768167196817027123
+  1/g*(s)          = (0.922137008895789116879151747751 + 0.0j)     rel.diff = 3.27e-9
+  Y(-1/s+i eta) + Y(-1/s-i eta) = (1.84427402382953633439363405425 + 0.0j)
+  2/g*(s)                       = (1.8442740177915782337583034955 + 0.0j)     rel.diff = 3.27e-9
+  |Im(Y(-1/s+i eta) + Y(-1/s-i eta))| = 0.0  (the sum is real)
+  sectorial Yo(-1/s) = Y(-1/s+i0^+) - 1/g*(s) = (0.00000000301897905031766527937170939594 + 0.556265076224833856219977405372j)
+    printed closed form minus 1/g*(s)        = (7.12034222721984382095142765027e-16 - 0.556265075512796608607866224559j)
+    conjugate(printed) minus 1/g*(s)         = (7.12034222721984382095142765027e-16 + 0.556265075512796608607866224559j)
+    |Re Yo(-1/s)| = 3.02e-9  (purely imaginary)
+
+-- s = 2.3
+  eta = 1.0e-6
+    z = -1/s + i eta : Y = (0.964626733476761006251027069943 + 0.357709443658212858301747391457j)
+    z = -1/s - i eta : Y = (0.964626733476761006251027069943 - 0.357709443658212858301747391457j)
+    series cross-check (Gamma(1+w,w) via gamma-series): |Y - Y_series| = 1.01e-71
+  eta = 1.0e-8
+    z = -1/s + i eta : Y = (0.964626310121508235036555279336 + 0.357709365465859193333616173404j)
+    z = -1/s - i eta : Y = (0.964626310121508235036555279336 - 0.357709365465859193333616173404j)
+    series cross-check (Gamma(1+w,w) via gamma-series): |Y - Y_series| = 1.01e-71
+  printed closed form  sqrt(2/pi) e^{-s} s^{s-1/2} (-i)[e^{i pi s}Gamma(1-s)+Theta_k(s)]  (k = 2):
+    = (0.964626305845192488153112732385 - 0.357709364676039616562603843811j)
+    Theta_k(s) = -0.9578317125964637226153802
+  conjugate of the printed form (= the other lip): (0.964626305845192488153112732385 + 0.357709364676039616562603843811j)
+  eta = 1.0e-6 : |Y(-1/s+i eta) - printed| = 0.715   |Y(-1/s-i eta) - printed| = 4.35e-7
+               |Y(-1/s+i eta) - conj(printed)| = 4.35e-7   |Y(-1/s-i eta) - conj(printed)| = 0.715
+  eta = 1.0e-8 : |Y(-1/s+i eta) - printed| = 0.715   |Y(-1/s-i eta) - printed| = 4.35e-9
+               |Y(-1/s+i eta) - conj(printed)| = 4.35e-9   |Y(-1/s-i eta) - conj(printed)| = 0.715
+  Re Y(-1/s+i eta) = 0.964626310121508235036555279336
+  1/g*(s)          = (0.964626305845192488153112732385 + 0.0j)     rel.diff = 4.43e-9
+  Y(-1/s+i eta) + Y(-1/s-i eta) = (1.92925262024301647007311055867 + 0.0j)
+  2/g*(s)                       = (1.92925261169038497630622546477 + 0.0j)     rel.diff = 4.43e-9
+  |Im(Y(-1/s+i eta) + Y(-1/s-i eta))| = 0.0  (the sum is real)
+  sectorial Yo(-1/s) = Y(-1/s+i0^+) - 1/g*(s) = (0.00000000427631574688344254695155732301 + 0.357709365465859193333616173404j)
+    printed closed form minus 1/g*(s)        = (0.0 - 0.357709364676039616562603843811j)
+    conjugate(printed) minus 1/g*(s)         = (0.0 + 0.357709364676039616562603843811j)
+    |Re Yo(-1/s)| = 4.28e-9  (purely imaginary)
+
+  VERDICT: CONFIRMED  Numerics establish: the printed closed form (with -i and e^{+i pi s}) equals the LOWER-z-lip value
+   Y(-1/s-i0^-) = conj(Y(-1/s+i0^+)); the upper-lip value is its conjugate (+i, e^{-i pi s}).
+   Confirmed as printed: the real part Re Y(-1/s+i0^+) = 1/g*(s), eq:Yo-lips, and that Yo(-1/s) is purely imaginary.
+  Is the printed form the upper-lip value Y(-1/s+i0^+) as it is labelled?  NO -- it is the lower-lip value Y(-1/s-i0^-); sign slip in the proof (harmless: real part and eq:Yo-lips unchanged)
+
+====================================================================================================
+(3) thm:yo-zeros(ii), eq:phi-jet
+====================================================================================================
+
+QUOTED (ch3_prob.tex, line 43, eq:phi-jet):
+  \Upsilon(s) = 1 - 2s - 2s^2\log s + (3 - 2\gamma)s^2 + O(s^3\log^2 s).
+QUOTED (ch3_prob.tex, line 38):  Upsilon(s) := Yo(1/s)/Ye(1/s) = 2Q(1+s,s) - 1.
+
+  s = 0.01
+    Upsilon(s) = (0.981076589129992009473681530197 + 0.0j)
+    jet         = 0.981105590904217311701485894164
+    difference  = (-2.9001774e-5 + 0.0j)   (Upsilon-jet)/(s^3 log^2 s) = (-1.367518463 + 0.0j)
+    (Upsilon-1)/s = (-1.892341087 + 0.0j)   vs -2 - 2 s log s + (3-2 gamma) s = -1.88944090958
+    (Upsilon-1+2s)/s^2 = (10.7658912999 + 0.0j)   vs -2 log s + (3-2 gamma) = 11.0559090422
+  s = 0.001
+    Upsilon(s) = (0.998015600974580037156684245793 + 0.0j)
+    jet         = 0.998015661079228161208382894925
+    difference  = (-6.0104648e-8 + 0.0j)   (Upsilon-jet)/(s^3 log^2 s) = (-1.259604409 + 0.0j)
+    (Upsilon-1)/s = (-1.98439902542 + 0.0j)   vs -2 - 2 s log s + (3-2 gamma) s = -1.98433892077
+    (Upsilon-1+2s)/s^2 = (15.60097458 + 0.0j)   vs -2 log s + (3-2 gamma) = 15.6610792282
+  s = 0.0001
+    Upsilon(s) = (0.999800202560909088648323784743 + 0.0j)
+    jet         = 0.999800202662494141492997509309
+    difference  = (-1.0158505e-10 + 0.0j)   (Upsilon-jet)/(s^3 log^2 s) = (-1.197508076 + 0.0j)
+    (Upsilon-1)/s = (-1.99797439091 + 0.0j)   vs -2 - 2 s log s + (3-2 gamma) s = -1.99797337506
+    (Upsilon-1+2s)/s^2 = (20.2560909089 + 0.0j)   vs -2 log s + (3-2 gamma) = 20.2662494141
+  VERDICT: CONFIRMED  (the residual is O(s^3 log^2 s); coefficients -2, -2 and 3-2 gamma reproduce the numerics)
+
+====================================================================================================
+(4) Does Yo(1/s) = g*(s) Upsilon(s) have a logarithmic branch point at s = 0?
+====================================================================================================
+
+QUOTED (ch1_master.tex, thm:C0-tetra):  Yo(1/s) = C_0(s)(Gamma(1+s,s) - gamma(1+s,s)),  C_0(s) = e^s/(sqrt(2 pi) s^{s+1/2});
+QUOTED (ch1_master.tex, thm:yo-zeros(ii) context, ch3_prob.tex line 49):  'Yo(1/s) = g*(s) Upsilon(s)', and the
+additional factor g*(s) in Yo(1/s) = g*(s)Upsilon(s) has to be taken into account.
+
+Note first that g*(s) = e^s Gamma(1+s)/(sqrt(2 pi) s^{s+1/2}) contains the factor s^{-s} = e^{-s log s}, so
+log g*(s) = -1/2 log(2 pi) - 1/2 log s + s + log Gamma(1+s) - s log s  ALREADY contains the term -s log s.
+(The premise 'log g*(s) has no log s term' is not correct.)  We compute the jet symbolically and numerically.
+
+-- (4a) symbolic expansion (sympy):  g*(s) * (1 - 2s - 2 s^2 log s + (3 - 2 gamma) s^2)  to order s^2
+  Write L for log s, so that s^{-1/2 - s} = s^{-1/2} e^{-s L};  g*(s) = s^{-1/2}/sqrt(2 pi) * G(s)  with
+  G(s) = e^s Gamma(1+s) e^{-s L}.  Both G and Upsilon are truncated at O(s^2) (G: O(s^2) included, L kept symbolic).
+  Gamma(1+s) = s**2*(EulerGamma**2/2 + pi**2/12) - EulerGamma*s + 1
+  e^{-s log s} = L**2*s**2/2 - L*s + 1
+  g*(s) * Upsilon_jet(s) = s^{-1/2}/sqrt(2 pi) * [ 1 + c1(s) s + (c22 L^2 + c21 L + c20) s^2 + O(s^3 log^2 s) ]
+    c0         = 1
+    c1(s)      = -L - 1 - EulerGamma
+    c22        = 1/2      (coefficient of s^2 log^2 s)
+    c21        = -1 + EulerGamma      (coefficient of s^2 log s)
+    c20        = -EulerGamma + EulerGamma**2/2 + pi**2/12 + 3/2      (coefficient of s^2)
+  Numerically: c21 = -0.422784335098 ;  gamma - 1 = -0.422784335098 ;  c20 = 1.91184033043
+  Separately, log g*(s) = -1/2 log(2 pi) - 1/2 log s + s + log Gamma(1+s) - s log s  has the term  -s log s,
+  and log Upsilon(s) = -2s - 2 s^2 log s + ... has NO s log s term, so the s log s term of Yo(1/s) is -s log s:
+  the coefficient of s^{1/2} log s in Yo(1/s) is  -1/sqrt(2 pi)  and that of s^{3/2} log s is  (gamma - 1)/sqrt(2 pi).
+
+-- (4b) numeric confirmation for s = 1e-2, 1e-3, 1e-4  (Yo(1/s) computed directly from def:Yfamily)
+  s = 0.01   log s = -4.605170186
+    Yo(1/s) = (4.116088024790084480358036 + 0.0j)
+    R(s) := Yo(1/s) sqrt(2 pi) s^{1/2} = (1.031750262380889228494411 + 0.0j)
+    (R-1)/s = (3.17502623808892 + 0.0j)      c1 = -(1+gamma) - log s = 3.02795452108656
+    [(R-1)/s + 1 + gamma] = (4.75224190299 + 0.0j)   vs  -log s = 4.60517018599      (log s present already at order s)
+    (R-1-c1 s)/s^2 = (14.7071717002364 + 0.0j)      c22 L^2 + c21 L + c20 = 14.4626303664815
+    (R-1-c1 s-c20 s^2-c22 L^2 s^2)/(s^2 log s) = (-0.475885811022 + 0.0j)   vs  c21 = gamma - 1 = -0.42278433509846713   (a zero here would mean the logs cancel)
+    (R-1-c1 s-c2 s^2)/(s^3 log^2 s) = (1.1530839 + 0.0j)   (residual: O(1))
+  s = 0.001   log s = -6.907755279
+    Yo(1/s) = (12.68327374430323249704274 + 0.0j)
+    R(s) := Yo(1/s) sqrt(2 pi) s^{1/2} = (1.005359301076132063503691 + 0.0j)
+    (R-1)/s = (5.35930107613206 + 0.0j)      c1 = -(1+gamma) - log s = 5.3305396140806
+    [(R-1)/s + 1 + gamma] = (6.93651674103 + 0.0j)   vs  -log s = 6.90775527898      (log s present already at order s)
+    (R-1-c1 s)/s^2 = (28.7614620514593 + 0.0j)      c22 L^2 + c21 L + c20 = 28.6908725502266
+    (R-1-c1 s-c20 s^2-c22 L^2 s^2)/(s^2 log s) = (-0.433003212054 + 0.0j)   vs  c21 = gamma - 1 = -0.42278433509846713   (a zero here would mean the logs cancel)
+    (R-1-c1 s-c2 s^2)/(s^3 log^2 s) = (1.479334 + 0.0j)   (residual: O(1))
+  s = 0.0001   log s = -9.210340372
+    Yo(1/s) = (39.92469904552855462665536 + 0.0j)
+    R(s) := Yo(1/s) sqrt(2 pi) s^{1/2} = (1.000763794836551934580546 + 0.0j)
+    (R-1)/s = (7.63794836551935 + 0.0j)      c1 = -(1+gamma) - log s = 7.63312470707465
+    [(R-1)/s + 1 + gamma] = (9.21516403042 + 0.0j)   vs  -log s = 9.21034037198      (log s present already at order s)
+    (R-1-c1 s)/s^2 = (48.2365844469593 + 0.0j)      c22 L^2 + c21 L + c20 = 48.2210128444501
+    (R-1-c1 s-c20 s^2-c22 L^2 s^2)/(s^2 log s) = (-0.424475000359 + 0.0j)   vs  c21 = gamma - 1 = -0.42278433509846713   (a zero here would mean the logs cancel)
+    (R-1-c1 s-c2 s^2)/(s^3 log^2 s) = (1.8356165 + 0.0j)   (residual: O(1))
+  VERDICT: CONFIRMED  (the s^2 log s coefficient converges to gamma - 1 = -0.4228..., not 0; the residual is O(s^3 log^2 s))
+
+-- (4c) monodromy test (supplementary): one loop around s = 0
+  F(s) := Yo(1/s) sqrt(2 pi) e^{(s+1/2) Log s} = e^s Gamma(1+s) e^{-s L} (2Q(1+s,s)-1), L := Log s, with
+  gamma(1+s,s) = e^{(1+s) L} sum_k (-s)^k/(k! (1+s+k)).  If Yo(1/s) were single-valued near 0 (apart from the
+  algebraic s^{-1/2}), F would return to its value after a loop, i.e. for L = log s_0 + i(2 pi - delta).
+  Prediction from the jet: F_loop - F_0 ~ -2 pi i s_0  (the analytic continuation uses L, not the principal log).
+    s_0 = 0.01 : F(s_0) = (1.0317502623808892285 + 0.0j)
+      after one loop : F = (1.0296750684993655134 - 0.066033718364755415299j)
+      F_loop - F_0 = (-0.00207519388152 - 0.0660337183648j)   ;  predicted ~ -2 pi i s_0 = (0.0 - 0.0628318530718j)
+    s_0 = 0.001 : F(s_0) = (1.0053593010761320635 + 0.0j)
+      after one loop : F = (1.0053394166219955039 - 0.0063293772792020912484j)
+      F_loop - F_0 = (-1.98844541366e-5 - 0.0063293772792j)   ;  predicted ~ -2 pi i s_0 = (0.0 - 0.00628318530718j)
+  F does not return to its value (the defect is O(s), not O(delta)): Yo(1/s) has a logarithmic branch point at s = 0.
+
+====================================================================================================
+(5) eq:Yo-refix (rem:Y-int-Yo) -- the identity the paper declares unproved
+====================================================================================================
+
+QUOTED (ch1_master.tex, lines 369-372, eq:Yo-refix):
+  \Yo\!\left(-\frac1s\right) = +\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty} e^{-st}\,\ReE\!\left[\frac{W_0(-e^{t-1})}{1+W_0(-e^{t-1})}\right]\dd t.
+  with the sectorial value Yo(-1/s) = Y(-1/s+i0^+) - 1/g*(s) (eq:Y-negative).
+  The paper: 'eq:Yo-refix is an unproved identity of this paper (numerically verified in the companion script).'
+
+
+-- (5a) the integrand is lip-independent: Re[W_0/(1+W_0)] on the upper and lower lips and on branch -1
+    t = 0.01  : Re branch 0 (x + 0 i) = 0.6669631037426 ;  x + 1e-50 i : 0.6669631037426 ;  x - 1e-50 i : 0.6669631037426 ;  branch -1 : 0.6669631037426
+    t = 0.5   : Re branch 0 (x + 0 i) = 0.681793354427147 ;  x + 1e-50 i : 0.681793354427147 ;  x - 1e-50 i : 0.681793354427147 ;  branch -1 : 0.681793354427147
+    t = 2.0   : Re branch 0 (x + 0 i) = 0.728792351132266 ;  x + 1e-50 i : 0.728792351132266 ;  x - 1e-50 i : 0.728792351132266 ;  branch -1 : 0.728792351132266
+    t = 6.0   : Re branch 0 (x + 0 i) = 0.831511428176411 ;  x + 1e-50 i : 0.831511428176411 ;  x - 1e-50 i : 0.831511428176411 ;  branch -1 : 0.831511428176411
+
+-- (5b) the two sides at s = 0.5, 1, 2.3
+  s = 0.5
+    LHS  Yo(-1/s) = Y(-1/s+i eta) - 1/g*(s) = (2.329700521803139881860064e-11 + 0.8178249139089715816437377j)
+    RHS  (i/pi) sqrt(2 pi s) * int = (0.0 + 0.8178249139031738945267252j)   (integral = 1.44955691801415266)
+    relative difference = 2.936e-11
+    cross-check with the closed form of (2): conj(printed) - 1/g*(s) = (0.0 + 0.8178249139031738945267252j)
+  s = 1.0
+    LHS  Yo(-1/s) = Y(-1/s+i eta) - 1/g*(s) = (3.018979051023327273701201e-11 + 0.5562650755199199698147283j)
+    RHS  (i/pi) sqrt(2 pi s) * int = (0.0 + 0.5562650755127996275869173j)   (integral = 0.697174883235066069)
+    relative difference = 5.576e-11
+  s = 2.3
+    LHS  Yo(-1/s) = Y(-1/s+i eta) - 1/g*(s) = (4.276315747500441402902391e-11 + 0.3577093646839378121147493j)
+    RHS  (i/pi) sqrt(2 pi s) * int = (0.0 + 0.3577093646760396165626038j)   (integral = 0.29561490697458069)
+    relative difference = 1.216e-10
+    cross-check with the closed form of (2): conj(printed) - 1/g*(s) = (0.0 + 0.3577093646760396165626038j)
+  VERDICT: CONFIRMED  (the two sides of eq:Yo-refix agree to the precision of the lip evaluation at the three points tested)
+
+====================================================================================================
+SUMMARY OF VERDICTS
+====================================================================================================
+
+(1) eq:F2-ILT : L^{-1}[z^{-nu}/(z-alpha)](s) = e^{alpha s} gamma(nu,alpha s)/(Gamma(nu) alpha^nu)  --  CONFIRMED (sympy for rational nu; forward transform numerically for nu = 0.3, 1, 2.5, alpha = 0.7, 2)
+    The factors gamma(nu,+-i s t)/(+-i t)^nu in eq:F2-ILT are exactly this pair at alpha = +- i t.
+(2) lip computation :  the closed form with (-i) e^{i pi s} PRINTED as Y(-1/s+i0^+) is the value on the
+    LOWER lip in z, i.e. Y(-1/s-i0^-) = conj(Y(-1/s+i0^+)); the proof uses w = -s+i0^+ whereas def:Yfamily
+    fixes the upper z-lip to w = 1/z = -s-i0^+.  Real part, eq:Yo-lips and pure imaginarity of Yo(-1/s): CONFIRMED;
+    the printed sign/branch label of the closed form is a lip slip (harmless for the conclusions of the proof).
+(3) eq:phi-jet :  Upsilon(s) = 1 - 2s - 2 s^2 log s + (3-2 gamma) s^2 + O(s^3 log^2 s)  --  VERDICT: CONFIRMED
+(4) Yo(1/s) = g*(s) Upsilon(s) :  the logs do NOT cancel.  g*(s) itself carries s^{-s} = e^{-s log s}, so
+    Yo(1/s) = s^{-1/2}/sqrt(2 pi) [ 1 - (1 + gamma + log s) s + (c22 log^2 s + (gamma-1) log s + c20) s^2 + ... ]
+    with c22 = 1/2, c20 = -EulerGamma + EulerGamma**2/2 + pi**2/12 + 3/2: the coefficient of s^2 log s in the bracket is gamma - 1 = -0.4228..., and there is
+    already a -s log s term at order s.  Yo(1/s) HAS a logarithmic branch point at s = 0 (monodromy -2 pi i s).
+(5) eq:Yo-refix :  numerically supported at s = 0.5, 1, 2.3 (relative agreement ~1e-10 or better); remains a
+    numerically verified, unproved identity, as the paper states.

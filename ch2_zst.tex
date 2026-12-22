@@ -260,14 +260,14 @@ which is \eqref{eq:dj-asym-thm}. For odd $j$ the first term dominates the others
 \subsection{Real zeros of $\zst(s)$ and the truncated Perron identity for $\psi_a(x)$}
 \label{sec:zst-zeros-real}
 
-\begin{theorem}[Effective zero counts in the gaps $n \ge 5$]\label{thm:gap-counts}
-Number the gaps as $\mathrm{gap}\ n := (-n, -n+1)$ for $n \ge 1$ (so gap $n$ is odd or even with $n$, and corresponds to $x \in (n-1, n)$ in the variable $x = -s$ used in the proof). Every \emph{even} gap $(-2k, -2k+1)$ ($k \ge 3$) has residues of the same sign at its endpoints and contains exactly one real zero; every \emph{odd} gap $(-2k+1, -2k+2)$ ($k \ge 3$) has residues of opposite sign and contains exactly two real zeros; all these zeros are simple, and $\zst$ has no other real zeros in $(-\infty,-4]$. This is proved modulo the finite numerical facts recorded in Remark~\ref{rem:realzeros-status} (the three constants $A_2$, $A_{2,\log}$ and $C_{\log}$ of Lemma~\ref{lem:remainder} are enclosed in interval arithmetic with outward rounding --- $A_2<0.0479$, $A_{2,\log}<0.0725$ and $C_{\log}<0.968$ --- by \texttt{numerics/ch2\_remainder\_cert.py}; see Remark~\ref{rem:realzeros-status}. Everything else in the proof is analytic). The effective bound does not reach the gaps $n = 1, \dots, 4$; their counts are a numerical observation, recorded separately in Observation~\ref{obs:gap-census}.
+\begin{theorem}[Effective zero counts in the gaps $n \ge 5$; the proof is computer-assisted]\label{thm:gap-counts}
+Number the gaps as $\mathrm{gap}\ n := (-n, -n+1)$ for $n \ge 1$ (so gap $n$ is odd or even with $n$, and corresponds to $x \in (n-1, n)$ in the variable $x = -s$ used in the proof). Every \emph{even} gap $(-2k, -2k+1)$ ($k \ge 3$) has residues of the same sign at its endpoints and contains exactly one real zero; every \emph{odd} gap $(-2k+1, -2k+2)$ ($k \ge 3$) has residues of opposite sign and contains exactly two real zeros; all these zeros are simple, and $\zst$ has no other real zeros in $(-\infty,-4]$. This is proved modulo the finite numerical facts recorded in Remark~\ref{rem:realzeros-status} (the three constants $A_2<0.0479$, $A_{2,\log}<0.0725$ and $C_{\log}<0.968$ of Lemma~\ref{lem:remainder} are enclosed in interval arithmetic with outward rounding by \texttt{numerics/ch2\_remainder\_cert.py}); everything else in the proof is analytic. The effective bound does not reach the gaps $n = 1, \dots, 4$; their counts are a numerical observation, recorded separately in Observation~\ref{obs:gap-census}.
 \end{theorem}
 
 \begin{theorem}[Real-zero law for $\zst(s)$: counting law and short spacing]\label{thm:zst-realzeros}
 On the negative real axis $(-\infty, 0)$, the simple poles of $\zst(s)$ lie at $s = 0, -1, -2, \dots$ with residues $d_1, d_2, d_3, \dots$ whose signs follow the period-4 pattern $(-,+,+,-,-,+,\dots)$ ($\sgn(d_j) = (-1)^{\lfloor j/2\rfloor+1}$). Consequently:
 \begin{enumerate}[label=(\roman*)]
-\item Via the Hankel-contour cut sum (Lemma~\ref{lem:cut-sum}), the leading singularities $\pm 2\pi i$ of the Borel transform $\mathcal D(t)$ (Remark~\ref{rem:formal-halfzeta}), inherited from the $2\pi i$-periodicity of the inverse of $t = h(w) = -w-\log(1-w)$ across the sheets of $\log$, give the exact counting law
+\item By Theorem~\ref{thm:gap-counts} (through the Hankel cut sum of Lemma~\ref{lem:cut-sum} and the remainder bound of Lemma~\ref{lem:remainder}), the per-gap counts give the exact counting law
 \begin{equation}\label{eq:zst-NT}
   N_{\R}(T) := \#\{x \in (-T, 0) : \zst(x) = 0\} = \frac{3}{2}\,T + O(1).
 \end{equation}
@@ -275,6 +275,8 @@ The law is carried by the gaps $n\ge5$ alone (Theorem~\ref{thm:gap-counts}); the
 \item Consecutive zeros within the same odd gap $n$ satisfy $\Delta_{\mathrm{short}}(n) = \tfrac23 + O(n^{-3/2})$ for odd $n \ge 5$; in particular $\Delta_{\mathrm{short}}(n) \ge \tfrac12$ for those $n$, and $\Delta_{\mathrm{short}}(n) \to \tfrac23$.
 \end{enumerate}
 \end{theorem}
+
+(The appearance of the spacing $\tfrac23$ is consistent with the leading singularities $\pm2\pi i$ of the Borel transform of Remark~\ref{rem:formal-halfzeta}; this is a heuristic correspondence and is not used in the proof.)
 
 The zeros on the negative real axis are read through the density $\rho_{W_0}$ of Proposition~\ref{prop:zst-G}: the Hankel cut-sum deformation of its integral (Lemma~\ref{lem:cut-sum}) and the remainder bound for the resulting explicit cut sum (Lemma~\ref{lem:remainder}) yield the per-gap counts of Theorem~\ref{thm:gap-counts}, and the counting law of Theorem~\ref{thm:zst-realzeros} follows from them. The two lemmas come first, the conclusion of the proof of Theorem~\ref{thm:gap-counts} then exhibits three successive zeros of the leading cosine and the shift of the zero sitting at an odd integer.
 
@@ -719,7 +721,7 @@ Finally, fix $N$ and $\eta$ and an open set $U$ of the compact torus $\{(t\log p
 \end{proof}
 
 \begin{remark}[What the theorem does and does not give]\label{rem:bohr-status}
-The theorem replaces the former conjecture that $\zst$ has Bohr zeros; the claim that was previously conjectured, $\ReE\rho\to\sigma_0$ exactly (equivalently $\Theta_*=\sigma_0$), is now proved by a different route, the minimization of $|\Theta_\sigma|$ on the torus (Theorem~\ref{thm:Theta-exact}); that route locates no individual zero, and what the present proof gives is a window of width $2.1\times10^{-7}$ around $\sigma_0$. No single zero of $\zst$ with $\ReE s>1$ has been located numerically: the ordinates $t_k$ produced by Kronecker's theorem are enormous (the precision required is $\eta\ll r_0$ for all primes $p\le N$ with $N^{-\varepsilon/2}\ll r_0$, i.e.\ $N>e^{988}$ since $2\log(1/r_0)/\varepsilon=987.7\ldots$, an astronomically large set of primes). The proof uses only: absolute convergence of $\zst$ for $\ReE s>1$, Kronecker's theorem, Cauchy's estimates, Rouch\'e's theorem, and the data of Proposition~\ref{prop:Flambda-zero}; as explained in its proof, these are certified in interval arithmetic by the script \texttt{numerics/ch2\_sigma0\_cert.py} of this repository, so the theorem is unconditional modulo the correctness of that script.
+The theorem proves the existence of Bohr zeros of $\zst$ by Kronecker's theorem, Cauchy's estimates and Rouch\'e's theorem, modulo the data of Proposition~\ref{prop:Flambda-zero}, which are certified in interval arithmetic by the script \texttt{numerics/ch2\_sigma0\_cert.py} of this repository; the exact abscissa $\Theta_*=\sigma_0$ is proved by a different route (Theorem~\ref{thm:Theta-exact}), and neither route locates a single zero of $\zst$ with $\ReE s>1$ numerically.
 \end{remark}
 
 \subsubsection{The explicit formula for $\psi_a$: conditional residue form}\label{sss:psia-residue}
@@ -988,7 +990,6 @@ Evaluating the four products of sums by Euler products, with $s:=j+2$ and $x:=p^
 \[
   \mathcal E_p^{(j)}=\frac{\zeta(2)}{\zeta(4)}\Bigl(W^{(p)}_s+V^{(p)}_s\,G_2\Bigr)+p\,\zeta(s)\Bigl(F_sE^{(p)}_v+E^{(p)}_{\Omega v}\Bigr),
 \]
-(the factor $p$ in the last two terms comes from the prefactor $p$ in $\mathcal E_p^{(j)}$).
 where
 \begin{gather*}
   V^{(p)}_s:=\sum_d\frac{p\,v_p(d)}{d^s}=p\,\zeta(s)\,\frac{x}{1-x},\\
@@ -998,6 +999,7 @@ where
   E^{(p)}_v:=\sum_m\frac{|\mu(m)|\,v_p(m)}{m^2}=\frac{\zeta(2)}{\zeta(4)}\cdot\frac1{p^2+1},\\
   E^{(p)}_{\Omega v}:=\sum_m\frac{|\mu(m)|\,\Omega(m)v_p(m)}{m^2}=\frac{\zeta(2)}{\zeta(4)}\cdot\frac{p^{-2}}{1+p^{-2}}\Bigl(1+G_2-\frac1{p^2+1}\Bigr),
 \end{gather*}
+(the factor $p$ in the last two terms comes from the prefactor $p$ in $\mathcal E_p^{(j)}$).
 Since $p\ge3$ and $s\ge3$ give $x\le\frac1{27}$, hence $\frac{1+x}{(1-x)^2}\le\frac{756}{676}$, $\frac1{1-x}\le\frac{27}{26}$ and $F_s-\frac{x}{1-x}\ge0$,
 \[
   \mathcal E_p^{(j)}\le\frac{\zeta(2)}{\zeta(4)}\,\zeta(s)\,p^{1-s}\Bigl[\frac{756}{676}+\frac{27}{26}\bigl(F_s+G_2\bigr)\Bigr]
@@ -1080,13 +1082,7 @@ A Rouch\'e disk for the single zero $\rho_1$ would contain $\rho_1$ but not $\rh
 \subsubsection{Numerical evidence: the Lehmer cluster-Rouch\'e transport}\label{sss:cluster-rouche}
 
 \begin{numericalobservation}[Lehmer cluster-Rouch\'e: numerical evidence]\label{obs:cluster-rouche}
-Numerical (non-certified) computation at the Lehmer pair indicates that \emph{cluster} Rouch\'e succeeds: on the disk $\{s : |s-\tfrac12-7005.0817i| \le 0.20\}$ the quotient $|\zeta(s)|/|R(s)|$ was evaluated at $32$ equally spaced points of the boundary circle and at a further $200$ equally spaced points (offset by half a step); the smallest values found are $3.031$ and $3.030$ respectively. (These are samples, not a bound on the circle.) The two zeros of $\zeta$ at the Lehmer pair lie at distance $\approx 0.0188$ from the centre, and the neighbouring zeros at distances $\approx 1.04$ and $\approx 1.66$, so the disk contains these two zeros of $\zeta$ and no other zero of the standard tables. Numerically, $\zst = \zeta + R$ has the two zeros
-\[
-  w_1^* \approx 0.588765428387796 + 7005.048942323589\,i,
-  \quad
-  w_2^* \approx 0.434124015081109 + 7005.101391127471\,i
-\]
-in the disk (at distance $\approx 0.095$ and $\approx 0.069$ from the centre; there $|\zst(w_j^*)| < 10^{-24}$ when $\zst$ is evaluated through the truncation $J = 14$, $n \le 20000$ of the expansion of Theorem~\ref{thm:zst-J}, whose remainder is below $10^{-64}$ there). Both $w_1^*$, $w_2^*$ are located numerically, without certified enclosing intervals. In particular $\ReE w_2^* < \tfrac12$, so these numbers contradict any universal rightward-shift law $\ReE\rho^* > \tfrac12$ for the zeros of $\zst$ \emph{at the numerical level only}. A certified version would require interval-arithmetic bounds for $\zeta$ and $R$ on the whole boundary circle and certified enclosures of the zeros; neither has been carried out.
+Numerical (non-certified) computation at the Lehmer pair indicates that \emph{cluster} Rouch\'e succeeds: on the disk $\{s : |s-\tfrac12-7005.0817i| \le 0.20\}$ the quotient $|\zeta(s)|/|R(s)|$ was evaluated at $32$ equally spaced points of the boundary circle and at a further $200$ equally spaced points (offset by half a step), with smallest values $3.031$ and $3.030$ respectively (samples, not a bound on the circle), and $\zst = \zeta + R$ has there the two zeros $w_1^* \approx 0.588765428387796 + 7005.048942323589\,i$ and $w_2^* \approx 0.434124015081109 + 7005.101391127471\,i$ (at distance $\approx 0.095$ and $\approx 0.069$ from the centre, located numerically through the truncation $J = 14$, $n \le 20000$ of the expansion of Theorem~\ref{thm:zst-J}, without certified enclosing intervals), so that $\ReE w_2^* < \tfrac12$ contradicts any universal rightward-shift law $\ReE\rho^* > \tfrac12$ at the numerical level only.
 \end{numericalobservation}
 
 \subsubsection{Non-vanishing of $E(\tfrac14+it)$}\label{sss:E-nonvanishing}
@@ -1141,7 +1137,7 @@ where $\Sigma_\sigma$ strictly decreases from $\Sigma_\sigma(0)=\mathrm{P}(\sigm
 \[
   \mathcal G(\theta)\;\ge\;\frac{\zeta(\tfrac52)}{\zeta(\tfrac54)}\,\exp\Bigl(\frac{A_{5/4}^{2}}{2\,\mathrm{P}(\tfrac54)}\Bigr)\cos A_{5/4}\;=\;0.1214\ldots>0.1155
 \]
-of which the first value is enclosed in interval arithmetic (the certificate reads $0.12140188\ldots$), as is the bound $0.1155$ for $c_A$ (numerically $c_A=0.115498\ldots$; see the proof of Theorem~\ref{thm:E-nonvanishing}), while the values $\lambda_{5/4}=3.82416\ldots$ and $\mathcal M_{5/4}(\lambda_{5/4})=0.20586\ldots$ above are floating-point evaluations whose truncation tails are not certified.
+of which the first value is enclosed in interval arithmetic (the certificate reads $0.12140188\ldots$), as is the bound $0.1155$ for $c_A$ (numerically $c_A=0.115498\ldots$; see the proof of Theorem~\ref{thm:E-nonvanishing}), while the values $\lambda_{5/4}=3.82416\ldots$ and $\mathcal M_{5/4}(\lambda_{5/4})=0.20586\ldots$ above are floating-point evaluations whose truncation tails are not certified. (The bound in the display is evaluated at $S=A_{5/4}$: for $f(S):=e^{S^{2}/(2\mathrm P(\tfrac54))}\cos S$ one has $f'(S)=e^{S^{2}/(2\mathrm P)}\cos S\,\bigl(S/\mathrm P(\tfrac54)-\tan S\bigr)<0$ on $(0,\pi/2)$, since $\tan S>S$ and $\mathrm P(\tfrac54)=1.3436\ldots>1$; so $f$ is decreasing and $\min_{0\le S\le A_{5/4}}f=f(A_{5/4})$.)
 \end{proof}
 
 \begin{theorem}[Non-vanishing of $E(\tfrac14 + it)$; the proof on $|t|\le3$ is computer-assisted]\label{thm:E-nonvanishing}
@@ -1170,7 +1166,7 @@ with positive margin $\delta := 0.2058 - 0.117761 = 0.088039 > 0.0880 > 0$ (the 
 \end{proof}
 
 \begin{remark}[Status of Theorem~\ref{thm:E-nonvanishing}]\label{rem:E-status}
-Three grades must be kept apart in Theorem~\ref{thm:E-nonvanishing}. \emph{Certified:} the non-vanishing for $|t|\ge3$, through the explicit Bohr--Apollonius certificate of Lemma~\ref{lem:bohr-apollonius}(vi) and the bounds $c_A\le0.1155$ and $M<36$; every constant of the estimate $\sqrt{2\pi}\,\ReE E(\tfrac14+it)\ge0.1214-0.1155-36e^{-3\pi}\ge0.00299>0$ is enclosed in interval arithmetic. \emph{Certified in interval arithmetic:} the non-vanishing for $|t|\le3$, through the grid hypothesis (H) of the proof ($\min_{0\le k\le600}|E(\tfrac14+ik/200)|\ge0.24$), which the script \texttt{numerics/ch2\_E\_nonvanishing\_cert.py} of this repository certifies with Arb ball arithmetic (enclosure $|E(\tfrac14+it_k)|\ge0.2476002$ at every node $0\le k\le600$, minimum at $t=3$; log \texttt{numerics/ch2\_E\_nonvanishing\_cert.txt}), combined with the analytic Lipschitz bound $|E'|\le30$ between the nodes; the floating-point values are reproduced by \texttt{verify/run\_core\_checks.py} (on $[0,2]$). \emph{Not certified, and not needed:} the sharper route through the value $\mathcal M_{5/4}(\lambda_{5/4}) = 0.20586\ldots$ of Lemma~\ref{lem:bohr-apollonius}(vi), which is a floating-point evaluation. The status of the enclosure of Proposition~\ref{prop:Flambda-zero} is stated in its proof.
+The non-vanishing of $E(\tfrac14+it)$ is certified for $|t|\ge3$ by the explicit Bohr--Apollonius certificate of Lemma~\ref{lem:bohr-apollonius}(vi), every constant of the estimate ($c_A\le0.1155$, $M<36$) being enclosed in interval arithmetic, and for $|t|\le3$ by the grid hypothesis (H) of the proof, certified with Arb ball arithmetic by the script \texttt{numerics/ch2\_E\_nonvanishing\_cert.py} of this repository (log \texttt{numerics/ch2\_E\_nonvanishing\_cert.txt}; floating-point values reproduced by \texttt{verify/run\_core\_checks.py} on $[0,2]$). The sharper route through the value $\mathcal M_{5/4}(\lambda_{5/4}) = 0.20586\ldots$ of Lemma~\ref{lem:bohr-apollonius}(vi), a floating-point evaluation, is not certified and is not needed.
 \end{remark}
 
 \begin{remark}[Scope of Theorem~\ref{thm:E-nonvanishing}]
@@ -1185,7 +1181,7 @@ Two sharp structural results for the Euler--Maclaurin defect $\F(z) = F_H(z) + F
   F_H(z) := \pi^2\sum_{n=1}^{\infty} a_n e^{-z/n}, \qquad
   F_K(z) := -2\pi^2\int_0^1 K_0\!\bigl(2\sqrt{z G_{\mathrm{e}}(t)}\bigr)\dd t,
 \]
-delimit what the scaled-Gamma machinery can and cannot reach. Their statements are recorded here; the proof of the theorem, the outline of the proposed proof of the conjecture, the numerical evidence and the status of each input are in the supplementary note \texttt{supplementary/defect/} of the repository, which uses the notation of this chapter and the numbering of its results.
+are stated below; the proof of the theorem, the outline of the proposed proof of the conjecture, the numerical evidence and the status of each input are in the supplementary note \texttt{supplementary/defect/} of the repository, which uses the notation of this chapter and the numbering of its results.
 
 \begin{conjecture}[Trans-series purity of $\F$ (conjecture with proof outline) and the on-axis zero law (numerical evidence for $n\le12$)]\label{conj:purity-F}
 As $z \to +\infty$, $\F(z) = \frac{\sqrt{2}\,\pi^2}{\sqrt{z}}\,e^{-2\sqrt{\pi z}}\bigl[\cos(2\sqrt{\pi z}) - \tfrac{1}{12}\sqrt{2\pi/z}\cos(2\sqrt{\pi z}-\tfrac\pi4) + O(z^{-1})\bigr]$. Every coefficient of the $\operatorname{Log}\F$ trans-series lies in the ring $\Q[\sqrt{\pi}, B_{2m}]$ (free of odd zeta values and Stieltjes constants). Consequently, the positive real zeros $\{z_n\}_{n\ge1}$ of $\F$ satisfy
@@ -1204,13 +1200,13 @@ and more precisely, with the explicit rational $x_0 := 0.881072985637164 = 22026
 \begin{equation}\label{eq:solenoid-disk}
   \overline{D(0,r_{\mathrm{cert}})} \subseteq \widehat{P}(S) = \overline{\Phi_{\mathrm{S}}(\R)}, \qquad r_{\mathrm{cert}} \ge \frac{0.00379626716}{\sqrt{2\pi}} > 0.0015144914 > 0 .
 \end{equation}
-The zero set $\mathcal Z = \{\chi \in S : \widehat{P}(\chi) = 0\}$ is uncountable; it meets every fiber over $x \in [0,1)$ with $|x - x_0| < 4.5\times10^{-4}$ (and, by conjugation symmetry, over $|x - (1-x_0)| < 4.5\times10^{-4}$). In particular $P$ is \emph{not} an invertible element (unit) of the Wiener algebra $\ell^1(\Q_{\mathrm{d}})$. The proof is complete; its two finite computations are certified in interval arithmetic and reproduced in \texttt{verify/run\_core\_checks.py} (Section~16) and in \texttt{numerics/ch2\_solenoid\_certificate.py}. What the theorem does not give is a real point $t$ with $\Phi_{\mathrm{S}}(t) = 0$: the argument produces only values $|\Phi_{\mathrm{S}}(t)|<\varepsilon$ for every $\varepsilon>0$.
+The zero set $\mathcal Z = \{\chi \in S : \widehat{P}(\chi) = 0\}$ is uncountable; it meets every fiber over $x \in [0,1)$ with $|x - x_0| < 4.5\times10^{-4}$ (and, by conjugation symmetry, over $|x - (1-x_0)| < 4.5\times10^{-4}$). In particular $P$ is \emph{not} an invertible element (unit) of the Wiener algebra $\ell^1(\Q_{\mathrm{d}})$. The proof is given in the supplementary note \texttt{supplementary/defect/} (\texttt{defect\_F.tex}) and is not reproduced here; its two finite computations are certified in interval arithmetic and reproduced in \texttt{verify/run\_core\_checks.py} (Section~16) and in \texttt{numerics/ch2\_solenoid\_certificate.py}. What the theorem does not give is a real point $t$ with $\Phi_{\mathrm{S}}(t) = 0$: the argument produces only values $|\Phi_{\mathrm{S}}(t)|<\varepsilon$ for every $\varepsilon>0$.
 \end{theorem}
 
 % ---------------------------------------------------------------------------
 \subsection{Classical analogs: representations of $\zeta$ and their star counterparts}\label{sec:zst-analogs}
 
-The classical representations of $\zeta(s)$ and their counterparts for $\zst(s)$ --- the Laurent expansion at $s=1$ (the star Stieltjes constants $\gamma_n^*$), the completed function, the alternating companion $\eta_*(s)$, the theta and prime-power representations, the Lambert index swaps and the extraction of $\zeta^{(j)}$ from the Lambert series of $L$ by finite differences, the M\"obius-, Liouville- and totient-star functions and their Dirichlet series, the star divisor problem for the product $\zeta(s)\,\zst(s)$ with the small-$v$ asymptotics of the kernel $\mathcal W$, the Lindel\"of exponent, the moments on the critical line and the universality of $\zst$ --- are developed in the supplementary note \texttt{supplementary/analogs/} of the repository, which uses the notation of this chapter and the numbering of its results. One of its results is used in this monograph and is recorded here.
+The classical representations of $\zeta(s)$ and their counterparts for $\zst(s)$ (star Stieltjes constants, completed function, alternating companion, theta and prime-power representations, Lambert index swaps, M\"obius-/Liouville-/totient-star functions, star divisor problem, Lindel\"of exponent, moments on the critical line, universality) are developed in the supplementary note \texttt{supplementary/analogs/} of the repository, which uses the notation of this chapter and the numbering of its results. One of its results is used in this monograph and is recorded here.
 
 \begin{theorem}[Oscillations of $\psi_a-x$ and of $Q_\Pi$ without an explicit formula]\label{thm:omega}
 Let $\Theta_*$ be the zero abscissa of $\zst$ (so $\Theta_*>1$ by Theorem~\ref{thm:bohr-zeros}). For every $1<b<\Theta_*$,
@@ -1218,6 +1214,7 @@ Let $\Theta_*$ be the zero abscissa of $\zst$ (so $\Theta_*>1$ by Theorem~\ref{t
   \psi_a(x)-x=\Omega_\pm(x^b) \qquad\text{and}\qquad Q_\Pi(x)=\Omega_\pm(x^b).
 \]
 \end{theorem}
+The proof is given in the supplementary note \texttt{supplementary/analogs/} (\texttt{analogs\_star.tex}) and is not reproduced here.
 
 \begin{remark}[The Hurwitz-type function $\zst(s,a)$; pointer to a supplementary note]\label{rem:hurst-summary}
 For $a>0$ and $\ReE s>1$, $\zst(s,a):=\sum_{k\ge0}w(k+a)/(k+a)^{s}$ (so $\zst(s,1)=\zst(s)$) admits the same finite-$J$ rearrangement as $\zst$
@@ -1226,10 +1223,5 @@ in Theorem~\ref{thm:zst-J}: with $e_J(x)=w(x)-\sum_{j\le J}d_jx^{-j}=O(x^{-J-1})
   \zst(s,a)=\sum_{j=0}^{J}d_j\,\zeta(s+j,a)+\sum_{k\ge0}\frac{e_J(k+a)}{(k+a)^{s}}\qquad(\ReE s>-J),
 \]
 so $\zst(\cdot,a)$ is meromorphic on $\C$ with simple poles at $s=1-j$ of residue $d_j$ \emph{independently of $a$}, satisfies the shift identity
-$\zst(s,a+m)=\zst(s,a)-\sum_{k=0}^{m-1}w(k+a)/(k+a)^{s}$ ($m\ge1$), and admits no Riemann-type functional equation. Its Hurwitz-type Stieltjes
-constants $\gamma_n^*(a)$ (with $\gamma_n^*(1)=\gamma_n^*$), the Laurent constants $c_0(a)$, $c_1(a)$ at $s=0$ (the classical term
-$\log\Gamma(a)-\tfrac12\log2\pi$ of $\partial_s\zeta(0,a)$ survives in $c_1(a)$ up to two explicit corrections), the defects $F(a)$, $G(a)$ and
-the large-$a$ asymptotics of $\Delta(a)=c_1(a)-\partial_s\zeta(0,a)$, the shifted star eta $\eta_*(s,a)$ (which satisfies no duplication formula),
-and the identities $\sum_{n\ge2}\bigl(\zst(n)-w_1\bigr)=\sum_{k\ge2}\frac{w(k)}{k(k-1)}=0.9711\ldots$ together with their alternating and even
-variants are developed in the supplementary note \texttt{supplementary/hurwitz/} of the repository, which is kept out of the main text.
+$\zst(s,a+m)=\zst(s,a)-\sum_{k=0}^{m-1}w(k+a)/(k+a)^{s}$ ($m\ge1$), and admits no Riemann-type functional equation. Its Hurwitz-type Stieltjes constants, Laurent constants, defects and shifted star eta are developed in the supplementary note \texttt{supplementary/hurwitz/} of the repository, which is kept out of the main text.
 \end{remark}

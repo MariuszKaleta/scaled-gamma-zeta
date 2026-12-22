@@ -1,0 +1,147 @@
+Audit v03: Bohr--Apollonius certificate (Lemma lem:bohr-apollonius, thm:E-nonvanishing)
+mpmath dps = 30, sympy 1.13.1, mpmath 1.3.0
+
+==============================================================================
+Task 1: P(5/4), A_{5/4} and the certificate value
+==============================================================================
+sieve: 78498 primes <= 10^6  (0.1 s)
+head  sum_{p<=10^6} p^{-5/4}      = 1.336185032595870841400257
+tail  ~ E_1(log N /4)             = 0.007380123130318260287267004
+P(5/4)  = head + tail             = 1.343565155726189101687524
+P(5/4)  via Moebius series (exact)= 1.343564570250944494489677
+      paper: 1.34356457...   |sieve+tail - exact| = 5.8548e-7
+head  sum_{p<=10^6} asin(p^{-5/4}) = 1.353022348896587618760364
+A(5/4) = head + tail (tail = P-tail, arcsin linear there) = 1.360402472026905879047631
+A(5/4)  via arcsin series and P((2k+1) sigma) (exact)      = 1.360401886551661271985112
+      |sieve+tail - exact| = 5.8548e-7 ;  A < pi/2 = 1.570796327 : True
+
+zeta(5/2)/zeta(5/4) = 0.2919378914146077536682319   (paper: 0.2919...)
+exp(A^2/(2P))       = 1.991175370017990229651623
+cos A               = 0.2088456583715726307205875
+certificate, sieve + tail          = 0.121401587626747848335397
+certificate, exact P and A         = 0.1214018849251413430898053
+paper: 0.1214... (text), 0.12140188... (certificate value)
+floor 0.1214 <= certificate : True  (sieve) / True (exact);  margin above floor = 1.88492514134e-6
+
+==============================================================================
+Task 2: minimisation of f(S) = e^{S^2/(2P)} cos S over S in [0, A]  (the audit objection)
+==============================================================================
+f'(S) = e^{S^2/(2P)} cos S * ( S/P - tan S )  on [0, A] subset [0, pi/2)
+Analytic fact: tan S > S for S in (0, pi/2)  (tan S - S = int_0^S tan^2 u du > 0),
+and P(5/4) = 1.34356457025 > 1, hence S/P <= S < tan S, hence f'(S) < 0 on (0, A]: f is strictly
+decreasing and its minimum on [0, A] is at S = A.
+
+dense grid: 20001 points on [0, A];  argmin f at grid index 20000 of 20000  (last point, i.e. S = A: True)
+f(0) = 1.0,  f(A) = 0.4158483310846669118127882,  min over grid = 0.4158483310846669118127882
+max over grid of f'(S), S in (0, A]      = -1.7393503e-5   (all negative: True)
+max over grid of S/P - tan S, S in (0,A] = -1.7393503e-5   (all negative: True)
+check e^{A^2/(2P)} cos A <= 1 :  True  (this is the total damping factor; value = 0.415848331084667,
+      exp factor alone = 1.99117537001799)
+roots of tan S = S/P in (0, pi): only S = 0; the next root lies in (pi, 3pi/2) = (3.1415927, 4.712389) > A
+   -> the substitution S = A_sigma in the text IS the minimum; the objection is
+      answered by f'(S) < 0, which needs P(sigma) > 1 (true for sigma = 5/4; for
+      sigma = 3/2, P = 0.85 < 1, the same one-liner would not apply, but the paper
+      does not use the certificate there).
+
+==============================================================================
+Task 3: rho_-(s;r) >= (1+r)^{-1} exp(s^2/(2r)) on [0, arcsin r]
+==============================================================================
+r = 0.420448207626857 : arcsin r = 0.433939256128689 ; 20000 sample points in (0, arcsin r]
+   min_s [rho_-(s;r) - (1+r)^{-1} e^{s^2/(2r)}] = 2.4692602e-19  at s = 2.16969628064e-5  (>= 0: True)
+   at s = 0 the difference is -9.8608e-32, i.e. equality up to the 30-digit rounding (both sides = 1/(1+r))
+   min_s rho_- / bound = 1.0 ;  values at s = arcsin r: rho_- = 1.10215118466, bound = 0.880697683916
+   rho_-(0;r) = 0.704003141143 = 1/(1+r) (equality at s = 0), second-order tangency: l''(0) = 1/r
+r = 0.253278561883864 : arcsin r = 0.25606782727267 ; 20000 sample points in (0, arcsin r]
+   min_s [rho_-(s;r) - (1+r)^{-1} e^{s^2/(2r)}] = 1.6142835e-19  at s = 1.28033913636e-5  (>= 0: True)
+   at s = 0 the difference is 9.8608e-32, i.e. equality up to the 30-digit rounding (both sides = 1/(1+r))
+   min_s rho_- / bound = 1.0 ;  values at s = arcsin r: rho_- = 1.03370563706, bound = 0.908174205744
+   rho_-(0;r) = 0.797907209469 = 1/(1+r) (equality at s = 0), second-order tangency: l''(0) = 1/r
+r = 0.9 : arcsin r = 1.11976951499863 ; 20000 sample points in (0, arcsin r]
+   min_s [rho_-(s;r) - (1+r)^{-1} e^{s^2/(2r)}] = 6.4736069e-19  at s = 5.59884757499e-5  (>= 0: True)
+   at s = 0 the difference is 0.0, i.e. equality up to the 30-digit rounding (both sides = 1/(1+r))
+   min_s rho_- / bound = 1.0 ;  values at s = arcsin r: rho_- = 2.29415733871, bound = 1.05627461805
+   rho_-(0;r) = 0.526315789474 = 1/(1+r) (equality at s = 0), second-order tangency: l''(0) = 1/r
+
+sympy: series of l(s) = log rho_-(s;r) in s (even function), first six coefficients c_{2k}
+   sympy check  d^2/ds^2 log rho_- - r^2 cos s/(r^2 - sin^2 s)^{3/2} = 0
+   c_2  = 1/(2*r)
+           numerator on r in (0,1]: min = 1 ; denominator > 0 : True  ->  c_2 >= 0: True
+   c_4  = (3 - r**2)/(24*r**3)
+           numerator on r in (0,1]: min = 2 ; denominator > 0 : True  ->  c_4 >= 0: True
+   c_6  = (r**4 - 30*r**2 + 45)/(720*r**5)
+           numerator on r in (0,1]: min = 16 ; denominator > 0 : True  ->  c_6 >= 0: True
+   c_8  = (-r**6 + 273*r**4 - 1575*r**2 + 1575)/(40320*r**7)
+           numerator on r in (0,1]: min = 272 ; denominator > 0 : True  ->  c_8 >= 0: True
+   c_10 = (r**8 - 2460*r**6 + 43470*r**4 - 132300*r**2 + 99225)/(3628800*r**9)
+           numerator on r in (0,1]: min = 7936 ; denominator > 0 : True  ->  c_10 >= 0: True
+   c_12 = (-r**10 + 22143*r**8 - 1123650*r**6 + 8004150*r**4 - 16372125*r**2 + 9823275)/(479001600*r**11)
+           numerator on r in (0,1]: min = 353792 ; denominator > 0 : True  ->  c_12 >= 0: True
+   c_2 - 1/(2r) = 0  (exactly the claimed coefficient)
+
+Complete proof of the inequality (verified symbolically step by step):
+   l''(s) = r^2 cos s / (r^2 - sin^2 s)^{3/2} = cos s / (r (1 - sin^2 s / r^2)^{3/2})
+   sympy: the two expressions for l''(s) differ by 0
+   For 0 <= s <= arcsin r one has 0 <= sin^2 s / r^2 <= 1, so
+     (1 - sin^2 s / r^2)^{3/2} <= (1 - sin^2 s)^{3/2} = cos^3 s <= cos s,
+   hence l''(s) >= cos s / (r cos^3 s) = 1/(r cos^2 s) >= 1/r.
+   With l(0) = -log(1+r), l'(0) = 0:  l'(s) = int_0^s l'' >= s/r, and
+   l(s) - l(0) >= s^2/(2r) for all s in [0, arcsin r].  Exponentiating gives
+   rho_-(s;r) >= (1+r)^{-1} exp(s^2/(2r)).   [Equality only at s = 0.]
+   (Consistent with the series: c_2 = 1/(2r) exactly and all higher c_{2k} >= 0.)
+
+==============================================================================
+Task 4: lambda_{5/4}, M_{5/4}(lambda_{5/4}), c_A
+==============================================================================
+Xi_sigma(lambda) = sum_p asin(lambda p^{-sigma}/sqrt(1+lambda^2)), sieve head + tail
+   tail of P beyond 10^6: integral estimate 0.00738012313031826 ; exact (P_mobius - head) 0.00737953765507365
+   (the integral estimate overshoots by 5.8547524e-7, i.e. relative 7.9337659e-5)
+g(lambda) = arctan(lambda) - Xi_sigma(lambda);  P(5/4) = 1.34356457025 > 1  (exact tail)
+   g(0.5) = -0.138631893511
+   g(1) = -0.170376858015
+   g(2) = -0.106434333749
+   g(3) = -0.0398355262351
+   g(3.8) = -0.00100571546966
+   g(3.9) = 0.00310146974728
+   g(5) = 0.0400998595838
+   g(10) = 0.117656004676
+lambda_{5/4} (secant, exact tail) = 3.824159132505825736201746   (paper: 3.82416...)
+   residual arctan(lambda) - Xi(lambda) = 0.0 ;  Xi(lambda) = 1.3150280726014174226
+   for reference, with the integral tail estimate: lambda = 3.8241727981131355052  (difference 1.3665607e-5)
+   tilde lambda with Sigma_sigma(lambda) = 1 : 0.931457141149175  (g increasing below, decreasing above; g(0)=0,
+   g(inf) = pi/2 - A = 0.210394440243 > 0, so exactly one positive root)
+M_{5/4}(lambda_{5/4}) = (1+lambda^2)^(-1/2) prod_p sqrt(1+lambda^2)/(sqrt(1+lambda^2(1-p^{-5/2}))+p^{-5/4})
+                    = 0.2058611827799178779969221   (paper: 0.20586...)
+   direct check at lambda: cos(arctan lambda) = 0.252988745506592, prod_p rho_-(s_p) = 0.813716761857115
+   consistency: certificate 0.1214 <= M = True
+   (106.0 s)
+
+c_A = sum_{n>=1} n^{-5/4} (1 - 1/gstar(n)), gstar(n) = Gamma(1+n) e^n/(sqrt(2 pi) n^{n+1/2})
+   gstar(1) = 1.08443755142 (>= 1, Robbins), 1 - 1/gstar(1) = 0.0778629911042
+   partial sum n <= 10^4                     = 0.1154975047648268006462987
+   partial sum n <= 10^5                     = 0.1154981338991065510888986
+   tail bound  N^{-5/4}/15 at N = 10^4: 6.6666667e-7 ; at N = 10^5: 3.7489422e-8
+   c_A in [0.1154981338991065510888986, 0.115498171388528230445504]   (paper: 0.115498...; bound c_A <= 0.1155)
+   c_A + tail <= 0.1155 : True   (15.4 s)
+
+==============================================================================
+Task 5: verdict
+==============================================================================
+36 e^{-3 pi} = 0.0029051826325309655726  (< 0.00291 : True)
+floor - c_A bound - J bound = 0.1214 - 0.1155 - 0.00291 = 0.00299  (paper: 0.00299)
+with true values:  0.1214018849 - 0.1154981714 - 0.002905182633 = 0.002998568394
+floor 0.1214 <= certificate 0.121401884925141 : True
+c_A <= 0.1155 : True ;  36 e^{-3pi} < 0.00291 : True
+
+VERDICT
+  (1) P(5/4) = 1.34356457025  vs paper 1.34356457...  : True
+      A(5/4) = 1.36040188655 (not stated numerically in the paper)
+  (2) lambda_{5/4} = 3.82415913251 vs paper 3.82416... : difference -8.6749e-7  (agrees to the quoted 5 decimals: True)
+  (3) M_{5/4}(lambda_{5/4}) = 0.20586118278 vs paper 0.20586... : difference 1.1828e-6  (agrees to the quoted 5 decimals: True)
+  (4) c_A = 0.115498134 vs paper 0.115498... : True
+  (5) certificate = 0.1214018849 vs paper 0.12140188... : True
+  (6) audit objection (minimisation over S): S = A_sigma IS the minimiser, because
+      f'(S) = e^{S^2/(2P)} cos S (S/P - tan S) < 0 on (0, A] (P(5/4) > 1 and tan S > S).
+      The certificate is valid; the text should state this one-line reason.
+  (7) floor 0.1214 correct: True ;  margin 0.1214 - 0.1155 - 0.00291 = 0.00299 > 0 correct: True
+
+total time 145.0 s

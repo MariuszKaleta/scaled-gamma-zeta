@@ -56,21 +56,21 @@ $5$ & $\tfrac{163879}{197522841600}$ & $-\tfrac{163879}{209018880}$ & $\tfrac{96
 \begin{table}[ht]
 \centering\small
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}cccccc@{}}
+\begin{tabular}{@{}ccccc@{}}
 \toprule
-$m$ & $C[2m-1]$ & $O_m = |\num E(m)|/2^{m+1}$ & $D_m = \den E(m)$ & $v_3(D_m)$ & $\den P_m$ (conjectural) \\
+$m$ & $C[2m-1]$ & $O_m = |\num E(m)|/2^{m+1}$ & $D_m = \den E(m)$ & $v_3(D_m)$ \\
 \midrule
-$2$ & $-\tfrac{2}{135}$ & $1$ & $135 = 3^3\cdot 5$ & $3$ & $1$ \\
-$3$ & $\tfrac{1}{2835}$ & $1$ & $2835 = 3^4\cdot 5\cdot 7$ & $4$ & $1$ \\
-$4$ & $\tfrac{1}{25515}$ & $1$ & $8505 = 3^5\cdot 5\cdot 7$ & $5$ & $1$ \\
-$5$ & $-\tfrac{281}{151559100}$ & $281$ & $12629925 = 3^8\cdot 5^2\cdot 7\cdot 11$ & $8$ & $1$ \\
-$6$ & $-\tfrac{5221}{29554024500}$ & $5221 = 23\cdot 227$ & $492567075 = 3^9\cdot 5^2\cdot 7\cdot 11\cdot 13$ & $9$ & $1$ \\
+$2$ & $-\tfrac{2}{135}$ & $1$ & $135 = 3^3\cdot 5$ & $3$ \\
+$3$ & $\tfrac{1}{2835}$ & $1$ & $2835 = 3^4\cdot 5\cdot 7$ & $4$ \\
+$4$ & $\tfrac{1}{25515}$ & $1$ & $8505 = 3^5\cdot 5\cdot 7$ & $5$ \\
+$5$ & $-\tfrac{281}{151559100}$ & $281$ & $12629925 = 3^8\cdot 5^2\cdot 7\cdot 11$ & $8$ \\
+$6$ & $-\tfrac{5221}{29554024500}$ & $5221 = 23\cdot 227$ & $492567075 = 3^9\cdot 5^2\cdot 7\cdot 11\cdot 13$ & $9$ \\
 \bottomrule
 \end{tabular}
-\caption{First odd Nemes coefficients, odd numerators $O_m$, and $3$-adic denominator valuations ($E(6) = -\tfrac{668288}{492567075}$). The last column is the least common denominator of the coefficients of the Fuss--Catalan polynomial $P_m(d)$ of the $p$-adic companion note (\texttt{supplementary/padic/}). All entries of this table and the $C[2m]$, $d_m$ and $E(m)$ columns of Table~\ref{tab:coeffs} are verified in \texttt{verify/run\_core\_checks.py}, except the last column $\den P_m$ (conjectural), whose values for $m\le7$ were verified by exact computation ($\den P_m=1$). The last column is conjectural (Remark~\ref{rem:denPm-status}).}
+\caption{First odd Nemes coefficients, odd numerators $O_m$, and $3$-adic denominator valuations ($E(6) = -\tfrac{668288}{492567075}$). All entries of this table and the $C[2m]$, $d_m$ and $E(m)$ columns of Table~\ref{tab:coeffs} are verified in \texttt{verify/run\_core\_checks.py}.}
 \label{tab:odd}
 \end{table}
 
 \begin{remark}[Status of $\den P_m$]\label{rem:denPm-status}
-The general statement $\den P_m=1$ is unproved in this paper: the companion note proves only that $P_m(d)$ is a polynomial in $\Q[d]$ (palindromic of degree $2m-2$), not that its coefficients are integers, so the values of $\den P_m$ are a numerical observation.
+The general statement $\den P_m=1$ is unproved in this paper: the companion note proves only that $P_m(d)$ is a polynomial in $\Q[d]$ (palindromic of degree $2m-2$), not that its coefficients are integers, so the values of $\den P_m$ are a numerical observation. For $m\le7$ exact computation gives $\den P_m=1$ (the values $m=2,\dots,6$ are those formerly listed in Table~\ref{tab:odd}).
 \end{remark}
