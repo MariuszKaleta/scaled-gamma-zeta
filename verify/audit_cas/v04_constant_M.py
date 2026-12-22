@@ -12,8 +12,10 @@
 import os
 import sys
 import time
+import faulthandler
 import mpmath as mp
 
+faulthandler.enable()
 mp.mp.dps = 30
 _T0 = time.time()
 pi = mp.pi
@@ -22,22 +24,37 @@ E = mp.e
 II = mp.mpc(0, 1)
 
 _report = []
+_HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def say(s=""):
     print(f"[{time.time() - _T0:7.1f}s] {s}", flush=True)
     _report.append(s)
+    with open(os.path.join(_HERE, "v04_constant_M.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(_report) + "\n")
 
 
 # ----------------------------------------------------------------------------- basic objects
 def gstar(z):
-    """gamma*(z) = Gamma(1+z) e^z / (sqrt(2 pi) z^{z+1/2}) = Gamma(z) e^z / (sqrt(2 pi) z^{z-1/2})."""
+    """gamma*(z) = Gamma(1+z) e^z / (sqrt(2 pi) z^{z+1/2}) = Gamma(z) e^z / (sqrt(2 pi) z^{z-1/2}).
+    For large Re z the direct formula creates astronomically large intermediates (e^z, z^z); there we use
+    log(1/gamma*(z)) = log sqrt(2 pi) + (z+1/2) log z - z - log Gamma(1+z) with the working precision raised by the
+    number of integer digits of z (the terms cancel to O(1))."""
     z = mp.mpc(z)
+    if mp.re(z) > 20 and abs(mp.im(z)) < mp.re(z):
+        return 1 / inv_gstar(z)
     return mp.exp(z) * z ** (mp.mpf(1) / 2 - z) * mp.gamma(z) / SQ2PI
 
 
 def inv_gstar(z):
-    return 1 / gstar(z)
+    z = mp.mpc(z)
+    if mp.re(z) > 20 and abs(mp.im(z)) < mp.re(z):
+        if mp.re(z) > mp.mpf(10) ** 10:
+            return mp.mpc(1) - mp.mpf(1) / (12 * z)          # 1/gamma*(z) = 1 - 1/(12z) + O(z^-2), error < 1e-20
+        extra = int(mp.log10(mp.re(z))) + 5
+        with mp.workdps(mp.mp.dps + extra):
+            return +mp.exp(mp.log(SQ2PI) + (z + mp.mpf(1) / 2) * mp.log(z) - z - mp.loggamma(1 + z))
+    return 1 / (mp.exp(z) * z ** (mp.mpf(1) / 2 - z) * mp.gamma(z) / SQ2PI)
 
 
 def js(s, x):
@@ -46,26 +63,36 @@ def js(s, x):
     return x ** (x - 1 + s) * mp.exp(-x) / mp.gamma(x + 1)
 
 
+CG = [mp.mpf(1), mp.mpf(1) / 12, mp.mpf(1) / 288, -mp.mpf(139) / 51840]    # gamma*(x)   ~ sum CG[j] x^-j
+CI = [mp.mpf(1), -mp.mpf(1) / 12, mp.mpf(1) / 288, mp.mpf(139) / 51840]    # 1/gamma*(x) ~ sum CI[j] x^-j
+
+
+def tail_pow(cent, A, t=0):
+    """Int_A^inf x^{-5/4+it} (sum_j cent[j] x^-j) dx, analytically (error O(A^{-9/4}) ~ 1e-11 at A = 400)."""
+    p = -mp.mpf(5) / 4 + II * t
+    return mp.fsum([cent[j] * A ** (p - j + 1) / (-(p - j + 1)) for j in range(4)])
+
+
 # --------------------------------------------------------- the two candidate constants
 def pieces(g, N=400):
     """2 * Int_0^inf r^{-5/4} g(r) |sin(pi r)| dr, split at 1/2, 1 and then per half period.
 
     Tail k >= N: |sin(pi r)| = 2/pi - (4/pi) sum_{m>=1} cos(2 pi m r)/(4m^2-1); the oscillatory
     part integrates to O(g(N)/pi^2) (integration by parts, g slowly varying), so the tail is
-    (4/pi) Int_N^inf r^{-5/4} g(r) dr with a relative error O(1e-2) of g(N) ~ 1e-4: < 1e-5 absolute.
+    (4/pi) Int_N^inf r^{-5/4} g(r) dr with an error O(g(N)) ~ 1e-4 * 0.01: < 1e-5 absolute.
     """
     f = lambda r: 2 * r ** (-mp.mpf(5) / 4) * g(r) * abs(mp.sin(pi * r))
     lo = mp.quad(f, [0, mp.mpf(1) / 4, mp.mpf(1) / 2])
     mid = mp.quad(f, [mp.mpf(1) / 2, mp.mpf(3) / 4, 1])
     body = mp.fsum([mp.quad(f, [k, k + mp.mpf(1) / 2, k + 1]) for k in range(1, N)])
-    tail_smooth = (4 / pi) * mp.quad(lambda r: r ** (-mp.mpf(5) / 4) * g(r), [N, 2 * N, 10 * N, mp.inf])
+    tail_smooth = (4 / pi) * tail_pow(CG, N)
     return lo.real, mid.real, body.real, tail_smooth.real, (lo + mid + body + tail_smooth).real
 
 
-def tail_sanity(g, N=400):
+def tail_sanity(cent, N=400):
     """Rigorous (crude) upper bound for 2 Int_N^inf r^{-5/4} g |sin| with |sin| <= 1, to confirm the
     averaged tail used above is far below it (so the chosen N is adequate)."""
-    return (2 * mp.quad(lambda r: r ** (-mp.mpf(5) / 4) * g(r), [N, 2 * N, 10 * N, mp.inf])).real
+    return (2 * tail_pow(cent, N)).real
 
 
 # --------------------------------------------------------------------------- E and E'
@@ -103,15 +130,15 @@ DELTA = mp.mpf("0.01")
 def J(s):
     """Int_0^inf x^{s-3/2}/gamma*(x) dx, Re s in (0,1/2).  x = e^{-v} on (0,1) and x = e^u on (1,inf):
     both integrands are smooth and exponentially decaying (no singularity, no oscillation problem)."""
-    small = SQ2PI * mp.quad(lambda v: mp.exp(-s * v) * chi(mp.exp(-v)), [0, 20, 60, mp.inf])
-    large = mp.quad(lambda u: mp.exp((s - mp.mpf(1) / 2) * u) / gstar(mp.exp(u)), [0, 20, 60, mp.inf])
+    small = SQ2PI * mp.quad(lambda v: mp.exp(-s * v) * chi(mp.exp(-v)), [0, 20, 60, 120, 200])
+    large = mp.quad(lambda u: mp.exp((s - mp.mpf(1) / 2) * u) / gstar(mp.exp(u)), [0, 20, 60, 120, 200])
     return small + large
 
 
 def Jp(s):
     """dJ/ds = Int x^{s-3/2} log x / gamma*(x) dx  (log x = -v on the small piece, = u on the large one)."""
-    small = SQ2PI * mp.quad(lambda v: mp.exp(-s * v) * (-v) * chi(mp.exp(-v)), [0, 20, 60, mp.inf])
-    large = mp.quad(lambda u: u * mp.exp((s - mp.mpf(1) / 2) * u) / gstar(mp.exp(u)), [0, 20, 60, mp.inf])
+    small = SQ2PI * mp.quad(lambda v: mp.exp(-s * v) * (-v) * chi(mp.exp(-v)), [0, 20, 60, 120, 200])
+    large = mp.quad(lambda u: u * mp.exp((s - mp.mpf(1) / 2) * u) / gstar(mp.exp(u)), [0, 20, 60, 120, 200])
     return small + large
 
 
@@ -210,7 +237,7 @@ def shifted(t, N=400):
     f = lambda x: x ** (-mp.mpf(5) / 4 + II * t) * gstar(x) * (1 - mp.exp(-2 * pi * II * x))
     head = mp.quad(f, [0, mp.mpf(1) / 4, mp.mpf(1) / 2, 1])
     body = mp.fsum([mp.quad(f, [k, k + mp.mpf(1) / 2, k + 1]) for k in range(1, N)])
-    tail = mp.quad(lambda x: x ** (-mp.mpf(5) / 4 + II * t) * gstar(x), [N, 2 * N, 10 * N, mp.inf])
+    tail = tail_pow(CG, N, t)
     return mp.exp(-II * pi / 4) * (head + body + tail)
 
 
@@ -229,12 +256,13 @@ lo1, mid1, body1, tail1, M1 = pieces(gstar)
 lo2, mid2, body2, tail2, M2 = pieces(lambda r: 1 / gstar(r))
 say(f"  M1 pieces:  (0,1/2]: {mp.nstr(lo1, 12)}   [1/2,1]: {mp.nstr(mid1, 12)}   [1,400]: {mp.nstr(body1, 12)}   tail(>=400, averaged): {mp.nstr(tail1, 10)}")
 say(f"  M2 pieces:  (0,1/2]: {mp.nstr(lo2, 12)}   [1/2,1]: {mp.nstr(mid2, 12)}   [1,400]: {mp.nstr(body2, 12)}   tail(>=400, averaged): {mp.nstr(tail2, 10)}")
-say(f"  crude rigorous tail bound (|sin| <= 1): M1 tail <= {mp.nstr(tail_sanity(gstar), 8)},  M2 tail <= {mp.nstr(tail_sanity(lambda r: 1 / gstar(r)), 8)}  (the averaged tails above are consistent with these)")
+say(f"  crude rigorous tail bound (|sin| <= 1): M1 tail <= {mp.nstr(tail_sanity(CG), 8)},  M2 tail <= {mp.nstr(tail_sanity(CI), 8)}  (the averaged tails above are consistent with these)")
 say("")
 say(f"  M1 = {mp.nstr(M1, 14)}")
 say(f"  M2 = {mp.nstr(M2, 14)}")
 say(f"  sqrt(2 pi) Int_0^inf x^(-5/4)/gamma*(x) dx = sqrt(2 pi) * J(1/4) = {mp.nstr(mp.re(SQ2PI * J(s14)), 14)}   (J(1/4) = {mp.nstr(mp.re(J(s14)), 14)};  |J(0)| <= M1 ? {mp.re(J(s14)) <= M1};  |J(0)| <= M2 ? {mp.re(J(s14)) <= M2}  <-- M2 is REFUTED already at t = 0)")
-Jp_bound = mp.re(mp.quad(lambda x: x ** (-mp.mpf(5) / 4) * abs(mp.log(x)) / gstar(x), [0, mp.mpf(1) / 2, 1, 3, 10, 100, mp.inf]))
+Jp_bound = mp.re(mp.quad(lambda x: x ** (-mp.mpf(5) / 4) * abs(mp.log(x)) / gstar(x), [0, mp.mpf(1) / 2, 1, 3, 10, 100, 10 ** 6])
+                + (mp.mpf(10) ** 6) ** (-mp.mpf(1) / 4) * (4 * mp.log(10 ** 6) + 16))   # analytic Int_1e6^inf x^-5/4 log x dx (1/gamma* = 1 + O(1e-7) there)
 say(f"  Int_0^inf x^(-5/4) |log x|/gamma*(x) dx = {mp.nstr(Jp_bound, 14)}   (text bound 16 + 16 sqrt(2 pi) = {mp.nstr(16 + 16 * SQ2PI, 12)})")
 say("")
 say("  Sub-bounds of the text (all three use gamma* in the NUMERATOR, i.e. they bound the pieces of M1):")
@@ -343,7 +371,4 @@ say("  |J'(s)| <= Int_0^inf r^{-5/4} |log r| / gamma*(r) dr <= 16 + 16 sqrt(2 pi
 say(f"  sqrt(2 pi) |E'(1/4+it)| < 16 + 0.05 + 16 + 16 sqrt(2 pi) = {mp.nstr(16 + mp.mpf('0.05') + 16 + 16 * SQ2PI, 8)} < 73.2,  hence |E'| <= 73.2/sqrt(2 pi) = {mp.nstr(mp.mpf('73.2') / SQ2PI, 6)} <= 30.")
 say(f"  (J' constant: Int r^-5/4 |log r|/gamma* = {mp.nstr(Jp_bound, 10)}; -zeta'(5/4) = {mp.nstr(-mp.zeta(mp.mpf(5) / 4, derivative=1), 10)}.)")
 
-# ----------------------------------------------------------------------------- report
-here = os.path.dirname(os.path.abspath(__file__))
-with open(os.path.join(here, "v04_constant_M.txt"), "w", encoding="utf-8") as fh:
-    fh.write("\n".join(_report) + "\n")
+# ----------------------------------------------------------------------------- report (already written incrementally by say())

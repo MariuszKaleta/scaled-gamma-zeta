@@ -534,6 +534,110 @@ when $b+v>1$, so the sum over $n$ may be interchanged with the integral and give
 For $a=b=\tfrac12$ and $|\xi|=1$, the right-hand side of \eqref{eq:twist-mellin} is $\Gamma(v)\,\Li_{v+1/2}(\xi)\,\zeta_{*}(v+\tfrac12;\alpha)$. By the Jonqui\`ere expansion (\cite[\S25.12]{DLMF}), $\Li_{s}(e^{\mu})=\Gamma(1-s)(-\mu)^{s-1}+\sum_{k\ge0}\zeta(s-k)\mu^{k}/k!$ for $|\mu|<2\pi$, which is regular at $s=1$ when $\mu=\log\xi\ne0$; and $\zeta_{*}(s;1)=\zst(s)$ has a simple pole at $s=1$ of residue $1$ (Theorem~\ref{thm:zst-J}), while $\zeta_{*}(s;-1)=-\eta_{*}(s)$ is entire (Proposition~\ref{prop:star-eta}). Hence: if $\xi=1$ and $\alpha=1$, the pole at $v=\tfrac12$ is double, with $(v-\tfrac12)^{2}\Gamma(v)\Li_{v+1/2}(1)\zst(v+\tfrac12)\to\sqrt{\pi}$; if $\xi\ne1$ and $\alpha=1$, it is simple, with $(v-\tfrac12)\Gamma(v)\Li_{v+1/2}(\xi)\zst(v+\tfrac12)\to\sqrt{\pi}\,\Li_{1}(\xi)$; if $\alpha=-1$, the transform is regular at $v=\tfrac12$ for every $\xi$. Numerically (\texttt{numerics/inv\_L5\_twist.py}, $\xi=e^{2\pi i/3}$), the limits are approached linearly in $v-\tfrac12$ as predicted, and the identity \eqref{eq:twist-id} is confirmed to $7\cdot10^{-16}$ ($\alpha=1$) and $6\cdot10^{-14}$ ($\alpha=-1$) at $x=0.3,1,3$.
 \end{remark}
 
+\begin{proposition}[The weight $\Lambda(n)/\log n$: $\log\zeta$ through the Lambert swap]\label{prop:logzeta}
+Let $\Lambda$ be the von Mangoldt function (so that $\Lambda(n)/\log n=1/k$ for $n=p^{k}$) and
+\begin{equation}\label{eq:Qlog-def}
+  Q_{\Lambda}(x):=\sum_{n\ge2}\frac{\Lambda(n)}{\log n}\,L(nx)\,n^{-1/2}\qquad(x>0),
+\end{equation}
+the series being absolutely convergent. Then for $\ReE v>\tfrac12$
+\begin{equation}\label{eq:Qlog-mellin}
+  \int_0^{\infty}x^{v-1}Q_{\Lambda}(x)\dd x=G(v)\,\log\zeta(v+\tfrac12),\qquad
+  G(v):=\frac{\Gamma(v)}{\sqrt{2\pi}}\,\eta_{*}(v+\tfrac12)=\int_0^{\infty}y^{v-1}L(y)\dd y,
+\end{equation}
+and
+\begin{equation}\label{eq:Qlog-asym}
+  Q_{\Lambda}(x)\sim\frac{c_{\Lambda}}{\sqrt x\,\log(1/x)}\qquad(x\to0^{+}),\qquad
+  c_{\Lambda}:=G(\tfrac12)=\int_0^{\infty}\frac{L(y)}{\sqrt y}\,\dd y=\frac{\eta_{*}(1)}{\sqrt2}=0.4452017178\ldots
+\end{equation}
+\end{proposition}
+
+\begin{lemma}[Fourier transform of a logarithmic singularity]\label{lem:log-sing}
+Let $C\in\C$ and $\delta>0$. Let $g$ be continuous on $\R\setminus\{0\}$, bounded on $|t|\ge\delta$ and of class $C^{1}$ there, with $g'$ integrable on $|t|\ge\delta$. Assume that $h(t):=g(t)+C\Log(it)$ extends continuously to $t=0$ and has an integrable derivative on $0<|t|<\delta$ (on each side of $0$). Then, as $L\to+\infty$,
+\begin{equation}\label{eq:log-sing}
+  \int_{\R}g(t)e^{iLt}\dd t=\frac{2\pi C}{L}+o(L^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $\chi\in C_c^{\infty}(\R)$ with $\chi=1$ on $|t|\le\delta$ and $\chi=0$ on $|t|\ge2\delta$, and decompose
+\[
+  \int_{\R}g(t)e^{iLt}\dd t=\int_{\R}(1-\chi)g\,e^{iLt}\dd t+\int_{\R}\chi h\,e^{iLt}\dd t-C\int_{\R}\chi(t)\Log(it)\,e^{iLt}\dd t.
+\]
+The first two integrals are $o(L^{-1})$: for $f=(1-\chi)g$ and for $f=\chi h$ (the latter integrated over $(-\infty,0)$ and $(0,\infty)$ separately, the boundary terms at $t=0$ cancelling by the continuity of $h$), integration by parts gives $\int f e^{iLt}\dd t=-\frac1{iL}\int f'e^{iLt}\dd t$, the boundary terms at $\pm\infty$ vanish because $f$ has compact support, $f'$ is integrable ($f'=-\chi'g+(1-\chi)g'$ resp.\ $\chi'h+\chi h'$), and $\int f'e^{iLt}\dd t\to0$ by the Riemann--Lebesgue lemma.
+
+For the model integral, $\Log(it)=\log|t|+\frac{i\pi}{2}\operatorname{sgn}t$ for $t\ne0$, so its even part gives twice the integral over $(0,\infty)$ and its odd part gives $-\pi\int_0^{\infty}\chi(t)\sin(Lt)\dd t$. On $(0,\infty)$, two integrations by parts, the boundary terms vanishing since $\chi\log t\cdot t\to0$ as $t\to0$ and $\chi$ vanishes for large $t$, give
+\[
+  \int_0^{\infty}\chi(t)\log t\,\cos(Lt)\dd t=-\frac1L\int_0^{\infty}\frac{\chi(t)}{t}\sin(Lt)\dd t+O(L^{-2}),
+\]
+the remainder $-\frac1L\int_0^\infty\chi'(t)\log t\sin(Lt)\dd t$ being $O(L^{-2})$ because $\chi'\log t\in C_c^{\infty}(0,\infty)$. After the substitution $u=Lt$,
+\[
+  \int_0^{\infty}\frac{\chi(t)}{t}\sin(Lt)\dd t=\int_0^{\infty}\chi(u/L)\frac{\sin u}{u}\dd u\longrightarrow\int_0^{\infty}\frac{\sin u}{u}\dd u=\frac{\pi}{2},
+\]
+because $\int_{\delta L}^{\infty}(\chi(u/L)-1)\frac{\sin u}{u}\dd u\to0$ (one integration by parts, which gives $O((\delta L)^{-1})$). Hence $\int_0^{\infty}\chi\log t\cos(Lt)\dd t=-\frac{\pi}{2L}+o(L^{-1})$, and likewise
+$\int_0^{\infty}\chi(t)\sin(Lt)\dd t=\frac1L+o(L^{-1})$ (one integration by parts). Altogether
+\[
+  \int_{\R}\chi(t)\Log(it)e^{iLt}\dd t=2\Bigl(-\frac{\pi}{2L}\Bigr)-\pi\cdot\frac1L+o(L^{-1})=-\frac{2\pi}{L}+o(L^{-1}),
+\]
+which proves \eqref{eq:log-sing}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:logzeta}]
+\emph{(a) The Mellin identity.} By Lemma~\ref{lem:L-spectral} and Fubini's theorem, legitimate for $\sigma=\ReE v>0$ since $\sum_{m}m^{-\sigma-1/2}<\infty$,
+\begin{equation}\label{eq:L-mellin}
+  \int_0^{\infty}y^{v-1}L(y)\dd y=\frac1{\sqrt{2\pi}}\sum_{m\ge1}(-1)^{m-1}\frac{w(m)}{\sqrt m}\,\Gamma(v)m^{-v}=\frac{\Gamma(v)}{\sqrt{2\pi}}\,\eta_{*}(v+\tfrac12)=G(v).
+\end{equation}
+The series \eqref{eq:Qlog-def} converges absolutely because $L(y)\le e^{-y}$ (Theorem~\ref{thm:Q-mellin}), and for $\sigma>\tfrac12$ Fubini's theorem applies to it, since
+$\sum_{n}\frac{\Lambda(n)}{\log n}n^{-1/2}\int_0^{\infty}x^{\sigma-1}L(nx)\dd x=\Gamma(\sigma)G(\sigma)\sum_{n\ge2}\frac{\Lambda(n)}{\log n}n^{-\sigma-1/2}<\infty$, the sum being $\log\zeta(\sigma+\tfrac12)$. Hence
+\[
+  \int_0^{\infty}x^{v-1}Q_{\Lambda}(x)\dd x=G(v)\sum_{n\ge2}\frac{\Lambda(n)}{\log n}\,n^{-v-1/2},
+\]
+and, absolutely convergent for $\ReE(v+\tfrac12)>1$,
+\[
+  \sum_{n\ge2}\frac{\Lambda(n)}{\log n}\,n^{-s}=\sum_{p}\sum_{k\ge1}\frac1k\,p^{-ks}=\sum_{p}-\Log(1-p^{-s})=\Log\zeta(s),
+\]
+the series being positive for real $s>1$, so its sum is the real logarithm of $\zeta(s)$. This proves \eqref{eq:Qlog-mellin}, and the last equality in \eqref{eq:Qlog-asym} is \eqref{eq:L-mellin} at $v=\tfrac12$.
+
+\emph{(b) Inversion.} Write $\mathcal M(v):=G(v)\log\zeta(v+\tfrac12)$, holomorphic for $\ReE v>\tfrac12$. For $c>\tfrac12$, $\mathcal M(c+it)$ is integrable in $t$: by Stirling's formula $|\Gamma(c+it)|\le C_{c}e^{-\pi|t|/2}(1+|t|)^{c-1/2}$; $|\eta_{*}(c+\tfrac12+it)|\le\sum_{m}w(m)m^{-c-1/2}<\infty$; and for $\sigma>1$
+\begin{equation}\label{eq:logzeta-bound}
+  \bigl|\log\zeta(\sigma+it)\bigr|\le\sqrt2\,\log\zeta(\sigma),
+\end{equation}
+since both the real and the imaginary part of $\sum_{p,k}\frac1kp^{-k(\sigma+it)}=\sum_{p,k}\frac1kp^{-k\sigma}e^{-ikt\log p}$ are bounded by $\sum_{p,k}\frac1kp^{-k\sigma}=\log\zeta(\sigma)$. The function $Q_{\Lambda}$ is continuous and locally of bounded variation on $(0,\infty)$: its defining series and the series of termwise derivatives converge locally uniformly, the latter because $|L'(y)|=\frac{t}{(1+t)(1+3t+t^{2})}\le t\le e^{-y}$ for $t=W_{0}(e^{-1-y})$, so that $\sum_{n}\frac{\Lambda(n)}{\log n}n^{1/2}|L'(nx)|\le\sum_{n}\frac{\Lambda(n)}{\log n}n^{1/2}e^{-nx}<\infty$ locally uniformly in $x$. Hence Mellin inversion holds at every point:
+$Q_{\Lambda}(x)=\frac1{2\pi i}\int_{(c)}\mathcal M(v)x^{-v}\dd v$.
+
+\emph{(c) Shift of the contour to $\ReE v=\tfrac12$.} $\zeta$ has no zero in $\ReE s\ge1$ (Euler product for $\ReE s>1$; de la Vall\'ee Poussin on $\ReE s=1$, \cite[Ch.~XII]{Titchmarsh1986}), so the function $\log\zeta(s)=\sum_{p,k}\frac1kp^{-ks}$, holomorphic for $\ReE s>1$, extends analytically to a neighbourhood of every point $1+it$ with $t\ne0$. Let $0<\varepsilon<c$ and $T>0$. Cauchy's theorem on the rectangle with vertices $c\pm iT$, $\tfrac12+\varepsilon\pm iT$ expresses the integral over $(c)$ as the sum of the integrals over its other three sides. The integrals over the horizontal sides tend to $0$ as $T\to\infty$: on them $|x^{-v}|=x^{-\sigma}\le\max(x^{-c},x^{-1/2})$, $|G(\sigma+it)|\le C e^{-\pi|t|/2}(1+|t|)^{c-1/2}$ by Stirling's formula and $\sum_{m}m^{-1-\varepsilon}<\infty$, and $|\log\zeta(\sigma+\tfrac12\pm iT)|\le\sqrt2\log\zeta(1+\varepsilon)$ by \eqref{eq:logzeta-bound}. Letting then $\varepsilon\downarrow0$, the integral over $(\tfrac12+\varepsilon)$ tends to that over $(\tfrac12)$ by dominated convergence: for $|t|\ge1$ the integrand is dominated by an integrable function independent of $\varepsilon\in(0,1)$ ($\log\zeta(1+\varepsilon+it)$ being bounded by \eqref{eq:logzeta-bound} with $\sigma=1+\varepsilon\le2$), and for $|t|<1$ one has $\zeta(1+z)=\frac1z\bigl(1+O(z)\bigr)$ as $z\to0$, hence
+\begin{equation}\label{eq:logzeta-near}
+  \bigl|\log\zeta(1+\varepsilon+it)\bigr|\le-\log|t|+O(1),
+\end{equation}
+an integrable bound. Consequently
+\begin{equation}\label{eq:Qlog-fourier}
+  \sqrt x\,Q_{\Lambda}(x)=\frac1{2\pi}\int_{\R}g(t)\,e^{iLt}\dd t,\qquad
+  g(t):=G(\tfrac12+it)\,\log\zeta(1+it),\qquad L:=\log(1/x),
+\end{equation}
+the integral being absolutely convergent.
+
+\emph{(d) Application of Lemma~\ref{lem:log-sing}.} We take $C=c_{\Lambda}=G(\tfrac12)$ and any $\delta\in(0,1)$. For $|t|\ge\delta$, $g$ is continuously differentiable and $g'$ is integrable: $G(\tfrac12+it)$ and $G'(\tfrac12+it)$ are $O((1+|t|)^{j}e^{-\pi|t|/2})$ by Stirling's formula, while on $\ReE s\ge1$, $|t|\ge3$, the classical bounds $\bigl|\frac{\zeta'}{\zeta}(s)\bigr|\le C\log^{2}|t|$ and $|\log\zeta(1+it)|\le C\log^{2}|t|$ hold (\cite[Ch.~XII]{Titchmarsh1986}; the second follows from the first by integration in $\sigma$ from $2$ to $1$ and \eqref{eq:logzeta-bound}). Near $t=0$, the function $z\mapsto\log\zeta(1+z)+\Log z=\Log\bigl(z\,\zeta(1+z)\bigr)$ is analytic at $z=0$ and vanishes there, so
+\[
+  h(t)=g(t)+c_{\Lambda}\Log(it)=G(\tfrac12+it)\,\Log\bigl(it\,\zeta(1+it)\bigr)+\bigl(G(\tfrac12+it)-G(\tfrac12)\bigr)\Log(it)=O(t)+O\bigl(t\log|t|\bigr)
+\]
+extends continuously to $t=0$ with $h(0)=0$, and $h'(t)=O(\log|t|)$ on $0<|t|<\delta$. The lemma gives $\int_{\R}g(t)e^{iLt}\dd t=\frac{2\pi c_{\Lambda}}{L}+o(L^{-1})$, and \eqref{eq:Qlog-asym} follows from \eqref{eq:Qlog-fourier}.
+\end{proof}
+
+\begin{remark}[Status of Proposition~\ref{prop:logzeta}; comparison with the M\"obius variant]\label{rem:logzeta-status}
+Three weights applied to the same kernel $L$ give the same mechanism with three different Dirichlet series:
+\[
+  \sum_{n\ge1}\mu(n)n^{-1/2}L(nx)\ \longleftrightarrow\ \frac{G(v)}{\zeta(v+\frac12)},\qquad
+  \sum_{n\ge2}\Lambda(n)n^{-1/2}L(nx)\ \longleftrightarrow\ G(v)\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(v+\tfrac12),
+\]
+\[
+  Q_{\Lambda}(x)\ \longleftrightarrow\ G(v)\log\zeta(v+\tfrac12),
+\]
+the middle identity following by the proof of part (a) with $\sum_{n}\Lambda(n)n^{-s}=-\frac{\zeta'}{\zeta}(s)$. The rightmost singularity of the third transform is the logarithmic branch point at $v=\tfrac12$, and that of the second is the simple pole at $v=\tfrac12$ (of residue $c_{\Lambda}$, so $\sum_{n\ge2}\Lambda(n)n^{-1/2}L(nx)\sim c_{\Lambda}x^{-1/2}$ by the same argument with a residue in place of Lemma~\ref{lem:log-sing}); in both cases the leading term of the asymptotics is fixed by the pole of $\zeta$ at $s=1$ alone, and no information on the zeros of $\zeta$ enters, unlike for the M\"obius variant (Remark~\ref{rem:Q-status}). The zeros $\rho$ of $\zeta$ contribute to \eqref{eq:Qlog-fourier} only through the local behaviour of $\log\zeta(1+it)$ at the ordinates of $\rho$, where it is bounded, and they do not appear in \eqref{eq:Qlog-asym}. No conclusion about the zeros is drawn.
+\end{remark}
+
+\begin{numericalobservation}[The weight $\Lambda(n)/\log n$]\label{num:logzeta}
+(\texttt{numerics/inv\_L6\_logzeta.py}; von Mangoldt sieve to $2\cdot10^{6}$, $w(n)$ by the recurrence $w(n+1)=w(n)e^{-1}(1+\frac1n)^{n+1/2}$, $L$ by vectorised Halley iteration.) The identity \eqref{eq:Qlog-mellin} is confirmed with relative error $1.1\cdot10^{-6}$ at $v=1.3$ (limited by the truncation of $\eta_{*}$), $6.5\cdot10^{-8}$ at $v=1.5$, $5.3\cdot10^{-11}$ at $v=2$ and $2.1\cdot10^{-14}$ at $v=3$. For $x=10^{-1},10^{-2},10^{-3},10^{-4}$ the product $Q_{\Lambda}(x)\sqrt x\log(1/x)$ equals $0.395$, $0.639$, $0.653$, $0.609$: it rises to a maximum near $x\approx3\cdot10^{-3}$ and then decreases towards $c_{\Lambda}=0.4452\ldots$; the slow convergence has the same origin as in $\sum_{p\le N}p^{-1/2}\sim\mathrm{li}(\sqrt N)$, whose ratio to $2\sqrt N/\log N$ is $1+O(1/\log N)$. The direct check $\int_0^{\infty}L(y)y^{-1/2}\dd y=0.4452017178\ldots=\eta_{*}(1)/\sqrt2$ (\texttt{mpmath}, 25 digits) agrees to the truncation error of $\eta_{*}(1)$.
+\end{numericalobservation}
+
 \begin{table}[h]
 \centering\footnotesize
 \begin{tabular}{@{}p{0.44\textwidth}p{0.50\textwidth}@{}}

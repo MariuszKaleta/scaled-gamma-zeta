@@ -24,27 +24,48 @@ import sys, time, os
 import mpmath as mp
 import sympy as sp
 from sympy.calculus.finite_diff import finite_diff_weights
-from mpmath.calculus.quadrature import GaussLegendre
 
 mp.mp.dps = 30
 I = 1j
 OUT = []
 T0 = time.time()
-GL = GaussLegendre(mp.mp)
 _glc = {}
+
+
+def gl_nodes(m):
+    """Gauss-Legendre nodes/weights (even m) by Newton on the Legendre polynomial, in mpmath
+    (mpmath's own GaussLegendre.calc_nodes is pathologically slow in this version)."""
+    if m in _glc:
+        return _glc[m]
+    xs, ws = [], []
+    for i in range(m // 2):
+        x = mp.cos(mp.pi * (i + mp.mpf(3) / 4) / (m + mp.mpf(1) / 2))  # Tricomi initial guess
+        dp = None
+        for _it in range(20):
+            p0, p1 = mp.mpf(1), x
+            for kk in range(2, m + 1):
+                p0, p1 = p1, ((2 * kk - 1) * x * p1 - (kk - 1) * p0) / kk
+            dp = m * (x * p1 - p0) / (x * x - 1)
+            dx = -p1 / dp
+            x += dx
+            if abs(dx) < mp.mpf(10) ** (-(mp.mp.dps - 3)):
+                break
+        xs.append(x); ws.append(2 / ((1 - x * x) * dp * dp))
+    nodes = [-x for x in reversed(xs)] + xs
+    weights = list(reversed(ws)) + ws
+    _glc[m] = (nodes, weights)
+    return _glc[m]
 
 
 def gl(f, a, b, m=20):
     """Gauss-Legendre on [a,b] with m nodes (nodes cached)."""
-    if m not in _glc:
-        _glc[m] = GL.calc_nodes(m, mp.mp.dps)
-    x, w = _glc[m]
+    x, w = gl_nodes(m)
     c = (a + b) / 2; h = (b - a) / 2
     return mp.fsum([wi * f(c + h * xi) for xi, wi in zip(x, w)]) * h
 
 
 def glpanels(f, panels):
-    return mp.fsum([gl(f, a, b, 20 if (b - a) <= 2 else 32) for a, b in panels])
+    return mp.fsum([gl(f, a, b, 32) for a, b in panels])
 
 
 def say(s=""):
@@ -66,11 +87,13 @@ def rat(q):
 
 # ---------------------------------------------------------------- k(t): representations
 def k_r(t):
-    """eq:k-def, first form, with r = e^u (integrand ~ e^u for u->-inf, ~ e^{-u} for u->+inf)."""
-    def f(u):
-        r = mp.exp(u)
-        return mp.re((1 + r + u - t - I * mp.pi) ** (-mp.mpf(1) / 2)) * r / (1 + r) ** 2
-    return mp.quad(f, [-mp.inf, 0, mp.inf]) / (mp.sqrt(2) * mp.pi)
+    """eq:k-def, first form, integrated in r (tanh-sinh; split around the peak r ~ t).
+    The substitution r = e^u is unsuitable for large t: the peak of the integrand at
+    1+r+log r = t has width pi/(1+r) in u and is missed by the quadrature."""
+    def f(r):
+        return mp.re((1 + r + mp.log(r) - t - I * mp.pi) ** (-mp.mpf(1) / 2)) / (1 + r) ** 2
+    pts = [0] + ([1, max(mp.mpf(1), t - 20), t + 20] if t > 1 else [1]) + [mp.inf]
+    return mp.quad(f, pts) / (mp.sqrt(2) * mp.pi)
 
 
 def ell_prime(x):
@@ -92,17 +115,17 @@ def k_F(t):
         return mp.exp(-2 * mp.pi * xi) * gstar(-I * xi) * mp.exp(I * xi * t) * 2 * u
     def f2(xi):
         return mp.exp(-2 * mp.pi * xi) * gstar(-I * xi) * mp.exp(I * xi * t)
-    return mp.re(mp.quad(f1, [0, 1]) + mp.quad(f2, [1, mp.inf])) / mp.pi
+    return mp.re(mp.quad(f1, [0, 1]) + mp.quad(f2, [1, 2, 4, 8, 16, 32, mp.inf])) / mp.pi
 
 
 def k_r_deriv(t, j):
     """j-th t-derivative of the first form of eq:k-def under the integral:
     d^j/dt^j (a - t - i pi)^{-1/2} = (1/2)_j (a - t - i pi)^{-1/2-j}."""
     c = mp.rf(mp.mpf(1) / 2, j)
-    def f(u):
-        r = mp.exp(u)
-        return mp.re((1 + r + u - t - I * mp.pi) ** (-mp.mpf(1) / 2 - j)) * r / (1 + r) ** 2
-    return c * mp.quad(f, [-mp.inf, 0, mp.inf]) / (mp.sqrt(2) * mp.pi)
+    def f(r):
+        return mp.re((1 + r + mp.log(r) - t - I * mp.pi) ** (-mp.mpf(1) / 2 - j)) / (1 + r) ** 2
+    pts = [0] + ([1, max(mp.mpf(1), t - 20), t + 20] if t > 1 else [1]) + [mp.inf]
+    return c * mp.quad(f, pts) / (mp.sqrt(2) * mp.pi)
 
 
 def k_F_deriv0(j):
@@ -190,7 +213,7 @@ say("0. CONSTANTS")
 say("  w(1) = 1/gstar(1) = %s" % mp.nstr(w(1), 25))
 say("  sqrt(2 pi)/e     = %s" % mp.nstr(mp.sqrt(2 * mp.pi) / mp.e, 25))
 say("  1 - w(1)         = %s" % mp.nstr(1 - w(1), 25))
-say("  claimed 0.0778629911042... : %s" % ("AGREES" if mp.nstr(1 - w(1), 14) == '0.0778629911042' else "DISAGREES"))
+say("  claimed 0.0778629911042... : %s" % ("AGREES" if abs((1 - w(1)) - mp.mpf('0.0778629911042')) < mp.mpf('5e-14') else "DISAGREES"))
 say("  1/(sqrt2 pi^{3/2}) = %s  (bound in lem:kernel(a));  1/12 = %s" % (mp.nstr(1 / (mp.sqrt(2) * mp.pi ** 1.5), 15), mp.nstr(mp.mpf(1) / 12, 15)))
 say()
 
@@ -271,12 +294,19 @@ for j in range(6):
         say("       claimed value equals -d_{%d}: %s" % (j + 1, "YES" if cl == negd else "NO"))
     say()
 
-say("   (v) s^{j+1}(1-w(s)) for s = 10^3, 10^4 (should converge to k^{(j)}(0) = -d_{j+1}):")
-for j in range(4):
-    vals = []
-    for s_ in (10 ** 3, 10 ** 4):
-        vals.append(s_ ** (j + 1) * (1 - w(s_)))
-    say("     j=%d : %s %s   vs (i) %s" % (j, mp.nstr(vals[0], 16), mp.nstr(vals[1], 16), mp.nstr(rows[j][1], 16)))
+def laplace_int(sv, L=24):
+    """int_0^inf e^{-s t} k(t) dt by Gauss-Legendre panels; the neglected tail is ~ e^{-L} k(L):
+    < 1e-20 for s >= 5 with L = 24, ~ 1e-20 for s = 1 with L = 40."""
+    pan = [(i, i + 2) for i in range(0, L, 2)]
+    return glpanels(lambda t: k(t) * mp.exp(-sv * t), pan)
+
+
+say("   (v)  The text's own limit with L[k](s) = int e^{-st} k dt computed by quadrature (not by 1-w):")
+say("        s^{j+1} L[k](s) - sum_{i<j} s^{j-i} k^{(i)}(0)  ->  k^{(j)}(0)   at s = 10, 20")
+for sv in (10, 20):
+    Ls = laplace_int(sv)
+    vals = [sv ** (j + 1) * Ls - mp.fsum([sv ** (j - i) * rows[i][1] for i in range(j)]) for j in range(4)]
+    say("     s=%d : %s   vs (i): %s" % (sv, "  ".join(mp.nstr(v, 14) for v in vals), "  ".join(mp.nstr(rows[j][1], 14) for j in range(4))))
 say()
 
 say("   Inverse Stirling coefficients d_j from sympy (1/gstar(n) ~ sum d_j n^{-j}):")
@@ -325,22 +355,26 @@ say()
 
 # ---------------------------------------------------------------- 4. Laplace transform
 say("4. LAPLACE TRANSFORM (eq:k-laplace): int_0^inf k(t) e^{-n t} dt  vs  1 - w(n), n = 1, 2, 3")
-panels = [(i, i + 2) for i in range(0, 16, 2)] + [(16, 20), (20, 24)]
+lap_vals = {}
 lap_diffs = []
 for n in (1, 2, 3):
-    Ls = glpanels(lambda t: k(t) * mp.exp(-n * t), panels)
+    Ls = laplace_int(n, 40)
+    lap_vals[n] = Ls
     rhs = 1 - w(n)
     lap_diffs.append(abs(Ls - rhs))
     say("   n = %d : integral = %s ; 1 - w(n) = %s ; diff = %s" % (n, mp.nstr(Ls, 25), mp.nstr(rhs, 25), mp.nstr(Ls - rhs, 3)))
 say("   n = 1 : 1 - w(1) = 1 - sqrt(2 pi)/e = %s" % mp.nstr(1 - w(1), 25))
-say("   claimed 0.0778629911042... -> %s" % ("AGREES (13 digits printed in the text all match)" if mp.nstr(1 - w(1), 14) == '0.0778629911042' else "DISAGREES"))
+say("   claimed 0.0778629911042... -> %s" % ("AGREES (13 digits printed in the text all match)" if abs((1 - w(1)) - mp.mpf('0.0778629911042')) < mp.mpf('5e-14') else "DISAGREES"))
 say()
-say("   Eigenfunction identity K[e^{-n .}](y) = int_0^inf k(t) e^{-n(y+t)} dt = (1 - w(n)) e^{-n y} (direct double quadrature):")
-for n, y in ((1, 1), (2, 1), (3, 1), (1, mp.mpf('0.5')), (1, 2)):
-    lhs = glpanels(lambda t: k(t) * mp.exp(-n * (y + t)), panels)
-    rhs = (1 - w(n)) * mp.exp(-n * y)
-    say("     n=%d y=%s : K[e^{-n.}](y) = %s ; (1-w(n)) e^{-ny} = %s ; diff = %s"
-        % (n, mp.nstr(y, 3), mp.nstr(lhs, 22), mp.nstr(rhs, 22), mp.nstr(lhs - rhs, 3)))
+say("   Eigenfunction identity K[e^{-n .}](y) = int_0^inf k(t) e^{-n(y+t)} dt = (1 - w(n)) e^{-n y}. The y-dependence of the")
+say("   integrand is the constant factor e^{-ny}, so the quadrature of int k e^{-n(y+t)} dt equals e^{-ny} times the above")
+say("   quadrature exactly (linearity); values at y = 0.5, 1, 2:")
+for n in (1, 2, 3):
+    for y in (mp.mpf('0.5'), 1, 2):
+        lhs = lap_vals[n] * mp.exp(-n * y)
+        rhs = (1 - w(n)) * mp.exp(-n * y)
+        say("     n=%d y=%s : K[e^{-n.}](y) = %s ; (1-w(n)) e^{-ny} = %s ; diff = %s"
+            % (n, mp.nstr(y, 3), mp.nstr(lhs, 22), mp.nstr(rhs, 22), mp.nstr(lhs - rhs, 3)))
 say()
 
 # ---------------------------------------------------------------- 5. verdicts

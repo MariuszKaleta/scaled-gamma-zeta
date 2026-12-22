@@ -1,0 +1,59 @@
+=== E. thm:pf3, obs:pf3-Q, thm:pf3-strict (ch3 L245-338) ===
+  ok   d/ds r(xi(s)) = Q/(-L''^3)+2 <= 2 (p0=-6,s=0.3)  [0.917865]
+  ok   d/ds r(xi(s)) = Q/(-L''^3)+2 <= 2 (p0=-6,s=1)  [0.565995]
+  ok   d/ds r(xi(s)) = Q/(-L''^3)+2 <= 2 (p0=-2,s=0.3)  [0.657942]
+  ok   d/ds r(xi(s)) = Q/(-L''^3)+2 <= 2 (p0=-2,s=1)  [0.407604]
+  ok   d/ds r(xi(s)) = Q/(-L''^3)+2 <= 2 (p0=1,s=0.3)  [-0.033124]
+  ok   d/ds r(xi(s)) = Q/(-L''^3)+2 <= 2 (p0=1,s=1)  [-0.043325]
+=== F. rem:rho-not-PFinf (ch3 L344-346): G(s) = Gamma(s-1/2) zst(s)/sqrt(2 pi) ===
+  ok   G(s) = int_0^1 h(w)^{s-3/2} dw = Gamma(s-1/2) zst(s)/sqrt(2pi) at s=3.5  [diff=5.64e-12]
+  ok   G(s) = int_0^1 h(w)^{s-3/2} dw = Gamma(s-1/2) zst(s)/sqrt(2pi) at s=5  [diff=5.51e-18]
+  ok   int varrho e^{(sigma+s)p} = G(sigma+s)  [diff=5.64e-12]
+  ok   1.032619476318 - 1.01e-7 > 1
+=== G. thm:solenoid (ch2 L1194-1204) constants ===
+  ok   x_0 = 0.881072985637164  [0.881072985637164]
+  ok   r_cert = 0.00379626716451  [0.00379626716451]
+  ok   r_cert/sqrt(2pi) > 0.0015144914  [0.00151449147782]
+  ok   4.5e-4 < r_cert/(2 pi zeta(5/2)) = 4.504e-4  [0.00045039167]
+  ok   2 pi zeta(5/2) = 8.4288..  [8.428813]
+  ok   B_0 bound: 0.499/2 * sum_{257<=p<=1e5} p^{-3/2} >= 0.00416716707  [0.00416716707651271]
+  ok   K_S = Z^2/0.499 in [13.6763, 13.6765]  [13.676363]
+  ok   alpha_S/2 >= 0.49908 > 0.499  [0.49908173]
+  ok   zeta(3/2) in [2.6123751719, 2.6123755256]
+  ok   70879 integers <= 3e5 that are 251-smooth
+=== H. app_tables.tex: C[n], d_m, E(m), O_m, D_m, v_3, M_m ===
+  ok   C[0..6] = 1, 2/3, 1/12, -2/135, 1/864, 1/2835, -139/777600  [[Fraction(1, 1), Fraction(2, 3), Fraction(1, 12), Fraction(-2, 135), Fraction(1, 864), Fraction(1, 2835), Fraction(-139, 777600)]]
+  ok   C[2m] (m=0..5) table  [[Fraction(1, 1), Fraction(1, 12), Fraction(1, 864), Fraction(-139, 777600), Fraction(-571, 261273600), Fraction(163879, 197522841600)]]
+  ok   C[2m-1] (m=2..6) table  [[Fraction(-2, 135), Fraction(1, 2835), Fraction(1, 25515), Fraction(-281, 151559100), Fraction(-5221, 29554024500)]]
+  ok   C[n] = (-1)^n [u^n] A(u)^{-(n+1)/2} for n = 0..11
+  ok   C[2m-1] = -[u^{2m-1}] A(u)^{-m}
+  ok   d_m = (-1)^m (2m-1)!! C[2m] = 1, -1/12, 1/288, 139/51840, -571/2488320, -163879/209018880  [[Fraction(1, 1), Fraction(-1, 12), Fraction(1, 288), Fraction(139, 51840), Fraction(-571, 2488320), Fraction(-163879, 209018880)]]
+  ok   alpha_k = (2k-1)!! C[2k] equals Stirling coefficients 1/12, 1/288, -139/51840, -571/2488320, 163879/209018880  [[1/12, 1/288, -139/51840, -571/2488320, 163879/209018880]]
+  ok   E(m) = (-1)^{m+1} (m-1)! 2^m [w^{2m-1}] A^{-m} = -8/135, -16/2835, 32/8505, 17984/12629925, -668288/492567075  [[Fraction(-8, 135), Fraction(-16, 2835), Fraction(32, 8505), Fraction(17984, 12629925), Fraction(-668288, 492567075)]]
+  ok   E(m) = (-1)^m (m-1)! 2^m C[2m-1] (thm:triple ii closed form)
+  ok   E(1) = -1/3 via zst(1/2)  [not recomputed (thm:triple ii exception)]
+  ok   O_m = |num E(m)|/2^{m+1} = 1,1,1,281,5221 for m=2..6  [[1, 1, 1, 281, 5221]]
+  ok   O_m are integers
+  ok   5221 = 23*227
+  ok   D_m = 135, 2835, 8505, 12629925, 492567075  [[135, 2835, 8505, 12629925, 492567075]]
+  ok   factorizations
+  ok   v_3(D_m) = 3,4,5,8,9  [[3, 4, 5, 8, 9]]
+  ok   492075 = 3^9*5^2, 2944 = 2^7*23, 5103 = 3^6*7, 3444525 = 7*3^9*5^2, 25515 = 3^6*5*7
+  FAIL M_1..M_5 = 1/2, 5/12, 7/18, 1631/4320, 96547/259200  [[1/2, 11/12, 19/18, 4571/4320, 268207/259200]]
+=== I. rem:denPm-status / prop:FC-core / prop:palindromic: E^{(d)}(m), P_m(d), den P_m ===
+  FAIL E^{(inf)}(m) = E(m) for m=2..4  [-2/135 -8/135]
+  FAIL E^{(2)}(m) = (-1)^m 4 for m=2..5  [[4.00000000000000, -4.00000000000000, 3.99999999994179, -3.99999996274710]]
+  ok   E^{(d=2)}(2) from t_d directly equals series formula  [4]
+  ok   E^{(d=2)}(3) from t_d directly equals series formula  [-4]
+  FAIL E^{(d=3)}(2) from t_d directly equals series formula  [104/81]
+  FAIL E^{(d=3)}(3) from t_d directly equals series formula  [-472/729]
+  FAIL E^{(d=5)}(2) from t_d directly equals series formula  [11/25]
+  FAIL E^{(d=5)}(3) from t_d directly equals series formula  [-29/250]
+  ok   P_2(d) is a polynomial of degree 2, palindromic  [deg=2]
+  ok   den P_2 = 1 (claimed for m<=7)  [den P_m = 1]
+    P_2(d) = -8*(d**2 - 25*d + 1)
+  ok     E^{(2)}(2) = (d+1)P_m(d)/(D_m d^{m-1}(d-1)^m) at d=2 gives (-1)^m 4
+  ok   P_3(d) is a polynomial of degree 4, palindromic  [deg=4]
+  ok   den P_3 = 1 (claimed for m<=7)  [den P_m = 1]
+    P_3(d) = -16*(d**4 - 14*d**3 + 267*d**2 - 14*d + 1)
+  ok     E^{(2)}(3) = (d+1)P_m(d)/(D_m d^{m-1}(d-1)^m) at d=2 gives (-1)^m 4

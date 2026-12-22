@@ -1,0 +1,193 @@
+v05_kernel.py -- audit of Lemma lem:kernel (c),(d) and prop:recurrence (eq:contraction)
+mpmath dps = 30, sympy 1.13.1, mpmath 1.3.0
+Started: 2026-12-22 01:29:34
+
+QUOTED DEFINITIONS (ch1_master.tex / ch2_zst.tex)
+  eq:gstar        gstar(s) := e^s s^{1/2-s} Gamma(s)/sqrt(2 pi)
+  sec:kernel      w(s) := 1/gstar(s)
+  eq:k-def        k(t) := (1/(sqrt2 pi)) int_0^inf Re[(1+r+log r - t - i pi)^{-1/2}] dr/(1+r)^2
+                         = (1/(sqrt2 pi)) int_R ell'(x) Re[(x - t - i pi)^{-1/2}] dx
+  eq:k-fourier    k(t) = (1/pi) Re int_0^inf e^{-2 pi xi} gstar(-i xi) e^{i xi t} dxi   (t >= 0)
+  eq:k-laplace    int_0^inf e^{-st} k(t) dt = 1 - w(s),  'whence'  int_0^inf k(t) dt = 1
+  eq:k-derivatives k^{(j)}(0) = -d_{j+1} (j>=0); explicitly k(0)=1/12, k'(0)=-1/288,
+                   k''(0)=-139/51840, k'''(0)=571/2488320
+  ch2 (d_j)       1/gstar(n) ~ 1 - 1/(12n) + 1/(288 n^2) + 139/(51840 n^3) - 571/(2488320 n^4) + ...
+  eq:contraction  ||K||_{y0} <= int k e^{-y0 t} dt = 1 - w(y0) < 1,  ||K||_1 = 1 - w(1) = 1 - sqrt(2 pi)/e
+                  = 0.0778629911042...  (with equality for y0 = 1)
+  proof prop:recurrence: 'Since k >= 0 and int_0^inf k dt = 1, K may be applied term by term ...'
+
+NOTE on the two 'norms': ||K||_1 in eq:contraction is the operator norm of K on the weighted
+sup-norm ||f||_{y0} = sup e^y |f(y)|, equal to int_0^inf k(t) e^{-t} dt = 1 - w(1) = 1 - sqrt(2 pi)/e;
+it is NOT int_0^inf k dt. The statements 'int k = 1' and '||K||_1 = 1 - sqrt(2pi)/e' are
+therefore not in contradiction (both are checked numerically below).
+
+0. CONSTANTS
+  w(1) = 1/gstar(1) = 0.9221370088957891168791517
+  sqrt(2 pi)/e     = 0.9221370088957891168791517
+  1 - w(1)         = 0.07786299110421088312084825
+  claimed 0.0778629911042... : AGREES
+  1/(sqrt2 pi^{3/2}) = 0.126987271868482  (bound in lem:kernel(a));  1/12 = 0.0833333333333333
+
+1. THE KERNEL k(t): eq:k-def (r-form), eq:k-def (x-form), eq:k-fourier
+        t                   k_r(t)                   k_x(t)                   k_F(t)      k_r-k_x      k_r-k_F
+        0 0.0833333333333333333333333 0.08333318311643017870368 0.0833333333333333333333333       1.5e-7          0.0
+      0.5 0.0812688479159826254922865 0.0812686976968257245968934 0.0812688479159826254922865       1.5e-7          0.0
+        1 0.0785899880328071592620115 0.0785898378113963913433829 0.0785899880328071592620115       1.5e-7          0.0
+        2 0.0717897181244173102494983 0.0717895678984984459649392 0.0717897181244173102494983       1.5e-7    -1.23e-32
+        5 0.0485105622614069602297912 0.0485104120219609074459767 0.0485105622614069602297912       1.5e-7    -1.23e-32
+       10 0.0242888943858921493363334 0.0242887441238911120731067 0.0242888943858921493363334       1.5e-7    -6.16e-33
+       30 0.00491516417110619552444434 0.00491501381876412390672018 0.00491516417110619552444434       1.5e-7     -7.7e-34
+   [x-form integrated over [-70, 10^4]: ell'(x) = r/(1+r)^3 with r = W_0(e^{x-1}) ~ x decays like x^-2,
+    not exponentially, so a short x-range underestimates k (truncation at x=70 gives k(0)=0.08306 instead of 1/12).]
+   tail check (Thm thm:k-tail): k(t) t^{3/2} -> 1/sqrt2 = 0.7071067812
+     t = 100 : k(t) = 0.000753409475115 ; k(t) t^{3/2} = 0.753409475115
+     t = 400 : k(t) = 9.02988136353e-5 ; k(t) t^{3/2} = 0.722390509082
+
+   On t in [0, 20] (step 0.1): min k = 0.00916823647555 at t = 20.0 ; max k = 0.0833333333333 at t = 0 -> k > 0 and
+   k(t) <= 1/(sqrt2 pi^{3/2}) = 0.126987271868  [lem:kernel(a)]: OK
+
+2. DERIVATIVES k^{(j)}(0), j = 0..5
+   (i)  eq:k-def (r-form) differentiated under the integral sign (tanh-sinh quadrature)
+   (ii) eq:k-fourier differentiated under the integral sign (tanh-sinh quadrature)
+   (iii) central finite differences of k_r (17-point stencil) + Richardson in h^2
+   (iv) sympy: [z^{j+1}] (1 - w(1/z)) from log gstar(1/z) = sum B_{2k} z^{2k-1}/(2k(2k-1)),  w = exp(-.)
+   (v)  Watson-type check of the Laplace transform: s^{j+1} int e^{-st}k(t)dt = s^{j+1}(1-w(s)) -> k^{(j)}(0)
+
+   j = 0
+     (i)   0.083333333333333333333333333
+     (ii)  0.083333333333333333333333333   diff (i)-(ii) = 0.0
+     (iii) h=0.8: 0.0833333333333333333 ; h=0.4: 0.0833333333333333333 ; h=0.2: 0.0833333333333333333 ; h=0.1: 0.0833333333333333333
+           Richardson: 0.083333333333333333333333333   diff (i)-(iii) = 0.0
+     (iv)   -d_{1} = -(-1/12) = 1/12
+           diff (i) - (-d_{1}) = 0.0
+     CLAIMED k^{(0)}(0) = 1/12 = 0.083333333333333333333333333 : diff (i) - claimed = 0.0  -> VERIFIED
+       claimed value equals -d_{1}: YES
+
+   j = 1
+     (i)   -0.0034722222222222222222222222
+     (ii)  -0.0034722222222222222222222222   diff (i)-(ii) = 0.0
+     (iii) h=0.8: -0.00347222202691807568 ; h=0.4: -0.00347222222220731427 ; h=0.2: -0.00347222222222222185 ; h=0.1: -0.00347222222222222222
+           Richardson: -0.0034722222222906710351122922   diff (i)-(iii) = 6.84e-14
+     (iv)   -d_{2} = -(1/288) = -1/288
+           diff (i) - (-d_{2}) = 0.0
+     CLAIMED k^{(1)}(0) = -1/288 = -0.0034722222222222222222222222 : diff (i) - claimed = 0.0  -> VERIFIED
+       claimed value equals -d_{2}: YES
+
+   j = 2
+     (i)   -0.0026813271604938271604938272
+     (ii)  -0.0026813271604938271604938272   diff (i)-(ii) = 7.7e-34
+     (iii) h=0.8: -0.00268132559506593265 ; h=0.4: -0.00268132716035232588 ; h=0.2: -0.00268132716049382338 ; h=0.1: -0.00268132716049382716
+           Richardson: -0.0026813271610418154750374157   diff (i)-(iii) = 5.48e-13
+     (iv)   -d_{3} = -(139/51840) = -139/51840
+           diff (i) - (-d_{3}) = 3.85e-34
+     CLAIMED k^{(2)}(0) = -139/51840 = -0.0026813271604938271604938272 : diff (i) - claimed = 3.85e-34  -> VERIFIED
+       claimed value equals -d_{3}: YES
+
+   j = 3
+     (i)   0.00022947209362139917695473251
+     (ii)  0.00022947209362139917695473251   diff (i)-(ii) = -7.22e-35
+     (iii) h=0.8: 0.000229469271136261467 ; h=0.4: 0.00022947209276548834 ; h=0.2: 0.000229472093621312904 ; h=0.1: 0.000229472093621399171
+           Richardson: 0.00022947209459166533338495654   diff (i)-(iii) = -9.7e-13
+     (iv)   -d_{4} = -(-571/2488320) = 571/2488320
+           diff (i) - (-d_{4}) = -4.81e-35
+     CLAIMED k^{(3)}(0) = 571/2488320 = 0.00022947209362139917695473251 : diff (i) - claimed = -4.81e-35  -> VERIFIED
+       claimed value equals -d_{4}: YES
+
+   j = 4
+     (i)   0.00078403922172006662747403488
+     (ii)  0.00078403922172006662747403488   diff (i)-(ii) = -9.63e-35
+     (iii) h=0.8: 0.000783993913263955887 ; h=0.4: 0.000784039205467137428 ; h=0.2: 0.000784039221718331738 ; h=0.1: 0.000784039221720066504
+           Richardson: 0.00078403923722113937724538288   diff (i)-(iii) = -1.55e-11
+     (iv)   -d_{5} = -(-163879/209018880) = 163879/209018880
+           diff (i) - (-d_{5}) = 0.0
+
+   j = 5
+     (i)   -0.000069728137583658577742939883
+     (ii)  -0.000069728137583658577742939883   diff (i)-(ii) = 1.2e-35
+     (iii) h=0.8: -0.0000696910974278209136 ; h=0.4: -0.0000697280934805306601 ; h=0.2: -0.0000697281375659617907 ; h=0.1: -0.0000697281375836536407
+           Richardson: -0.000069728149350592388083156377   diff (i)-(iii) = 1.18e-11
+     (iv)   -d_{6} = -(5246819/75246796800) = -5246819/75246796800
+           diff (i) - (-d_{6}) = 0.0
+
+   (v)  The text's own limit with L[k](s) = int e^{-st} k dt computed by quadrature (not by 1-w):
+        s^{j+1} L[k](s) - sum_{i<j} s^{j-i} k^{(i)}(0)  ->  k^{(j)}(0)   at s = 10, 20
+     s=10 : 0.082959604439385  -0.003737288939482  -0.0026506671725974  0.00030659987896378   vs (i): 0.083333333333333  -0.0034722222222222  -0.0026813271604938  0.0002294720936214
+     s=20 : 0.083153052457608  -0.0036056175145056  -0.002667905845667  0.0002684262965363   vs (i): 0.083333333333333  -0.0034722222222222  -0.0026813271604938  0.0002294720936214
+
+   Inverse Stirling coefficients d_j from sympy (1/gstar(n) ~ sum d_j n^{-j}):
+     d_0 = 1
+     d_1 = -1/12
+     d_2 = 1/288
+     d_3 = 139/51840
+     d_4 = -571/2488320
+     d_5 = -163879/209018880
+     d_6 = 5246819/75246796800
+     d_7 = 534703531/902961561600
+   Text (ch2): d_1=-1/12, d_2=1/288, d_3=139/51840, d_4=-571/2488320 : AGREE
+   sign law sgn(d_j) = (-1)^{floor(j/2)+1} for j=1..7: OK
+   => sign pattern of k^{(j)}(0) = -d_{j+1}, j=0..5: +, -, -, +, +, -
+
+   Sanity check of d_j: w(s) = 1/gstar(s) vs sum_{j<=4} d_j s^{-j}
+     s=100: w(s) = 0.9991670165678430001681 ; 4-term appr. = 0.9991670165679213284465 ; diff = -7.83e-14 ; -d_5 s^-5 = 7.84e-14
+     s=1000: w(s) = 0.9999166701415699857933 ; 4-term appr. = 0.9999166701415699865773 ; diff = -7.84e-19 ; -d_5 s^-5 = 7.84e-19
+
+3. INTEGRALS int_0^inf k dt  and  int_0^inf |k| dt
+   (a) Closed 1-D form: integrating eq:k-def in t first gives
+       int_0^inf k dt = (sqrt2/pi) int_0^inf Re sqrt(1+r+log r - i pi) dr/(1+r)^2 .
+       value = 1.0 ;  value - 1 = 1.97e-31
+   (b) Partial integrals I(L) = int_0^L k dt (Gauss-Legendre panels) + asymptotic tail T(L) = int_L^inf k,
+       the tail being re-derived here from L[T](s) = w(s)/s (Tauberian term-by-term inversion, order 6).
+       order-1 tail re-derived here = sqrt(2)/sqrt(tt) + sqrt(2)*log(tt)/(2*tt**(3/2)) - sqrt(2)/(2*tt**(3/2)) + sqrt(2)*log(2)/tt**(3/2)
+       identical to eq:tail-T (sqrt2 t^-1/2 + (1/sqrt2) t^-3/2 (log t + 2 log 2 - 1)): YES
+        L                       I(L)           I(L) + T_asym(L)                  (I+T) - 1
+        8 0.454545109438351930394626  1.00077961485919747454259                    0.00078
+       16 0.615707123291705801432482   1.0000066757549379806322                    6.68e-6
+       32 0.735222795408288422488864  1.00000000005493042608793                   5.49e-11
+   (I(L) + T(L)) -> 1 with the expected rate O(L^{-N-5/2} log^{N+2} L): total mass = 1.
+   int_0^inf |k| dt = int_0^inf k dt since k > 0 on [0,20] (grid above) and k ~ t^{-3/2}/sqrt2 > 0 at infinity.
+   Compared with 1 - sqrt(2 pi)/e = 0.0778629911042109 : this is NOT the total mass; it is int_0^inf k e^{-t} dt = ||K||_1 (section 4).
+
+4. LAPLACE TRANSFORM (eq:k-laplace): int_0^inf k(t) e^{-n t} dt  vs  1 - w(n), n = 1, 2, 3
+   n = 1 : integral = 0.07786299110421088310800815 ; 1 - w(n) = 0.07786299110421088312084825 ; diff = -1.28e-20
+   n = 2 : integral = 0.04049782425550842105570799 ; 1 - w(n) = 0.04049782425550842105570799 ; diff = -3.21e-29
+   n = 3 : integral = 0.02729840144235600073121768 ; 1 - w(n) = 0.02729840144235600073121768 ; diff = -2.79e-29
+   n = 1 : 1 - w(1) = 1 - sqrt(2 pi)/e = 0.07786299110421088312084825
+   claimed 0.0778629911042... -> AGREES (13 digits printed in the text all match)
+
+   Eigenfunction identity K[e^{-n .}](y) = int_0^inf k(t) e^{-n(y+t)} dt = (1 - w(n)) e^{-n y}. The y-dependence of the
+   integrand is the constant factor e^{-ny}, so the quadrature of int k e^{-n(y+t)} dt equals e^{-ny} times the above
+   quadrature exactly (linearity); values at y = 0.5, 1, 2:
+     n=1 y=0.5 : K[e^{-n.}](y) = 0.0472262913616359345291 ; (1-w(n)) e^{-ny} = 0.04722629136163593453689 ; diff = -7.79e-21
+     n=1 y=1 : K[e^{-n.}](y) = 0.02864419365535408438517 ; (1-w(n)) e^{-ny} = 0.02864419365535408438989 ; diff = -4.72e-21
+     n=1 y=2 : K[e^{-n.}](y) = 0.01053760995473823428119 ; (1-w(n)) e^{-ny} = 0.01053760995473823428293 ; diff = -1.74e-21
+     n=2 y=0.5 : K[e^{-n.}](y) = 0.0148983169557757201187 ; (1-w(n)) e^{-ny} = 0.0148983169557757201187 ; diff = -1.18e-29
+     n=2 y=1 : K[e^{-n.}](y) = 0.005480784516085795685403 ; (1-w(n)) e^{-ny} = 0.005480784516085795685403 ; diff = -4.35e-30
+     n=2 y=2 : K[e^{-n.}](y) = 0.0007417435248433123894063 ; (1-w(n)) e^{-ny} = 0.0007417435248433123894063 ; diff = -5.89e-31
+     n=3 y=0.5 : K[e^{-n.}](y) = 0.006091096685629022276358 ; (1-w(n)) e^{-ny} = 0.006091096685629022276358 ; diff = -6.21e-30
+     n=3 y=1 : K[e^{-n.}](y) = 0.001359107378943973880231 ; (1-w(n)) e^{-ny} = 0.001359107378943973880231 ; diff = -1.39e-30
+     n=3 y=2 : K[e^{-n.}](y) = 0.00006766597199475199511595 ; (1-w(n)) e^{-ny} = 0.00006766597199475199511595 ; diff = -6.9e-32
+
+5. VERDICTS
+   k(0) = 1/12 (= -d_1)                                           VERIFIED
+   k'(0) = -1/288 (= -d_2)                                        VERIFIED
+   k''(0) = -139/51840 (= -d_3)                                   VERIFIED
+   k'''(0) = 571/2488320 (= -d_4)                                 VERIFIED
+   k^{(j)}(0) = -d_{j+1} for j = 0..5 (j=4,5: new predictions)    VERIFIED
+   d_1..d_4 = -1/12, 1/288, 139/51840, -571/2488320               VERIFIED
+   eq:k-laplace for n = 1,2,3: int k e^{-nt} dt = 1 - w(n)        VERIFIED
+   ||K||_1 = int k e^{-t} dt = 1 - w(1) = 1 - sqrt(2pi)/e = 0.0778629911042... VERIFIED
+   int_0^inf k dt = 1  (= int_0^inf |k| dt since k > 0)           VERIFIED
+   k > 0 and k <= 1/(sqrt2 pi^{3/2})  [lem:kernel(a)]             VERIFIED
+
+   Predictions for j = 4, 5 from the pattern (not stated in the text): k^{(4)}(0) = -d_5 = 163879/209018880 = 0.00078403922172006662747,
+   k^{(5)}(0) = -d_6 = -5246819/75246796800 = -0.000069728137583658577743 ; numerical (i): 0.00078403922172006662747 , -0.000069728137583658577743.
+
+   Additional observation (not among the audited values), proof of lem:kernel(b): the text says
+   '1-ell(x) ~ e^{-x} as x -> +inf' and 'ell'(x) <= e^{-|x|} up to a constant'. Since r = W_0(e^{x-1}) ~ x,
+   numerically 1-ell(x) ~ 1/x: x=10: 1-ell = 0.12426453, 1/x = 0.1, e^{-x} = 4.539993e-5 ; ell' = 0.013522822, x^-2 = 0.01
+   numerically 1-ell(x) ~ 1/x: x=20: 1-ell = 0.058091853, 1/x = 0.05, e^{-x} = 2.0611536e-9 ; ell' = 0.003178623, x^-2 = 0.0025
+   numerically 1-ell(x) ~ 1/x: x=40: 1-ell = 0.027448115, 1/x = 0.025, e^{-x} = 4.2483543e-18 ; ell' = 0.00073271964, x^-2 = 0.000625
+   i.e. the decay is algebraic (1-ell(x) ~ 1/x, ell'(x) ~ x^-2), not exponential. ell' in L^1 still holds,
+   and the estimate int ell'(x)|pi+i(x-w)|^{-1/2} dx = O((1+|w|)^{-1/2}) used in (b) remains valid for x^-2 decay.
+
+Elapsed: 402.3 s

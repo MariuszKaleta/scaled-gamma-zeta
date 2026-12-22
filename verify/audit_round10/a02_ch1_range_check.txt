@@ -1,0 +1,165 @@
+
+====================================================================================================
+0.  C[n] via eq:Cn-rec and via eq:Cn-LB (sympy)
+====================================================================================================
+A(u) series: 1 + 2*u/3 + u**2/2 + 2*u**3/5 + O(u**4)
+n : C_rec[n] : C_LB[n]
+ 0  1   1   equal=True
+ 1  2/3   2/3   equal=True
+ 2  1/12   1/12   equal=True
+ 3  -2/135   -2/135   equal=True
+ 4  1/864   1/864   equal=True
+ 5  1/2835   1/2835   equal=True
+ 6  -139/777600   -139/777600   equal=True
+ 7  1/25515   1/25515   equal=True
+ 8  -571/261273600   -571/261273600   equal=True
+ 9  -281/151559100   -281/151559100   equal=True
+10  163879/197522841600   163879/197522841600   equal=True
+11  -5221/29554024500   -5221/29554024500   equal=True
+12  5246819/782190452736000   5246819/782190452736000   equal=True
+13  5459/531972441000   5459/531972441000   equal=True
+14  -534703531/122021710626816000   -534703531/122021710626816000   equal=True
+eq:Cn-rec == eq:Cn-LB for all n <= 14: True
+C[2m-1] = -[u^{2m-1}] A(u)^(-m) for m=1..6: True
+
+Table tab:coeffs  C[2m] : True
+Table tab:coeffs  d_m = (-1)^m (2m-1)!! C[2m] : True
+Table tab:odd     C[2m-1]: True
+line 16 first values: [1, 2/3, 1/12, -2/135, 1/864, 1/2835, -139/777600]
+
+====================================================================================================
+1.  eq:gstar, Stirling expansion, alpha_k = (2k-1)!! C[2k]
+====================================================================================================
+log gstar(s) ~ 1/(12*s) - 1/(360*s**3) + 1/(1260*s**5) - 1/(1680*s**7) + 1/(1188*s**9) - 691/(360360*s**11)
+  s=50: log gstar - series(K=6) = -6.9882e-20
+  s=200: log gstar - series(K=6) = 2.5164e-20
+  s=1000: log gstar - series(K=6) = -3.7247e-21
+alpha_k (from exp of Stirling series): [1, 1/12, 1/288, -139/51840, -571/2488320, 163879/209018880, 5246819/75246796800]
+alpha_k vs (2k-1)!! C[2k]: [True, True, True, True, True, True, True]
+alpha_1, alpha_2, alpha_3 = 1/12 1/288 -139/51840
+  s=0.3: |g1-g2| = 2.67e-51
+  s=5: |g1-g2| = 0.0
+  s=(30+2j): |g1-g2| = 2.69e-51
+
+====================================================================================================
+1b. eq:Ye-asym / eq:Yo-asym / eq:logYe
+====================================================================================================
+Ye(z) coefficients of z^k, k=0..3: [1, 1/12, 1/288, -139/51840]  expected [1, 1/12, 1/288, -139/51840]: True
+Yo(z) = sqrt(2z/pi) * sum; coefficients k=0..2: [2/3, -4/135, 8/2835]  expected [2/3, -4/135, 8/2835]: True
+eq:logYe  log Ye(z) ~ -z**7/1680 + z**5/1260 - z**3/360 + z/12
+odd part of log(alpha-series in z): [1/12, -1/360, 1/1260]
+even coefficients of log(Ye(z)) (should be 0 up to order 6): [0, 0, 0, 0]
+logYe vs odd part of log(alpha series): True
+  g*(i xi) g*(-i xi) vs 1/(1-e^-2pi xi), xi=0.2: (0.0 - 4.13e-36j)
+  g*(i xi) g*(-i xi) vs 1/(1-e^-2pi xi), xi=1: (-1.97e-31 + 0.0j)
+  g*(i xi) g*(-i xi) vs 1/(1-e^-2pi xi), xi=3: (-1.97e-31 - 1.82e-32j)
+
+====================================================================================================
+2.  eq:Y-negative lip convention and numeric values
+====================================================================================================
+  s=1.0: 1/z (upper z lip) = (-1.0 - 1.0e-25j)   (expected -s - i0)
+         Re Y(-1/s+i0+) = 0.92213700889578911688   1/g*(s) = 0.92213700889578911688   diff = 3.02e-26
+         Im Yo(-1/s) = 0.55626507551279962759, Re Yo(-1/s) = 3.02e-26  (purely imaginary?)
+         Yo(-1/s) vs 3-term formal sqrt(2z/pi)(2/3-4z/135+8z^2/2835) at z=-1/s: (0.0 + 0.55781559065653585021j)  rel.diff 0.00279
+         Y(-1/s-i0-) = conj(Yup)? 0.0 ;  Yup+Ylo = (1.8442740177915782338 + 0.0j) vs 2/g* = 1.8442740177915782338
+  s=3.0: 1/z (upper z lip) = (-3.0 - 9.0e-25j)   (expected -s - i0)
+         Re Y(-1/s+i0+) = 0.97270159855764399927   1/g*(s) = 0.97270159855764399927   diff = 4.82e-26
+         Im Yo(-1/s) = 0.31176536061508406326, Re Yo(-1/s) = 4.82e-26  (purely imaginary?)
+         Yo(-1/s) vs 3-term formal sqrt(2z/pi)(2/3-4z/135+8z^2/2835) at z=-1/s: (0.0 + 0.31180006330236925871j)  rel.diff 0.000111
+         Y(-1/s-i0-) = conj(Yup)? 0.0 ;  Yup+Ylo = (1.9454031971152879985 + 0.0j) vs 2/g* = 1.9454031971152879985
+  s=10.0: 1/z (upper z lip) = (-10.0 - 1.0e-23j)   (expected -s - i0)
+         Re Y(-1/s+i0+) = 0.99170403955606148634   1/g*(s) = 0.99170403955606148634   diff = 8.52e-26
+         Im Yo(-1/s) = 0.16896305876107865343, Re Yo(-1/s) = 8.52e-26  (purely imaginary?)
+         Yo(-1/s) vs 3-term formal sqrt(2z/pi)(2/3-4z/135+8z^2/2835) at z=-1/s: (0.0 + 0.16896354957336273187j)  rel.diff 2.9e-6
+         Y(-1/s-i0-) = conj(Yup)? 0.0 ;  Yup+Ylo = (1.9834080791121229727 + 0.0j) vs 2/g* = 1.9834080791121229727
+
+====================================================================================================
+3.  lem:master-monotone: G', series, asymptotics, imaginary axis
+====================================================================================================
+G'(p) - [2 coth p - p/sinh^2 p - 1/p] simplified: 0
+q(p)/p + q'(p) with q = p coth p - 1 : True
+p cosh p - sinh p  = p**9/45360 + p**7/840 + p**5/30 + p**3/3
+  expected sum 2n/(2n+1)! p^{2n+1}, equal: True
+sinh p cosh p - p  = 2*p**9/2835 + 4*p**7/315 + 2*p**5/15 + 2*p**3/3
+  expected sum 2^{2n}/(2n+1)! p^{2n+1}, equal: True
+p sinh^2 p G' = p sinh 2p - p^2 - sinh^2 p : True
+series of p sinh^2 p G' : 2*p**10/1575 + p**8/45 + 2*p**6/9 + p**4
+  coefficient of p^2: 0  (paper's sum_{n>=1} (2n-1)2^{2n-1}/(2n)! p^{2n} gives 1 at n=1)
+  expected sum_{n>=2} (2n-1) 2^{2n-1}/(2n)! p^{2n}, equal: True
+  paper's sum_{n>=1} ... minus true series: -p**2
+  numeric p=0.3: p sinh^2 p G' = 0.00826346552333853 ; paper's sum n>=1 = 0.0982634655233385 ; diff = -0.09 (= -p^2)
+  numeric p=1: p sinh^2 p G' = 1.2457625623052 ; paper's sum n>=1 = 2.2457625623052 ; diff = -1.0 (= -p^2)
+series of G: p**2/2 - p**4/36 + p**6/405 + O(p**8)
+series formula  sum 2^{2n} B_{2n}/(2n)! (1+1/(2n)) p^{2n} equal: True
+numeric G(iy) + G_e(y/pi) at y=0.7: (-5.551115123125783e-17+0j)
+d/dy G(iy) - (y sin 2y - y^2 - sin^2 y)/(y sin^2 y) = 0: True
+d/dy G(iy) + (1/pi) G_e'(y/pi) = 0 : True
+d/dy G(iy) + pi G_e'(y/pi) = 0 ?  (paper's printed factor): False
+numeric at y=0.7: dG/dy = -0.7407679818841297 ; -(1/pi)G_e' = -0.740767981884 ; -pi G_e' = -7.31108693419
+d/dy G(iy) + [(y - sin y cos y)^2 + sin^4 y]/(y sin^2 y) = 0: True
+limit y->0+ of G(iy): 0  ; G(iy) at y=0.5: (-0.12677564496914295+0j)
+G_e(t) - 1/(1-t) - log(1/(1-t)) as t->1: 0
+  p=20: G(p) - (2p - log p - 1 - log 2) = -1.2809e-15
+  p=100: G(p) - (2p - log p - 1 - log 2) = -1.118e-14
+-i*G'(iy) - (1/pi) G_e'(y/pi) = 0 ?: True
+-i*G'(iy) - pi G_e'(y/pi) = 0 ?: False
+
+====================================================================================================
+4.  eq:Uu-def / eq:eps-tau / lem:tau-eps-asym
+====================================================================================================
+  x=0.5: U=2.3576766739459  tau - log(1+tau) - x = 0.0 ;  u=0.301709562684336 ; -eps - log(1-eps) - x = 1.15e-41
+         x<tau<=2x+2 ? True ; tau - x - log x = 1.5508239 ; (1-eps)/exp(-x-1) - 1 = 0.35216845 ; 1/eps - 1 = 0.43206887
+  x=5: U=8.09071740515548  tau - log(1+tau) - x = 0.0 ;  u=0.00248491933514945 ; -eps - log(1-eps) - x = 1.47e-39
+         x<tau<=2x+2 ? True ; tau - x - log x = 0.48127949 ; (1-eps)/exp(-x-1) - 1 = 0.0024880093 ; 1/eps - 1 = 0.0024911095
+  x=40: U=44.8022585522632  tau - log(1+tau) - x = 0.0 ;  u=1.56288218933499e-18 ; -eps - log(1-eps) - x = 9.25e-25
+         x<tau<=2x+2 ? True ; tau - x - log x = 0.1133791 ; (1-eps)/exp(-x-1) - 1 = 1.5628822e-18 ; 1/eps - 1 = 1.5628822e-18
+
+====================================================================================================
+5.  thm:branch-parity: branch (anti)symmetrisation and eq:W-puiseux (numeric)
+====================================================================================================
+  z=1.0: |G(X(z)) - z| = 2.3e-41 ;  X_branch - X_series = 5.25e-8 ;  O_branch - O_series = 1.28e-8 ;  X_branch - X_newton = 0.0
+           G_o^-1(z) vs q(X(z)) = X coth X - 1 : 2.3e-41 ; U = 1+X+O ? 4.59e-41 ; u = 1-X+O ? 1.72e-41
+  z=5.0: |G(X(z)) - z| = 9.18e-41 ;  X_branch - X_series = 0.00682 ;  O_branch - O_series = 0.00179 ;  X_branch - X_newton = 9.18e-41
+           G_o^-1(z) vs q(X(z)) = X coth X - 1 : 0.0 ; U = 1+X+O ? 0.0 ; u = 1-X+O ? 6.52e-41
+  z=(1+2j): |G(X(z)) - z| = 1.15e-41 ;  X_branch - X_series = 2.35e-5 ;  O_branch - O_series = 8.8e-6 ;  X_branch - X_newton = 2.3e-41
+           G_o^-1(z) vs q(X(z)) = X coth X - 1 : 2.3e-41 ; U = 1+X+O ? 0.0 ; u = 1-X+O ? 2.79e-41
+  z=(-3+1j): |G(X(z)) - z| = 0.0 ;  X_branch - X_series = 0.000252 ;  O_branch - O_series = 0.000172 ;  X_branch - X_newton = 0.0
+           G_o^-1(z) vs q(X(z)) = X coth X - 1 : 0.0 ; U = 1+X+O ? 1.15e-41 ; u = 1-X+O ? 2.3e-41
+  z=(4+3j): |G(X(z)) - z| = 0.0 ;  X_branch - X_series = 0.00799 ;  O_branch - O_series = 0.00301 ;  X_branch - X_newton = 4.59e-41
+           G_o^-1(z) vs q(X(z)) = X coth X - 1 : 2.3e-41 ; U = 1+X+O ? 0.0 ; u = 1-X+O ? 4.1e-41
+  z=(0.7 + 0.9000000000000000222044604925031308084726j): (F_+(v)-F_-(-v))/2 - X_series = 1.43e-7 ; (F_+ + F_-)/2 + O_series = 3.89e-8
+  z=(2.0 + 1.5j): (F_+(v)-F_-(-v))/2 - X_series = 5.02e-5 ; (F_+ + F_-)/2 + O_series = 1.7e-5
+  z=(-1.0 + 2.0j): (F_+(v)-F_-(-v))/2 - X_series = 2.3e-5 ; (F_+ + F_-)/2 + O_series = 1.1e-5
+  (zeta+1/e)/(z-2 pi i) at z = 2 pi i + 1e-6: (0.367879257232 + 1.03524220981e-35j)  (expected e^-1 = 0.36787944 )
+  F_+ / sqrt(2(z-2 pi i)) at z = 2 pi i + 1e-6: (0.999528651 + 1.405715114e-35j)
+  (W_0 + W_-1 + 2) / ( -2/3 * 2 e (zeta+1/e) ) at z = 2 pi i + 1e-6: (1.000000478 + 1.344506685e-41j)
+w = sum (-1)^{n-1} C[n-1]/n v^n  satisfies  w sqrt(A(w)) = v  up to O(v^9)?  residual: True
+  residual series: 0
+Lagrange: (1/n)[u^{n-1}] A^{-n/2} = (-1)^{n-1} C[n-1]/n for n=1..7: True
+odd/even parts of w from the reversion: [1, -1/3, 1/36, 1/270, 1/4320, -1/17010, -139/5443200, -1/204120]
+
+====================================================================================================
+6.  cor:cauchy-even in Nemes normalisation, and O'Sullivan's c-recursion
+====================================================================================================
+  k=0: (2k+1)(k+3/2) * sum = 1  C[2k] = 1  True
+  k=1: (2k+1)(k+3/2) * sum = 1/12  C[2k] = 1/12  True
+  k=2: (2k+1)(k+3/2) * sum = 1/864  C[2k] = 1/864  True
+  k=3: (2k+1)(k+3/2) * sum = -139/777600  C[2k] = -139/777600  True
+  k=4: (2k+1)(k+3/2) * sum = -571/261273600  C[2k] = -571/261273600  True
+  k=5: (2k+1)(k+3/2) * sum = 163879/197522841600  C[2k] = 163879/197522841600  True
+eq:cauchy-even for k=0..5: True
+sum_{x+y=n} x c_x c_y = n c_n + 2 c_{n-2} for n=1..8 (c_0=1): True
+n * sum_{x odd, n-x even>=2} c_x c_{n-x} = 2 c_{n-2} (n odd; this is eq:XO-ode = O'Sullivan at odd n) : True
+O'Sullivan normalisation check (rem:branch-parity-credit):  U(t) = 1 + X + O = sum c_j t^{j/2}
+  [t^{r+1/2}]U = c_{2r+1} = C[2r]/(2r+1) 2^{r+1/2},  [t^{r+1}]U = c_{2r+2} = C[2r+1]/(2(r+1)) 2^{r+1}
+   r=0: (2r+1)!!/2^{(2r+1)/2} [t^{r+1/2}]U = 1  = alpha_r = 1 ? True
+         -(2r+2)!!/2^{(2r+2)/2} [t^(r+1)]U = -2/3  = rho_hat_r (Ramanujan) = -2/3 ? True
+   r=1: (2r+1)!!/2^{(2r+1)/2} [t^{r+1/2}]U = 1/12  = alpha_r = 1/12 ? True
+         -(2r+2)!!/2^{(2r+2)/2} [t^(r+1)]U = 4/135  = rho_hat_r (Ramanujan) = 4/135 ? True
+   r=2: (2r+1)!!/2^{(2r+1)/2} [t^{r+1/2}]U = 1/288  = alpha_r = 1/288 ? True
+         -(2r+2)!!/2^{(2r+2)/2} [t^(r+1)]U = -8/2835  = rho_hat_r (Ramanujan) = -8/2835 ? True
+   r=3: (2r+1)!!/2^{(2r+1)/2} [t^{r+1/2}]U = -139/51840  = alpha_r = -139/51840 ? True
+         -(2r+2)!!/2^{(2r+2)/2} [t^(r+1)]U = -16/8505  = rho_hat_r (Ramanujan) = -16/8505 ? True
+  z=0.5: (X O)' - X = -6.57e-22
+  z=2.0: (X O)' - X = 6.07e-21
+  z=(1+1j): (X O)' - X = (6.23e-23 - 3.91e-22j)

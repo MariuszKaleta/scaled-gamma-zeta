@@ -1,0 +1,76 @@
+=== E (corrected tail constant 1/sqrt(2 pi)). M_m = sum a_n n^-m ===
+  m=0: partial 0.997476874487 + tail 0.00252313 = 1.00000000631   text 1.0   rel diff 6.3e-9
+  m=1: partial 0.49999999159 + tail 8.41044e-9 = 0.5   text 0.5   rel diff 1.3e-13
+  m=2: partial 0.416666666667 + tail 5.04626e-14 = 0.416666666667   text 0.416666666667   rel diff 1.5e-18
+  m=3: partial 0.388888888889 + tail 3.60447e-19 = 0.388888888889   text 0.388888888889   rel diff 1.6e-23
+  [time 37s]
+
+=== H (corrected). E(s) = Gamma(s) Phi(s)/(2 pi i)  vs  zst(3/2-s)/sqrt(2pi) - int_0^inf j_s  and the Abel-Plana middle expression ===
+  s=0.3:
+    Gamma Phi/(2 pi i)                 = (-2.22984239142423199 + 0.0j)
+    zst(3/2-s)/sqrt(2pi) - int j_s     = (0.422919161935140816 - 9.77263152737542795e-11j)   rel diff 1.19
+    Abel-Plana middle expression        = (-2.22984239142421455 + 0.0j)   rel diff 7.82e-15
+    sum_n j_s(n) - int_0^inf j_s (direct)= -2.22984228987182959   rel diff 4.55e-8
+  s=0.45:
+    Gamma Phi/(2 pi i)                 = (-1.25985197168350788 + 0.0j)
+    zst(3/2-s)/sqrt(2pi) - int j_s     = (4.39491206445209459 - 0.00138132906452620915j)   rel diff 4.49
+    Abel-Plana middle expression        = (-1.25985197168350788 + 0.0j)   rel diff 2.32e-21
+    sum_n j_s(n) - int_0^inf j_s (direct)= -1.21142193665866811   rel diff 0.0384
+  s=(0.25 + 0.4j):
+    Gamma Phi/(2 pi i)                 = (-0.145451298630698173 + 1.3898917974071029j)
+    zst(3/2-s)/sqrt(2pi) - int j_s     = (0.3280522611004143 + 0.974712278664221371j)   rel diff 0.451
+    Abel-Plana middle expression        = (-0.145451298633387053 + 1.38989179740908111j)   rel diff 2.39e-12
+  s=(0.1 + 0.2j):
+    Gamma Phi/(2 pi i)                 = (-0.705339263768488963 + 3.67353221576749034j)
+    zst(3/2-s)/sqrt(2pi) - int j_s     = (0.3175333296874559 + 1.700278416671597j)   rel diff 0.594
+    Abel-Plana middle expression        = (-0.705344980373757405 + 3.67351500738867678j)   rel diff 4.85e-6
+  [time 86s]
+
+=== I (corrected). E(m), m = 1..6: Gamma(m)Phi(m)/(2 pi i) vs (-1)^m (m-1)! 2^m C[2m-1] ===
+  m=1: E(m) via Phi = (-0.333333333333333333 + 0.0j) ; closed form = -1.33333333333333333 ; (-1)^(m+1) Gamma(m) Res h^(-m) = -1.33333333333333333  all equal: False
+  m=2: E(m) via Phi = (-0.0592592592592592593 + 0.0j) ; closed form = -0.0592592592592592593 ; (-1)^(m+1) Gamma(m) Res h^(-m) = -0.0592592592592592593  all equal: True
+  m=3: E(m) via Phi = (-0.00564373897707231041 + 0.0j) ; closed form = -0.00564373897707231041 ; (-1)^(m+1) Gamma(m) Res h^(-m) = -0.00564373897707231041  all equal: True
+  m=4: E(m) via Phi = (0.00376249265138154027 + 0.0j) ; closed form = 0.00376249265138154027 ; (-1)^(m+1) Gamma(m) Res h^(-m) = 0.00376249265138154027  all equal: True
+  m=5: E(m) via Phi = (0.00142391977782924285 + 0.0j) ; closed form = 0.00142391977782924285 ; (-1)^(m+1) Gamma(m) Res h^(-m) = 0.00142391977782924285  all equal: True
+  m=6: E(m) via Phi = (-0.00135674517018824289 + 0.0j) ; closed form = -0.00135674517018824289 ; (-1)^(m+1) Gamma(m) Res h^(-m) = -0.00135674517018824289  all equal: True
+  [time 91s]
+
+=== J. Theorem thm:dj-asym (d_j from the formal Stirling series at 2600 digits) ===
+  j=   2: d_j = 0.00347222222222   asym = 0.0042217159851   ratio d_j/asym = 0.82246703
+  j=   3: d_j = 0.00268132716049   asym = 0.00256649556367   ratio d_j/asym = 1.0447426
+  j=   4: d_j = -0.000229472093621   asym = -0.000213874630306   ratio d_j/asym = 1.0729281
+  j=   5: d_j = -0.00078403922172   asym = -0.000780121104972   ratio d_j/asym = 1.0050224
+  j=  10: d_j = 7.20489541602e-5   asym = 7.00762074263e-5   ratio d_j/asym = 1.0281514
+  j=  51: d_j = 1.89988531417e+23   asym = 1.89999174264e+23   ratio d_j/asym = 0.99994398
+  j=  52: d_j = -1.58415162442e+22   asym = -1.5833264522e+22   ratio d_j/asym = 1.0005212
+  j= 101: d_j = -7.18920823005e+76   asym = -7.18930780234e+76   ratio d_j/asym = 0.99998615
+  j= 102: d_j = 5.99185947989e+75   asym = 5.99108983528e+75   ratio d_j/asym = 1.0001285
+  j= 201: d_j = -9.23812281203e+213   asym = -9.2381546319e+213   ratio d_j/asym = 0.99999656
+  j= 202: d_j = 7.69870796973e+212   asym = 7.69846219325e+212   ratio d_j/asym = 1.0000319
+  j= 301: d_j = -5.45145123565e+373   asym = -5.45145956671e+373   ratio d_j/asym = 0.99999847
+  j= 302: d_j = 4.54294731308e+372   asym = 4.54288297226e+372   ratio d_j/asym = 1.0000142
+  j=300: true bracket 1.85807200685e-6 vs asymptotic 1.85804533631e-6 ; relative error 1.44e-5 (text: 2e-5)
+  odd  j=299: |d_j| (2 pi)^j / j! * pi j = 0.9999984512 (->1)
+  odd  j=301: |d_j| (2 pi)^j / j! * pi j = 0.9999984718 (->1)
+  odd  j=303: |d_j| (2 pi)^j / j! * pi j = 0.999998492 (->1)
+  even j=300: |d_j| (2 pi)^j / j! * 6 j (j-1) = 1.000014354 (->1)
+  even j=302: |d_j| (2 pi)^j / j! * 6 j (j-1) = 1.000014163 (->1)
+  even j=304: |d_j| (2 pi)^j / j! * 6 j (j-1) = 1.000013976 (->1)
+  sign law sgn d_j = (-1)^(floor(j/2)+1) for all 1<=j<=320: True
+  [time 94s]
+
+=== K. growth law |E(m)| ~ sqrt(2) (m-1)! (2 pi)^(-m) m^(-1/2) (ch1 line 729, attributed to thm:dj-asym) ===
+  m=101: |E(m)| / [sqrt2 (m-1)! (2pi)^(-m) m^(-1/2)] = 0.99843544
+  m=121: |E(m)| / [sqrt2 (m-1)! (2pi)^(-m) m^(-1/2)] = 0.99870724
+  m=141: |E(m)| / [sqrt2 (m-1)! (2pi)^(-m) m^(-1/2)] = 0.99889865
+  m=161: |E(m)| / [sqrt2 (m-1)! (2pi)^(-m) m^(-1/2)] = 0.99904073
+  m=100: |E(m)| / [(m-1)! (2pi)^(-m) m^(-1/2)] = 1.4270713
+  m=120: |E(m)| / [(m-1)! (2pi)^(-m) m^(-1/2)] = 1.4249073
+  m=140: |E(m)| / [(m-1)! (2pi)^(-m) m^(-1/2)] = 1.4233667
+  m=160: |E(m)| / [(m-1)! (2pi)^(-m) m^(-1/2)] = 1.4222142
+  m=101: |C[2m-1]| (4 pi)^m m^(1/2) = 1.4120009
+  m=121: |C[2m-1]| (4 pi)^m m^(1/2) = 1.4123853
+  m=141: |C[2m-1]| (4 pi)^m m^(1/2) = 1.412656
+  m=161: |C[2m-1]| (4 pi)^m m^(1/2) = 1.4128569
+
+Total time 96.5 s

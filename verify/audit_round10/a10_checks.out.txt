@@ -1,0 +1,135 @@
+=== A. thm:riccati (ch3 L129-144) ===
+  ok   rho' = -rho(1+rho)^2 at t=1  [diff=-1.15e-41]
+  ok   rho(t) = sum n a_n e^{-nt} at t=1  [diff=7.09e-28]
+  ok   rho' = -rho(1+rho)^2 at t=3  [diff=-3.59e-43]
+  ok   rho(t) = sum n a_n e^{-nt} at t=3  [diff=-1.08e-42]
+  ok   rho' = -rho(1+rho)^2 at t=10  [diff=-1.05e-45]
+  ok   rho' = -rho(1+rho)^2 at t=40  [diff=-2.99e-58]
+  ok   E[N_1^{-1}] = I^1[T^1](e^-1) (sum truncated at n<400)  [sum=0.499966696578646  integral=0.5]
+  ok   E[N_1^{-2}] = I^2[T^1](e^-1) (sum truncated at n<400)  [sum=0.41666661665027  integral=0.416666666666667]
+  ok   E[N_2^{-1}] = I^1[T^2](e^-1) (sum truncated at n<400)  [sum=0.166600159856752  integral=0.166666666666667]
+  ok   E[N_2^{-2}] = I^2[T^2](e^-1) (sum truncated at n<400)  [sum=0.0555554557016136  integral=0.0555555555555556]
+  ok   E[N_3^{-1}] = I^1[T^3](e^-1) (sum truncated at n<400)  [sum=0.0832338726802877  integral=0.0833333333333333]
+  ok   I^2[T](e^-1) = M_2 = 5/12  [0.416666666667]
+  ok   E[N_2^{-1}] = 1/6
+  ok   I^2[T^2](e^-1) = 1/18  [0.0555555555556]
+=== B. eq:theta-s, thm:g-positive, thm:median-density (ch3 L146-223) ===
+  ok   1-theta_s = sqrt(pi s/2) Yo(1/s) at s=0.5  [diff=-1.15e-41]
+  ok   1-theta_s = s int e^{-sx} H'(x) dx at s=0.5  [diff=-2.3e-41]
+  ok   1-theta_s = sqrt(pi s/2) Yo(1/s) at s=1  [diff=0.0]
+  ok   1-theta_s = s int e^{-sx} H'(x) dx at s=1  [diff=0.0]
+  ok   1-theta_s = sqrt(pi s/2) Yo(1/s) at s=2  [diff=1.15e-41]
+  ok   1-theta_s = s int e^{-sx} H'(x) dx at s=2  [diff=1.15e-41]
+  ok   1-theta_s = sqrt(pi s/2) Yo(1/s) at s=5  [diff=5.41e-17]
+  ok   1-theta_s = s int e^{-sx} H'(x) dx at s=5  [diff=5.41e-17]
+  ok   theta_1 = e/2 - 1
+  ok   1-theta_s = (m-s) int_0^1 [(1+alpha y)e^{-alpha y}]^s dy at s=0.5  [diff=-1.15e-41]
+  ok   1-theta_s = (m-s) int_0^1 [(1+alpha y)e^{-alpha y}]^s dy at s=1  [diff=1.15e-41]
+  ok   1-theta_s = (m-s) int_0^1 [(1+alpha y)e^{-alpha y}]^s dy at s=2  [diff=1.15e-41]
+  ok   1-theta_s = (m-s) int_0^1 [(1+alpha y)e^{-alpha y}]^s dy at s=7  [diff=-3.09e-17]
+  ok   H'(0.001) near 2/3  [0.666637038448]
+  ok   H'(0.00001) near 2/3  [0.666666370371]
+  ok   H'(10) > 1/2  [0.539639988279]
+  ok   g = -6H'' = 3((1+tau)/tau^3 - (1-eps)/eps^3) at x=0.05  [diff=-3.09e-39]
+  ok   g = -6H'' = 3((1+tau)/tau^3 - (1-eps)/eps^3) at x=0.3  [diff=-7.17e-41]
+  ok   g = -6H'' = 3((1+tau)/tau^3 - (1-eps)/eps^3) at x=2  [diff=1.15e-41]
+  ok   g = -6H'' = 3((1+tau)/tau^3 - (1-eps)/eps^3) at x=8  [diff=1.22e-41]
+  ok   g(0+) ~ 8/45 (x=0.05, -6H'' vs hyperbolic)  [0.176917197631 vs 0.176917197631]
+  ok   Taylor series of g agrees with hyperbolic form at x=0.01  [diff=1.1e-37]
+  ok   Taylor series of g agrees with hyperbolic form at x=0.05  [diff=9.08e-37]
+  ok   g(0) = 8/45 exactly (series constant term)  [8/45]
+  ok   g''(0) = -32/2835 exactly (2! * series coefficient)  [-32/2835]
+    Taylor coefficients of g: ['8/45', '-16/945', '-16/2835', '8992/12629925', '83536/492567075', '-174688/7388506125']
+  ok   Lap[g](1) = 6(theta_s - 1/3)  [lap=0.154845485377136 rhs=0.154845485377136]
+  ok   Lap[g](3) = 6(theta_s - 1/3)  [lap=0.0570246154584452 rhs=0.0570246154584454]
+  ok   int g = 1 (truncated at x<inf)  [1.0]
+  ok   R0+R_{-1} = 2H' at x=0.01  [diff=-1.61e-40]
+  ok   R0+R_{-1} = 2H' at x=0.5  [diff=0.0]
+  ok   R0+R_{-1} = 2H' at x=3  [diff=2.3e-41]
+=== C. eq:choi-asym (ch3 L229-233): numeric medians ===
+  ok   n^4 residual at n=50 -> claimed c4 (within 2% rel.; O(1/n) convergence)  [n^4*res=-0.0013285619  claimed=-0.0013152203]
+  ok   n^4 residual at n=100 -> claimed c4 (within 2% rel.; O(1/n) convergence)  [n^4*res=-0.0013219244  claimed=-0.0013152203]
+  ok   n^4 residual at n=200 -> claimed c4 (within 2% rel.; O(1/n) convergence)  [n^4*res=-0.0013185804  claimed=-0.0013152203]
+  ok   n^4 residual at n=400 -> claimed c4 (within 2% rel.; O(1/n) convergence)  [n^4*res=-0.0013169024  claimed=-0.0013152203]
+  factorization 15345358875 = {3: 13, 5: 3, 7: 1, 11: 1} ; 20182528 = {2: 9, 39419: 1}
+=== D. eq:choi-asym: independent symbolic derivation (Edgeworth-type expansion of Q(a,a+y)) ===
+  ok   R_1(v) = -v + v^3/3 (so int R_1 e^{-v^2/2} = -1/3 = DLMF c_0(0))  [u**3/3 - u]
+    D = -163879*tau**10/209018880 - 571*tau**8/2488320 + 139*tau**6/51840 + tau**4/288 - tau**2/12 + 1
+  ok   Stirling prefactor D at a=25  [0.996672393159426 vs 0.996672393159808]
+  ok   Stirling prefactor D at a=100  [0.999167016567843 vs 0.999167016567843]
+  ok   Q(a, a(1+mu)) -> 1/2 as a -> infinity (order tau^0)  [1]
+    tau^1: y0 = -1/3
+  ok   Choi: order tau^2 consistent (no unknown left)  [0]
+    tau^3: y1 = 8/405
+  ok   Choi: order tau^4 consistent (no unknown left)  [0]
+    tau^5: y2 = 184/25515
+  ok   Choi: order tau^6 consistent (no unknown left)  [0]
+    tau^7: y3 = 2248/3444525
+  ok   Choi: order tau^8 consistent (no unknown left)  [0]
+    tau^9: y4 = -19006408/15345358875
+  ok   Choi: order tau^10 consistent (no unknown left)  [0]
+  ok   x(a,1/2) constant = -1/3  [-1/3]
+  ok   x(a,1/2) a^-1 coeff = 8/405  [8/405]
+  ok   x(a,1/2) a^-2 coeff = 184/25515  [184/25515]
+  ok   x(a,1/2) a^-3 coeff = 2248/3444525  [2248/3444525]
+  ok   n^-3 coefficient of m_{Gamma,n} = y1 - 2 y2 + y3 = 2944/492075  [2944/492075]
+  ok   8/405 - 368/25515 + 2248/3444525 = 2944/492075
+  ok   n^-3 coefficient of m_{Gamma,n} = 2944/492075  [2944/492075]
+  ok   n^-4 coefficient of m_{Gamma,n} = -20182528/15345358875  [-20182528/15345358875 (a^-4 coeff D = -19006408/15345358875)]
+    D (a^-4 coefficient of x(a,1/2)) = -19006408/15345358875 = -19006408/15345358875
+=== E. thm:pf3, obs:pf3-Q, thm:pf3-strict (ch3 L245-338) ===
+  ok   Lambda'' = -t(1+rho)^2[1-2t rho(1+rho)] at p=-8
+  ok   Lambda'' < 0 at p=-8
+  ok   w^2[1-2t rho(1+rho)] = g_L(1-w) at p=-8
+  ok   Q = -2 t^3 (1+rho)^5 N(w)/w^7 at p=-8  [diff=-7.12e-32]
+  ok   Q < 0 at p=-8
+  ok   N(w) > 0 at p=-8
+  ok   Lambda'' = -t(1+rho)^2[1-2t rho(1+rho)] at p=-3
+  ok   Lambda'' < 0 at p=-3
+  ok   w^2[1-2t rho(1+rho)] = g_L(1-w) at p=-3
+  ok   Q = -2 t^3 (1+rho)^5 N(w)/w^7 at p=-3  [diff=-4.66e-31]
+  ok   Q < 0 at p=-3
+  ok   N(w) > 0 at p=-3
+  ok   Lambda'' = -t(1+rho)^2[1-2t rho(1+rho)] at p=-1
+  ok   Lambda'' < 0 at p=-1
+  ok   w^2[1-2t rho(1+rho)] = g_L(1-w) at p=-1
+  ok   Q = -2 t^3 (1+rho)^5 N(w)/w^7 at p=-1  [diff=1.12e-30]
+  ok   Q < 0 at p=-1
+  ok   N(w) > 0 at p=-1
+  ok   Lambda'' = -t(1+rho)^2[1-2t rho(1+rho)] at p=0
+  ok   Lambda'' < 0 at p=0
+  ok   w^2[1-2t rho(1+rho)] = g_L(1-w) at p=0
+  ok   Q = -2 t^3 (1+rho)^5 N(w)/w^7 at p=0  [diff=-1.97e-30]
+  ok   Q < 0 at p=0
+  ok   N(w) > 0 at p=0
+  ok   Lambda'' = -t(1+rho)^2[1-2t rho(1+rho)] at p=1
+  ok   Lambda'' < 0 at p=1
+  ok   w^2[1-2t rho(1+rho)] = g_L(1-w) at p=1
+  ok   Q = -2 t^3 (1+rho)^5 N(w)/w^7 at p=1  [diff=0.0]
+  ok   Q < 0 at p=1
+  ok   N(w) > 0 at p=1
+  ok   Lambda'' = -t(1+rho)^2[1-2t rho(1+rho)] at p=3
+  ok   Lambda'' < 0 at p=3
+  ok   w^2[1-2t rho(1+rho)] = g_L(1-w) at p=3
+  ok   Q = -2 t^3 (1+rho)^5 N(w)/w^7 at p=3  [diff=1.34e-25]
+  ok   Q < 0 at p=3
+  ok   N(w) > 0 at p=3
+  ok   c_9..c_13 = 1/72, 13/360, 1/20, 47/840, ?  [[1/72, 13/360, 1/20, 47/840, 191/3360]]
+  ok   F_B^+ = |F_B| coefficient-wise = 18+26w+8w^2  [-8*w**2 + 26*w - 18]
+  ok   F_C^+ = 36+83w+59w^2+12w^3  [-12*w**3 + 59*w**2 - 83*w + 36]
+  ok   F_D^+ = 24+78w+90w^2+42w^3+6w^4  [-6*w**4 + 42*w**3 - 90*w**2 + 78*w - 24]
+  ok   |F_B| <= F_B^+, |F_C| <= F_C^+, |F_D| <= F_D^+ on a grid in [0,1]
+  ok   sum_{k>=61} beta_k 2^{-(k-9)} < 2.4e-11  [2.194633e-11]
+  ok   script's closed form (217/2, 579/4) is an upper bound of the true tail  [script 2.269640e-11 vs true 2.194633e-11]
+  ok   eps log(1/eps) = 0.04605 < E = 0.0595, main > 0.34, bracket > 0.98  [main=0.34172015 bracket=0.98903612]
+  ok   3x3 minor ~ 56.4  [56.4151653629]
+  ok   4x4 minor in [-5.79e-7, -5.78e-7]  [-5.7875780172e-7]
+  ok   varrho(-12) ~ 1.1e5  [114816.182079]
+  ok   r' = Q/L''^2 - 2L'' at p=-6
+  ok   r' = Q/L''^2 - 2L'' at p=-2
+  ok   r' = Q/L''^2 - 2L'' at p=1
+  ok   d/ds r(xi(s)) = Q/(-L''^3)+2 <= 2 (p0=-6,s=0.3)  [0.917865]
+Traceback (most recent call last):
+  File "C:\Users\marja\Desktop\MATH\ScaledGammaZeta\verify\audit_round10\a10_checks.py", line 391, in <module>
+    assert f(lo) > 0 > f(hi), (p0, s_, f(lo), f(hi))
+AssertionError: (-6, 1, mpf('0.99999999999999999999999999999999999999999999999999733'), mpf('0.60349990168408698486916203868286874343579250842880254'))

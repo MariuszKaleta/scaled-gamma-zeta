@@ -1,0 +1,109 @@
+=== A. inverse Stirling coefficients d_j via sympy (exact) ===
+  d_0..d_6 = ['1', '-1/12', '1/288', '139/51840', '-571/2488320', '-163879/209018880', '5246819/75246796800']
+  d_1..d_4 match the text: True
+  Gamma*(z) ~ 1 + s_1/z + s_2/z^2 with s_1 = 1/12 , s_2 = 1/288  (text: 1/12, 1/288)
+  C[1..6] = ['2/3', '1/12', '-2/135', '1/864', '1/2835', '-139/777600']  text: 2/3,1/12,-2/135,1/864,1/2835,-139/777600
+  C[7] = 1/25515  C[8] = -571/261273600  C[9] = -281/151559100  C[11] = -5221/29554024500
+  d_j = (-1)^j (2j-1)!! C[2j] for j=1..6: True
+  sign law sgn(d_j)=(-1)^(floor(j/2)+1) for j=1..6: True
+
+=== B. d_j numeric (j=1..8) ===
+  d_1 = -0.08333333333333333
+  d_2 = 0.003472222222222222
+  d_3 = 0.002681327160493827
+  d_4 = -0.0002294720936213992
+  d_5 = -0.0007840392217200666
+  d_6 = 6.972813758365858e-5
+  d_7 = 0.0005921664373536939
+  d_8 = -5.171790908260592e-5
+  building table n<=100000, j<=14 ...
+  table built in 34.4 s
+  e_J table built in 164.2 s
+
+=== C. eq:zst-J: independence of J (N = 10^5, 30 digits; tail ~ N^{-(sigma+J+1)}) ===
+  s=           2.0  J=(0, 1, 3):  1.55060849038142100127   max rel diff over J = 2.69e-12
+  s=           1.5  J=(2, 5):  2.506628274631000502413   max rel diff over J = 9.66e-22
+  s=           0.3  J=(2, 4):  -1.224876330304520200989   max rel diff over J = 3.01e-15
+  s=          -0.5  J=(3, 5):  -0.07427046739647405992915   max rel diff over J = 3.91e-16
+  s=          -2.5  J=(4, 6):  0.004715585272575211978033   max rel diff over J = 3.51e-9
+  s=          -5.5  J=(7, 10):  11253.31280898593773728   max rel diff over J = 2.53e-14
+  s= (0.25 + 0.4j)  J=(2, 5):  (-0.6535298342619815622267 - 0.3752555660169331535026j)   max rel diff over J = 8.76e-15
+  s=          -1.5  J=(3, 6):  -0.007073377842445153688799   max rel diff over J = 6.84e-10
+  s=2: direct partial Dirichlet sum N=1e5 = 1.5505984904314 ; finite-J value = 1.5506084903773 ; diff = -1.0e-5 (~ -(1/12)/N = -8.333333333333333e-07)
+
+=== D. constant term c_{zst,0} at s=0 (Theorem thm:zst-J(ii)) ===
+  sum_{n<=N} e_1(n) = 0.008208455028873974 ; tail ~ 1/(288N) = 3.472222222222222e-08
+  c_zst,0 = zeta(0) - gamma/12 + sum e_1(n) = -0.53989281565736487573   text: -0.5398928156574044...
+  zst(1e-2) + 1/(12 eps) = -0.5492813469500166  (-> c_zst,0 + O(eps))
+  zst(1e-3) + 1/(12 eps) = -0.5408226084392391  (-> c_zst,0 + O(eps))
+
+=== E. Theorem thm:triple(i): zst(3/2+m) = sqrt(2 pi) M_m and the M_m values ===
+  m=0: partial 0.997476874487 + tail 0.00232667 = 0.999803547717   text 1.0   rel diff 0.0002
+  m=1: partial 0.49999999159 + tail 7.75558e-9 = 0.499999999345   text 0.5   rel diff 1.3e-9
+  m=2: partial 0.416666666667 + tail 4.65334e-14 = 0.416666666667   text 0.416666666667   rel diff 9.4e-15
+  m=3: partial 0.388888888889 + tail 3.32382e-19 = 0.388888888889   text 0.388888888889   rel diff 7.2e-20
+  m=4: partial 0.377546296296 + tail 2.58519e-24 = 0.377546296296   text 0.377546296296   rel diff 5.8e-25
+  m=5: partial 0.372480709877 + tail 2.11516e-29 = 0.372480709877   text 0.372480709877   rel diff 4.8e-30
+  zst(3/2+0) = 2.5066282746310005 ;  sqrt(2 pi) M_0 = 2.5066282746310005
+  zst(3/2+1) = 1.25331413731550025 ;  sqrt(2 pi) M_1 = 1.25331413731550025
+  zst(3/2+2) = 1.04442844776291688 ;  sqrt(2 pi) M_2 = 1.04442844776291688
+  zst(3/2+3) = 0.974799884578722418 ;  sqrt(2 pi) M_3 = 0.974799884578722418
+
+=== F. Proposition prop:zst-G: G(s) = int_0^1 h(w)^(s-3/2) dw ===
+  s=2.0: sqrt(2pi)/Gamma(s-1/2) G(s) = (1.5506084903772543774 + 1.0302449173223000086e-37j)
+           zst(s) (finite J)           = 1.5506084903772543774   rel diff = 4.32e-24
+  s=1.5: sqrt(2pi)/Gamma(s-1/2) G(s) = 2.5066282746310005024
+           zst(s) (finite J)           = 2.5066282746310005024   rel diff = 9.66e-22
+  s=1.2: sqrt(2pi)/Gamma(s-1/2) G(s) = (5.4735899020293566313 - 4.3215334733242587494e-8j)
+           zst(s) (finite J)           = 5.4735899928560947842   rel diff = 1.84e-8
+  third form at s=3/2+0: sqrt(2 pi) G(s)/m! = 2.5066282746310005  vs zst(s) = 2.5066282746310005
+  third form at s=3/2+1: sqrt(2 pi) G(s)/m! = 1.25331413731550025  vs zst(s) = 1.25331413731550025
+  third form at s=3/2+2: sqrt(2 pi) G(s)/m! = 1.04442844776291688  vs zst(s) = 1.04442844776291688
+  s=2.3: first form (1.3421870607842569657 + 2.7641250074031957371e-49j) ; third form (1.3421870607842569657 + 2.7641250074031957371e-49j) ; rel diff 8.82e-31
+  Gamma(3/2-s)cos(pi s) at s=3/2+0+1e-20: -3.1415927  (text: -pi/m! = -3.1415927)
+  Gamma(3/2-s)cos(pi s) at s=3/2+2+1e-20: -1.5707963  (text: -pi/m! = -1.5707963)
+
+=== G. Lemma lem:zst-hadamard / Remark rem:rho-Cn: local expansion of rho(t) ===
+  t=0.01: rho=6.4164856766363  series(j<=5)=6.41648568706391  rho-1/u+2/3=0.012084531  r/u=0.0854505 (->1/12)
+  t=0.001: rho=21.6977696200018  series(j<=5)=21.6977696200341  rho-1/u+2/3=0.0037565117  r/u=0.0839982 (->1/12)
+  t=0.0001: rho=70.0451929295125  series(j<=5)=70.0451929295126  rho-1/u+2/3=0.0011814775  r/u=0.0835431 (->1/12)
+  t=0.3: h(1+W_0(-e^(-1-t))) = 0.3  (should be 0.3);  1/w-1 = 0.698118982683602  rho = 0.698118982683602
+  sum n a_n e^{-n t} (nsum) vs rho(0.3): 0.698118982683602
+
+=== H. eq:E-def / eq:E-ramanujan: E(s) = Gamma(s) Phi(s)/(2 pi i) vs the Abel-Plana / zst form ===
+  s=0.3: Gamma Phi/(2 pi i) = (-0.270239540439109288 + 0.0j)
+              zst(3/2-s)/sqrt(2pi) - int j = 0.422919270989116537   rel diff 2.56
+              Abel-Plana middle expr           = (-2.22984239125357138 + 0.0j)   rel diff 7.25
+  s=0.45: Gamma Phi/(2 pi i) = (-0.212268542039096129 + 0.0j)
+              zst(3/2-s)/sqrt(2pi) - int j = 4.46329820053229672   rel diff 22.0
+              Abel-Plana middle expr           = (-1.25985197168350706 + 0.0j)   rel diff 4.94
+  s=(0.25 + 0.4j): Gamma Phi/(2 pi i) = (-0.227333994952792064 + 0.171175310513952568j)
+              zst(3/2-s)/sqrt(2pi) - int j = (0.328052261642564027 + 0.974712277605468457j)   rel diff 3.43
+              Abel-Plana middle expr           = (-0.145451296523296768 + 1.38989179214665893j)   rel diff 4.29
+  s=(0.1 + 0.2j): Gamma Phi/(2 pi i) = (-0.351199308423513251 + 0.125425142412822247j)
+              zst(3/2-s)/sqrt(2pi) - int j = (0.317446216403664947 + 1.70090066582628829j)   rel diff 4.59
+              Abel-Plana middle expr           = (-0.705807772922628644 + 3.67513832540293987j)   rel diff 9.57
+
+=== I. Theorem thm:triple(ii): E(m) = (-1)^m (m-1)! 2^m C[2m-1] for m = 1..6 ===
+  m=1: E(m) via Phi = (-0.0879314630920531919 + 0.0j) ; (-1)^m (m-1)! 2^m C[2m-1] = -1.33333333333333333 ; -Gamma(m) Res h^(-m) = 1.33333333333333333
+  m=2: E(m) via Phi = (-0.008016910442139138 + 0.0j) ; (-1)^m (m-1)! 2^m C[2m-1] = -0.0592592592592592593 ; -Gamma(m) Res h^(-m) = -0.0592592592592592593
+  m=3: E(m) via Phi = (0.00922644803426942147 + 0.0j) ; (-1)^m (m-1)! 2^m C[2m-1] = -0.00564373897707231041 ; -Gamma(m) Res h^(-m) = 0.00564373897707231041
+  m=4: E(m) via Phi = (0.00580621689909201304 + 0.0j) ; (-1)^m (m-1)! 2^m C[2m-1] = 0.00376249265138154027 ; -Gamma(m) Res h^(-m) = 0.00376249265138154027
+  m=5: E(m) via Phi = (-0.00256834662684852539 + 0.0j) ; (-1)^m (m-1)! 2^m C[2m-1] = 0.00142391977782924285 ; -Gamma(m) Res h^(-m) = -0.00142391977782924285
+  m=6: E(m) via Phi = (-0.00734480058022406868 + 0.0j) ; (-1)^m (m-1)! 2^m C[2m-1] = -0.00135674517018824289 ; -Gamma(m) Res h^(-m) = -0.00135674517018824289
+  exact: E(2) = -8/135  E(3) = -16/2835  E(4) = 32/8505  E(5) = 17984/12629925  E(6) = -167072/820945125
+  text:   E(2) = -8/135, E(3) = -16/2835, E(4) = 32/8505, E(5) = 17984/12629925
+  zst(3/2-2) = -0.074270467396474089 ; sqrt(2 pi)/2 E(2) = (-0.0100477071947252394 + 0.0j)
+  zst(3/2-3) = -0.00707337784728291308 ; sqrt(2 pi)/2 E(3) = (0.0115636377585566731 + 0.0j)
+  zst(3/2-4) = 0.00471558525604645616 ; sqrt(2 pi)/2 E(4) = (0.00727701372395218529 + 0.0j)
+
+=== J. Theorem thm:dj-asym ===
+Traceback (most recent call last):
+  File "C:\Users\marja\Desktop\MATH\ScaledGammaZeta\verify\audit_round10\a06_ch2_lines1_259.py", line 203, in <module>
+    d_ = djj(j); a_ = asym(j)
+  File "C:\Users\marja\Desktop\MATH\ScaledGammaZeta\verify\audit_round10\a06_ch2_lines1_259.py", line 201, in asym
+    return -(mp.factorial(j)/mp.power(2*mp.pi, j))*(mp.sin(mp.pi*j/2)/(mp.pi*j) + mp.cos(mp.pi*j/2)/(6*j*(j-1)))
+  File "<string>", line 10, in __div__
+  File "C:\Python310\lib\site-packages\mpmath\libmp\libmpf.py", line 960, in mpf_div
+    raise ZeroDivisionError
+ZeroDivisionError

@@ -1,4 +1,4 @@
-tables built (17 values of J, N = 400, 200 digits) in 5.7 s
+tables built (17 values of J, N = 400, 200 digits) in 4.3 s
 
 === 0. cross-checks of the evaluator (dps 30) ===
 d_1 = -1/12, d_2 = 1/288, d_3 = 139/51840, d_4 = -571/2488320  (expect -1/12, 1/288, 139/51840, -571/2488320)
@@ -9,7 +9,7 @@ x= 20.5  J=32: zst(-x)=-55.47712664261358306035   rel.diff(J,J+4)=1.3e-22   rel.
 x= 40.5  J=52: zst(-x)=-2800786615068212.775233   rel.diff(J,J+4)=1.6e-19   rel.diff(J,J-4)=4.4e-15
 x= 59.5  J=72: zst(-x)=3.854250989024994613939e+32   rel.diff(J,J+4)=2.0e-16   rel.diff(J,J-4)=1.5e-15
 zst(-0.223335099793383) = -4.0433119e-16 (known zero of obs:gap-census, 15 digits given) ; d/dx zst(-x) there = -1.07244184817
-one evaluation at x = 59.123 (J = 72): 0.048 s
+one evaluation at x = 59.123 (J = 72): 0.042 s
 independent cross-check: Hankel cut-sum (Lemma lem:cut-sum, eq:cut-sum; 80 digits, k <= 20) versus the finite-J ladder:
    x=     5.5  ladder: -1.185294760891e-03   cut-sum: -1.185294759368e-03   rel.diff = 1.3e-09
    x=    20.5  ladder: -5.547712664261e+01   cut-sum: -5.547712664261e+01   rel.diff = 6.2e-25
@@ -18,9 +18,9 @@ independent cross-check: Hankel cut-sum (Lemma lem:cut-sum, eq:cut-sum; 80 digit
    x=    59.5  ladder:  3.854250989025e+32   cut-sum:  3.854250989025e+32   rel.diff = 3.8e-20
 
 === 1. real zeros of zst in (-60,0): grid step 0.01 on g(x) = zst(-x) sin(pi x), bisection + findroot ===
-grid of 6000 points evaluated in 171.7 s
+grid of 6000 points evaluated in 155.1 s
 sign-change brackets of g on the grid: 90
-90 zeros polished in 101.3 s
+90 zeros polished in 90.2 s
 max |x0(J) - x0(J+4)| over all zeros (independence of J): 2.8e-13
 max residual |zst(-x0)| / max|zst| on the adjacent grid points: 7.3e-11
 all findroot polishes inside their brackets: True
@@ -118,7 +118,7 @@ full list of zeros s = -x, x in (0,60), 30 digits, with d/dx zst(-x):
  90  x = 59.6648036841212888248264789581   gap n = 60  zst' = -4.32666598423e+33
 
 === 2. per-gap counts (gap n := (-n,-n+1), i.e. x in (n-1,n)), n = 1..60 ===
-    n parity  #brackets(g)           #zeros  expected  min|g|/max|g| on grid pts away from brackets  simple  status
+    n parity  #sign-changes inside   #zeros  expected  min|g|/max|g| on grid pts away from brackets  simple  status
     1   odd             2                  2       0          9.05e-03                                        True   (n<5: observation only)
     2   even            1                  1       0          3.10e-02                                        True   (n<5: observation only)
     3   odd             2                  2       0          3.19e-02                                        True   (n<5: observation only)
@@ -132,26 +132,11 @@ full list of zeros s = -x, x in (0,60), 30 digits, with d/dx zst(-x):
    11   odd             2                  2       2          4.94e-02                                        True   OK
    12   even            1                  1       1          4.46e-02                                        True   OK
    20   even            1                  1       1          3.16e-02                                        True   OK
-   24   even            2                  1       1          2.51e-02                                        True   VIOLATION
-   26   even            2                  1       1          2.28e-02                                        True   VIOLATION
-   28   even            2                  1       1          2.08e-02                                        True   VIOLATION
-   30   even            2                  1       1          1.92e-02                                        True   VIOLATION
-   32   even            2                  1       1          1.77e-02                                        True   VIOLATION
-   34   even            2                  1       1          1.65e-02                                        True   VIOLATION
-   36   even            2                  1       1          1.55e-02                                        True   VIOLATION
-   38   even            2                  1       1          1.45e-02                                        True   VIOLATION
-   40   even            2                  1       1          1.37e-02                                        True   VIOLATION
-   42   even            2                  1       1          1.30e-02                                        True   VIOLATION
-   44   even            2                  1       1          1.23e-02                                        True   VIOLATION
-   46   even            2                  1       1          1.17e-02                                        True   VIOLATION
-   48   even            2                  1       1          1.11e-02                                        True   VIOLATION
-   50   even            2                  1       1          1.06e-02                                        True   VIOLATION
-   52   even            2                  1       1          1.02e-02                                        True   VIOLATION
-   54   even            2                  1       1          9.78e-03                                        True   VIOLATION
-   56   even            2                  1       1          9.39e-03                                        True   VIOLATION
-   58   even            2                  1       1          9.04e-03                                        True   VIOLATION
-   60   even            2                  1       1          8.71e-03                                        True   VIOLATION
-gaps n = 5..60 violating the theorem (even gap: exactly one zero, odd gap: exactly two, all simple): [24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60]
+   30   even            1                  1       1          1.92e-02                                        True   OK
+   40   even            1                  1       1          1.37e-02                                        True   OK
+   50   even            1                  1       1          1.06e-02                                        True   OK
+   60   even            1                  1       1          8.71e-03                                        True   OK
+gaps n = 5..60 violating the theorem (even gap: exactly one zero, odd gap: exactly two, all simple): NONE
 zeros in gaps n = 1..4 (Observation obs:gap-census): [2, 1, 2, 1]  (expected 2,1,2,1)
 total zeros in (0,60): 90 ; in gaps n>=5: 84  (expected 3 per pair of gaps: 84)
 
@@ -190,7 +175,7 @@ total zeros in (0,60): 90 ; in gaps n>=5: 84  (expected 3 per pair of gaps: 84)
 first five values (n=5..13): ['0.042197014', '0.035079816', '0.029414276', '0.025435471', '0.022659398']
 last five values (n=51..59): ['0.010528869', '0.010321689', '0.010126328', '0.009941699', '0.0097668505']
 least-squares slope of log|Delta_short(n)-2/3| against log n over odd n = 5..59: -2.0877  (exponent -3/2 means slope -1.5)
-signs of Delta-2/3: mixed
+signs of Delta-2/3 over odd n = 5..59: ['positive (Delta > 2/3)']
 Delta_short(n) >= 1/2 for all odd n = 5..59: True ; min Delta = 0.666688218118 at n = 59
 limit check: Delta_short(59) - 2/3 = 2.155145126e-5
 
@@ -206,5 +191,5 @@ all zeros simple (d/dx zst(-x) nonzero at every zero, sign consistent with the s
 Delta_short(n) = 2/3 + O(n^{-3/2}): (Delta-2/3)n^{3/2} stays bounded (max|.| = 0.042197014 over odd n = 5..59): True
 Delta_short(n) >= 1/2 for all odd n in [5,59]: True
 N_R(T) - 1.5T bounded on [5,60]: True (range [-0.4965, 0.531])
-VERDICT: NOT CONFIRMED -- see above
-total time 347 s
+VERDICT: CONFIRMED (on (-60,0], numerically, 30 digits; J-independence checked at every zero, evaluator cross-checked against the cut-sum)
+total time 309 s

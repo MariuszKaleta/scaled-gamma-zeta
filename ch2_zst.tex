@@ -143,7 +143,7 @@ The series converges for $|u| < \sqrt{4\pi}$: the branch points of $\rho_{W_0}$ 
 \end{remark}
 
 \begin{proof}
-The direct identification. With $u = w\sqrt{A(w)}$ as in the proof of Lemma~\ref{lem:zst-hadamard} (so $\dd t = u\,\dd u$ and $\rho_{W_0} = \frac{\dd w}{\dd t} = \frac1u\frac{\dd w}{\dd u}$), Lagrange--B\"urmann inversion applied to $u = w\,A(w)^{-1/2}$ and the extraction \eqref{eq:Cn-LB} give
+The direct identification. With $u = w\sqrt{A(w)}$ as in the proof of Lemma~\ref{lem:zst-hadamard} (so $\dd t = u\,\dd u$ and $\rho_{W_0} = \frac{\dd w}{\dd t} = \frac1u\frac{\dd w}{\dd u}$), Lagrange--B\"urmann inversion applied to $w = u\,A(w)^{-1/2}$ and the extraction \eqref{eq:Cn-LB} give
 \[
   [u^{j+1}]\,w(u) = \frac{1}{j+1}\,[w^j]\,A(w)^{-(j+1)/2} = \frac{(-1)^j}{j+1}\,C[j] \qquad (j\ge0),
 \]
@@ -155,7 +155,7 @@ Since $A(0)=1$, the map $w\mapsto w\sqrt{A(w)}$ is invertible near $0$; its inve
 \[
   \Res_{s=-m}\zst(s) = \frac{\sqrt{2\pi}}{\Gamma(\tfrac12-m)}\cdot\Bigl(-m-\frac12\Bigr)\cdot\alpha_{2m+1}\,2^{m+1/2} = (-1)^{m+1}\frac{(2m+1)!}{2^m\,m!}\,\alpha_{2m+1},
 \]
-using $\Gamma(\tfrac12-m) = \frac{(-4)^m m!\sqrt{\pi}}{(2m)!}$. By Theorem~\ref{thm:zst-J}(ii) the residue equals $d_{m+1} = (-1)^{m+1}(2m+1)!!\,C[2m+2]$, and $(2m+1)!/(2^m m!) = (2m+1)!!$; hence $\alpha_{2m+1} = C[2m+2]$.
+using $\Gamma(\tfrac12-m) = \frac{(-4)^m m!\sqrt{\pi}}{(2m)!}$. By Theorem~\ref{thm:zst-J}(i) the residue equals $d_{m+1} = (-1)^{m+1}(2m+1)!!\,C[2m+2]$, and $(2m+1)!/(2^m m!) = (2m+1)!!$; hence $\alpha_{2m+1} = C[2m+2]$.
 
 \emph{Even coefficients.} Fix $m\ge2$ and $s_0 := \tfrac32-m$. The bracket in \eqref{eq:zst-hadamard} has a simple pole at $s_0$, produced by $k = 2m-2$ alone, of residue $(s_0-\tfrac12)\,\alpha_{2m-2}\,2^{m-1} = (1-m)\,2^{m-1}\,\alpha_{2m-2}$, while $\frac{1}{\Gamma(s+\tfrac12)} = \frac{1}{\Gamma(2-m+\delta)} = (-1)^{m-2}(m-2)!\,\delta + O(\delta^2)$ has a simple zero there. Hence
 \[
@@ -260,16 +260,16 @@ which is \eqref{eq:dj-asym-thm}. For odd $j$ the first term dominates the others
 \subsection{Real zeros of $\zst(s)$ and the truncated Perron identity for $\psi_a(x)$}
 \label{sec:zst-zeros-real}
 
-\begin{theorem}[Effective zero counts in the gaps $n \ge 5$; the proof is computer-assisted]\label{thm:gap-counts}
+\begin{theorem}[Effective zero counts in the gaps $n \ge 5$; the proof is a certificate (interval arithmetic)]\label{thm:gap-counts}
 Number the gaps as $\mathrm{gap}\ n := (-n, -n+1)$ for $n \ge 1$ (so gap $n$ is odd or even with $n$, and corresponds to $x \in (n-1, n)$ in the variable $x = -s$ used in the proof). Every \emph{even} gap $(-2k, -2k+1)$ ($k \ge 3$) has residues of the same sign at its endpoints and contains exactly one real zero; every \emph{odd} gap $(-2k+1, -2k+2)$ ($k \ge 3$) has residues of opposite sign and contains exactly two real zeros; all these zeros are simple, and $\zst$ has no other real zeros in $(-\infty,-4]$. This is proved modulo the finite numerical facts recorded in Remark~\ref{rem:realzeros-status} (the three constants $A_2<0.0479$, $A_{2,\log}<0.0725$ and $C_{\log}<0.968$ of Lemma~\ref{lem:remainder} are enclosed in interval arithmetic with outward rounding by \texttt{numerics/ch2\_remainder\_cert.py}); everything else in the proof is analytic. The effective bound does not reach the gaps $n = 1, \dots, 4$; their counts are a numerical observation, recorded separately in Observation~\ref{obs:gap-census}.
 \end{theorem}
 
 \begin{theorem}[Real-zero law for $\zst(s)$: counting law and short spacing]\label{thm:zst-realzeros}
 On the negative real axis $(-\infty, 0)$, the simple poles of $\zst(s)$ lie at $s = 0, -1, -2, \dots$ with residues $d_1, d_2, d_3, \dots$ whose signs follow the period-4 pattern $(-,+,+,-,-,+,\dots)$ ($\sgn(d_j) = (-1)^{\lfloor j/2\rfloor+1}$). Consequently:
 \begin{enumerate}[label=(\roman*)]
-\item By Theorem~\ref{thm:gap-counts} (through the Hankel cut sum of Lemma~\ref{lem:cut-sum} and the remainder bound of Lemma~\ref{lem:remainder}), the per-gap counts give the exact counting law
+\item Theorem~\ref{thm:gap-counts} and the finiteness of the zero set in $(-4,0)$ give the exact counting law
 \begin{equation}\label{eq:zst-NT}
-  N_{\R}(T) := \#\{x \in (-T, 0) : \zst(x) = 0\} = \frac{3}{2}\,T + O(1).
+  N_{\R}(T) := \#\{s \in (-T, 0) : \zst(s) = 0\} = \frac{3}{2}\,T + O(1).
 \end{equation}
 The law is carried by the gaps $n\ge5$ alone (Theorem~\ref{thm:gap-counts}); the finitely many zeros in $(-4,0)$ enter the $O(1)$ only.
 \item Consecutive zeros within the same odd gap $n$ satisfy $\Delta_{\mathrm{short}}(n) = \tfrac23 + O(n^{-3/2})$ for odd $n \ge 5$; in particular $\Delta_{\mathrm{short}}(n) \ge \tfrac12$ for those $n$, and $\Delta_{\mathrm{short}}(n) \to \tfrac23$.
@@ -437,7 +437,7 @@ Let $x>\tfrac12$ and let
 \begin{equation}\label{eq:F-normalised}
   F(x) := \frac{(2\pi)^{x+1}}{\Gamma(x+1)}\,\sin(\pi x)\,\zst(-x)
 \end{equation}
-be the entire normalisation of $\zst(-x)$ used in the proof of Theorem~\ref{thm:gap-counts} (step (S2) there), and let $L(x) := \cos\frac{3\pi x}{2} - \frac{\pi}{6x}\sin\frac{3\pi x}{2}$ be the two-term approximation to $F$ displayed in step (S3) there. Write $R^{(1)}(x) := C(x)\,\ReE\bigl[e^{-i\pi x}\,2i\,I_1(x)\bigr] - L(x)$ for the remainder of the $k=1$ cut beyond the leading two terms and $R_{\ge2}(x) := C(x)\,\ReE\Bigl[e^{-i\pi x}\,2i\sum_{k\ge2}I_k(x)\Bigr]$ for the total contribution of the cuts $k \ge 2$, with $C(x)$ and $I_k(x)$ as in the proof (step (S2) there), so that $F(x) - L(x) = R^{(1)}(x) + R_{\ge2}(x)$ for $x > 0$. Then $|R^{(1)}(x)| \le b_{\mathrm{rem}}(x) := \dfrac{4\pi\sqrt{x+1}}{(x+\tfrac12)(x-\tfrac12)}\,A_2$ with $A_2 = 0.0479$, and, with $\nu := x + \tfrac32$ (the exponent of the cut integrand),
+be the entire normalisation of $\zst(-x)$ used in the proof of Theorem~\ref{thm:gap-counts} (step (S2) there), and let $L(x) := \cos\frac{3\pi x}{2} - \frac{\pi}{6x}\sin\frac{3\pi x}{2}$ be the two-term approximation to $F$ displayed in step (S3) there. Write $R^{(1)}(x) := C(x)\,\ReE\bigl[e^{-i\pi x}\,2i\,I_1(x)\bigr] - L(x)$ for the remainder of the $k=1$ cut beyond the leading two terms and $R_{\ge2}(x) := C(x)\,\ReE\Bigl[e^{-i\pi x}\,2i\sum_{k\ge2}I_k(x)\Bigr]$ for the total contribution of the cuts $k \ge 2$, with $C(x)$ and $I_k(x)$ as in the proof (step (S2) there), so that $F(x) - L(x) = R^{(1)}(x) + R_{\ge2}(x)$ for $x > 0$. Then $|R^{(1)}(x)| \le b_{\mathrm{rem}}(x) := \dfrac{4\pi\sqrt{x+1}}{(x+\tfrac12)(x-\tfrac12)}\,A_2$ with the constant $A_2$ of the integral below ($A_2<0.0479$; Remark~\ref{rem:realzeros-status}), and, with $\nu := x + \tfrac32$ (the exponent of the cut integrand),
 \[
 |R_{\ge2}(x)| \le \sqrt{x+1}\,z_{\mathrm{hi}}(\nu), \qquad z_{\mathrm{hi}}(\nu) := 2^{-\nu}\Bigl(1+\frac{2}{\nu-1}\Bigr),
 \]
@@ -515,7 +515,7 @@ For the digamma difference below we record, once and for all, that the Binet rep
 \end{equation}
 (i.e.\ $e^{t/2}+1\ge2$).
 
-\emph{(iv) Differentiation under the integral sign.} Fix $x_0>1$ and let $\nu_0 := x_0+\tfrac32>\tfrac52$. For $x\ge x_0$ the functions $\psi_2(r)(r+\beta)^{-\nu}$ and $v'(r)(r+2\pi ik)^{-\nu}$ ($k\ge2$) and their $x$-derivatives, which carry the additional factor $-\log(r+2\pi ik)$, are continuous in $(x,r)$, and the derivatives are dominated by $|\psi_2(r)|\,|\log(r+\beta)|\,(r^2+4\pi^2)^{-\nu_0/2}$, respectively by $\sum_{k\ge2}v'(r)\,\bigl(\log(2\pi k)+\log\bigl(1+\tfrac r{2\pi k}\bigr)+\tfrac\pi2\bigr)(2\pi k)^{-\nu_0}$ (here $|\log(r+2\pi ik)|\le\log(2\pi k)+\log\bigl(1+\tfrac r{2\pi k}\bigr)+\tfrac\pi2$ by $|r+2\pi ik|^2 = r^2+(2\pi k)^2$), which are integrable on $(0,\infty)$ (the first is $O(r^{1/2}\log r\,r^{-\nu_0})$ as $r\to\infty$ and $O(r^{3/2})$ as $r\to0^+$; for the second one uses $\int_0^\infty v'(r)\log\bigl(1+\tfrac r{2\pi k}\bigr)\dd r<\infty$ and $\sum_{k\ge2}(2\pi k)^{-\nu_0}\log(2\pi k)<\infty$ since $\nu_0>1$). By dominated convergence one may differentiate under the integral sign in $I_k$ and in $I$ (and, after the two integrations by parts of (ii), which are valid for all $x\ge x_0$, in $J$), and the same computation as in (ii) applied to the differentiated integrand gives
+\emph{(iv) Differentiation under the integral sign.} Fix $x_0>1$ and let $\nu_0 := x_0+\tfrac32>\tfrac52$. For $x\ge x_0$ the functions $\psi_2(r)(r+\beta)^{-\nu}$ and $v'(r)(r+2\pi ik)^{-\nu}$ ($k\ge2$) and their $x$-derivatives, which carry the additional factor $-\log(r+2\pi ik)$, are continuous in $(x,r)$, and the derivatives are dominated by $|\psi_2(r)|\,|\log(r+\beta)|\,(r^2+4\pi^2)^{-\nu_0/2}$, respectively by $\sum_{k\ge2}v'(r)\,\bigl(\log(2\pi k)+\log\bigl(1+\tfrac r{2\pi k}\bigr)+\tfrac\pi2\bigr)(2\pi k)^{-\nu_0}$ (here $|\log(r+2\pi ik)|\le\log(2\pi k)+\log\bigl(1+\tfrac r{2\pi k}\bigr)+\tfrac\pi2$ by $|r+2\pi ik|^2 = r^2+(2\pi k)^2$), which are integrable on $(0,\infty)$ (the first is $O(r^{1/2}\log r\,r^{-\nu_0})$ as $r\to\infty$ and $O(r^{3/2})$ as $r\to0^+$; for the second one uses $\int_0^\infty v'(r)\log\bigl(1+\tfrac r{2\pi k}\bigr)\dd r<\infty$ and $\sum_{k\ge2}(2\pi k)^{-\nu_0}\log(2\pi k)<\infty$ since $\nu_0>1$). By dominated convergence one may differentiate under the integral sign in $I_k$ and in $I$ (and, after the two integrations by parts of (ii), which are valid for all $x\ge x_0$, in $J$), and differentiating \eqref{eq:I-parts} under the integral sign in $J(x)$ gives
 \[
   \frac{\dd}{\dd x}R^{(1)}(x) = \ReE\int_0^\infty\psi_2''(r)\,\Lambda(x)\eta(x)(r+\beta)^{2-\nu}\Bigl(\frac{\Lambda'}{\Lambda}(x)+\frac{\eta'}{\eta}(x)-\log(r+\beta)\Bigr)\dd r ,
 \]
@@ -542,7 +542,7 @@ the constant $\tfrac{3\pi}2$ being the one stated. The sum of the last two displ
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:gap-counts} (Hankel saddle cut-sum)]
-The proof of Theorem~\ref{thm:gap-counts} rests on the following chain; steps (S1), (S3) and (S5) are proved below, step (S2) is Lemma~\ref{lem:cut-sum} and step (S4) is Lemma~\ref{lem:remainder} (both proved), and the finite numerical facts are recorded in Remark~\ref{rem:realzeros-status}:
+The proof of Theorem~\ref{thm:gap-counts} rests on the following chain; steps (S1) and (S5) are proved below, while (S3) is a heuristic asymptotic expansion of which only the two-term approximation $L$ is used, established rigorously in Lemma~\ref{lem:remainder}(i), step (S2) is Lemma~\ref{lem:cut-sum} and step (S4) is Lemma~\ref{lem:remainder} (both proved), and the finite numerical facts are recorded in Remark~\ref{rem:realzeros-status}:
 \begin{enumerate}[label=(S\arabic*)]
 \item \emph{Reflection form.} For $x>0$ ($x \notin \tfrac12\Z_{>0}$),
 $\zst(-x) = -\sqrt{2/\pi}\,\Gamma(\tfrac32+x)\cos(\pi x)\,G(-x)$, where $G(-x)$ is the analytic continuation of the function $G$ of Proposition~\ref{prop:zst-G} described in Lemma~\ref{lem:cut-sum} (the integral $\int_0^1 h(w)^{-x-3/2}\dd w$ itself diverges at $w=0$ and is not used for $s=-x$).
@@ -587,10 +587,10 @@ The residue signs follow from $\sgn(d_j) = (-1)^{\lfloor j/2\rfloor+1}$ (Section
 Direct evaluation of $\zst(-x)$ through the finite-$J$ representation \eqref{eq:zst-J} at $40$-digit working precision (companion script) gives, for $x \in (0,4)$, the six zeros $s=-x$ with
 \[
 \begin{aligned}
-  x &= 0.223335099793383\ldots, \quad 0.920236787044144\ldots && (n=1),\\
-  x &= 1.60580614615893\ldots && (n=2),\\
-  x &= 2.28521784492338\ldots, \quad 2.96088696736283\ldots && (n=3),\\
-  x &= 3.63412688486187\ldots && (n=4),
+  x &= 0.223335099793\ldots, \quad 0.920236787044\ldots && (n=1),\\
+  x &= 1.605806146159\ldots && (n=2),\\
+  x &= 2.285217844923\ldots, \quad 2.960886967362\ldots && (n=3),\\
+  x &= 3.634126884861\ldots && (n=4),
 \end{aligned}
 \]
 a scan of $(0,4)$ with step $10^{-2}$ showing sign changes at these six points and nowhere else, with the signs of $\zst(-x)$ between consecutive sign changes alternating, and the derivative being nonzero at each of them in these evaluations (a floating-point statement). The counts (one sign change in each of the even gaps $n=2,4$ and two in each of the odd gaps $n=1,3$) agree with the pattern of Theorem~\ref{thm:gap-counts}, and the two short spacings $\Delta_{\mathrm{short}}(1) = 0.6969\ldots$ and $\Delta_{\mathrm{short}}(3) = 0.6757\ldots$ exceed $\tfrac12$ as in item (ii) of Theorem~\ref{thm:zst-realzeros}. The evaluation is not certified in interval arithmetic, and a grid scan does not exclude a pair of zeros without sign change between consecutive grid points.
@@ -602,7 +602,7 @@ The proof of Theorem~\ref{thm:gap-counts} (and hence of the counting law of Theo
   A_2 &\in [0.0478607035,\,0.0478607206], \qquad A_{2,\log} \in [0.0724726703,\,0.0724750624],\\
   C_{\log} &\in [0.9670452945,\,0.9670578527]
 \end{align*}
-(rounded outwards to ten decimals), so that $A_2<0.0479$, $A_{2,\log}<0.0725$ and $C_{\log}<0.968$ with margins $3.9\cdot10^{-5}$, $2.4\cdot10^{-5}$ and $9.4\cdot10^{-4}$. (b)~The gaps $n=1,\dots,4$ ($x\in(0,4)$), where Lemma~\ref{lem:remainder} gives no bound on $R^{(1)}$ for $x\le\tfrac12$ and a bound that is too weak for $\tfrac12<x<4$, have been checked by direct evaluation at $40$-digit working precision, not yet by interval arithmetic (Observation~\ref{obs:gap-census}); the per-gap counts for $n\le4$ are therefore a numerical observation. The cut-sum identity of step (S2) is proved in Lemma~\ref{lem:cut-sum}; the companion script also checks it numerically against the finite-$J$ representation \eqref{eq:zst-J}. Everything else in the proof is analytic.
+(rounded outwards to ten decimals), so that $A_2<0.0479$, $A_{2,\log}<0.0725$ and $C_{\log}<0.968$ with margins $3.9\cdot10^{-5}$, $2.4\cdot10^{-5}$ and $9.4\cdot10^{-4}$. (b)~The gaps $n=1,\dots,4$ ($x\in(0,4)$), where Lemma~\ref{lem:remainder} gives no bound on $R^{(1)}$ for $x\le\tfrac12$ and a bound that is too weak for $\tfrac12<x<4$, have been checked by direct evaluation at $40$-digit working precision, not yet by interval arithmetic (Observation~\ref{obs:gap-census}); the per-gap counts for $n\le4$ are therefore a numerical observation. The cut-sum identity of step (S2) is proved in Lemma~\ref{lem:cut-sum}; the companion script also checks it numerically against the finite-$J$ representation \eqref{eq:zst-J}. (A caution for larger scans: $\zst(-x)$ has poles at every integer, and for odd gaps $n\ge13$ the right-hand zero (in $x$) lies within $10^{-2}$ of the pole $x=n$, i.e. $s=-n$, so a sign scan of $\zst(-x)$ on a $10^{-2}$ grid misses it; the continuous function $\zst(-x)\sin(\pi x)$, which has the same zeros and the nonzero values $-\pi(-1)^m d_{m+1}$ at $x=m$, is the quantity to scan. On $(0,60)$ it shows $90$ zeros, one in each even and two in each odd gap $n\ge5$, all simple, with $N_{\R}(T)-\tfrac32T\in[-0.497,0.531]$ for $5\le T\le60$; script \texttt{verify/audit\_cas/v09\_spacing.py}.) Everything else in the proof is analytic.
 \end{remark}
 
 \begin{remark}[Failure of strict sign-regularity (``Conjecture~C'')]\label{rem:conjC}
@@ -610,7 +610,7 @@ What survives the census is \emph{weak} odd-gap unimodality ($\zst'$ has exactly
 \[
   Z(x)=B(x)\,F(x),\qquad B(x):=\frac{\Gamma(x+1)}{(2\pi)^{x+1}\sin(\pi x)}>0\quad\text{on }(2k,2k+1),
 \]
-so $Z'(x)=B(x)D(x)$ with $D:=F'+\bigl(\psi(x+1)-\log 2\pi-\pi\cot\pi x\bigr)F$, where $\psi=\Gamma'/\Gamma$. Let $k\ge2$ and $x=2k+\tfrac16$. By Lemma~\ref{lem:remainder}, $F=L+R$ with $|R|\le R_{\mathrm{hi}}$ and $|R'|\le R_{1,\mathrm{hi}}$; at this point $\cot\pi x=\sqrt3$, $L(x)=(-1)^k\bigl(1-\tfrac{\pi}{6x}\bigr)/\sqrt2$ and $L'(x)=(-1)^k\bigl(-\tfrac{3\pi}{2}-\tfrac{\pi^2}{4x}+\tfrac{\pi}{6x^2}\bigr)/\sqrt2$. Since $\psi(y)>\log y-\tfrac1y>\log(y-1)$ for $y>1$ (the first inequality is classical, the second is $\log(1+\tfrac1{y-1})>\tfrac1y$), $\psi(x+1)-\log2\pi-\pi\cot\pi x\ge H(x):=\log\tfrac{x}{2\pi}-\pi\sqrt3$; and $L(x)-R_{\mathrm{hi}}(x)>0$ for $x\ge4$, as $|L|\ge1-\tfrac{\pi}{24}>0.86$ and $R_{\mathrm{hi}}(4)<0.1569$ there. As $H(x)>0$ for $x\ge161409$ (already for $x>1451$; the threshold $161409$ comes from $\underline D$ below), in that range
+so $Z'(x)=B(x)D(x)$ with $D:=F'+\bigl(\psi(x+1)-\log 2\pi-\pi\cot\pi x\bigr)F$, where $\psi=\Gamma'/\Gamma$. Let $k\ge2$ and $x=2k+\tfrac16$. By Lemma~\ref{lem:remainder}, $F=L+R$ with $|R|\le R_{\mathrm{hi}}$ and $|R'|\le R_{1,\mathrm{hi}}$; at this point $\cot\pi x=\sqrt3$, $L(x)=(-1)^k\bigl(1-\tfrac{\pi}{6x}\bigr)/\sqrt2$ and $L'(x)=(-1)^k\bigl(-\tfrac{3\pi}{2}-\tfrac{\pi^2}{4x}+\tfrac{\pi}{6x^2}\bigr)/\sqrt2$. Since $\psi(y)>\log y-\tfrac1y>\log(y-1)$ for $y>1$ (the first inequality is classical, the second is $\log(1+\tfrac1{y-1})>\tfrac1y$), $\psi(x+1)-\log2\pi-\pi\cot\pi x\ge H(x):=\log\tfrac{x}{2\pi}-\pi\sqrt3$; and $L(x)-R_{\mathrm{hi}}(x)>0$ for $x\ge4$, as $|L(x)|=\frac{1}{\sqrt2}\bigl(1-\frac{\pi}{6x}\bigr)\ge\frac{1}{\sqrt2}\bigl(1-\frac{\pi}{24}\bigr)>0.61$ and $R_{\mathrm{hi}}(4)<0.1569$ there. As $H(x)>0$ for $x\ge161409$ (already for $x>1451$; the threshold $161409$ comes from $\underline D$ below), in that range
 \[
   (-1)^kD(x)\ \ge\ \underline D(x):=\Bigl(\frac{1-\frac{\pi}{6x}}{\sqrt2}-R_{\mathrm{hi}}(x)\Bigr)H(x)-\frac{1}{\sqrt2}\Bigl(\frac{3\pi}{2}+\frac{\pi^2}{4x}\Bigr)-R_{1,\mathrm{hi}}(x),
 \]
@@ -645,7 +645,7 @@ where the minimum is interpreted as $1$ when $x = n$. The pole $s=1$ lies strict
 \subsection{Complex zeros: the Liouville surrogate, the Bohr-zero theorem, the explicit formula for $\psi_a(x)$, cluster-Rouch\'e, and $E(\tfrac14+it)\neq 0$}
 \label{sec:zst-zeros-complex}
 
-Write $\zst(s) = \zeta(s) + R(s)$, where $R(s) := \sum_{n=1}^\infty n^{-s}\bigl(\tfrac{1}{\gstar(n)} - 1\bigr)$ is holomorphic on $\ReE s > 0$. The proof status in this subsection is deliberately graded and is restated where each result is proved: Proposition~\ref{prop:R-floor} is proved; Theorem~\ref{thm:E-nonvanishing} is proved for all $t$, with every constant certified in interval arithmetic: analytically for $|t|\ge3$, and on $|t|\le3$ through the grid hypothesis (H) on $[0,3]$ stated in its proof, which is certified by the script \texttt{numerics/ch2\_E\_nonvanishing\_cert.py} of this repository (Remark~\ref{rem:E-status}); Proposition~\ref{prop:Flambda-zero} is certified in interval arithmetic by the script \texttt{numerics/ch2\_sigma0\_cert.py} of this repository (see its proof for what is certified and how); the existence of Bohr zeros of $\zst$ itself (zeros with $\ReE s>1$, the counterpart of Bohr's classical fact $\inf_{\ReE s>1}|\zeta(s)|=0$ \cite{Bohr1911}) is proved (Theorem~\ref{thm:bohr-zeros}) and their exact abscissa is $\sigma_0$ (Theorem~\ref{thm:Theta-exact}), while the cluster-Rouch\'e statement (Observation~\ref{obs:cluster-rouche}) is numerical.
+Write $\zst(s) = \zeta(s) + R(s)$, where $R(s) := \sum_{n=1}^\infty n^{-s}\bigl(\tfrac{1}{\gstar(n)} - 1\bigr)$ is holomorphic on $\ReE s > 0$. The proof status in this subsection is deliberately graded and is restated where each result is proved: Proposition~\ref{prop:R-floor} is proved; Theorem~\ref{thm:E-nonvanishing} is proved for all $t$, with every constant certified in interval arithmetic: analytically for $|t|\ge3$, and on $|t|\le3$ through the grid hypothesis (H) on $[0,3]$ stated in its proof, which is certified by the script \texttt{numerics/ch2\_E\_nonvanishing\_cert.py} of this repository (Remark~\ref{rem:E-status}); Proposition~\ref{prop:Flambda-zero} is certified in interval arithmetic by the scripts \texttt{numerics/ch2\_sigma0\_cert.py} and \texttt{numerics/ch2\_Fpos\_cert.py} of this repository (see its proof for what is certified and how); the existence of Bohr zeros of $\zst$ itself (zeros with $\ReE s>1$, the counterpart of Bohr's classical fact $\inf_{\ReE s>1}|\zeta(s)|=0$ \cite{Bohr1911}) is proved (Theorem~\ref{thm:bohr-zeros}) and their exact abscissa is $\sigma_0$ (Theorem~\ref{thm:Theta-exact}), while the cluster-Rouch\'e statement (Observation~\ref{obs:cluster-rouche}) is numerical.
 
 \begin{proposition}[The Liouville surrogate has a simple real zero]\label{prop:Flambda-zero}
 Let $\lambda_{\mathrm L}(n)$ be Liouville's completely multiplicative function ($\lambda_{\mathrm L}(p) = -1$; the subscript distinguishes Liouville's function from the parameters $\lambda_\sigma$, $\lambda_{5/4}$ of Lemma~\ref{lem:bohr-apollonius}) and define the Liouville twist
@@ -658,7 +658,7 @@ where $\mathcal R_{\mathrm L}(\sigma) := \sum_n \lambda_{\mathrm L}(n)n^{-\sigma
   1.032619476318\ldots < \sigma_0 < 1.032619483768\ldots,
   \qquad F_{\mathrm L}'(\sigma_0) \in [1.453040,\ 1.454258] \neq 0,
 \end{equation}
-(Numerically $\sigma_0 = 1.032619478355876\ldots$; uniqueness of $\sigma_0$ on $[1,\infty)$ is not proved. The bracket \eqref{eq:sigma0-bracket} and the simplicity of the zero are certified in interval arithmetic by the script \texttt{numerics/ch2\_sigma0\_cert.py} of this repository, whose log is reproduced with it; the proposition is therefore unconditional, modulo the correctness of that script.)
+(Numerically $\sigma_0 = 1.032619478355876\ldots$; uniqueness of $\sigma_0$ on $[1,\infty)$ is not proved (there could be further zeros in $[1,L)$) and is not needed, because $\sigma_0$ is the \emph{largest} real zero: $F_{\mathrm L}(\sigma)>0$ for every $\sigma>\sigma_0$. Indeed, for $\sigma\ge\tfrac32$, Robbins' bounds $0<1-1/\gstar(n)<\tfrac1{12n}$ (proof of Proposition~\ref{prop:R-floor}) give $|F_{\mathrm L}(\sigma)-\frac{\zeta(2\sigma)}{\zeta(\sigma)}|\le\frac1{12}\zeta(\sigma+1)$, hence $F_{\mathrm L}(\sigma)\ge\frac{\zeta(2\sigma)}{\zeta(\sigma)}-\frac1{12}\zeta(\sigma+1)\ge\frac{\zeta(3)}{\zeta(3/2)}-\frac1{12}\zeta(\tfrac52)=0.3483\ldots>0.34$, the quotient being increasing and $\zeta(\sigma+1)$ decreasing; and on $[U,\tfrac32]$ the function $F_{\mathrm L}$ is strictly increasing: on each cell $[x_j,x_{j+1}]$ of the grid $x_j=U+jh$, $h=(\tfrac32-U)/468$, the mean value theorem gives $F_{\mathrm L}'(\sigma)\ge F_{\mathrm L}'(x_j)-M_{2,j}h$ for $\sigma$ in the cell, where $M_{2,j}$ bounds $|F_{\mathrm L}''|$ there, and the script \texttt{numerics/ch2\_Fpos\_cert.py} of this repository certifies in interval arithmetic that all $468$ bounds are at least $0.52$ (its report \texttt{numerics/ch2\_Fpos\_cert.txt} is reproduced with it; its header describes the method, which reuses the one below). As $F_{\mathrm L}'>0$ on $[L,U]$ and $F_{\mathrm L}(U)>0$ (proof below), the claim follows. The bracket \eqref{eq:sigma0-bracket} and the simplicity of the zero are certified in interval arithmetic by the script \texttt{numerics/ch2\_sigma0\_cert.py} of this repository, whose log is reproduced with it; the proposition is therefore unconditional, modulo the correctness of these two scripts.)
 \end{proposition}
 
 \begin{proof}
@@ -761,7 +761,7 @@ a window of width $1.5\times10^{-5}$ (the lower inequality is Theorem~\ref{thm:b
 \begin{proposition}[Abscissae of convergence of $-\zst'/\zst$]\label{prop:abscissae}
 Let $\sigma_c$ and $\sigma_a$ denote the abscissae of convergence and of absolute convergence of the Dirichlet series $-\zst'(s)/\zst(s) = \sum_{n\ge1}\Lambda_a(n)n^{-s}$ (Theorem~\ref{thm:psia}(i): $\sigma_a\le\tfrac32$), let $\Theta_*$ be the zero abscissa of $\zst$, and let $W_\sigma$ be the Wiener algebra of series $f(s)=\sum a_nn^{-s}$ with $\|f\|_\sigma:=\sum|a_n|n^{-\sigma}<\infty$. Then:
 \begin{enumerate}[label=(\roman*)]
-\item $\sigma_c\ge\Theta_*$ (hence $\sigma_c,\sigma_a\ge\sigma_0$ by Theorem~\ref{thm:bohr-zeros}).
+\item $\sigma_c\ge\Theta_*$ (hence $\sigma_c,\sigma_a\ge\sigma_0$ by Theorems~\ref{thm:bohr-zeros} and~\ref{thm:Theta-exact}).
 \item For every $\sigma>\Theta_*$ one has $1/\zst\in W_\sigma$ and $-\zst'/\zst\in W_\sigma$, and
 \begin{align}\label{eq:Lambdaa-abs}
   \Bigl\|\frac1\zst\Bigr\|_\sigma \;\ge\; \frac{1}{m(\sigma)},\qquad
@@ -915,7 +915,7 @@ where
   F_s:=\sum_q\frac1{q^s-1}\quad\Bigl(\text{so that }\sum_{d\ge1}\frac{\Omega(d)}{d^s}=\zeta(s)F_s\Bigr),\qquad
   G_2:=\sum_q\frac1{q^2+1}=0.3891\ldots .
 \]
-Write $\mathfrak b_1:=1+\mathfrak a(1)=0.9344\ldots$, $\mathfrak b_n:=\mathfrak b(n)n^{-\sigma}$ for $n\ge2$, $U_B:=\sum_{n\ge1}|\mathfrak b_n|$ and $T_B:=\sum_{n\ge2}|\mathfrak b_n|\,\Omega(n)$, so that $B_\chi(\sigma)=\sum_{n\ge1}\mathfrak b_n\chi(n)$, $U_B<0.987$, $T_B<0.066$ and $B_\lambda(\sigma)=\mathfrak b_1+\sum_{n\ge2}\mathfrak b_n\lambda(n)\ge\mathfrak b_1-\sum_{n\ge2}|\mathfrak b_n|>0.882$. Put
+Write $\mathfrak b_1:=1+\mathfrak a(1)=0.9344\ldots$ (note $\mathfrak b(1)=\mathfrak a(1)$, so $\mathfrak b_1=\mathfrak b(1)+1$, the unit being absorbed so that $B_\chi=\sum_n\mathfrak b_n\chi(n)$), $\mathfrak b_n:=\mathfrak b(n)n^{-\sigma}$ for $n\ge2$, $U_B:=\sum_{n\ge1}|\mathfrak b_n|$ and $T_B:=\sum_{n\ge2}|\mathfrak b_n|\,\Omega(n)$, so that $B_\chi(\sigma)=\sum_{n\ge1}\mathfrak b_n\chi(n)$, $U_B<0.987$, $T_B<0.066$ and $B_\lambda(\sigma)=\mathfrak b_1+\sum_{n\ge2}\mathfrak b_n\lambda(n)\ge\mathfrak b_1-\sum_{n\ge2}|\mathfrak b_n|>0.882$. Put
 \begin{equation}\label{eq:C-def}
   C_H:=\frac{2(U_B+T_B)}{B_\lambda(\sigma)^2}<\frac{2\cdot(0.987+0.066)}{0.882^2}<2.71 .
 \end{equation}
@@ -1029,7 +1029,7 @@ because $C_HM_2(1)<2.71\cdot0.0217=0.0588<\frac{28}{225}=0.1244$ and $\frac{C_H}
 \begin{equation}\label{eq:H-max}
   |H_\chi(\sigma)|\le H_\lambda(\sigma)\quad\text{for all }\chi,\qquad |H_\chi(\sigma)|<H_\lambda(\sigma)\quad\text{if }\chi\ne\chi^{\mathrm L},
 \end{equation}
-note that $H_\lambda(\sigma)=\frac1{12}\zeta_\lambda(\sigma)^{-1}\zeta_\lambda(\sigma+1)B_\lambda(\sigma)>0$ by Step 2. Let $\sigma>\sigma_0$. By Proposition~\ref{prop:Flambda-zero}, $F_{\mathrm L}(\sigma)>0$, hence $1-H_\lambda(\sigma)=\frac{F_{\mathrm L}(\sigma)}{\zeta_\lambda(\sigma)}>0$ and, by \eqref{eq:Z-factor} and \eqref{eq:H-max},
+note that $H_\lambda(\sigma)=\frac1{12}\zeta_\lambda(\sigma)^{-1}\zeta_\lambda(\sigma+1)B_\lambda(\sigma)>0$ by Step 2. Let $\sigma>\sigma_0$. By Proposition~\ref{prop:Flambda-zero} (the positivity of $F_{\mathrm L}$ to the right of $\sigma_0$), $F_{\mathrm L}(\sigma)>0$, hence $1-H_\lambda(\sigma)=\frac{F_{\mathrm L}(\sigma)}{\zeta_\lambda(\sigma)}>0$ and, by \eqref{eq:Z-factor} and \eqref{eq:H-max},
 \[
   |Z_\chi(\sigma)|=|\zeta_\chi(\sigma)|\,\bigl|1-H_\chi(\sigma)\bigr|
   \ge\zeta_\lambda(\sigma)\bigl(1-|H_\chi(\sigma)|\bigr)
@@ -1105,13 +1105,13 @@ Write $x_p:=p^{-\sigma}$. The pointwise bound $\ReE(1-re^{i\theta})^{-1}\ge(1+r)
 
 \emph{(i) Bohr reduction.} Since $\sum_px_p<\infty$, the product $\prod_p(1-x_pe^{i\theta_p})^{-1}$ converges uniformly on the torus $\T^{\mathcal P}$, so $\mathcal G(\theta):=\ReE\prod_p(1-x_pe^{i\theta_p})^{-1}$ is continuous there. As $\{\log p\}_p$ is $\Q$-linearly independent, the curve $\theta_p\equiv t\log p\pmod{2\pi}$ is dense in the torus (Kronecker), and $\inf_t\ReE\zeta(\sigma-it)=\min_\theta\mathcal G(\theta)$.
 
-\emph{(ii) Apollonius circle.} For $|w|=r<1$ the point $z=(1-w)^{-1}$ traces the circle $|z-(1-r^{2})^{-1}|=r/(1-r^{2})$. Hence, with $\varrho=|z|$ and $\phi=\arg z$ ($|\phi|\le\arcsin r$), $\varrho^{2}(1-r^{2})-2\varrho\cos\phi+1=0$, i.e. $\varrho\in\{\rho_-(|\phi|),\rho_+(|\phi|)\}$ with
+\emph{(ii) Apollonius circle.} For $|w|=r<1$ the point $z=(1-w)^{-1}$ traces the circle $|z-(1-r^{2})^{-1}|=r/(1-r^{2})$. Hence, with $R=|z|$ and $\phi=\arg z$ ($|\phi|\le\arcsin r$), $R^{2}(1-r^{2})-2R\cos\phi+1=0$, i.e. $R\in\{\rho_-(|\phi|),\rho_+(|\phi|)\}$ with
 \[
   \rho_-(s) := \frac{\cos s-\sqrt{r^{2}-\sin^{2}s}}{1-r^{2}},\qquad 0\le s\le\arcsin r;
 \]
-in particular $\varrho\ge\rho_-(|\phi|)$: a non-zero argument forces a larger modulus.
+in particular $R\ge\rho_-(|\phi|)$: a non-zero argument forces a larger modulus.
 
-\emph{(iii) Modulus--argument coupling.} Writing $z_p:=(1-x_pe^{i\theta_p})^{-1}$ we have $\zeta=\prod_pz_p$, so $\mathcal G=\bigl(\prod_p\varrho_p\bigr)\cos\bigl(\sum_p\phi_p\bigr)$. Since $\cos$ decreases on $[0,\pi]$, $\sum_p|\phi_p|\le A_\sigma<\tfrac\pi2$, and $\rho_-$ increases,
+\emph{(iii) Modulus--argument coupling.} Writing $z_p:=(1-x_pe^{i\theta_p})^{-1}$ we have $\zeta=\prod_pz_p$, so $\mathcal G=\bigl(\prod_pR_p\bigr)\cos\bigl(\sum_p\phi_p\bigr)$. Since $\cos$ decreases on $[0,\pi]$, $\sum_p|\phi_p|\le A_\sigma<\tfrac\pi2$, and $\rho_-$ increases,
 \[
   \mathcal G(\theta)\;\ge\;\prod_p\rho_-(s_p)\,\cos\Bigl(\sum_ps_p\Bigr),\qquad s_p:=|\phi_p|,
 \]
@@ -1150,7 +1150,7 @@ From \eqref{eq:E-ramanujan} at $s = \tfrac14 + it$,
   \sqrt{2\pi}\,\ReE E\!\left(\tfrac14 + it\right)
   = \ReE\zeta\!\left(\tfrac54 - it\right) + \ReE S_1(t) - \ReE J(t),
 \]
-where $S_1(t) := R(\tfrac54 - it)$ satisfies $|S_1(t)| \le c_A := \zeta(\tfrac54) - \zst(\tfrac54) = \sum_{n\ge1} n^{-5/4}\bigl(1-1/\gstar(n)\bigr) \le 0.1155$ uniformly by Robbins' bounds \cite{Robbins1955} (certified in interval arithmetic: the terms $n\le10^{4}$ in interval arithmetic and the tail $\sum_{n>N} n^{-5/4}\bigl(1-1/\gstar(n)\bigr) \le \tfrac1{12}\sum_{n>N} n^{-9/4} \le N^{-5/4}/15$ at $N=10^{4}$; numerically $c_A = 0.115498\ldots$; the enclosure $[0.110812,\,0.117761]$ of the companion script \texttt{verify/run\_core\_checks.py}, still used in the sharper route below, is valid but looser), and $J(t) := \sqrt{2\pi}\int_0^\infty \mathsf j_{1/4+it}(x)\dd x$ satisfies $|J(t)| \le M e^{-\pi|t|}$, where $M := 2\int_0^\infty r^{-5/4}\gstar(r)|\sin(\pi r)|\dd r$ (from the strip of width $2\pi$ of $h(u) = e^{-u/4}/\gstar(e^u)$) obeys the rigorous bound $M<36$: by Robbins' bounds $\gstar(r)\le e^{1/12}$ for $r\ge1$, so $2\int_1^\infty\le8e^{1/12}<9$; on $[\tfrac12,1]$, $\gstar(r)\le e\,2^{3/2}\Gamma(2)/\sqrt{2\pi}=e\,2^{3/2}/\sqrt{2\pi}$ (as $\Gamma(1+r)\le1$ on $[1,2]$) and $|\sin(\pi r)|\le1$ give $2\int_{1/2}^1r^{-5/4}\gstar(r)|\sin(\pi r)|\dd r\le8e\,2^{3/2}(2^{1/4}-1)/\sqrt{2\pi}<5$; on $(0,\tfrac12]$, $\gstar(r)=e^rr^{-1/2-r}\Gamma(1+r)/\sqrt{2\pi}\le e^{1/2+1/e}r^{-1/2}/\sqrt{2\pi}$ (as $\Gamma(1+r)\le1$, $e^r\le e^{1/2}$ and $r^{-r}\le e^{1/e}$, the maximum of $r^{-r}$ being attained at $r=1/e$) and $|\sin(\pi r)|\le\pi r$ give $2\int_0^{1/2}\le\frac{2\pi e^{1/2+1/e}}{\sqrt{2\pi}}\int_0^{1/2}r^{-3/4}\dd r=4\sqrt{2\pi}\,2^{-1/4}e^{1/2+1/e}<21$.
+where $S_1(t) := R(\tfrac54 - it)$ satisfies $|S_1(t)| \le c_A := \zeta(\tfrac54) - \zst(\tfrac54) = \sum_{n\ge1} n^{-5/4}\bigl(1-1/\gstar(n)\bigr) \le 0.1155$ uniformly by Robbins' bounds \cite{Robbins1955} (certified in interval arithmetic: the terms $n\le10^{4}$ in interval arithmetic and the tail $\sum_{n>N} n^{-5/4}\bigl(1-1/\gstar(n)\bigr) \le \tfrac1{12}\sum_{n>N} n^{-9/4} \le N^{-5/4}/15$ at $N=10^{4}$; numerically $c_A = 0.115498\ldots$; the enclosure $[0.110812,\,0.117761]$ of the companion script \texttt{verify/run\_core\_checks.py}, still used in the sharper route below, is valid but looser), and $J(t) := \sqrt{2\pi}\int_0^\infty \mathsf j_{1/4+it}(x)\dd x$ satisfies $|J(t)| \le M e^{-\pi|t|}$, where $M := 2\int_0^\infty r^{-5/4}\gstar(r)|\sin(\pi r)|\dd r$ (from $J(t) = \int_{\mathbb R}e^{itu}h(u)\dd u$ with $h(u) = e^{-u/4}/\gstar(e^u)$ analytic in the strip $|\ImE u|<\pi$, of width $2\pi$: shift the contour to $\ImE u = \pm\pi$ and insert the boundary values $\frac{1}{\gstar(-r\pm i0)} = 2\,\gstar(r)\sin(\pi r)\,e^{\pm i\pi(1/2-r)}$ for $r>0$, which follow from $\Gamma(1+r)\Gamma(1-r) = \pi r/\sin(\pi r)$) obeys the rigorous bound $M<36$: by Robbins' bounds $\gstar(r)\le e^{1/12}$ for $r\ge1$, so $2\int_1^\infty\le8e^{1/12}<9$; on $[\tfrac12,1]$, $\gstar(r)\le e\,2^{3/2}\Gamma(2)/\sqrt{2\pi}=e\,2^{3/2}/\sqrt{2\pi}$ (as $\Gamma(1+r)\le1$ on $[1,2]$) and $|\sin(\pi r)|\le1$ give $2\int_{1/2}^1r^{-5/4}\gstar(r)|\sin(\pi r)|\dd r\le8e\,2^{3/2}(2^{1/4}-1)/\sqrt{2\pi}<5$; on $(0,\tfrac12]$, $\gstar(r)=e^rr^{-1/2-r}\Gamma(1+r)/\sqrt{2\pi}\le e^{1/2+1/e}r^{-1/2}/\sqrt{2\pi}$ (as $\Gamma(1+r)\le1$, $e^r\le e^{1/2}$ and $r^{-r}\le e^{1/e}$, the maximum of $r^{-r}$ being attained at $r=1/e$) and $|\sin(\pi r)|\le\pi r$ give $2\int_0^{1/2}\le\frac{2\pi e^{1/2+1/e}}{\sqrt{2\pi}}\int_0^{1/2}r^{-3/4}\dd r=4\sqrt{2\pi}\,2^{-1/4}e^{1/2+1/e}<21$.
 
 For $|t|\ge3$ the non-vanishing is certified. By the explicit certificate of Lemma~\ref{lem:bohr-apollonius}(vi), $\ReE\zeta(\tfrac54-it)\ge\frac{\zeta(\tfrac52)}{\zeta(\tfrac54)}\exp\!\bigl(\frac{A_{5/4}^{2}}{2\,\mathrm{P}(\tfrac54)}\bigr)\cos A_{5/4}$ for every $t$, and the constants of the resulting estimate are enclosed in interval arithmetic (prime zeta values through the M\"obius series with an explicit tail, the arcsin series for $A_{5/4}$ likewise, the head of $c_A$ in interval arithmetic with the Robbins tail above): the floor is $\ge0.1214$, $c_A\le0.1155$, and $36e^{-3\pi}=0.002905\ldots<0.00291$. Hence
 \[

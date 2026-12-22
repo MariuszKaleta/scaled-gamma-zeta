@@ -1,0 +1,13 @@
+zeta(1/2+i t_a) = (6.67423e-14 + 1.60196e-13j)
+zeta(1/2+i t_b) = (-5.98024e-14 - 1.02768e-13j)
+refined zeros: t_a = 7005.06286617492  t_b = 7005.10056467265  |zeta| there: 6.1975513770538762186e-19 1.1728546356141605864e-18
+max |zeta| on segment: 0.0039673393 at t = 7005.08181463  (text: 0.00396736 at 7005.08186)
+max |zeta| on [t_a-1e-6, t_b+1e-6] (41 samples): 0.0039671396  <= 0.0039877: True
+|R(1/2+i t)| at t=7005.062866 : 0.072641339
+|R(1/2+i t)| at t=7005.100565 : 0.073831598
+|R(1/2+i t)| at t=7005.08 : 0.073167269
+min |zeta|/|R| on 32 boundary points: 3.03099  (text 3.031);  on 200 offset points: 3.03014  (text 3.030)
+zeta_*(w1*) = (-4.40382e-14 + 5.65574e-14j)  zeta_*(w2*) = (-1.54858e-13 + 2.42941e-13j)   |zeta_*(w1)|= 7.1681e-14  |zeta_*(w2)|= 2.881e-13
+dist(w1, centre) = 0.094617  dist(w2, centre) = 0.068756  (text 0.095, 0.069)
+refinement w1 failed: '<' not supported between instances of 'mpc' and 'int'
+refinement w2 failed: '<' not supported between instances of 'mpc' and 'int'
