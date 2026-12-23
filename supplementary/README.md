@@ -1,21 +1,22 @@
 # Supplementary notes
 
 Standalone notes that accompany the monograph *Extended Gamma Functions from Lambert W: Master Action, Parity Split,
-and the Gamma-Star Zeta Function* (`../main.pdf`). The first five notes were part of an earlier, longer version of the monograph;
-the monograph keeps a short summary of each and states the results that it uses. The sixth note is a work
+and the Gamma-Star Zeta Function* (`../main.pdf`). The first six notes were part of an earlier, longer version of the monograph;
+the monograph keeps a short summary of each and states the results that it uses. The seventh note is a work
 in progress on a new topic and is not used by the monograph. Each folder contains the LaTeX
 sources, a driver `main_<note>.tex`, the local bibliography `references.tex` and the compiled PDF `main_<note>.pdf`.
 
 | Folder | PDF | Pages | Content | Status of its results |
 |---|---|---|---|---|
 | `analogs/` | `main_analogs.pdf` | 45 | Classical analogs: the analogs of the classical representations of $\zeta$ for $\zst$ (star-Stieltjes constants, pole ladder, functional-equation defect, star-theta, star-eta, prime-power counting, Lambert index swaps, Möbius-, Liouville- and totient-star functions, the star divisor problem and the small-$v$ asymptotics of the kernel $\mathcal W$, Lindelöf exponent, moments, universality) | proved, except `prob:cumulant` (open) |
+| `prob/` | `main_prob.pdf` | 14 | The probabilistic bridge: the zeros of $\Upsilon=\Yo/\Ye$ as Gamma-median fixed points and the Hadamard obstruction for $\Yo$, the complex zero ladder (numerical; closed forms of the constants $C$, $\omega$ conditional on a uniform remainder bound), the Borel--Tanner hierarchy and its cubic ODE, the hyperbolic proof of Watson's positivity theorem for $g=-6H''$ (statement in the monograph), Choi's expansion and the exact median identity, strict $\mathrm{PF}_2$ and $\mathrm{PF}_3$ (computer-assisted) of the kernel $\varrho$ | proved, except `prop:yo-constants` (conditional) and `obs:yo-ladder` (numerical) |
 | `padic/` | `main_padic.pdf` | 20 | $p$-Adic arithmetic of the Nemes, Choi and Fuss--Catalan sequences (exact $3$-adic valuation theorem, Kummer carries, four-family incidence census through $p \le 523$, the numerator bridge $O_m$, the Fuss--Catalan sporadic-prime law); a draft of a separate paper | proved, except `conj:p5-clean`, `conj:Om-nonDfinite`, `prob:frob-cartier` (open) |
 | `defect/` | `main_defect.pdf` | 11 | Two delimiting results for the Euler--Maclaurin defect $\F$: the proof of the solenoid non-invertibility of the tree measure and the proof outline of the trans-series purity conjecture | theorem proved; conjecture open |
 | `hurwitz/` | `main_hurwitz.pdf` | 11 | The Hurwitz-type star zeta function $\zst(s,a)$: series representation, meromorphic continuation, poles, star-Stieltjes constants $\gamma_n^*(a)$ | proved |
 | `hyperU/` | `main_hyperU.pdf` | 5 | Hypergeometric-$\mathcal U$ representations of $Y_{\mathrm e}$ and $Y_{\mathrm o}$ | proved |
 | `scaled/` | `main_scaled.pdf` | 9 | The scaled Gamma-star zeta family $\zst_\alpha(s)=\sum_{n\ge1}n^{-s}\Gamma^*(n)^{-\alpha}$ ($\alpha=0$: $\zeta$; $\alpha=1$: $\zst$): definition, elementary properties, zero-free half-plane, pole ladder; programme of study (work in progress) | Sections 1-2 proved; Section 4 records numerical observations (not proofs); programme open |
 
-`work_preamble.tex` is the common preamble of the notes. The open problems are listed in `OPEN_PROBLEMS.md`.
+`work_preamble.tex` is the common preamble of the notes. The open problems and the research map are consolidated in `OPEN_PROBLEMS.md`.
 
 ## Reading order and notation
 
@@ -38,6 +39,7 @@ tectonic --keep-logs supplementary/defect/main_defect.tex
 tectonic --keep-logs supplementary/hurwitz/main_hurwitz.tex
 tectonic --keep-logs supplementary/hyperU/main_hyperU.tex
 tectonic --keep-logs supplementary/scaled/main_scaled.tex
+tectonic --keep-intermediates --keep-logs supplementary/prob/main_prob.tex
 ```
 
 The numerical checks of the notes are part of `../verify/run_core_checks.py`.
