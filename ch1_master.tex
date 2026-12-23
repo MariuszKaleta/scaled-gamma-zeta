@@ -77,13 +77,17 @@ Let $\G$ and $q$ be as in Definition~\ref{def:master-action}.
 \begin{enumerate}[label=(\roman*)]
 \item \emph{Real axis.} $\G$ is even, real analytic on $|p|<\pi$ with $\G(0)=0$ and $\G(p)\sim\tfrac12p^2$ as $p\to0$, and real analytic on $(0,\infty)$ with
 \begin{equation}\label{eq:Gprime}
-  \G'(p) = 2\coth p - \frac{p}{\sinh^{2}p} - \frac1p = \frac{q(p)}{p} + q'(p)
-  = \frac{p\cosh p - \sinh p}{p\,\sinh p} + \frac{\sinh p\cosh p - p}{\sinh^{2}p} > 0 \qquad (p > 0),
+\begin{aligned}
+  \G'(p) &= 2\coth p - \frac{p}{\sinh^{2}p} - \frac1p = \frac{q(p)}{p} + q'(p) \\
+  &= \frac{p\cosh p - \sinh p}{p\,\sinh p} + \frac{\sinh p\cosh p - p}{\sinh^{2}p} > 0 \qquad (p > 0),
+\end{aligned}
 \end{equation}
 because, with positive coefficients,
 \begin{equation}\label{eq:Gprime-series}
-  p\cosh p - \sinh p = \sum_{n\ge1}\frac{2n}{(2n+1)!}\,p^{2n+1}, \qquad
-  \sinh p\cosh p - p = \tfrac12\bigl(\sinh 2p - 2p\bigr) = \sum_{n\ge1}\frac{2^{2n}}{(2n+1)!}\,p^{2n+1};
+\begin{aligned}
+  p\cosh p - \sinh p &= \sum_{n\ge1}\frac{2n}{(2n+1)!}\,p^{2n+1}, \\
+  \sinh p\cosh p - p &= \tfrac12\bigl(\sinh 2p - 2p\bigr) = \sum_{n\ge1}\frac{2^{2n}}{(2n+1)!}\,p^{2n+1};
+\end{aligned}
 \end{equation}
 equivalently $\tanh p < p$ and $\sinh 2p > 2p$ for $p>0$, and
 $p\sinh^{2}p\,\G'(p) = p\sinh 2p - p^{2} - \sinh^{2}p = \sum_{n\ge2}\frac{(2n-1)\,2^{2n-1}}{(2n)!}\,p^{2n} > 0$.
@@ -126,7 +130,7 @@ Both numerators have positive Taylor series: from $\cosh p = \sum_{n\ge0}\frac{p
 
 (ii) By (i), $\G$ is strictly increasing and continuous on $(0,\infty)$, with $\G(0^{+}) = 0$ (from $\G(p)\sim\frac12p^{2}$) and $\G(p)\to\infty$ as $p\to\infty$ (from \eqref{eq:G-asymptotics}); hence $\G$ maps $(0,\infty)$ bijectively onto $(0,\infty)$, and extends continuously by $\G(0)=0$ to an increasing homeomorphism of $[0,\infty)$ onto itself. Its inverse $\X$ is strictly increasing and, $\G$ being real analytic on $(0,\infty)$ with $\G'>0$ there, real analytic on $(0,\infty)$ by the inverse function theorem (in its real-analytic form), with $\X'(z) = 1/\G'(\X(z)) > 0$; the limits $\X(0^{+}) = 0$ and $\X(\infty) = \infty$ follow from the bijection. As $z\to0^{+}$, $\G(p)\sim\frac12p^{2}$ gives $\X(z)\sim\sqrt{2z}$; as $z\to\infty$, \eqref{eq:G-asymptotics} with $p = \X(z)$ reads $z = 2p - \log p + O(1)$, so $p = \frac{z}{2} + \frac{\log p}{2} + O(1)$; since $z \le 2p + O(1)$, one has $p \ge z/4$ for large $z$, so $\log p = O(\log z)$ and $\X(z) = \frac{z}{2} + O(\log z)$. The uniqueness of the positive solution of $\G(p)=z$ is the bijectivity, and $q\colon(0,\infty)\to(0,\infty)$ is a strictly increasing bijection ($q'(p)>0$ by \eqref{eq:Gprime-series}, $q(0^{+}) = 0$, $q(\infty) = \infty$), so $q\circ\X$ is one as well.
 
-(iii) For $p = iy$, $\coth(iy) = -i\cot y$, $\sinh(iy) = i\sin y$ and $\frac{\sinh(iy)}{iy} = \frac{\sin y}{y}$, which is positive on $(2k\pi,(2k{+}1)\pi)$, so the closed form \eqref{eq:master-action} gives the real value $\G(iy) = y\cot y + \log\frac{\sin y}{y} - 1 = -G_{\mathrm e}(y/\pi)$ (the closed form of $G_{\mathrm e}$ being read beyond its Taylor disc, as in Remark~\ref{rem:saddle-branches}). Differentiating in $y$, exactly as in (i) but with $\sin$, $\cos$ in place of $\sinh$, $\cosh$,
+(iii) For $p = iy$, $\coth(iy) = -i\cot y$, $\sinh(iy) = i\sin y$ and $\frac{\sinh(iy)}{iy} = \frac{\sin y}{y}$, which is positive on $(2k\pi,(2k{+}1)\pi)$ for $k \ge 0$, so the closed form \eqref{eq:master-action} gives the real value $\G(iy) = y\cot y + \log\frac{\sin y}{y} - 1 = -G_{\mathrm e}(y/\pi)$ (the closed form of $G_{\mathrm e}$ being read beyond its Taylor disc, as in Remark~\ref{rem:saddle-branches}). Differentiating in $y$, exactly as in (i) but with $\sin$, $\cos$ in place of $\sinh$, $\cosh$,
 \[
   \frac{\dd}{\dd y}\G(iy) = 2\cot y - \frac{y}{\sin^{2}y} - \frac1y
   = \frac{y\sin 2y - y^{2} - \sin^{2}y}{y\,\sin^{2}y},
@@ -364,7 +368,7 @@ whose second integral evaluates to $e^{1/z}z^{\,1/z}\Gamma(1/z)\big/\sqrt{2\pi z
   \Yo(z) = \frac{1}{\sqrt{2\pi z}}\int_0^{\infty} e^{-x/z}\left(\frac{W_0(-e^{-1-x})}{1+W_0(-e^{-1-x})}
   + \frac{W_{-1}(-e^{-1-x})}{1+W_{-1}(-e^{-1-x})}\right)\dd x.
 \end{equation}
-Third, on the negative side the two branches $W_0, W_{-1}$, real on $(-1/e,0)$, take conjugate boundary values at the cut argument $-e^{t-1}\in(-\infty,-1/e]$ (both taken from the same lip), so taking the real part strips the branch information and leaves a single universal form valid for \emph{all} $s>0$. It is obtained by a \emph{formal} rotation of the $x$-contour of \eqref{eq:Yo-branchsum} from $[0,\infty)$ to the ray $[0,-\infty)$ (oriented from $0$ towards $-\infty$) through the upper half-plane (where the integrand is analytic, as $\ImE(-e^{-1-x})=e^{-1-\ReE x}\sin(\ImE x)>0$ for $0<\ImE x<\pi$, and $e^{-x/z}$ decays for $z<0$ once $\ReE x<0$). One then evaluates $z=-1/s$ on the upper lip (the boundary value $+i0^+$ attached to the argument $z$ of $Y_o$, as in \eqref{eq:Y-negative}; in the variable $1/z = -s$ this is the lower lip $-s-i0^+$). The rotation is formal: for $z<0$ the integral \eqref{eq:Yo-branchsum} over $[0,\infty)$ does not converge (its integrand grows like $e^{x/|z|}$), and for $z>0$ the rotated integral does not, so \eqref{eq:Yo-refix} is an unproved identity of this paper (numerically verified in the companion script), used below only as such; no theorem of this paper depends on it. Concretely, on the rotated contour $x=-t$, $\dd x=-\dd t$, $e^{-x/z}=e^{-st}$ and $1/\sqrt{2\pi z} = -\tfrac{i}{2\pi}\sqrt{2\pi s}$, so that the left-hand side is the sectorial value \eqref{eq:Y-negative}:
+Third, on the negative side the two branches $W_0, W_{-1}$ (real and distinct on $(-1/e,0)$) take conjugate boundary values at the cut argument $-e^{t-1}\in(-\infty,-1/e]$: when both are taken on the same lip of the cut, $W_{-1}(z)=\overline{W_0(z)}$, so $W_0/(1+W_0)+W_{-1}/(1+W_{-1})=2\ReE\frac{W_0}{1+W_0}$. Taking the real part therefore strips the branch information and leaves a single universal form valid for \emph{all} $s>0$. It is obtained by evaluating the convergent rotated integral in closed form (Proposition~\ref{prop:Yo-refix} below). The passage from \eqref{eq:Yo-branchsum} to \eqref{eq:Yo-refix} is not a rotation of the $x$-contour: for $z=-1/s$ the factor $e^{-x/z}=e^{sx}$ grows on $[0,\infty)$ and decays on $(-\infty,0]$, so the two integrals converge in disjoint half-planes and no closing arc at infinity exists (the integrand is analytic in the strip $0<\ImE x<\pi$, where $\ImE(-e^{-1-x})=e^{-1-\ReE x}\sin(\ImE x)>0$, but this does not provide one); the identity itself is a theorem for every $s>0$. One then evaluates $z=-1/s$ on the upper lip (the boundary value $+i0^+$ attached to the argument $z$ of $Y_o$, as in \eqref{eq:Y-negative}; in the variable $1/z = -s$ this is the lower lip $-s-i0^+$). The rotation is formal: for $z<0$ the integral \eqref{eq:Yo-branchsum} over $[0,\infty)$ does not converge (its integrand grows like $e^{x/|z|}$), and for $z>0$ the rotated integral does not, so \eqref{eq:Yo-refix} cannot be obtained by rotating the contour; it is instead proved for every $s>0$ in Proposition~\ref{prop:Yo-refix} below (and verified numerically in the companion script), and the proof proceeds by identifying the two lips rather than by a contour rotation. Concretely, on the rotated contour $x=-t$, $\dd x=-\dd t$, $e^{-x/z}=e^{-st}$ and $1/\sqrt{2\pi z} = -\tfrac{i}{2\pi}\sqrt{2\pi s}$, so that the left-hand side is the sectorial value \eqref{eq:Y-negative}:
 \begin{equation}\label{eq:Yo-refix}
   \Yo\!\left(-\frac1s\right) = +\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty} e^{-st}\,
   \ReE\!\left[\frac{W_0(-e^{t-1})}{1+W_0(-e^{t-1})}\right]\dd t.
@@ -379,29 +383,112 @@ Third, on the negative side the two branches $W_0, W_{-1}$, real on $(-1/e,0)$, 
 \draw[very thick,->] (1.05,0.12) -- (2.6,0.12);
 \node[above] at (1.9,0.12) {$t>1$: $t=-W_{-1}(-e^{-1-x})$};
 \draw[very thick,->] (0.95,0.12) -- (-2.5,0.12);
-\node[above] at (-0.8,0.12) {$t<1$: $t=-W_{0}(-e^{-1-x})$};
+\draw[gray] (-0.9,0.55) -- (-0.9,0.2);
+\node[above] at (-0.9,0.62) {$t<1$: $t=-W_{0}(-e^{-1-x})$};
 \node at (0.1,-0.75) {$x=t-1-\log t\ge0$, $\dd t=\frac{W}{1+W}\dd x$ on both branches};
-\node at (0.1,-1.25) {arrows: direction of increasing $x$ (from $x=0$ at $t=1$ to $x=\infty$)};
-% right panel: the x-contour and its formal rotation
+\node at (0.1,-1.25) {arrows: direction of increasing $x$};
+\node at (0.1,-1.7) {from $x=0$ at $t=1$ to $x=\infty$};
+% right panel: the v-plane and the contour of Proposition prop:Yo-refix (curve a = -b cot b, vertical scale 0.6)
 \begin{scope}[xshift=8.2cm]
-\draw[->] (-2.9,0) -- (2.9,0) node[right] {$\ReE x$};
-\draw[->] (0,-0.7) -- (0,2.3) node[above] {$\ImE x$};
-\fill (0,0) circle (1.6pt);
-\node[below right] at (0,0) {$0$};
-\draw[very thick,->] (0,0) -- (2.6,0);
-\node[below] at (1.5,-0.12) {$x\in[0,\infty)$, $z>0$};
-\draw[very thick,->] (0,0) -- (-2.6,0);
-\node[below] at (-1.6,-0.12) {$x=-t\in(-\infty,0]$, $z=-1/s$};
-\draw[dashed,->] (2.1,0.2) arc[start angle=8, end angle=172, radius=2.1];
-\node at (0,2.05) {rotation through $\ImE x>0$};
-\node at (0,-1.25) {upper lip of the cut of $W$ at $-e^{t-1}$};
+\draw[->] (-2.9,0) -- (2.9,0) node[right] {$\ReE v$};
+\draw[->] (0,-0.7) -- (0,2.3) node[above] {$\ImE v$};
+\draw[gray,very thick] (-2.9,0) -- (0,0);
+\node[below] at (-2.35,-0.12) {\textcolor{gray}{cut of $v^{-s}$}};
+\fill (-1,0) circle (1.6pt);
+\node[below] at (-1.0,-0.12) {$-1$};
+% Cauchy contour: arc of C from -1 to v_R (solid, with arrow), then dashed pieces
+\draw[dashed,->] (2.2,1.397) -- (2.2,0.05);
+\draw[dashed,->] (2.2,0) -- (0.25,0);
+\draw[dashed,->] (0.25,0) arc[start angle=0, end angle=180, radius=0.25];
+\draw[dashed,->] (-0.25,0) -- (-0.95,0);
+\draw[very thick,->] plot[domain=0.2:2.3285,samples=80] ({-\x/tan(\x r)},{0.6*\x});
+\node[above left] at (0.05,1.0) {$\mathcal C:\ a=-b\cot b$};
+\node at (0.3,-0.9) {$v$-plane: $v=W_0(-e^{t-1}+i0)$};
+\node at (0.3,-1.35) {runs along $\mathcal C$ from $-1$ to $+\infty+i\pi$};
 \end{scope}
 \end{tikzpicture}
-\caption{Orientation of the two variables in Remark~\ref{rem:Y-int-Yo}: the fold of the $t$-line at $t=1$ under the substitution $x=t-1-\log t$ (left) and the formal rotation of the $x$-contour of \eqref{eq:Yo-branchsum} from $[0,\infty)$ to $[0,-\infty)$ through the upper half-plane (right).}
+\caption{Orientation of the two variables in Remark~\ref{rem:Y-int-Yo}: the fold of the $t$-line at $t=1$ under the substitution $x=t-1-\log t$ (left), and in the $v$-plane (right) the curve $\mathcal C=\{a+ib: a=-b\cot b,\ 0<b<\pi\}$ (vertical scale $0.6$) traced by $v=W_0(-e^{t-1}+i0)$ from $-1$ towards $+\infty+i\pi$: the contour of the integral \eqref{eq:A-contour} for $A(s)$ in Proposition~\ref{prop:Yo-refix}, closed (dashed) by the upper lip of the cut, the small semicircle, the real axis and a vertical segment for Cauchy's theorem.}
 \label{fig:orientation}
 \end{figure}
-The even/odd contrast is structural: the even sector closes through the anti-symmetrization $W_0 - W_{-1}$ (the generator, carrying the tree series; cf.\ the ProductLog branch remark \ref{rem:prodlog-branch} below), the odd sector through the symmetrization $\ReE\bigl(W_0(-e^{t-1})\bigr) = \tfrac12\bigl(W_0(-e^{t-1}) + W_{-1}(-e^{t-1})\bigr)$ (the two branches are conjugates at this cut argument, taking boundary values from one lip) --- a counter-term with no tree series. The naive no-$\ReE$ form $\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty}e^{-st}\frac{W_0(-e^{t-1})}{1+W_0(-e^{t-1})}\dd t$ misses the even counter-term: it equals $\Yo(-1/s)-\Ye(-1/s)$ for every $s>0$, i.e.\ one copy of $\Ye(-1/s)=1/\gstar(s)$ has to be added (numerically verified in the companion script). Written as a Mellin integral, the counter-term is $1/\gstar(s)=\frac{\sqrt{2\pi s}}{\pi}\,\sin\pi(1-s)\int_0^{\infty}t^{-s-1}\frac{W_0(t/e)}{1+W_0(t/e)}\dd t$, convergent only for $0<s<1$, with the prefactor $\sin\pi(1-s)$ vanishing at integer $s$; the signed form \eqref{eq:Yo-signed} is the positive-side companion.
+The even/odd contrast is structural: the even sector closes through the anti-symmetrization $W_0 - W_{-1}$ (the generator, carrying the tree series; cf.\ the ProductLog branch remark \ref{rem:prodlog-branch} below), the odd sector through the symmetrization $\ReE\bigl(W_0(-e^{t-1})\bigr) = \tfrac12\bigl(W_0(-e^{t-1}) + W_{-1}(-e^{t-1})\bigr)$ (the two branches are conjugates at this cut argument, taking boundary values from one lip) --- a counter-term with no tree series. The naive no-$\ReE$ form $\frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty}e^{-st}\frac{W_0(-e^{t-1})}{1+W_0(-e^{t-1})}\dd t$ misses the even counter-term: it equals $\Yo(-1/s)-\Ye(-1/s)$ for every $s>0$, i.e.\ one copy of $\Ye(-1/s)=1/\gstar(s)$ has to be added (Proposition~\ref{prop:Yo-refix}). Written as a Mellin integral, the counter-term is $1/\gstar(s)=\frac{\sqrt{2\pi s}}{\pi}\,\sin\pi(1-s)\int_0^{\infty}t^{-s-1}\frac{W_0(t/e)}{1+W_0(t/e)}\dd t$, convergent only for $0<s<1$, with the prefactor $\sin\pi(1-s)$ vanishing at integer $s$; the signed form \eqref{eq:Yo-signed} is the positive-side companion.
 \end{remark}
+
+\begin{proposition}[The rotated integral and the counter-term]\label{prop:Yo-refix}
+For $s>0$ let $R_0(t) := \dfrac{W_0(-e^{t-1}+i0)}{1+W_0(-e^{t-1}+i0)}$ and
+$A(s) := \int_0^{\infty} e^{-st} R_0(t)\dd t$ (an absolutely convergent integral). Then
+\begin{equation}\label{eq:A-closed}
+  A(s) = e^{-s}\,s^{s-1}\,e^{i\pi s}\,\Gamma(1-s,\,-s+i0),
+\end{equation}
+where $\Gamma(a,x) = \int_x^{\infty} u^{a-1} e^{-u}\dd u$ is the upper incomplete gamma function, continued analytically in $x$ on $\C\setminus(-\infty,0]$ and by continuity to the two lips of the cut, and $s^{s-1}=e^{(s-1)\Log s}$. Consequently, with $Y_+ := Y(-1/s+i0^+)$,
+\begin{equation}\label{eq:Y-plus-A}
+  Y_+ = i\sqrt{\tfrac{2}{\pi}}\; s^{1/2}\, \overline{A(s)}, \qquad \ReE Y_+ = \frac{1}{\gstar(s)}, \qquad
+  \frac{i}{\pi}\sqrt{2\pi s}\int_0^{\infty} e^{-st} R_0(t)\dd t = \Yo\!\Bigl(-\frac1s\Bigr) - \Ye\!\Bigl(-\frac1s\Bigr),
+\end{equation}
+and \eqref{eq:Yo-refix} holds for every $s>0$.
+\end{proposition}
+\begin{proof}
+\emph{Growth.} As $t\to0^+$, $X := -e^{t-1}+i0$ satisfies $X+\frac1e = -\frac{t}{e}\bigl(1+O(t)\bigr)+i0$, and the Puiseux expansion of $W_0$ at the branch point $-1/e$, $W_0 = -1+p-\frac{p^2}{3}+O(p^3)$ with $p := \sqrt{2e\bigl(X+\frac1e\bigr)} = i\sqrt{2t}\,\bigl(1+O(t)\bigr)$ (the sign $+i$ is fixed by the upper lip, $W_0(-1/e+i\rho)\to-1$ with $\ImE>0$), gives $1+W_0 = p\bigl(1-\frac p3+O(p^2)\bigr)$, hence
+\[
+  R_0(t) = 1-\frac{1}{1+W_0(X)} = \frac{i}{\sqrt{2t}}+\frac23+O(\sqrt t).
+\]
+As $t\to\infty$, $\Log X = (t-1)+i\pi$ and the standard asymptotics $W_0(X) = \Log X-\Log\Log X+o(1)$ give $W_0(X) = t-1-\log(t-1)+i\pi+O\bigl(\frac1t\bigr)$, hence $R_0(t) = 1-\frac1{1+W_0(X)} = 1+O\bigl(\frac1t\bigr)$. In particular $|R_0(t)|\le C\bigl(1+t^{-1/2}\bigr)$, so $A(s)$ converges absolutely for $s>0$ and is analytic in $s$ on $\ReE s>0$.
+
+\emph{The two branches are conjugate on the upper lip.} Let $x<-1/e$ and $v := W_0(x+i0)$, so $ve^v = x$ and $\ImE v>0$: this holds at the branch point and persists along the lip, since a real $w$ with $we^w=x<-1/e$ does not exist. Then $\bar v e^{\bar v} = x$ and $\ImE\bar v<0$. For $w = a+ib$ with $\ImE(we^w) = e^a(a\sin b+b\cos b)=0$, i.e. $a = -b\cot b$ with $0<|b|<\pi$, one has $|we^w| = \frac{|b|}{\sin|b|}e^{-|b|\cot|b|}$, and
+\[
+  \frac{\dd}{\dd b}\log\frac{b}{\sin b}e^{-b\cot b} = \frac1b-2\cot b+\frac{b}{\sin^2b}
+  = \frac{(b-\sin b)^2+2b\sin b\,(1-\cos b)}{b\,\sin^2b} > 0 \qquad (0<b<\pi).
+\]
+Hence $w\mapsto we^w$ is injective on each half $\{0<\pm\ImE w<\pi\}$ of the curve $\ImE(we^w)=0$. Both $\bar v$ and $W_{-1}(x+i0)$ are roots of $we^w=x$ in the lower half-plane (for $W_{-1}$, by continuity from $W_{-1}(-1/e-\rho+i0)\to-1$ with $\ImE<0$), so $W_{-1}(x+i0) = \bar v = \overline{W_0(x+i0)}$. In particular the kernel of \eqref{eq:Yo-branchsum} equals $2\ReE R_0(t)$ on the upper lip, and the right-hand side of \eqref{eq:Yo-refix} is $\ReE A(s)$.
+
+\emph{The substitution $v = W_0(-e^{t-1}+i0)$.} For $\varepsilon>0$ let $v_\varepsilon(t) := W_0(-e^{t-1}+i\varepsilon)$, analytic in $t$ on a neighbourhood of every compact of $(0,\infty)$ for $\varepsilon$ small enough; as $\varepsilon\downarrow0$, $v_\varepsilon\to v(t):=W_0(-e^{t-1}+i0)$ and $v_\varepsilon'\to v'$ locally uniformly (Cauchy's estimates), and by $W_0'(X) = \frac{W_0(X)}{X(1+W_0(X))}$ and $\frac{\dd}{\dd t}\bigl(-e^{t-1}+i\varepsilon\bigr) = -e^{t-1}$,
+\[
+  v'(t) = \frac{W_0(X)}{1+W_0(X)} = R_0(t) \ne 0.
+\]
+By the growth estimates $v(t)\to-1$ as $t\to0^+$ and $|v(t)|\to\infty$, $\ImE v(t)\to\pi$ as $t\to\infty$, and $v(t_1)=v(t_2)$ implies $e^{t_1-1} = |ve^v| = e^{t_2-1}$; hence $v$ is a bijection of $(0,\infty)$ onto the curve
+$\mathcal C := \{a+ib : a=-b\cot b,\ 0<b<\pi\}$, oriented from $-1$ towards $+\infty+i\pi$. Since $ve^v = -e^{t-1}<0$, the principal logarithm of $ve^v$ is $(t-1)+i\pi$, so that $\Log v + v = (t-1)+i\pi$, i.e.
+\begin{equation}\label{eq:t-of-v}
+  t = 1+v+\Log v-i\pi .
+\end{equation}
+The change of variables $t\mapsto v(t)$ in the absolutely convergent integral $A(s)$ is therefore legitimate and gives, with $v^{-s} := e^{-s\Log v}$ (principal power),
+\begin{equation}\label{eq:A-contour}
+  A(s) = e^{-s+i\pi s}\int_{\mathcal C} e^{-sv}\, v^{-s}\dd v .
+\end{equation}
+
+\emph{Cauchy's theorem for $0<s<1$.} The function $f(v) := e^{-sv}v^{-s}$ is analytic on $\C\setminus(-\infty,0]$ and continuous on the upper lip of the cut, where $v=-r+i0$ gives $v^{-s} = r^{-s}e^{-i\pi s}$. Fix $0<\varepsilon<1<R$ and let $v_R := R+ib_R\in\mathcal C$ (it exists and is unique, $b\mapsto-b\cot b$ being strictly increasing from $-1$ to $+\infty$ on $(0,\pi)$). The curve consisting of the arc of $\mathcal C$ from $-1$ to $v_R$, the vertical segment from $v_R$ down to $(R,0)$, the real segment from $(R,0)$ to $(\varepsilon,0)$, the semicircle $\varepsilon e^{i\theta}$, $0\le\theta\le\pi$, from $(\varepsilon,0)$ to $(-\varepsilon,0)$, and the lip from $-\varepsilon$ to $-1$ is a piecewise smooth Jordan curve bounding the region $D_{\varepsilon,R} = \{0<\ImE v<b(\ReE v),\ -1<\ReE v<R,\ |v|>\varepsilon\}$ (as $\mathcal C$ is a graph over $(-1,\infty)$); $f$ is analytic in $D_{\varepsilon,R}$ and continuous on its closure, so $\oint f\dd v=0$. Reading the contour off in the positive direction,
+\begin{equation}\label{eq:cauchy-split}
+  \int_{\mathcal C,\,-1\to v_R} f\dd v
+  = e^{-i\pi s}\int_{\varepsilon}^{1} e^{sr} r^{-s}\dd r
+  + \int_{\varepsilon}^{R} e^{-sv}v^{-s}\dd v
+  + O\bigl(\varepsilon^{1-s}\bigr) + O\bigl(e^{-sR}R^{-s}\bigr),
+\end{equation}
+the semicircle contributing $O(\varepsilon^{1-s})$ ($|f|\le e^{s\varepsilon}\varepsilon^{-s}$ on a curve of length $\pi\varepsilon$) and the vertical segment $O(e^{-sR}R^{-s})$ ($|f|\le e^{-sR}R^{-s}$ on a segment of length at most $\pi$). Letting $\varepsilon\downarrow0$ and $R\to\infty$ (the tail of $\int_{\mathcal C}f\dd v$ beyond $v_R$ is at most $Ce^{s}\int_{T_R}^{\infty}e^{-st}\dd t$ by \eqref{eq:t-of-v} and $|R_0(t)|\le C$ for $t\ge1$),
+\begin{equation}\label{eq:cauchy-limit}
+  \int_{\mathcal C} f\dd v = e^{-i\pi s} S(s) + s^{s-1}\Gamma(1-s),
+  \qquad
+  S(s) := \int_0^1 e^{sr}r^{-s}\dd r = \sum_{n\ge0}\frac{s^n}{n!\,(n+1-s)},
+\end{equation}
+the integral over the real axis being $\int_0^\infty e^{-sv}v^{-s}\dd v = s^{s-1}\Gamma(1-s)$ (substitute $u=sv$; convergent at $0$ because $s<1$).
+
+\emph{Closed form and continuation to all $s>0$.} The series $\gamma(a,x) = x^{a}\sum_{n\ge0}\frac{(-x)^n}{n!\,(a+n)}$ for the lower incomplete gamma function (valid for $x\ne0$ off the cut and, by continuity, on the lips) at $a = 1-s$, $x = -s+i0$ gives $\gamma(1-s,-s+i0) = s^{1-s}e^{i\pi(1-s)}S(s)$, hence $e^{i\pi s}s^{s-1}\gamma(1-s,-s+i0) = -S(s)$. Inserting \eqref{eq:cauchy-limit} into \eqref{eq:A-contour},
+\[
+  A(s) = e^{-s}\bigl[S(s) + e^{i\pi s}s^{s-1}\Gamma(1-s)\bigr]
+  = e^{-s}e^{i\pi s}s^{s-1}\,\Gamma(1-s,-s+i0) \qquad (0<s<1).
+\]
+Write $G(s) := e^{-s}\bigl[S(s)+e^{i\pi s}s^{s-1}\Gamma(1-s)\bigr]$, which is meromorphic on $\C\setminus(-\infty,0]$. Its only singularities are the points $s=n+1$, $n\ge0$: the residue of $S$ there, $-\frac{(n+1)^n}{n!}$ (from the single term $\frac{s^n}{n!\,(n+1-s)}$), cancels the residue of $e^{i\pi s}s^{s-1}\Gamma(1-s)$, namely $e^{i\pi(n+1)}(n+1)^n\cdot\frac{(-1)^{n+1}}{n!} = \frac{(n+1)^n}{n!}$. Hence $G$ extends analytically to $\ReE s>0$, and $A=G$ on $\ReE s>0$ by the identity theorem (both are analytic there and agree on $(0,1)$). This proves \eqref{eq:A-closed}.
+
+\emph{Conclusion.} By \eqref{eq:Y-exact}, $Q(a,x) = \Gamma(a,x)/\Gamma(a)$ and $\Gamma(1+s') = s'\Gamma(s')$,
+\[
+  Y_+ = 2\gstar(s')\,\frac{\Gamma(1+s',s')}{\Gamma(1+s')} = \sqrt{\tfrac{2}{\pi}}\; e^{s'}\, s'^{-1/2-s'}\,\Gamma(1+s',s'),
+  \qquad s' := -s-i0,
+\]
+and since $\Log(-s-i0) = \log s-i\pi$, $s'^{-1/2-s'} = s^{s-1/2}e^{i\pi(1/2-s)}$. With $e^{i\pi(1/2-s)} = i\,e^{-i\pi s}$ and $\overline{\Gamma(1-s,-s+i0)} = \Gamma(1-s,-s-i0)$ (conjugate the path of integration; extend to the lip by continuity), comparison with \eqref{eq:A-closed} gives $Y_+ = i\sqrt{\tfrac2\pi}\,s^{1/2}\,\overline{A(s)}$. Hence, by the reflection formula $\Gamma(s)\Gamma(1-s)\sin\pi s = \pi$ and the definition of $\gstar$,
+\[
+  \ReE Y_+ = \sqrt{\tfrac2\pi}\,s^{1/2}\,\ImE A(s)
+  = \sqrt{\tfrac2\pi}\,e^{-s}s^{s-1/2}\sin(\pi s)\,\Gamma(1-s)
+  = \sqrt{2\pi}\,\frac{e^{s}s^{1/2-s}}{\Gamma(s)} = \frac{1}{\gstar(s)},
+\]
+and $\ImE Y_+ = \sqrt{\frac2\pi}\,s^{1/2}\,\ReE A(s)$. Since $\Yo(-1/s) = Y_+ - \Ye(-1/s) = Y_+-\frac1{\gstar(s)} = i\,\ImE Y_+$ by \eqref{eq:Y-negative}, this is \eqref{eq:Yo-refix}; and the naive form $\frac{i}{\pi}\sqrt{2\pi s}\,A(s)$ has imaginary part $\frac{\sqrt{2\pi s}}{\pi}\ReE A(s) = \ImE Y_+$ and real part $-\frac{\sqrt{2\pi s}}{\pi}\,\ImE A(s) = -\frac1{\gstar(s)}$, i.e. it equals $\Yo(-1/s)-\Ye(-1/s)$.
+\end{proof}
 
 \begin{remark}[Hankel contour form]\label{rem:saddle-hankel}
 The representation \eqref{eq:saddle-ye-real} extends to a Hankel contour integral: for $z>0$, the left-hand side being the sectorial value $\Ye(-1/z) := 1/\gstar(z)$ of \eqref{eq:Y-negative} (a real number; no boundary value of $\Ye$ at $-1/z$, and no lip of the variable $1/z$, enters the left-hand side --- the two lips occur only in the $t$-contour),
@@ -516,7 +603,7 @@ since exponentiating $\G(iy_k) = z$ (a real logarithm) gives $w_ke^{w_k} = -e^{-
 \begin{equation}\label{eq:saddle-branch-phase}
   y_k + \arg w_k = (2k{+}1)\pi, \qquad\text{i.e.}\qquad \arg w_k = (2k{+}1)\pi - y_k \in (0,\pi);
 \end{equation}
-in particular $\ImE w_k = y_k$ lies in the strip $(2k\pi, (2k{+}1)\pi)$, which is the strip of $W_k$ on the cut: the branches $k \ne 0, -1$ continue analytically through the real cut (the monodromy around $-1/e$ only interchanges $W_0 \leftrightarrow W_{-1}$); $\ImE W_k(x) \notin \pi\Z$ for $x < 0$ (a real value would be one of the two real branches $W_0$, $W_{-1}$, and $\ImE(we^w) = e^{u}(u\sin v + v\cos v) = (-1)^m m\pi e^u \ne 0$ for $w = u + im\pi$, $m \in \Z\setminus\{0\}$); and the strips $((2j{+}1)\pi, (2j{+}2)\pi)$ contain no solution of $we^w = x < 0$, since $u\sin v + v\cos v = 0$ forces $u = -v\cot v$ and then $\ReE(we^w) = -e^u v/\sin v$, which is positive when $v$ and $\sin v$ have opposite signs. Hence $x \mapsto \ImE W_k(x)$ takes its values in the pairwise disjoint strips $(2j\pi, (2j{+}1)\pi)$, $j \in \Z$, and, $(-\infty, 0)$ being connected, in a single one; letting $x \to -\infty$ in $2j\pi < \ImE W_k(x) < (2j{+}1)\pi$ and using $\ImE W_k(x + i0^+) \to (2k{+}1)\pi$ (DLMF \cite[Eq.~(4.13.10)]{DLMF}, where $\ln z = \ln|x| + i\pi$ and $\xi_k = \ln|x| + i(2k{+}1)\pi$ has $\arg\xi_k \to 0$) gives $j = k$. As the strips are pairwise disjoint and $\ImE w_k = y_k \in (2k\pi, (2k{+}1)\pi)$, $w_k = W_k(-e^{-1-z})$. Multiplying the two real branches and using $\log\frac{\sinh X}{X} = \G(X) - q(X) = z - G_{\mathrm{o}}^{-1}(z)$ closes the pair product, the prefactor of the saddle pair:
+in particular $\ImE w_k = y_k$ lies in the strip $(2k\pi, (2k{+}1)\pi)$, which is the strip of $W_k$ on the cut: the branches $k \ne 0, -1$ continue analytically through the real cut (the monodromy around $-1/e$ only interchanges $W_0 \leftrightarrow W_{-1}$); $\ImE W_k(x) \notin \pi\Z$ for $x < 0$ (a real value would be one of the two real branches $W_0$, $W_{-1}$, and $\ImE(we^w) = e^{u}(u\sin v + v\cos v) = (-1)^m m\pi e^u \ne 0$ for $w = u + im\pi$, $m \in \Z\setminus\{0\}$); and the strips $((2j{+}1)\pi, (2j{+}2)\pi)$, $j \ge 0$, contain no solution of $we^w = x < 0$ with $\ImE w > 0$, since $u\sin v + v\cos v = 0$ forces $u = -v\cot v$ and then $\ReE(we^w) = -e^u v/\sin v$, which is positive when $v$ and $\sin v$ have opposite signs (in the lower half-plane the picture is mirrored: the strips with $\ReE(we^w) < 0$ are $(2j\pi, (2j{+}1)\pi)$ for $j \ge 0$ and $((2j{+}1)\pi, (2j{+}2)\pi)$ for $j \le -1$, i.e.\ $\{v : v\sin v > 0\}$). Hence, for $k \ge 1$, $x \mapsto \ImE W_k(x)$ takes its values in the pairwise disjoint strips $(2j\pi, (2j{+}1)\pi)$, $j \ge 0$, and, $(-\infty, 0)$ being connected, in a single one; letting $x \to -\infty$ in $2j\pi < \ImE W_k(x) < (2j{+}1)\pi$ and using $\ImE W_k(x + i0^+) \to (2k{+}1)\pi$ (DLMF \cite[Eq.~(4.13.10)]{DLMF}, where $\ln z = \ln|x| + i\pi$ and $\xi_k = \ln|x| + i(2k{+}1)\pi$ has $\arg\xi_k \to 0$) gives $j = k$. As the strips are pairwise disjoint and $\ImE w_k = y_k \in (2k\pi, (2k{+}1)\pi)$ with $k \ge 1$, $w_k = W_k(-e^{-1-z})$. Multiplying the two real branches and using $\log\frac{\sinh X}{X} = \G(X) - q(X) = z - G_{\mathrm{o}}^{-1}(z)$ closes the pair product, the prefactor of the saddle pair:
 \begin{equation}\label{eq:saddle-branch-product}
   W_0(-e^{-1-z})\,W_{-1}(-e^{-1-z})
   = \Bigl(\frac{\X(z)}{\sinh \X(z)}\Bigr)^{2}
@@ -721,7 +808,7 @@ Residues $E(m)$ & $E(m)=(-1)^m(m-1)!\,2^m C[2m-1]$ & Remark~\ref{rem:chain-verdi
 \end{table}
 
 \begin{remark}[Status of the chain and of the closed form]\label{rem:chain-verdict}
-The numerics in \texttt{numerics/ch\_pasted\_chain2.py} (mpmath dps $40$--$60$, exact rational coefficients), which start from the formal half-zeta ladder of Remark~\ref{rem:formal-halfzeta} specialized to the odd coefficients, sum it over $i\ge1$ against $\tfrac12 z^i$ and replace the inner power sum by Jonqui\`ere's series for $\Li_s$, confirm that this chain is algebraically exact and self-consistent end-to-end and that its closed form
+The numerics in \texttt{numerics/\allowbreak ch\_\allowbreak pasted\_\allowbreak chain2.py} (mpmath dps $40$--$60$, exact rational coefficients), which start from the formal half-zeta ladder of Remark~\ref{rem:formal-halfzeta} specialized to the odd coefficients, sum it over $i\ge1$ against $\tfrac12 z^i$ and replace the inner power sum by Jonqui\`ere's series for $\Li_s$, confirm that this chain is algebraically exact and self-consistent end-to-end and that its closed form
 \[
 \sum_{i\ge1}\frac{C[2i-1]}{2}z^i=\frac z4\Bigl[1-\mathcal B\!\Bigl(-\frac z2\Bigr)\Bigr],
 \qquad \mathcal B(w)=\sum_{m\ge1}\frac{E(m)\,w^{m-1}}{(m-1)!},
@@ -895,7 +982,7 @@ Since $\frac{t}{e^t-1} = \sum_{n\ge1}te^{-nt}$ with positive terms, Tonelli's th
 \[
   (-1)^k\frac{\dd^k}{\dd x^k}\log\gstar(x) = \int_0^{\infty}\Bigl(\frac12-\frac1t+\frac1{e^t-1}\Bigr)t^{k-1}e^{-xt}\dd t > 0 \qquad (k\ge0),
 \]
-the companion, for $\log\gstar$, of the complete monotonicity of $b$ in Theorem~\ref{thm:bernstein}(ii). (ii) For $z>0$, inserting $\arctan(t/z) = \sum_{0\le k<K}\frac{(-1)^k}{2k+1}(t/z)^{2k+1} + (-1)^K\int_0^{t/z}\frac{u^{2K}}{1+u^2}\dd u$ in \eqref{eq:binet-arctan} and using $2\int_0^{\infty}\frac{t^{2k+1}}{e^{2\pi t}-1}\dd t = \frac{(-1)^kB_{2k+2}}{2k+2}$ (since the integral equals $2\Gamma(2k+2)\zeta(2k+2)/(2\pi)^{2k+2}$), together with the factor $\frac{(-1)^k}{2k+1}$ of the arctangent series, so that the coefficient of $z^{-(2k+1)}$ is $\frac{B_{2k+2}}{(2k+2)(2k+1)}$, shows that, for every $K\ge1$, the remainder of the Stirling series of $\log\gstar(z)$ after $K$ terms has the sign of the first omitted term and is bounded by it in absolute value; in particular $\log\gstar(x) > \frac1{12x}-\frac1{360x^3}+\frac1{1260x^5}-\frac1{1680x^7}$ for all $x>0$, the lower bound used in the exact-torus envelope argument of Chapter~2, where it was verified for $K=3,4$ on $n\le500$.
+the companion, for $\log\gstar$, of the complete monotonicity of $b$ in Theorem~\ref{thm:bernstein}(ii). (ii) For $z>0$, inserting $\arctan(t/z) = \sum_{0\le k<K}\frac{(-1)^k}{2k+1}(t/z)^{2k+1} + (-1)^K\int_0^{t/z}\frac{u^{2K}}{1+u^2}\dd u$ in \eqref{eq:binet-arctan} and using $2\int_0^{\infty}\frac{t^{2k+1}}{e^{2\pi t}-1}\dd t = \frac{(-1)^kB_{2k+2}}{2k+2}$ (since the integral equals $2\Gamma(2k+2)\zeta(2k+2)/(2\pi)^{2k+2}$), together with the factor $\frac{(-1)^k}{2k+1}$ of the arctangent series, so that the coefficient of $z^{-(2k+1)}$ is $\frac{B_{2k+2}}{(2k+2)(2k+1)}$, shows that, for every $K\ge1$, the remainder of the Stirling series of $\log\gstar(z)$ after $K$ terms has the sign of the first omitted term and is bounded by it in absolute value; in particular $\log\gstar(x) > \frac1{12x}-\frac1{360x^3}+\frac1{1260x^5}-\frac1{1680x^7}$ for all $x>0$, the lower bound used in the exact-torus envelope argument of Chapter~\ref{ch:zst}, where it was verified for $K=3,4$ on $n\le500$.
 \end{remark}
 
 \begin{remark}[ProductLog branch densities and the full-sector kernel]\label{rem:prodlog-branch}
@@ -982,8 +1069,10 @@ For reference, the notation $\Ye(-1/s)$, $\Yo(-1/s)$ and $z=1/s$ carries in this
 \begin{theorem}[Master double-integral operator for the reciprocal-$\gstar$ defect]\label{thm:master-DF}
 Let $\{c_k\}_{k\ge1} \subset \R$ satisfy $\sum_{k=1}^\infty |c_k|/k < \infty$, and define $F(w) := \sum_{k=1}^\infty c_k e^{-kw}$ ($w > 0$). Then the double integral
 \begin{equation}\label{eq:DF-def}
-  D[F] := \int_{-\infty}^{\infty}\bigl(\ell(x)-1\bigr)\int_0^{\infty}\frac{F(w)}{\bigl(\pi + i(x-w)\bigr)^{3/2}}\dd w\dd x
-  = \int_{-\infty}^{\infty}\ell(x)\int_0^{\infty}\frac{F(w)}{\bigl(\pi + i(x-w)\bigr)^{3/2}}\dd w\dd x
+\begin{split}
+  D[F] &:= \int_{-\infty}^{\infty}\bigl(\ell(x)-1\bigr)\int_0^{\infty}\frac{F(w)}{\bigl(\pi + i(x-w)\bigr)^{3/2}}\dd w\dd x\\
+  &= \int_{-\infty}^{\infty}\ell(x)\int_0^{\infty}\frac{F(w)}{\bigl(\pi + i(x-w)\bigr)^{3/2}}\dd w\dd x
+\end{split}
 \end{equation}
 converges absolutely: $0<\ell(x)<1$ gives $|\ell(x)-1|\le1$ and $\int_{\R}\bigl(\pi^{2}+(x-w)^{2}\bigr)^{-3/4}\dd x = \pi^{-1/2}\,\mathrm{B}(\tfrac12,\tfrac14)$ (Euler beta function) independently of $w$, so the double integral is majorized by $\pi^{-1/2}\mathrm{B}(\tfrac12,\tfrac14)\sum_k|c_k|/k<\infty$. It satisfies
 \begin{equation}\label{eq:DF-master}
@@ -1146,7 +1235,10 @@ Let $B_0:=A$ and $B_{m+1}:=A+KB_m$ ($m\ge0$). Then for all $y>0$ and $m\ge0$,
 \end{equation}
 the series being absolutely convergent. Moreover, for every $y_0>0$, $K$ is a strict contraction on the space of bounded measurable functions on $(y_0,\infty)$ with norm $\|f\|_{y_0}:=\sup_{y\ge y_0}e^{y}|f(y)|$, with
 \begin{equation}\label{eq:contraction}
-  \|K\|_{y_0}\le\int_0^{\infty}k(t)e^{-t}\dd t=1-w(1)<1\quad\text{for every }y_0>0,\qquad\|K\|_{1}=1-w(1)=1-\frac{\sqrt{2\pi}}{e}=0.0778629911042\ldots
+\begin{aligned}
+  \|K\|_{y_0} &\le\int_0^{\infty}k(t)e^{-t}\dd t=1-w(1)<1\quad\text{for every }y_0>0,\\
+  \|K\|_{1} &= 1-w(1)=1-\frac{\sqrt{2\pi}}{e}=0.0778629911042\ldots
+\end{aligned}
 \end{equation}
 (with equality for $f=e^{-\cdot}$, for every $y_0$; the bound is uniform in $y_0$ because the weight in the norm is $e^{y}$, not $e^{y_0y}$). Consequently $B=\sum_{m\ge0}K^{m}A$ (Neumann series), the series converging absolutely and uniformly on $[y_0,\infty)$ for every $y_0>0$, and $\|B-B_m\|_{y_0}\le(1-w(1))^{m+1}\|B\|_{y_0}$. The alternating branch has the same structure: with $L(y):=\ell(-y)$ and $G(y):=-\Li_{1/2}(-e^{-y})/\sqrt{2\pi}=\frac{1}{\sqrt{2\pi}}\sum_{n\ge1}(-1)^{n+1}n^{-1/2}e^{-ny}$, Corollary~\ref{cor:DF-apps}(ii) reads $G=L+KG$, so that for $G_0:=L$, $G_{m+1}:=L+KG_m$,
 \begin{equation}\label{eq:recurrence-error-alt}
@@ -1175,7 +1267,7 @@ and
 \end{equation}
 More generally, there are polynomials $Q_m\in\R[X]$, $m\ge0$, with $\deg Q_m\le m$, $Q_0=1$ and $Q_1(X)=\tfrac12(X+2\log2-1)$, such that for every $N\ge0$
 \begin{equation}\label{eq:tail-full}
-  T(t) = \sqrt2\sum_{m=0}^{N}t^{-1/2-m}Q_m(\log t) + O\bigl(t^{-N-5/2}\log^{N+2}t\bigr),
+  T(t) = \sqrt2\sum_{m=0}^{N+1}t^{-1/2-m}Q_m(\log t) + O\bigl(t^{-N-5/2}\log^{N+2}t\bigr),
 \end{equation}
 and \eqref{eq:tail-full} may be differentiated term by term, the remainder of the differentiated expansion being $O(t^{-N-7/2}\log^{N+2}t)$.
 \end{theorem}

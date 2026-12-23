@@ -11,7 +11,7 @@ Then recompile the notes (tectonic --keep-intermediates --keep-logs supplementar
 import io, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NOTES = ['analogs', 'padic', 'defect', 'hurwitz', 'hyperU', 'scaled']
+NOTES = ['analogs', 'padic', 'defect', 'hurwitz', 'hyperU', 'scaled', 'prob']
 
 
 def read(path):

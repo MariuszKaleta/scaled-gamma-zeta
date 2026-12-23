@@ -336,7 +336,7 @@ Put $A_\Gamma := \gstar(1) = e/\sqrt{2\pi} = 1.0844375514\ldots$ and let $\{r\br
   c^{(a)}_{p_1\cdots p_r}\;\longrightarrow\;\sum_{k=1}^{r}(-1)^{k+1}(k-1)!\,\{r\brace k\}\,A_\Gamma^k
   \qquad(p_i\to\infty),
 \]
-i.e.\ $A_\Gamma$ for $r=1$ ($=A_\Gamma^r$-term alone), $A_\Gamma-A_\Gamma^2=-0.0916\ldots$ for $r=2$ and $A_\Gamma-3A_\Gamma^2+2A_\Gamma^3=0.1070\ldots$ for $r=3$; equivalently, the conjectural limit is the $r$-th coefficient of the exponential generating function $\log\bigl(1+A_\Gamma(e^z-1)\bigr)$. This is what \eqref{eq:c-n} would give if $\widetilde w_{n}$ could be replaced by $A_\Gamma$ for every $n\ge2$ in the inner sum (which is false: $\widetilde w_{p^k}\to\frac{1-(1-A_\Gamma)^k}{k}\ne A_\Gamma^k$); the numerical evidence is limited to $r\le3$. Note that these limits alternate in sign (positive for odd $r$, negative for even $r$, for all $r\le9$ checked), so no simple monotone sign law is expected for the $c^{(a)}_n$: already $c^{(a)}_{30}=+0.0254\ldots$, $c^{(a)}_{42}=+0.0275\ldots$, $c^{(a)}_{60}=+0.0121\ldots$ are positive while $c^{(a)}_6=-0.0281\ldots$, $c^{(a)}_{12}=-0.0142\ldots$ are negative.
+i.e.\ $A_\Gamma$ for $r=1$ ($=A_\Gamma^r$-term alone), $A_\Gamma-A_\Gamma^2=-0.0916\ldots$ for $r=2$ and $A_\Gamma-3A_\Gamma^2+2A_\Gamma^3=0.1070\ldots$ for $r=3$; equivalently, the conjectural limit is the $r$-th coefficient of the exponential generating function $\log\bigl(1+A_\Gamma(e^z-1)\bigr)$. This is what \eqref{eq:c-n} would give if $\widetilde w_{n}$ could be replaced by $A_\Gamma$ for every $n\ge2$ in the inner sum (which is false: $c^{(a)}_{p^k}\to\frac{1-(1-A_\Gamma)^k}{k}\ne A_\Gamma^k$); the numerical evidence is limited to $r\le3$. Note that these limits alternate in sign (positive for odd $r$, negative for even $r$, for all $r\le9$ checked), so no simple monotone sign law is expected for the $c^{(a)}_n$: already $c^{(a)}_{30}=+0.0254\ldots$, $c^{(a)}_{42}=+0.0275\ldots$, $c^{(a)}_{60}=+0.0121\ldots$ are positive while $c^{(a)}_6=-0.0281\ldots$, $c^{(a)}_{12}=-0.0142\ldots$ are negative.
 \end{problem}
 
 \begin{figure}[ht]
@@ -352,7 +352,7 @@ The identities of Corollary~\ref{cor:DF-apps} are, in spectral form, exchanges o
 \[
   L(x)=\frac{W_0(e^{-1-x})}{1+W_0(e^{-1-x})},\qquad L(0)=\frac{\Omega}{1+\Omega}=0.2178117057\ldots,\qquad L'(x)=-L(x)\bigl(1-L(x)\bigr)^{2},
 \]
-with $\Omega=W_0(1)$; by Lemma~\ref{lem:ell-laplace} $L(x)\le e^{-1-x}$, so all series below converge.
+with $\Omega=W_0(e^{-1})=0.27846\ldots$; by Lemma~\ref{lem:ell-laplace} $L(x)\le e^{-1-x}$, so all series below converge.
 
 \begin{theorem}[Expansion of the Lambert series of $L$; extraction of $\zeta^{(j)}$ by finite differences]\label{thm:L-expansion}
 Let $j\in\mathbb Z_{\ge0}$, $s\in\C$ with $\ReE s<1$, and
@@ -384,7 +384,7 @@ and the convergence is $O\bigl(x^{N+1}\bigr)$: $E_{N,j}\mathcal L_{s,j}(x)-(-1)^
 \end{theorem}
 
 \begin{proof}
-(i) $L$ is analytic near $0$ (its singularities are at $x=-1\pm i\pi$, where $e^{-1-x}=-1/e$), so the radius of convergence of $L(x)=\sum_{m}\ell_{m}x^{m}$ is $\sqrt{1+\pi^{2}}$. For $\ReE v>0$ integration by parts gives $\mathcal M_{L}(v)=-\frac1v\int_0^{\infty}x^{v}L'(x)\dd x$ (the boundary terms vanish at $0$ since $x^{v}L(x)\to0$ and at $\infty$ by the exponential decay); iterating $h$ times,
+(i) $L$ is analytic near $0$ (its singularities are at $x=\pm i\pi,\pm3i\pi,\dots$, where $e^{-1-x}=-1/e$), so the radius of convergence of $L(x)=\sum_{m}\ell_{m}x^{m}$ is $\pi$. For $\ReE v>0$ integration by parts gives $\mathcal M_{L}(v)=-\frac1v\int_0^{\infty}x^{v}L'(x)\dd x$ (the boundary terms vanish at $0$ since $x^{v}L(x)\to0$ and at $\infty$ by the exponential decay); iterating $h$ times,
 \[
   \mathcal M_{L}(v)=\frac{(-1)^{h}}{v(v+1)\cdots(v+h-1)}\int_0^{\infty}x^{v+h-1}L^{(h)}(x)\dd x\qquad(\ReE v>-h),
 \]
@@ -442,11 +442,11 @@ Let $Q(x):=\sum_{n\ge1}\mu(n)n^{-1/2}L(nx)$ ($x>0$; the series converges absolut
   \int_0^{\infty}x^{v-1}Q(x)\dd x=\frac{\Gamma(v)}{\sqrt{2\pi}}\,\frac{\eta_{*}(v+\tfrac12)}{\zeta(v+\tfrac12)}=:\mathcal M_{Q}(v),
 \end{equation}
 and $Q(x)=\frac1{2\pi i}\int_{(c)}\mathcal M_{Q}(v)x^{-v}\dd v$ for every $c>\tfrac12$.
-\item $\mathcal M_{Q}$ is meromorphic on $\C$. Its poles are: $v=0$, simple, of residue $c^{Q}_{0}=\dfrac{\eta_{*}(1/2)}{\sqrt{2\pi}\,\zeta(1/2)}=-\dfrac{L(0)}{\zeta(1/2)}=-0.1491498840903707\ldots$; $v=-j$ ($j\ge1$), simple, of residue $r^{Q}_{j}=\dfrac{(-1)^{j}\,\eta_{*}(1/2-j)}{j!\,\sqrt{2\pi}\,\zeta(1/2-j)}$; $v=-2m-\tfrac12$ ($m\ge1$), simple provided $\eta_{*}(-2m)\ne0$ (see the proof), of residue $t^{Q}_{m}=\dfrac{\Gamma(-2m-\tfrac12)\,\eta_{*}(-2m)}{\sqrt{2\pi}\,\zeta'(-2m)}$; and $v=\rho-\tfrac12$ for every zero $\rho$ of $\zeta$ with $\ReE\rho\ge\tfrac12$ (of order the multiplicity of $\rho$; for a simple zero, of residue $c^{Q}_{\rho}=\dfrac{\Gamma(\rho-\tfrac12)\,\eta_{*}(\rho)}{\sqrt{2\pi}\,\zeta'(\rho)}$). No zero of $\zeta$ with $\ReE\rho\ge\tfrac12$ is cancelled: $\eta_{*}(\rho)\ne0$ for all such $\rho$.
+\item $\mathcal M_{Q}$ is meromorphic on $\C$. Its poles are: $v=0$, simple, of residue $c^{Q}_{0}=\dfrac{\eta_{*}(1/2)}{\sqrt{2\pi}\,\zeta(1/2)}=\dfrac{L(0)}{\zeta(1/2)}=-0.1491498840903707\ldots$; $v=-j$ ($j\ge1$), simple, of residue $r^{Q}_{j}=\dfrac{(-1)^{j}\,\eta_{*}(1/2-j)}{j!\,\sqrt{2\pi}\,\zeta(1/2-j)}$; $v=-2m-\tfrac12$ ($m\ge1$), simple provided $\eta_{*}(-2m)\ne0$ (see the proof), of residue $t^{Q}_{m}=\dfrac{\Gamma(-2m-\tfrac12)\,\eta_{*}(-2m)}{\sqrt{2\pi}\,\zeta'(-2m)}$; and $v=\rho-\tfrac12$ for every zero $\rho$ of $\zeta$ with $\ReE\rho\ge\tfrac12$ (of order the multiplicity of $\rho$; for a simple zero, of residue $c^{Q}_{\rho}=\dfrac{\Gamma(\rho-\tfrac12)\,\eta_{*}(\rho)}{\sqrt{2\pi}\,\zeta'(\rho)}$). No zero of $\zeta$ with $\ReE\rho\ge\tfrac12$ is cancelled: $\eta_{*}(\rho)\ne0$ for all such $\rho$.
 \item (Rectangle identity, unconditional.) Let $c>\tfrac12$, $J\ge1$, $\delta\in(0,1)$ with $-J-\delta\notin\{-2m-\tfrac12:m\ge1\}$, and $T>0$ with $\pm T\ne\ImE\rho$ for all zeros $\rho$. Then for $x>0$
 \begin{equation}\label{eq:Q-rectangle}
   Q(x)=c^{Q}_{0}+\sum_{j=1}^{J}r^{Q}_{j}x^{j}+\sum_{2m+\frac12\le J+\delta}t^{Q}_{m}x^{2m+1/2}
-  +\sum_{\substack{\rho:\,|\ImE\rho|<T}}\Res_{v=\rho-1/2}\bigl(\mathcal M_{Q}(v)x^{-v}\bigr)+\mathcal R(x;c,J,\delta,T),
+  +\sum_{\substack{\rho:\,\ReE\rho\ge1/2\\|\ImE\rho|<T}}\Res_{v=\rho-1/2}\bigl(\mathcal M_{Q}(v)x^{-v}\bigr)+\mathcal R(x;c,J,\delta,T),
 \end{equation}
 where $\mathcal R$ is the integral $\frac1{2\pi i}\int\mathcal M_{Q}(v)x^{-v}\dd v$ over the three remaining sides of the rectangle with vertices $c\pm iT$, $-J-\delta\pm iT$. The integral over the left side converges absolutely as $T\to\infty$, and those over the horizontal sides tend to $0$ along sequences $T$ avoiding the ordinates of zeros.
 \end{enumerate}
@@ -586,7 +586,7 @@ which proves \eqref{eq:log-sing}.
 \begin{equation}\label{eq:L-mellin}
   \int_0^{\infty}y^{v-1}L(y)\dd y=\frac1{\sqrt{2\pi}}\sum_{m\ge1}(-1)^{m-1}\frac{w(m)}{\sqrt m}\,\Gamma(v)m^{-v}=\frac{\Gamma(v)}{\sqrt{2\pi}}\,\eta_{*}(v+\tfrac12)=G(v).
 \end{equation}
-The series \eqref{eq:Qlog-def} converges absolutely because $L(y)\le e^{-y}$ (Theorem~\ref{thm:Q-mellin}), and for $\sigma>\tfrac12$ Fubini's theorem applies to it, since
+The series \eqref{eq:Qlog-def} converges absolutely because $L(y)\le e^{-y}$ (Lemma~\ref{lem:ell-laplace}), and for $\sigma>\tfrac12$ Fubini's theorem applies to it, since
 $\sum_{n}\frac{\Lambda(n)}{\log n}n^{-1/2}\int_0^{\infty}x^{\sigma-1}L(nx)\dd x=\Gamma(\sigma)G(\sigma)\sum_{n\ge2}\frac{\Lambda(n)}{\log n}n^{-\sigma-1/2}<\infty$, the sum being $\log\zeta(\sigma+\tfrac12)$. Hence
 \[
   \int_0^{\infty}x^{v-1}Q_{\Lambda}(x)\dd x=G(v)\sum_{n\ge2}\frac{\Lambda(n)}{\log n}\,n^{-v-1/2},
@@ -601,7 +601,7 @@ the series being positive for real $s>1$, so its sum is the real logarithm of $\
 \begin{equation}\label{eq:logzeta-bound}
   \bigl|\log\zeta(\sigma+it)\bigr|\le\sqrt2\,\log\zeta(\sigma),
 \end{equation}
-since both the real and the imaginary part of $\sum_{p,k}\frac1kp^{-k(\sigma+it)}=\sum_{p,k}\frac1kp^{-k\sigma}e^{-ikt\log p}$ are bounded by $\sum_{p,k}\frac1kp^{-k\sigma}=\log\zeta(\sigma)$. The function $Q_{\Lambda}$ is continuous and locally of bounded variation on $(0,\infty)$: its defining series and the series of termwise derivatives converge locally uniformly, the latter because $|L'(y)|=\frac{t}{(1+t)(1+3t+t^{2})}\le t\le e^{-y}$ for $t=W_{0}(e^{-1-y})$, so that $\sum_{n}\frac{\Lambda(n)}{\log n}n^{1/2}|L'(nx)|\le\sum_{n}\frac{\Lambda(n)}{\log n}n^{1/2}e^{-nx}<\infty$ locally uniformly in $x$. Hence Mellin inversion holds at every point:
+since both the real and the imaginary part of $\sum_{p,k}\frac1kp^{-k(\sigma+it)}=\sum_{p,k}\frac1kp^{-k\sigma}e^{-ikt\log p}$ are bounded by $\sum_{p,k}\frac1kp^{-k\sigma}=\log\zeta(\sigma)$. The function $Q_{\Lambda}$ is continuous and locally of bounded variation on $(0,\infty)$: its defining series and the series of termwise derivatives converge locally uniformly, the latter because $|L'(y)|=\frac{t}{(1+t)^3}\le t\le e^{-y}$ for $t=W_{0}(e^{-1-y})$, so that $\sum_{n}\frac{\Lambda(n)}{\log n}n^{1/2}|L'(nx)|\le\sum_{n}\frac{\Lambda(n)}{\log n}n^{1/2}e^{-nx}<\infty$ locally uniformly in $x$. Hence Mellin inversion holds at every point:
 $Q_{\Lambda}(x)=\frac1{2\pi i}\int_{(c)}\mathcal M(v)x^{-v}\dd v$.
 
 \emph{(c) Shift of the contour to $\ReE v=\tfrac12$.} $\zeta$ has no zero in $\ReE s\ge1$ (Euler product for $\ReE s>1$; de la Vall\'ee Poussin on $\ReE s=1$, \cite[Ch.~XII]{Titchmarsh1986}), so the function $\log\zeta(s)=\sum_{p,k}\frac1kp^{-ks}$, holomorphic for $\ReE s>1$, extends analytically to a neighbourhood of every point $1+it$ with $t\ne0$. Let $0<\varepsilon<c$ and $T>0$. Cauchy's theorem on the rectangle with vertices $c\pm iT$, $\tfrac12+\varepsilon\pm iT$ expresses the integral over $(c)$ as the sum of the integrals over its other three sides. The integrals over the horizontal sides tend to $0$ as $T\to\infty$: on them $|x^{-v}|=x^{-\sigma}\le\max(x^{-c},x^{-1/2})$, $|G(\sigma+it)|\le C e^{-\pi|t|/2}(1+|t|)^{c-1/2}$ by Stirling's formula and $\sum_{m}m^{-1-\varepsilon}<\infty$, and $|\log\zeta(\sigma+\tfrac12\pm iT)|\le\sqrt2\log\zeta(1+\varepsilon)$ by \eqref{eq:logzeta-bound}. Letting then $\varepsilon\downarrow0$, the integral over $(\tfrac12+\varepsilon)$ tends to that over $(\tfrac12)$ by dominated convergence: for $|t|\ge1$ the integrand is dominated by an integrable function independent of $\varepsilon\in(0,1)$ ($\log\zeta(1+\varepsilon+it)$ being bounded by \eqref{eq:logzeta-bound} with $\sigma=1+\varepsilon\le2$), and for $|t|<1$ one has $\zeta(1+z)=\frac1z\bigl(1+O(z)\bigr)$ as $z\to0$, hence
@@ -660,8 +660,8 @@ $-\frac{\zeta'}{\zeta}=\sum\Lambda(n)n^{-s}$ & $-\frac{\zst'}{\zst}=\sum\Lambda_
 $\frac{1}{\zeta(s)}=\sum\mu(n)n^{-s}$, \ $\frac{\zeta(2s)}{\zeta(s)}=\sum\lambda(n)n^{-s}$, \ $\frac{\zeta(s-1)}{\zeta(s)}=\sum\phi(n)n^{-s}$ & $\frac{1}{\zst(s)}=\sum\mu^*(n)n^{-s}$ and $\frac{\zst(2s)}{\zst(s)}=\sum\lambda^*(n)n^{-s}$, both with $\sigma_c=\sigma_a=\Theta_*$; \ $\frac{\zst(s-1)}{\zst(s)}=\sum\phi^*(n)n^{-s}$ ($\ReE s>2$); $M^*(x)=\Omega_\pm(x^b)$ for every $b<\Theta_*$; none of $\mu^*$, $\lambda^*$, $\phi^*$ is multiplicative (Prop~\ref{prop:muphi-series}, Thm~\ref{thm:muphi-omega}) \\
 $\zeta(s)^2=\sum d(n)n^{-s}$, the Dirichlet divisor problem & $\zeta(s)\zst(s)=\sum\sigma_*(n)n^{-s}$ with $\sigma_*=\sum_{d\mid n}w_d$; \ $S(x)=x\log x+c_*x+O(\sqrt x\log x)$, $c_*=\gamma+\gamma_0^*-1$, and the Riesz means of orders $1$ and $2$ (Thm~\ref{thm:divisor-star}); heat-kernel form (Thm~\ref{thm:divisor-heat}); Mellin-product identity with kernel $\mathcal W$ (Thm~\ref{thm:divisor-mellin}), the small-$v$ asymptotics of $\mathcal W$ (Thm~\ref{thm:divisor-Q-asym}) \\
 Lindel\"of exponent $\mu(\sigma)$; \ $\int_0^T|\zeta(\tfrac12+it)|^2\dd t=T\log\frac{T}{2\pi}+(2\gamma-1)T+\cdots$; \ Voronin universality & $\mu^*(\sigma)=\mu(\sigma)$ for all $\sigma$; \ $\int_0^T|\zst(\tfrac12+it)|^2\dd t=T\log\frac{T}{2\pi}+(2\gamma_0^*-1+S_2)T+O(T^{3/4}\log T)$; \ universality only up to a fixed tolerance, full universality open (Prop~\ref{prop:growth-lindelof-moments}, Rem~\ref{rem:growth-universality}) \\
-$\zeta(s,a)$: poles $1-j$ of residue $-\frac{B_j(a)}j$, duplication formula, \ $\partial_s\zeta(0,a)=\log\Gamma(a)-\tfrac12\log2\pi$ & $\zst(s,a)$: poles $1-j$ of residue $d_j$, independent of $a$; no duplication formula; \ $\log\Gamma(a)-\tfrac12\log2\pi$ survives in $c_1(a)$ (supplementary note \texttt{supplementary/hurwitz/}, summarized in Remark~\ref{rem:hurst-summary}) \\
-$\eta(s)=(1-2^{1-s})\zeta(s)$; \ $\sum_{n\ge2}(\zeta(n)-1)=1$ & $\eta_*(s)=(1-2^{1-s})\zst(s)+2^{1-s}D(s)$ with the two-scale defect $D$; \ $\sum_{n\ge2}(\zst(n)-w_1)=0.9711\ldots$ (supplementary note \texttt{supplementary/hurwitz/}, Remark~\ref{rem:hurst-summary}) \\
+$\zeta(s,a)$: poles $1-j$ of residue $-\frac{B_j(a)}j$, duplication formula, \ $\partial_s\zeta(0,a)=\log\Gamma(a)-\tfrac12\log2\pi$ & $\zst(s,a)$: poles $1-j$ of residue $d_j$, independent of $a$; no duplication formula; \ $\log\Gamma(a)-\tfrac12\log2\pi$ survives in $c_1(a)$ (supplementary note \texttt{supplementary/hurwitz/}, summarized in Remark~\ref{rem:hurwitz-summary}) \\
+$\eta(s)=(1-2^{1-s})\zeta(s)$; \ $\sum_{n\ge2}(\zeta(n)-1)=1$ & $\eta_*(s)=(1-2^{1-s})\zst(s)+2^{1-s}D(s)$ with the two-scale defect $D$; \ $\sum_{n\ge2}(\zst(n)-w_1)=0.9711\ldots$ (supplementary note \texttt{supplementary/hurwitz/}, Remark~\ref{rem:hurwitz-summary}) \\
 \bottomrule
 \end{tabular}
 \caption{Dictionary of the classical $\zeta$-representations and their analogs for $\zst$.}

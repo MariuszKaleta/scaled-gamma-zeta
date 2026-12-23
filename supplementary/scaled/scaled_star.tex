@@ -43,7 +43,7 @@ the value $\alpha=0$ gives $\zeta$ and the value $\alpha=1$ gives $\zst$.
 \item The series \eqref{eq:zst-alpha-def} converges absolutely and locally uniformly on $\{\ReE s>1\}\times\C$, in the
 two variables $s$ and $\alpha$, and $\zstalpha(s)$ is holomorphic there. For real $\sigma>1$ and real $\alpha$,
 $\zstalpha(\sigma)>0$.
-\item For real $\alpha$, the series
+\item For $\alpha\in\C$, the series
 \begin{equation}\label{eq:R-alpha}
   R_\alpha(s) := \zstalpha(s)-\zeta(s) = \sum_{n\ge1}n^{-s}\bigl(e^{-\alpha\vartheta_n}-1\bigr)
 \end{equation}
@@ -53,7 +53,7 @@ $\ReE s>0$, and
   \sup_{\ReE s\ge\sigma}|R_\alpha(s)| \le \frac{|\alpha|}{12}\,e^{|\alpha|/12}\,\zeta(\sigma+1)
   \qquad(\sigma>0).
 \end{equation}
-\item For real $\alpha\to0$, $R_\alpha\to0$ locally uniformly on $\ReE s>0$.
+\item For $\alpha\to0$ in $\C$, $R_\alpha\to0$ locally uniformly on $\ReE s>0$.
 \end{enumerate}
 \end{proposition}
 
@@ -62,7 +62,7 @@ $\ReE s>0$, and
 $|n^{-s}e^{-\alpha\vartheta_n}|=n^{-\ReE s}e^{-\ReE(\alpha)\vartheta_n}\le n^{-\sigma}e^{A\vartheta_n}\le e^{A/12}n^{-\sigma}$,
 so the series converges normally on the compact subsets of $\{\ReE s>1\}\times\C$; each term is entire in $\alpha$ and
 holomorphic in $s$, and so is the sum. For real $\sigma>1$ and real $\alpha$ every term is positive.
-(ii) For real $x$, $|e^{-x}-1|\le e^{|x|}-1\le|x|\,e^{|x|}$ (the second inequality is $e^y-1=y\int_0^1e^{ty}\dd t\le y e^y$
+(ii) For $x\in\C$, $|e^{-x}-1|\le e^{|x|}-1\le|x|\,e^{|x|}$ (the second inequality is $e^y-1=y\int_0^1e^{ty}\dd t\le y e^y$
 for $y\ge0$). With \eqref{eq:theta-bounds},
 $|e^{-\alpha\vartheta_n}-1|\le|\alpha|\vartheta_ne^{|\alpha|\vartheta_n}\le\frac{|\alpha|}{12}e^{|\alpha|/12}\,\frac1n$,
 so $\sum n^{-\sigma}|e^{-\alpha\vartheta_n}-1|\le\frac{|\alpha|}{12}e^{|\alpha|/12}\zeta(\sigma+1)<\infty$ for $\sigma>0$:
@@ -164,7 +164,7 @@ and the right-hand side of \eqref{eq:zst-alpha-J} is independent of $J$. Consequ
 for fixed $\alpha$ it is meromorphic in $s$, its only possible poles are the points $s=1-j$ ($j\ge0$), and the point
 $s=1-j$ is a simple pole of residue $d_j(\alpha)$ if $d_j(\alpha)\ne0$ and a removable singularity if $d_j(\alpha)=0$.
 \item Near $s=0$, $\zstalpha(s)=-\dfrac{\alpha}{12s}+O_\alpha(1)$.
-\item For real $\alpha$, $\zstalpha(s)-\zeta(s)=R_\alpha(s)$ is holomorphic on $\ReE s>0$, with the bound
+\item For $\alpha\in\C$, $\zstalpha(s)-\zeta(s)=R_\alpha(s)$ is holomorphic on $\ReE s>0$, with the bound
 \eqref{eq:R-alpha-bound}.
 \end{enumerate}
 \end{theorem}
@@ -210,7 +210,9 @@ $\sum_j\sum_n|d_j(\alpha)|n^{-j-\ReE s}$, since $\ReE s>1$) gives
 $\zstalpha(s)=\sum_{j\le J}d_j(\alpha)\zeta(s+j)+\sum_n n^{-s}e_{J,\alpha}(n)$. By \eqref{eq:eJ-alpha},
 $|e_{J,\alpha}(n)|\le C_{J,\alpha}n^{-J-1}$ for $n\ge n_1$, so the remainder series converges normally on
 $\{\ReE s\ge\sigma_0\}$ for every $\sigma_0>-J$; its terms are entire in $s$ and, by the uniformity of
-\eqref{eq:eJ-alpha} in $\alpha$ on compact sets (the constants above are continuous functions of $\alpha$), the series
+\eqref{eq:eJ-alpha} in $\alpha$ on compact sets (the constants above are continuous functions of $\alpha$, so for every
+compact set of $\alpha$ there are a uniform constant $K$ and $n_1$ with $|e_{J,\alpha}(n)|\le K n^{-J-1}$ for
+$n\ge n_1$), the series
 defines a function holomorphic in $(s,\alpha)$ on $\{\ReE s>-J\}\times\C$. The functions $\zeta(s+j)$ are meromorphic
 in $s$ with the single pole $s=1-j$ of residue $1$, and $d_j(\alpha)$ is a polynomial in $\alpha$. Hence the right-hand
 side of \eqref{eq:zst-alpha-J} is holomorphic in $(s,\alpha)$ on $\{\ReE s>-J\}\times\C$ away from $\{1-j:0\le j\le J\}\times\C$;
@@ -236,7 +238,7 @@ is the member $\alpha=1$ of the family
 \[
   F_{\mathrm L,\alpha}(\sigma):=\sum_{n\ge1}\lambda_{\mathrm L}(n)\,w_n(\alpha)\,n^{-\sigma}\qquad(\sigma>1),
 \]
-which is absolutely convergent by Proposition~\ref{prop:alpha-basic}(ii). For which $\alpha$ does $F_{\mathrm L,\alpha}(1)$
+which is absolutely convergent by Proposition~\ref{prop:alpha-basic}(i). For which $\alpha$ does $F_{\mathrm L,\alpha}(1)$
 fall below $0$, and does the route of the monograph from Proposition~\ref{prop:Flambda-zero} through
 Proposition~\ref{prop:abscissae} to Theorem~\ref{thm:bohr-zeros} (zeros of $\zst$ with $\ReE s>1$) carry over to every
 such $\alpha$? Is it so for every $\alpha>0$? For those $\alpha$, what is the zero abscissa $\Theta_{*,\alpha}$ of
@@ -250,7 +252,7 @@ with $\sigma_0(\alpha)$.
 (Theorem~\ref{thm:zst-realzeros}) and the gap pattern of Theorem~\ref{thm:gap-counts}. Which of these survive for
 $\alpha\ne1$, and does the density $3/2$ depend on $\alpha$?
 \item \emph{Bridges between $\zeta$ and $\zstalpha$.} The remainder $R_\alpha$ of \eqref{eq:R-alpha} as an
-Abel--Plany-type remainder; the Stieltjes constants of $\zstalpha$ (the Laurent coefficients at $s=1$, in the
+Abel--Plana-type remainder; the Stieltjes constants of $\zstalpha$ (the Laurent coefficients at $s=1$, in the
 normalization of the monograph); the counterpart of the first-order deformation
 $\partial_\alpha\zstalpha|_{\alpha=0}=-\sum_{n\ge1}\vartheta_n n^{-s}$.
 \item \emph{Numerics.} A script in \texttt{numerics/} computing the weights $w_n(\alpha)$, the coefficients $d_j(\alpha)$

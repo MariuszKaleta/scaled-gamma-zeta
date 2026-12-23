@@ -1,0 +1,382 @@
+% ---------------------------------------------------------------------------
+\section{The probabilistic bridge: zeros of $\Upsilon$, the Borel--Tanner hierarchy, the median density and total positivity}
+\label{sec:prob-note}
+
+The starting point is the lower-incomplete-gamma closure of the monograph, $1 - \Yo(1/s)/\Ye(1/s) = 2P(1+s,s)$ for $s>0$ (\eqref{eq:closure-P}), which reads the odd sector of the $Y$-family as twice the probability that a $\mathrm{Gamma}(1+s,1)$ variable be at most $s$; the Borel$(1)$ law is the weight sequence of $\zst$ (\eqref{eq:borel-law}), and the continuous Ramanujan parameter $\theta_s$ (\eqref{eq:theta-s}) is the Laplace transform of the median-defect density $g=-6H''$. The monograph states these identities and the two theorems on $g$ (Theorems~\ref{thm:g-positive} and~\ref{thm:median-density}); their proofs and the developments that they suggest are given here. The functions $\gstar$, $\Ye$, $\Yo$, the kernel $\rho_{W_0}$, the master action $\G$ and the constants of the family are those of the monograph, whose numbering is used for references to its results (e.g.\ Theorem~\ref{thm:branch-parity}).
+
+\emph{Status of the results of this note.} Proved: Lemma~\ref{lem:phiW-conv} (convergence of the canonical product), Theorem~\ref{thm:yo-zeros} (zeros of $\Upsilon$ and the Hadamard obstruction), Theorem~\ref{thm:riccati} (cubic ODE and Borel--Tanner hierarchy), the proof of Theorem~\ref{thm:g-positive} (a classical statement, with a hyperbolic proof), Theorem~\ref{thm:pf3} (strict $\mathrm{PF}_2$) and Theorem~\ref{thm:pf3-strict} (strict $\mathrm{PF}_3$, failure of $\mathrm{PF}_4$), the proof of the strict $\mathrm{PF}_3$ being analytic modulo a finite exact-rational certificate and the failure of $\mathrm{PF}_4$ being certified in interval arithmetic (\texttt{numerics/ch3\_pf3\_certificate.py}). Conditional: Proposition~\ref{prop:yo-constants} (closed forms of the two ladder constants), on the uniform remainder bound (R), which is not proved. Numerical observations: Observation~\ref{obs:yo-ladder} (zero ladder of $\Upsilon$) and Observation~\ref{obs:pf3-Q} (structure of the Hankel curvature invariant). The positivity of $g$ and the complete monotonicity of $\theta_s-\tfrac13$ are classical (Remark~\ref{rem:g-priority}).
+
+% ---------------------------------------------------------------------------
+
+\section{The zeros of $\Upsilon$ as Gamma-median fixed points and the Hadamard obstruction}
+\label{sec:Yo-zeros}
+
+With $\Upsilon(s) := \Yo(1/s)/\Ye(1/s)$, the closure \eqref{eq:closure-P} extends to complex $s$ as $\Upsilon(s) = 2Q(1+s,s)-1$, $Q$ being analytically continued in the principal branch; the zeros of $\Upsilon$ are those of $Q(1+s,s)-\tfrac12$. On the real half-line $s>0$ they are the fixed points $s = m_\Gamma(s)$ of the Gamma median $m_\Gamma(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$, whose asymptotic expansion \eqref{eq:choi-asym} is Choi's; the median and its expansion are the subject of Section~\ref{sec:choi-pf3} below. The present section records what is proved and what is observed about the complex zeros.
+
+\begin{lemma}[Convergence of the canonical product]\label{lem:phiW-conv}
+Let $H_n:=\{-n-1<\ReE s<-n,\ \ImE s>0\}$ and let $(s_n)_{n\ge1}$ be any sequence with $s_n\in H_n$ and $|\ImE s_n|\le C\log(2+n)$ for some constant $C$ (so that $|s_n|\asymp n$); no simplicity, exhaustiveness or asymptotics are assumed. Then $\sum_{n\ge1}|s_n|^{-2}\le\tfrac{\pi^2}6<\infty$, and
+\[
+  \Phi_{\mathrm{W}}(s):=e^{-2s}\prod_{n\ge1}g_n(s),\qquad g_n(s):=\Bigl(1-\frac{s}{s_n}\Bigr)e^{s/s_n}\Bigl(1-\frac{s}{\overline{s_n}}\Bigr)e^{s/\overline{s_n}},
+\]
+converges absolutely and locally uniformly on $\C$ to an entire function of order $1$, real on $\R$, whose zeros are exactly the points $s_n$ and $\overline{s_n}$ (with multiplicities), with $\Phi_{\mathrm{W}}(0)=1$ and $\Phi_{\mathrm{W}}'(0)=-2$.
+\end{lemma}
+
+\begin{proof}
+Since $\ReE s_n\in(-n-1,-n)$ we have $|s_n|\ge|\ReE s_n|>n$; in particular $s_n\ne0$ and $\sum_n|s_n|^{-2}\le\sum_n n^{-2}=\pi^2/6$. Put $E(u):=(1-u)e^{u}$. For $|u|\le\tfrac12$,
+\[
+  \Log E(u)=\Log(1-u)+u=-\sum_{k\ge2}\frac{u^k}{k},\qquad |\Log E(u)|\le\frac{|u|^2}{2(1-|u|)}\le|u|^2,
+\]
+and, since $E(u)=e^{u}(1-u)=1-\sum_{k\ge2}\frac{k-1}{k!}u^k$, also $|E(u)-1|\le\frac12\sum_{k\ge2}|u|^k\le|u|^2$. Hence for $|s|\le|s_n|/2$ both $E(s/s_n)$ and $E(s/\overline{s_n})$ lie in the disc $\{|z-1|\le\tfrac14\}$, so the sum of their arguments has modulus $<\pi$ and the principal logarithm of $g_n(s)$ is the sum of the principal logarithms; since $|s|\le|s_n|/2$ gives $|s/s_n|,|s/\overline{s_n}|\le\tfrac12$, and $|\Log E(u)|\le|u|^2$ for $|u|\le\tfrac12$,
+\[
+  |\Log g_n(s)|\le|\Log E(s/s_n)|+|\Log E(s/\overline{s_n})|\le\frac{|s|^2}{|s_n|^2}+\frac{|s|^2}{|s_n|^2}=\frac{2|s|^2}{|s_n|^2},
+\]
+whence
+\begin{equation}\label{eq:logbound}
+  |\Log g_n(s)|\le\frac{2|s|^2}{|s_n|^2},\qquad |g_n(s)-1|\le\frac{2|s|^2}{|s_n|^2}.
+\end{equation}
+Fix $R>0$. For $n\ge N_R:=\lceil2R\rceil$ we have $|s_n|>n\ge2R$, so \eqref{eq:logbound} applies for all $|s|\le R$ and $\sum_{n\ge N_R}\sup_{|s|\le R}|\Log g_n(s)|\le2R^2\sum_{n\ge N_R}n^{-2}<\infty$. Thus $\sum_{n\ge N_R}\Log g_n(s)$ converges absolutely and uniformly on $|s|\le R$, to a holomorphic function $L_R$, and the tail product $\prod_{n\ge N_R}g_n(s)=e^{L_R(s)}$ converges locally uniformly and does not vanish on $|s|\le R$. Multiplying by the finite entire product $e^{-2s}\prod_{n<N_R}g_n(s)$, the partial products converge locally uniformly on $|s|\le R$; as $R$ is arbitrary, $\Phi_{\mathrm{W}}$ is entire, and $\sum_n|g_n(s)-1|\le2|s|^2\sum_n|s_n|^{-2}<\infty$ locally uniformly, i.e.\ the convergence is absolute. Each $g_n$ is entire with simple zeros exactly at $s_n$ and $\overline{s_n}$, and the tail product does not vanish on $|s|\le R$; hence the zeros of $\Phi_{\mathrm{W}}$ in $|s|\le R$ are exactly the $s_n,\overline{s_n}$ with $n<N_R$, and, $R$ being arbitrary, this holds on $\C$. Since $E(u)=1+O(u^2)$, \eqref{eq:logbound} gives $g_n(s)=1+O(s^2)$ uniformly in $n$ for small $|s|$, whence $\Phi_{\mathrm{W}}(s)=e^{-2s}\exp(O(s^2))=1-2s+O(s^2)$, i.e.\ $\Phi_{\mathrm{W}}(0)=1$ and $\Phi_{\mathrm{W}}'(0)=-2$; for real $s$ the two factors of $g_n(s)$ are conjugate, so $\Phi_{\mathrm{W}}$ is real on $\R$. Finally $|s_n|\asymp n$ (from $|s_n|>n$ and the hypothesis $|\ImE s_n|\le C\log(2+n)$), so the exponent of convergence of $(s_n)$ is $1$ and $\sum|s_n|^{-1}=\infty$; the genus-$1$ canonical product of such a sequence is an entire function of order equal to the convergence exponent $1$ of its zeros (Boas \cite[Thm.~2.6.5]{Boas1954}), and genus $1$ is the minimal genus for absolute convergence.
+\end{proof}
+
+\begin{theorem}[Zeros of $\Yo$ as Gamma-median fixed points and Hadamard obstruction]\label{thm:yo-zeros}
+Let $\Upsilon(s) := \Yo(1/s)/\Ye(1/s) = 2Q(1+s,s) - 1$, with $Q$ analytically continued in the principal branch. Then:
+\begin{enumerate}[label=(\roman*)]
+\item The zeros of $\Upsilon$ are the solutions of $Q(1+s,s) = \tfrac12$; on the real half-line $s > 0$ these are the fixed points $s = m_\Gamma(s)$ of the Gamma median $m_\Gamma(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$ (Section~\ref{sec:choi-pf3}). At every negative integer, $\Upsilon(-n) = -1$ exactly ($n \ge 1$). Across the branch cut $\Upsilon$ is in general \emph{not} real-valued; nevertheless $\Upsilon$ has \emph{no real zeros} on $(-\infty, 0)$.
+\item $\Upsilon(s)$ is \emph{not} entire: near $s = 0$, the factor $s^{1+s} = e^{(1+s)\log s}$ in $\gamma(1+s,s) = s^{1+s}\sum_{k\ge0}\frac{(-s)^k}{k!\,(1+s+k)}$, where the series is meromorphic with simple poles at $s = -1, -2, \dots$ (equivalently $\gamma(1+s,s) = s^{1+s}\,\Gamma(1+s)\,\gamma^{*}(1+s,s)$ with $\gamma^{*}(1+s,s)$ entire in $s$, $\gamma^{*}(a,z) := \gamma(a,z)/(\Gamma(a)z^a)$ as in DLMF \cite[\S8.2]{DLMF}; the poles of the series at $s=-1,-2,\dots$ are those of $\Gamma(1+s)$, since $\gamma^{*}(-n,z) = z^{n}$ by DLMF \cite[Eq.~(8.4.12)]{DLMF}), produces a logarithmic branch point with local expansion
+\begin{equation}\label{eq:phi-jet}
+  \Upsilon(s) = 1 - 2s - 2s^2\log s + (3 - 2\gamma)s^2 + O(s^3\log^2 s).
+\end{equation}
+Consequently $\Upsilon$ admits no Hadamard product representation: let
+\[
+  \Phi_{\mathrm{W}}(s) := e^{-2s}\prod_{n \ge 1}\bigl[(1-s/s_n)e^{s/s_n}\,(1-s/\overline{s_n})e^{s/\overline{s_n}}\bigr],
+\]
+where the $s_n$ are the points of \eqref{eq:yo-ladder} paired with their conjugates (legitimate since $\Upsilon(\overline{s}) = \overline{\Upsilon(s)}$); the product converges to an entire function of order $1$ for any choice of $s_n\in H_n$ with $|\ImE s_n|\le C\log(2+n)$ (Lemma~\ref{lem:phiW-conv}). Assume that the $s_n,\overline{s_n}$ exhaust the zeros of $\Upsilon$ (a hypothesis, not an observation: Proposition~\ref{prop:yo-constants} locates, conditionally on (R), exactly one zero in each strip $-n-1<\ReE s<-n$ for all sufficiently large $n$, and Observation~\ref{obs:yo-ladder} locates one zero per strip numerically without excluding further zeros; the exhaustion itself is not proved here); then $\Phi_{\mathrm{W}}$ is an entire function with the same zeros and the same $1$-jet ($\Upsilon(0)=1$, $\Upsilon'(0)=-2$) as $\Upsilon$; in any case $\Phi_{\mathrm{W}}(s) \ne \Upsilon(s)$, since $\Upsilon$ has a logarithmic branch point at $s=0$ while $\Phi_{\mathrm{W}}$ is entire. The same obstruction applies to $\Yo$ itself: in $\Yo(1/s)=\gstar(s)\Upsilon(s)$ the factor $\gstar(s)$ has its own logarithmic term ($\log\gstar(s)=-\tfrac12\log s+s+\log\Gamma(1+s)-s\log s-\tfrac12\log2\pi$, whose $-s\log s$ is not cancelled by $\Upsilon$), and indeed
+$\Yo(1/s)=\frac{s^{-1/2}}{\sqrt{2\pi}}\bigl[1-(1+\gamma+\log s)s+(\tfrac12\log^{2}s+(\gamma-1)\log s+\tfrac32-\gamma+\tfrac{\gamma^{2}}2+\tfrac{\pi^{2}}{12})s^{2}+O(s^{3}\log^{3}s)\bigr]$,
+so $\Yo(1/s)$ has a logarithmic branch point at $s=0$ and admits no Hadamard product either.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The identification of the zeros with $Q(1+s,s) = \tfrac12$ is \eqref{eq:closure-P} (for real $s>0$, these are the fixed points of the median by definition of $m_\Gamma$). The value at the negative integers: $Q(1-n,-n) = \Gamma(1-n,-n)/\Gamma(1-n) = 0$, since $\Gamma(1-n,-n) = (-n)^{1-n}\mathrm{E}_n(-n)$ is finite (DLMF \cite[Eq.~(8.4.13)]{DLMF}); here $\mathrm{E}_n(-n)$ is understood by analytic continuation, $\mathrm{E}_p(z)=z^{p-1}\Gamma(1-p,z)$ (DLMF \cite[Eq.~(8.19.1)]{DLMF}), or equivalently via DLMF \cite[Eq.~(8.4.15)]{DLMF}, because the integral representation $\mathrm{E}_p(z)=\int_1^\infty e^{-zt}t^{-p}\dd t$ (DLMF \cite[Eq.~(8.19.3)]{DLMF}) converges only for $|\arg z|<\pi/2$ and diverges at $z=-n$ (where the integrand is $e^{nt}t^{-n}$), while $\Gamma(1-n)$ has a pole; equivalently, with $\gamma^{*}(a,z) = \sum_{k\ge0}\frac{(-z)^k}{k!\,(a+k)\,\Gamma(a)}$ (entire in $a$, real for real $a,z$) one has $P(a,z) = z^a\gamma^{*}(a,z)$, in particular $\gamma^{*}(-n,z) = z^n$ (DLMF \cite[Eq.~(8.4.12)]{DLMF}), so $P(1-n,-n) = (-n)^{1-n}(-n)^{n-1} = 1$ and $\Upsilon(-n) = 1 - 2P(1-n,-n) = -1$. Absence of real zeros on the cut: for $s = -x < 0$ with $x \notin \Z$ the principal branch ($\log s = \log x + i\pi$) gives $P(1-x,-x) = x^{1-x}\,e^{i\pi(1-x)}\,\gamma^{*}(1-x,-x)$ with $\gamma^{*}(1-x,-x) \in \R$. If $\Upsilon(-x) = 1 - 2P(1-x,-x) = 0$, then $P(1-x,-x) = \tfrac12$, so $\ImE P = x^{1-x}\,\gamma^{*}(1-x,-x)\,\sin(\pi(1-x)) = 0$; since $\sin(\pi(1-x)) \neq 0$, this forces $\gamma^{*}(1-x,-x) = 0$ and hence $P(1-x,-x) = 0$, a contradiction.
+
+(ii) Expanding $\gamma(1+s,s) = s^{1+s}\sum_{k\ge0}\frac{(-s)^k}{k!(1+s+k)}$ and dividing by $\Gamma(1+s) = 1 - \gamma s + O(s^2)$ gives $P(1+s,s) = s + s^2\log s + (\gamma - \tfrac32)s^2 + O(s^3\log^2 s)$ (the $s^3$ term carries $s^3\log^2 s$ from the second order of $s^{1+s} = s\,e^{s\log s}$); substituting into $\Upsilon = 1 - 2P$ yields \eqref{eq:phi-jet}. For the product, each factor $(1-s/s_n)e^{s/s_n}$ has value $1$ and derivative $-1/s_n+1/s_n=0$ at $s=0$, so, with the $-2$ coming entirely from the prefactor $e^{-2s}$, $\Phi_{\mathrm{W}}(0)=1$ and $\Phi_{\mathrm{W}}'(0)=-2$; by Lemma~\ref{lem:phiW-conv} $\Phi_{\mathrm{W}}$ is entire with zeros exactly $s_n,\overline{s_n}$, so under the exhaustion assumption it has the same zeros and the same $1$-jet as $\Upsilon$ (by \eqref{eq:phi-jet}). Since $\Phi_{\mathrm{W}}$ is entire whereas $\Upsilon''(s) = -4\log s + O(1)$ diverges at $s=0$, $\Upsilon \neq \Phi_{\mathrm{W}}$. For $\Yo(1/s) = \gstar(s)\Upsilon(s)$, Stirling's series gives $\gstar(s) = \frac{s^{-1/2}}{\sqrt{2\pi}}\bigl[1 + (1-\gamma-\log s)s + (\tfrac12\log^{2}s+(\gamma-1)\log s+\tfrac12-\gamma+\tfrac{\gamma^{2}}{2}+\tfrac{\pi^{2}}{12})\,s^{2} + O(s^{3}\log^{3}s)\bigr]$ (the term $s^{-s} = e^{-s\log s}$ contributes $-s\log s$ at order $s$ and $-\log s + \tfrac12\log^{2}s$ at order $s^{2}$; its $-\tfrac16\log^{3}s$ at order $s^{3}$ fixes the remainder); multiplying by \eqref{eq:phi-jet} yields the displayed expansion, whose coefficient $\gamma - 1$ of $s^{2}\log s$ (in brackets) is not zero.
+\end{proof}
+
+\begin{remark}[Heuristic: the erfc--Stokes balance; not used below]\label{rem:erfc-stokes}
+Writing $a = 1+s$ and $\lambda_{\mathrm{D}} := z/a$ for the ratio parameter of DLMF \cite[\S8.12]{DLMF} (here $\lambda_{\mathrm{D}} = (a-1)/a = 1 - 1/a$), DLMF \cite[Eq.~(8.12.4)]{DLMF} (Temme's uniform transition-region expansion \cite{Temme1996}) gives $Q(a,a-1) = \tfrac12\operatorname{erfc}\bigl(\eta\sqrt{a/2}\bigr) + S(a,\eta)$ with $\eta\sqrt{a/2} = -\tfrac{1}{\sqrt{2a}}(1 + O(a^{-1}))$, and for real $a>1$ the zero condition $Q = \tfrac12$ is exactly the balance of the leading erfc transition layer ($\tfrac12 + \tfrac1{\sqrt{2\pi a}}$) against the remainder $S(a,\eta)$ (expanded in DLMF (8.12.7)), both of order $a^{-1/2}$. For the complex zeros, where $a=1+s$ has $\arg a$ near $\pi$ and the expansion of $S$ in DLMF (8.12.7) is not uniform, this balance is heuristic only, and the rotated representation ($a\mapsto-1-s$, $|\arg a|<\tfrac\pi2$) of Proposition~\ref{prop:yo-constants} is used instead.
+\end{remark}
+
+\begin{proposition}[Closed forms of the two ladder constants; conditional on a uniform remainder bound]\label{prop:yo-constants}
+Assume (R): there are constants $K$ and $A_0$ such that $|D(a)+iB a^{-1/2}|\le K|a|^{-3/2}$ for $|\arg a|\le\tfrac\pi2$ and $|a|\ge A_0$ (principal branch of $a^{-1/2}$), in the notation of the proof below ($a := -1-s$, $v := e^{-2\pi ia}$, $R(a) := \tfrac12\operatorname{erfc}\bigl(i\eta\sqrt{a/2}\bigr) - iT(a,\eta)$, with $\eta=\eta(1+1/a)$ the transition variable of DLMF \cite[Eq.~(8.12.1)]{DLMF}, so that $Q(1+s,s)=(1-v)\,R(a)$ for $\ImE s\ge0$ and $1-Q(1+s,s)=(1-e^{-2\pi is})\,R(a)$ for $\ImE s<0$ by DLMF \cite[Eq.~(8.12.5)]{DLMF} with the upper and the lower sign respectively; hence the equation $Q(1+s,s)=\tfrac12$ reads $\tfrac{1}{2(1-v)} = R(a)$ for $\ImE s>0$, and $D(a) := 2R(a)-1$) and with $B := \tfrac{4}{3\sqrt{2\pi}}$ as in \eqref{eq:yo-constants} below. Then there is $N_0=N_0(K,A_0)$ such that for every $n\ge N_0$ the strip $-n-1<\ReE s<-n$ contains exactly one zero $s_n=-n-\delta_n+i\,\ImE_n$ of $\Upsilon$ with $\ImE s_n>0$ (and, by conjugation symmetry, exactly one with $\ImE s<0$); this zero is simple, it satisfies
+\begin{equation}\label{eq:yo-zero-asym}
+  s_n = -n-\frac14+\frac{B}{2\pi\sqrt n}
+  + i\Bigl(\frac{\log n}{4\pi}-\frac{\log B}{2\pi}\Bigr)
+  + O\Bigl(\frac{\log n}{n}\Bigr) \qquad (n\to\infty),
+\end{equation}
+and the constants $C$ and $\omega$ of the zero-ladder asymptotics \eqref{eq:yo-ladder} of Observation~\ref{obs:yo-ladder} (below) are
+\begin{equation}\label{eq:yo-constants}
+\begin{gathered}
+  B := \frac{4}{3\sqrt{2\pi}},\qquad C = \frac{B}{2\pi} = \frac{2}{3\pi\sqrt{2\pi}} = 0.08465818124565462638\ldots,\\
+  \omega = \frac{1}{2\pi}\log\frac{3\sqrt{2\pi}}{4} = 0.10046758608751775821\ldots.
+\end{gathered}
+\end{equation}
+The strips $n<N_0$ are not covered by this proposition; for them the zero count is a numerical observation only (Observation~\ref{obs:yo-ladder}). The assumption (R) is not proved in this paper; the proof reduces it to an explicit remainder bound for the uniform asymptotic expansion \cite[Eq.~(8.12.8)]{DLMF} of the incomplete gamma function (see the end of the proof).
+\end{proposition}
+
+\begin{proof}
+(R) is assumed throughout. For $\ImE s>0$ with $-n-1<\ReE s<-n$ put $a:=-1-s$, $z:=a+1=-s$ and $v:=e^{-2\pi ia}=e^{2\pi is}$. Then $ze^{i\pi}=s$ on the bank selected by the principal branch of the power, $\ReE a>n-1$, $\lambda_{\mathrm{D}}:=z/a=1+1/a$ and the transition variable of DLMF \cite[Eq.~(8.12.5)]{DLMF} (Temme \cite{Temme1996}) is $\eta=\frac1a+O(a^{-2})$. Writing the equation $Q(1+s,s)=\tfrac12$ with \cite[Eq.~(8.12.5)]{DLMF} (upper sign) gives exactly
+\[
+  \frac{1}{2(1-v)} = \tfrac12\operatorname{erfc}\bigl(i\eta\sqrt{a/2}\bigr) - iT(a,\eta) =: R(a),
+\]
+and since $c_0(0)=-\tfrac13$ in \cite[Eq.~(8.12.8)--(8.12.9)]{DLMF}, the right-hand side equals $\tfrac12-\frac{2i}{3\sqrt{2\pi a}}+O(|a|^{-3/2})$. More precisely, put $y:=\eta\sqrt{a/2}$, $\mu:=\tfrac1a$, $c_0(\eta):=\tfrac1\mu-\tfrac1\eta$ (\cite[Eq.~(8.12.9)]{DLMF}) and $G(a):=e^{a\eta^2/2}c_0(\eta)/\sqrt{2\pi a}$, the first term of the expansion \cite[Eq.~(8.12.8)]{DLMF} of $T(a,\eta)$. The exact series $\operatorname{erfc}(iy)=1-\frac{2i}{\sqrt\pi}\sum_{k\ge0}\frac{y^{2k+1}}{k!\,(2k+1)}$ and the elementary estimates $|\eta-\tfrac1a|\le|a|^{-2}$, $|c_0(\eta)+\tfrac13|\le|a|^{-1}$, $|e^{a\eta^2/2}-1|\le\tfrac35|a|^{-1}$ (valid for $|\arg a|\le\tfrac\pi2$, $|a|\ge100$; they follow from $\eta^2=2(\lambda-1-\log\lambda)$ with $\lambda=1+\tfrac1a$) give the exact decomposition
+\[
+  D(a)+iBa^{-1/2} = \bigl[\operatorname{erfc}(iy)-1+\tfrac{2iy}{\sqrt\pi}\bigr] + \bigl[\tfrac{2iy}{\sqrt\pi}-\tfrac{2i}{\sqrt{2\pi a}}\bigr] - 2i\bigl[G(a)+\tfrac1{3\sqrt{2\pi a}}\bigr] - 2i\bigl[T(a,\eta)-G(a)\bigr],
+\]
+whose first three brackets are at most $\tfrac15|a|^{-3/2}$, $\tfrac45|a|^{-3/2}$ and $\tfrac65|a|^{-3/2}$ in absolute value. Hence (R) is equivalent to a quantitative remainder bound for the expansion \cite[Eq.~(8.12.8)]{DLMF} truncated after its first term, namely $|T(a,\eta)-G(a)|\le C_T|a|^{-3/2}$ uniformly for $|\arg a|\le\tfrac\pi2$ and $\eta=\eta(1+1/a)$ (then $A_0=100$ and $K=\tfrac{11}5+2C_T$ suffice). The qualitative form of \cite[Eq.~(8.12.8)]{DLMF} (uniform for $\eta$ in compact sets, and here $\eta=\frac1a+O(a^{-2})\to0$) yields only $|T-G|=o(|a|^{-1/2})$, which is insufficient for the argument below; the quantitative bound with an explicit constant is the assumption (R) of the proposition, which is not proved here (numerically, $|D(a)+iBa^{-1/2}|\,|a|^{3/2}<0.198$ for $|a|\in\{10.5,100.5,1000.5\}$ and $\arg a\in\{0,\pm\tfrac\pi8,\pm\tfrac\pi4,\pm\tfrac{3\pi}8,\pm\tfrac\pi2\}$, the limit $1/(2\sqrt{2\pi})$ being the coefficient predicted by the next term of the expansion). The constants in all $O(\cdot)$ terms below depend only on $K$ and $A_0$. Clearing the factor $\tfrac12$ gives $\frac1{1-v}=1+D$ with
+\[
+  D(a) := 2R(a)-1 = -\frac{iB}{\sqrt a}+O(|a|^{-3/2}), \qquad\text{hence}\qquad v=\frac{D}{1+D}.
+\]
+\emph{Modulus.} Since $|D|\to0$, $|v|=|D|\,|1+D|^{-1}=|D|\bigl(1+O(|a|^{-1/2})\bigr)=B|a|^{-1/2}\bigl(1+O(|a|^{-1/2})\bigr)$, and $|v|=e^{-2\pi\ImE s}$, so
+\begin{equation}\label{eq:yo-modulus}
+  4\pi\,\ImE s = \log|a| - 2\log B + O\bigl(|a|^{-1/2}\bigr).
+\end{equation}
+With $|a|\le n+\ImE s$ this first gives $\ImE s=O(\log n)$ (the left-hand side grows linearly in $\ImE s$, the right-hand side only logarithmically); hence $\log|a|=\log n+O\bigl(\frac{\log n}{n}\bigr)$ and $\ImE s = \frac{\log n}{4\pi}-\frac{\log B}{2\pi}+O(n^{-1/2})$, whence $\arg a=O\bigl(\frac{\log n}{n}\bigr)$. The error in \eqref{eq:yo-modulus} is sharpened by $\log|v|=\log|D|-\log|1+D|$: by (R), $\log|D|=\log B-\frac12\log|a|+\log\bigl(1+O(|a|^{-1})\bigr)$, and $\log|1+D|=\ReE D+O(|D|^2)=-B|a|^{-1/2}\sin\bigl(\tfrac12\arg a\bigr)+O(|a|^{-1})=O(|a|^{-1})$ (the term $O(|D|^2)=O(|a|^{-1})$ dominates the $O(|a|^{-3/2})$ of (R), and $|a|^{-1/2}\sin(\tfrac12\arg a)=O\bigl(\frac{\log n}{n^{3/2}}\bigr)$); hence \eqref{eq:yo-modulus} holds with $O(|a|^{-1})$ in place of $O(|a|^{-1/2})$, and
+\[
+  \ImE s = \frac{\log n}{4\pi}-\frac{\log B}{2\pi}+O\Bigl(\frac{\log n}{n}\Bigr).
+\]
+\emph{Argument.} From $2\pi i s=\Log v+2\pi i k$ ($k\in\Z$),
+\[
+  2\pi\,\ReE s = \arg v + 2\pi k, \qquad \arg v = \arg D-\arg(1+D) = -\frac\pi2-\frac12\arg a+O(|a|^{-1})-\ImE D+O(|D|^2),
+\]
+with $\ImE D=-B|a|^{-1/2}+O(|a|^{-3/2})$ and $\arg a=O\bigl(\frac{\log n}{n}\bigr)$ by \eqref{eq:yo-modulus}; therefore
+\[
+  \ReE s = k-\frac14+\frac{B}{2\pi\sqrt{|a|}}+O\Bigl(\frac{\log n}{n}\Bigr) = k-\frac14+\frac{B}{2\pi\sqrt n}+O\Bigl(\frac{\log n}{n}\Bigr),
+\]
+which is \eqref{eq:yo-zero-asym}. Since $\ReE s\in(-n-1,-n)$, this forces $k=-n$ as soon as the correction is $<\tfrac14$, i.e.\ for all $n\ge N_0$. Thus \emph{every} zero of $\Upsilon$ in the half-strip $-n-1<\ReE s<-n$, $\ImE s>0$, with $n\ge N_0$ lies within distance $<\tfrac1{10}$ of the point $s_n^{0}:=-n-\frac14+i\bigl(\frac{\log n}{4\pi}-\frac{\log B}{2\pi}\bigr)$. \emph{Rouch\'e.} For the exact zero condition $G(s):=e^{2\pi is}-D(a(s))/(1+D(a(s)))=0$ one applies Rouch\'e's theorem to $G$ versus the model $e^{2\pi is}+iB/\sqrt n$ on $|s-s_n^{0}|=\tfrac1{10}$: since $e^{2\pi i s_n^{0}} = e^{-\pi i/2}e^{-\frac12\log n+\log B} = -iB/\sqrt n$ exactly, the model vanishes exactly at the centre $s_n^{0}$ (a simple zero, the zeros being spaced by $1$ in $\ReE s$), and on the circle the model has modulus $\ge cB/\sqrt n>0$, because the model equals $-i(B/\sqrt n)\bigl(e^{h}-1\bigr)$ for $h := 2\pi i(s-s_n^{0})$, and because on the circle $|h|=\pi/5$, writing $h=x+iy$ and using $(e^x-1)^2=4e^x\sinh^2(x/2)$, $\sinh t\ge t$, and $\sin t\ge\frac{10\sin(\pi/10)}{\pi}t$ for $0\le t\le\pi/10$ (concavity of $\sin$), one has
+  \[|e^{h}-1|^2=4e^x\bigl[\sinh^2(x/2)+\sin^2(y/2)\bigr]\ge e^{-\pi/5}\Bigl[x^2+\frac{100\sin^2(\pi/10)}{\pi^2}\,y^2\Bigr]>\tfrac12\Bigl(\frac{\pi}{5}\Bigr)^{2},\]
+  so $|e^h-1|>\pi/(5\sqrt2)>0.44>c:=0.38$ on the circle (the bound degenerates to $0$ as $h\to0$, so it is not available in the disc); the difference of the two is $iB/\sqrt n+D/(1+D)=O(1/n)$ (because $D+O(D^2)=-iB/\sqrt a+O(|a|^{-1})$, the term $O(|D|^2)=O(|a|^{-1})$ dominating the $O(|a|^{-3/2})$ of (R), and $|1/\sqrt a-1/\sqrt n|=O\bigl(\frac{\log n}{n^{3/2}}\bigr)$), which is $<cB/\sqrt n$ for $n\ge N_0$, and the denominator $1+D$ does not vanish. The model has exactly one zero in the disk, the simple one located above; hence for $n\ge N_0$ the disk contains exactly one zero of $\Upsilon$, counted with multiplicity, and this zero is simple. Together with the localisation: for $n\ge N_0$ the strip $-n-1<\ReE s<-n$ contains exactly one zero with $\ImE s>0$ and, by conjugation symmetry, exactly one with $\ImE s<0$. The finitely many strips $n<N_0$ are not covered by this argument; for them the zero count is a numerical observation only (Observation~\ref{obs:yo-ladder}). The value of $N_0$ depends on the constants $K$ and $A_0$ of the assumption (R), the uniform remainder bound $|D(a)+iB a^{-1/2}|\le K|a|^{-3/2}$ for $|\arg a|\le\frac\pi2$ and $|a|\ge A_0$; the expansion \cite[Eq.~(8.12.8)]{DLMF} is asymptotic and gives no explicit constant, and deriving one is a separate estimate, not carried out here, so (R) remains an assumption of this proposition.
+\end{proof}
+
+\begin{numericalobservation}[Asymptotics of the zero ladder]\label{obs:yo-ladder}
+Numerically (deterministic mpmath, dps $30$--$60$, zero ladder with continuation seeding up to $n = 3000$), all zeros of $\Upsilon$ located by this procedure (one root continued from each of the $3000$ strips; this does not exclude additional zeros) are complex conjugate pairs $s_n = -n - \delta_n + i\,\ImE_n$ ($\delta_n, \ImE_n > 0$), one pair in each gap $(-n-1,-n)$ (per-gap uniqueness is not proved in general), and
+\begin{equation}\label{eq:yo-ladder}
+  \delta_n = \frac14 - \frac{C}{\sqrt n} + o(n^{-1/2}), \qquad
+  \ImE_n = \frac{1}{4\pi}\log n + \omega + o(1),
+\end{equation}
+with $\delta_\infty = \tfrac14$ (the raw values $\sqrt n\,(\tfrac14 - \delta_n)$ decrease slowly from above: $0.0891$ at $n = 50$, $0.0866$ at $n = 650$, $0.0864$ at $n = 800$); the constants $C$ and $\omega$ are identified in closed form in Proposition~\ref{prop:yo-constants}, $C = \frac{2}{3\pi\sqrt{2\pi}} = 0.08465818\ldots$ and $\omega = \frac{1}{2\pi}\log\frac{3\sqrt{2\pi}}{4} = 0.100467586087517758\ldots$; and $\ImE_n/\log n \to \tfrac1{4\pi} = 0.07957747154\ldots$ to $6\times10^{-8}$ (free fit $p = 0.079577412736$, residual at roundoff), with intercept $\omega$ numerically $0.1004676$, in agreement with the closed form. Sample values: $\delta_1 = 0.1626$, $\ImE_1 = 0.1207$; $\delta_{10} = 0.2212$, $\ImE_{10} = 0.2861$; $\delta_{800} = 0.2469$, $\ImE_{800} = 0.6324$; $\delta_{3000} = 0.2484$, $\ImE_{3000} = 0.7376$. On the positive real axis, by the leading term of the uniform expansion \cite[Eqs.~(8.12.4), (8.12.7) and (8.12.17)]{DLMF} (with $\eta(a,a-1)\to-1/a$ by \cite[Eq.~(8.12.1)]{DLMF}), $\sqrt{a}\bigl(Q(a,a-1) - \tfrac12\bigr) \to \tfrac{2}{3\sqrt{2\pi}} \approx 0.26596152 > 0$, consistent with the leading term of the uniform expansion of the median (DLMF \cite[Eq.~(8.12.22)]{DLMF}; see Section~\ref{sec:choi-pf3}). Numerically, \eqref{eq:yo-zero-asym} of Proposition~\ref{prop:yo-constants} reproduces the located zeros for $n=10,50,100,300$ to the expected accuracy (the error in $\ReE s_n$ of size $O((\log n)/n)$), and $B/(2\pi)$, $\frac{1}{2\pi}\log\frac{3\sqrt{2\pi}}4$ agree with the free fits of $C$ and $\omega$ to all digits displayed.
+\end{numericalobservation}
+
+% ---------------------------------------------------------------------------
+
+\section{Borel$(1)$ total progeny, a cubic ODE, and the median-defect density}
+\label{sec:borel-gw-note}
+
+By \eqref{eq:borel-law} of the monograph, the total progeny $N$ of a critical Galton--Watson process with $\mathrm{Poisson}(1)$ offspring follows the Borel$(1)$ law $\Prob(N=n) = n^{n-1}e^{-n}/n! = a_n = 1/(\sqrt{2\pi}\,n^{3/2}\gstar(n))$, so that the upper-branch rational moments of Theorem~\ref{thm:triple}(i) are $M_m = \E[N^{-m}]$ and $\zst(s) = \sqrt{2\pi}\,\E[N^{3/2-s}]$ for $\ReE s>1$ (the expectation diverges for $\ReE s\le1$; elsewhere the identity is understood by analytic continuation). The Laplace transform of $N$ is the principal branch of $W$, and the hierarchy of its iterates is governed by a cubic ODE.
+
+\begin{theorem}[A cubic ODE and the Borel--Tanner hierarchy]\label{thm:riccati}
+Let $L(t) := \E[e^{-tN}] = -W_0(-e^{-1-t})$ ($t > 0$) be the Laplace transform of $N$, and let $\rho_{W_0}(t) := -L'(t) = \E[N e^{-tN}] = L(t)/(1-L(t))$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item The Galton--Watson fixed-point equation $\log L(t) = L(t) - 1 - t$, differentiated twice, yields the autonomous cubic ODE (an autonomous separable ODE)
+\begin{equation}\label{eq:riccati}
+  \rho_{W_0}'(t) = -\rho_{W_0}(t)\bigl(1 + \rho_{W_0}(t)\bigr)^2, \qquad \rho_{W_0}(t) = \sum_{n=1}^{\infty} n a_n e^{-nt}.
+\end{equation}
+\item For every integer $k \ge 1$, the $k$-founder Borel--Tanner total progeny $N_k$ ($\Prob(N_k = n) = \frac{k}{n}\frac{n^{n-k}e^{-n}}{(n-k)!}$, $n\ge k$) has rational negative integer moments $\E[N_k^{-m}] \in \Q$ obtained by applying the iterated integral $I[f](x) = \int_0^x f(t)\dd t/t$ to $T(x)^k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Differentiating $\log L = L - 1 - t$ gives $L'/L = L' - 1$, hence $-L' = L/(1-L) = \rho_{W_0}$. Differentiating $\rho_{W_0} = L/(1-L)$ once more gives $\rho_{W_0}' = L'/(1-L)^2 = -\rho_{W_0}/(1-L)^2 = -\rho_{W_0}(1+\rho_{W_0})^2$, since $1/(1-L) = 1+\rho_{W_0}$. (ii) By Lagrange inversion, $T(x) := -W_0(-x) = \sum_{m\ge1}\frac{m^{m-1}}{m!}x^m$ satisfies $T(x)^k = \sum_{n\ge k}\frac{k}{n}\frac{n^{n-k}}{(n-k)!}x^n$, so the generating function of $N_k$ is $\E[z^{N_k}] = T(e^{-1}z)^k$ and $\E[e^{-tN_k}] = T(e^{-1-t})^k$. Since $N_k \ge k \ge 1$, Tonelli's theorem applied to the nonnegative integrand $t^{m-1}e^{-tN_k}$ gives, for $m\ge1$,
+\[  \E[N_k^{-m}] = \frac{1}{(m-1)!}\int_0^{\infty}t^{m-1}\,\E[e^{-tN_k}]\dd t = \frac{1}{(m-1)!}\int_0^{e^{-1}}T(u)^k\bigl(\log\tfrac{e^{-1}}{u}\bigr)^{m-1}\frac{\dd u}{u} = I^m[T^k](e^{-1}),  \]
+the middle integral arising from $e^{-1-t} = ue^{-1}$, and the iterated integral having the closed form $I^m[f](x) = \frac{1}{(m-1)!}\int_0^x f(t)(\log\frac{x}{t})^{m-1}\frac{\dd t}{t}$. The tree substitution $u = Te^{-T}$, $\dd u/u = \frac{1-T}{T}\dd T$, with $T(u) \in (0,1)$ and $T(e^{-1}) = 1$, maps $T\Q[T]$ (polynomials in $T$ without constant term) into $\Q[T]$: $I[T^k](x) = \int_0^{T(x)}T^{k-1}(1-T)\dd T = \frac{T(x)^k}{k} - \frac{T(x)^{k+1}}{k+1}$, and by induction $I^m[T^k](x) = R_m(T(x))$ with $R_m \in T\Q[T]$. Evaluating at $x = e^{-1}$ gives $\E[N_k^{-m}] = R_m(1) \in \Q$.
+\end{proof}
+
+Recall from the monograph the continuous Ramanujan parameter $\theta_s$ of \eqref{eq:theta-s}, and put $H(x) := G_{\mathrm{o}}^{-1}(x)$ ($x > 0$), so that $H(0) = 0$, $H'(0) = \tfrac23$ and $H'(\infty) = \tfrac12$ (Theorem~\ref{thm:triple}(ii)), and $g(x) := -6 H''(x)$.
+
+\begin{remark}[Priority]\label{rem:g-priority}
+The positivity of $g$ and the complete monotonicity of $\theta_s-\tfrac13$ are classical. By \eqref{eq:notation-dictionary} of Chapter~\ref{ch:master} one has $U+u = 2(1+H)$, hence $g = -6H'' = -3(U''+u'')$, and $6(\theta_s-\tfrac13) = \mathcal{L}[g](s)$; the positivity of this density goes back to Watson \cite{Watson1929}, and the complete monotonicity of $\theta_n-1/3$ (Adell--Jodr\'a \cite{AdellJodra2008}; further monotonicity properties of the sequence in Koumandos \cite{Koumandos2013} and Bakan--Ruscheweyh--Salinas \cite{Bakan2016}) is the Hausdorff moment representation, which after $x=e^{-t}$ is the Laplace representation above. The proof below is included because it derives the positivity from the hyperbolic parametrisation of the master action (Theorem~\ref{thm:branch-parity}) and thereby identifies $g$ with $-6H''$; no priority is claimed for the statement.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:g-positive} (hyperbolic proof)]
+Parametrize the two branches of the master action (Theorem~\ref{thm:branch-parity}) by $p>0$: with $q(p)=p\coth p-1$, $\tau:=p+q$ and $\varepsilon:=p-q$ one has $\tau>\varepsilon>0$, $1-\varepsilon=p(\coth p-1)>0$ and $(1+\tau)/(1-\varepsilon)=e^{2p}$, and differentiation of the two branches \eqref{eq:branch-parity} gives \eqref{eq:g-hyperbolic}. Indeed, with $x=\G(p)$ one has $\tau = p\coth p+p-1$ and $\varepsilon = p+1-p\coth p$, hence $1+\tau = p(\coth p+1) = pe^{p}/\sinh p$ and $1-\varepsilon = p(\coth p-1) = pe^{-p}/\sinh p$ (so $(1+\tau)/(1-\varepsilon)=e^{2p}$), and by \eqref{eq:eps-tau} at $z=x$, $x = \tau-\log(1+\tau) = -\varepsilon-\log(1-\varepsilon)$, so that $\frac{d\tau}{dx} = \frac{1+\tau}{\tau}$ and $\frac{d\varepsilon}{dx} = \frac{1-\varepsilon}{\varepsilon}$. Since $H = G_{\mathrm{o}}^{-1} = \frac{\tau-\varepsilon}{2}$ by \eqref{eq:branch-parity},
+\[
+  H'(x) = \frac12\Bigl(\frac{1+\tau}{\tau}-\frac{1-\varepsilon}{\varepsilon}\Bigr) = 1+\frac12\Bigl(\frac1\tau-\frac1\varepsilon\Bigr), \qquad
+  H''(x) = \frac12\Bigl(-\frac{1+\tau}{\tau^{3}}+\frac{1-\varepsilon}{\varepsilon^{3}}\Bigr),
+\]
+whence $g = -6H'' = 3\bigl(\frac{1+\tau}{\tau^{3}}-\frac{1-\varepsilon}{\varepsilon^{3}}\bigr)$, and the second equality of \eqref{eq:g-hyperbolic} follows from $1+\tau=e^{2p}(1-\varepsilon)$. (Equivalently, by the chain rule $H'(\G(p)) = q'(p)/\G'(p)$ and $H''(\G(p)) = \frac{q''(p)\G'(p)-q'(p)\G''(p)}{\G'(p)^{3}}$, which gives the same expression.) Since the prefactor is positive,
+\[\begin{aligned}
+  g>0 &\iff e^{2p/3}\varepsilon>\tau
+  \iff \cosh\tfrac p3\,(\varepsilon-\tau)+\sinh\tfrac p3\,(\varepsilon+\tau)>0\\
+  &\iff p\sinh\tfrac p3>q\cosh\tfrac p3
+  \iff \frac{q}{p}<\tanh\frac p3 ,
+\end{aligned}\]
+where $e^{2p/3}=\bigl(\cosh\frac p3+\sinh\frac p3\bigr)/\bigl(\cosh\frac p3-\sinh\frac p3\bigr)$, $\varepsilon-\tau=-2q$ and $\varepsilon+\tau=2p$ were used. Inserting $q=(p\cosh p-\sinh p)/\sinh p$ and multiplying by the positive number $\sinh p$ gives, using $\cosh(p-p/3)=\cosh(2p/3)$,
+\[\begin{aligned}
+  \sinh p\,\Bigl(p\sinh\tfrac p3+\cosh\tfrac p3\Bigr)&>p\cosh p\cosh\tfrac p3\\
+  \iff \sinh p\cosh\tfrac p3&>p\cosh\tfrac{2p}3\\
+  \iff \sinh(2y)+\sinh y-3y\cosh y&>0,\qquad y:=\tfrac{2p}3 .
+\end{aligned}\]
+Finally $\sinh(2y)+\sinh y-3y\cosh y=\displaystyle\sum_{j\ge0}\frac{2^{2j+1}+1-3(2j+1)}{(2j+1)!}\,y^{2j+1}$, the coefficients vanish for $j=0,1$ and $a_j:=2^{2j+1}+1-3(2j+1)$ is positive for $j\ge2$: $a_2=18>0$, and if $a_j>0$ then $2^{2j+1}>3(2j+1)-1$, so $a_{j+1}=4\cdot 2^{2j+1}-3(2j+1)-5>4\bigl(3(2j+1)-1\bigr)-3(2j+1)-5=9(2j+1)-9>0$ for $j\ge1$; hence the series is positive for $y>0$, and $g>0$ for $x>0$. The consequences: $\int_0^\infty g(x)\dd x = -6[H'(x)]_0^\infty = 6\bigl(\tfrac23-\tfrac12\bigr) = 1$, so $g$ is a probability density. Integration by parts, with the boundary term vanishing at infinity because $e^{-sx}H'(x)\to0$ for $s>0$ ($H'$ is bounded and $H'(\infty)=\tfrac12$ by Theorem~\ref{thm:triple}(ii)), gives
+\[
+  1 - \theta_s = s\int_0^\infty e^{-sx} H'(x)\dd x = \bigl[-e^{-sx}H'(x)\bigr]_0^\infty + \int_0^\infty e^{-sx}H''(x)\dd x = \tfrac23 - \tfrac16\int_0^\infty e^{-sx}g(x)\dd x,
+\]
+that is, $\mathcal{L}[g](s) = 6\bigl(\theta_s-\tfrac13\bigr)$ for $s>0$. Since $g\ge0$, Bernstein's theorem shows that $\theta_s-\tfrac13$ is completely monotone on $(0,\infty)$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+
+\section{Choi's median expansion and the exact median identity}
+\label{sec:choi-pf3}
+
+Let $m_\Gamma(s) := \mathrm{median}(\mathrm{Gamma}(1+s,1))$ be the continuous Gamma median ($Q(1+s,m_\Gamma(s)) = \tfrac12$), so that $m_{\Gamma,n} = m_\Gamma(n)$. Choi \cite{Choi1994} proved $m_{\Gamma,n} = n + \tfrac23 + O(n^{-1})$ and gave the first four terms of the asymptotic series \eqref{eq:choi-asym} of the monograph. The re-derivation is a series reversion: the uniform expansion of the median (DLMF \cite[Eq.~(8.12.22)]{DLMF}; after Temme \cite{Temme1996}) gives $x(a,\tfrac12) = a - \tfrac13 + \frac{8}{405a} + \frac{184}{25515a^2} + \frac{2248}{3444525a^3} + O(a^{-4})$, and $x(n+1,\tfrac12) = m_{\Gamma,n}$ (so the displayed expansion is that of the median); inserting $a = n+1$ and expanding in powers of $n^{-1}$ reproduces the terms through $n^{-3}$, the coefficient of $n^{-3}$ being $\frac{8}{405}-\frac{368}{25515}+\frac{2248}{3444525} = \frac{2944}{492075}$. The next coefficient, $-\frac{20182528}{15345358875}$ at $n^{-4}$, is obtained by continuing the recursion for the coefficients $c_k(\eta)$ of DLMF \cite[Eq.~(8.12.9)--(8.12.14)]{DLMF}); it has been checked numerically to $n = 400$, but no remainder bound is proved, so it is not included in \eqref{eq:choi-asym}. The median also enters Ramanujan's constant through an exact identity: for $s>0$,
+\[
+  1 - \theta_s = \bigl(m_\Gamma(s) - s\bigr)\int_0^1 \bigl[(1 + \alpha y)e^{-\alpha y}\bigr]^s \dd y,
+  \qquad \alpha := \frac{m_\Gamma(s) - s}{s},
+\]
+which results from \eqref{eq:theta-s} by the substitution $t = s + \bigl(m_\Gamma(s) - s\bigr)y$: by \eqref{eq:closure-P} and the median condition $Q(1+s,m_\Gamma(s)) = \tfrac12$ one has $1 - \theta_s = e^s s^{-s}\,\Gamma(1+s)\bigl(Q(1+s,s) - \tfrac12\bigr) = e^s s^{-s}\int_s^{m_\Gamma(s)} t^s e^{-t}\dd t$ (the median condition $Q(1+s,m_\Gamma(s)) = \tfrac12$ splits $\Gamma(1+s)$ into the two equal halves $\int_0^{m_\Gamma(s)}$ and $\int_{m_\Gamma(s)}^\infty$ of $t^s e^{-t}\dd t$), and $t = s(1+\alpha y)$ turns this into the displayed form.
+
+% ---------------------------------------------------------------------------
+
+\section{Strict log-concavity ($\mathrm{PF}_2$) and the $\mathrm{PF}_3$ theorem for the kernel $\varrho$}
+\label{sec:pf3}
+
+Finally, under the logarithmic change of variable $p = \log t$, Proposition~\ref{prop:zst-G} turns the Mellin transform of $\rho_{W_0}(t)$ into the two-sided Laplace transform $G(s) = \int_{-\infty}^\infty \varrho(p) e^{sp}\dd p$ ($s > 1$) of the positive function
+\begin{equation}\label{eq:phi-pf3}
+  \varrho(p) := e^{-p/2}\,\rho_{W_0}(e^p) \qquad (p \in \R).
+\end{equation}
+
+\begin{theorem}[Strict log-concavity ($\mathrm{PF}_2$) of $\varrho$: differential condition and global inequality]\label{thm:pf3}
+The function $\varrho(p) = e^{-p/2}\rho_{W_0}(e^p)$ (which is not integrable: $\varrho(p) \sim \tfrac{1}{\sqrt2}e^{-p}$ as $p \to -\infty$, while $\varrho(p) \to 0$ super-exponentially as $p \to +\infty$) satisfies:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Differential condition.} $\varrho$ is strictly log-concave on $\R$: writing $\Lambda_\varrho(p) := \log\varrho(p)$, one has $\Lambda_\varrho''(p) < 0$ for all $p \in \R$.
+\item \emph{Global inequality.} For all $p_1 < p_2$ and $q_1 < q_2$ in $\R$,
+\begin{equation}\label{eq:pf2-global}
+  \det\bigl[\varrho(p_i - q_j)\bigr]_{i,j\le2} = \varrho(p_1-q_1)\varrho(p_2-q_2) - \varrho(p_1-q_2)\varrho(p_2-q_1) \;>\; 0,
+\end{equation}
+i.e.\ the difference kernel $\varrho(p-q)$ is strictly $\mathrm{TP}_2$ (strictly $\mathrm{PF}_2$ in the sense of Karlin \cite{Karlin1968}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By the cubic ODE \eqref{eq:riccati}, $\Lambda_\varrho'(p) = -\tfrac12 - t(1+\rho_{W_0})^2$ ($t = e^p$). Differentiating once more gives $\Lambda_\varrho''(p) = -t(1+\rho_{W_0})^2\,[1 - 2t\rho_{W_0}(1+\rho_{W_0})]$. To see that the bracket is positive, put $w := 1 + W_0(-e^{-1-t}) \in (0,1)$, so that $\rho_{W_0} = (1-w)/w$ and $t = -w-\log(1-w)$; then $w^2\,[1-2t\rho_{W_0}(1+\rho_{W_0})] = g_{\mathrm{L}}(1-w)$ for $g_{\mathrm{L}}(u) := 1-u^2+2u\log u$, and $g_{\mathrm{L}}(1) = 0$, $g_{\mathrm{L}}'(u) = 2(1-u+\log u) < 0$ on $(0,1)$, so $g_{\mathrm{L}} > 0$ on $(0,1)$. Hence $\Lambda_\varrho''(p) < 0$ everywhere, which is (i). For (ii), put $a := p_1-q_1$, $b := p_1-q_2$, $c := p_2-q_1$ and $d := p_2-q_2$, so that $a+d = b+c$ and $b < \min(a,d) \le \max(a,d) < c$, with $(b,c) \ne (a,d)$ (if $b = a$ then $q_1 = q_2$). Since $\Lambda_\varrho$ is strictly concave and $(a,d)$ lies strictly inside the segment $[b,c]$ with the same midpoint, $\Lambda_\varrho(a)+\Lambda_\varrho(d) > \Lambda_\varrho(b)+\Lambda_\varrho(c)$, which is \eqref{eq:pf2-global} after exponentiation.
+\end{proof}
+
+\begin{numericalobservation}[Strict $\mathrm{PF}_3$ of $\varrho$: differential condition and global inequality]\label{obs:pf3-Q}
+Recorded here are the structure of the coefficient series and what has been checked on grids (the differential condition and the global inequality are proved in Theorem~\ref{thm:pf3-strict}).
+
+\emph{Differential condition (proved in Theorem~\ref{thm:pf3-strict}; the structure of the coefficient series is recorded here).} Numerically, the differential $\mathrm{PF}_3$ criterion holds for $\varrho$: the Hankel curvature invariant
+\begin{equation}\label{eq:pf3-Q}
+  \mathcal{Q}(p) := 2 \Lambda_\varrho''(p)^3 + \Lambda_\varrho''(p)\Lambda_\varrho''''(p) - \Lambda_\varrho'''(p)^2 < 0 \qquad (p \in \R)
+\end{equation}
+is negative on every grid examined. Repeated differentiation of the expression for $\Lambda_\varrho''$ gives the exact structure $\mathcal{Q}(p) = -2t^3(1+\rho_{W_0})^5\,C_{\mathrm{PF}}(w)$, where $C_{\mathrm{PF}}(w) = \sum_{n\ge2} c^{\mathrm{PF}}_n w^n$ is a power series with rational coefficients, $c^{\mathrm{PF}}_2 = \tfrac1{72}$, $c^{\mathrm{PF}}_3 = \tfrac{13}{360}$, $c^{\mathrm{PF}}_4 = \tfrac1{20}$, $c^{\mathrm{PF}}_5 = \tfrac{47}{840}$, and $C_{\mathrm{PF}}(1^-) = 1$. The coefficients $c^{\mathrm{PF}}_n$ are positive for $2 \le n \le 818$, and the first negative one is $c^{\mathrm{PF}}_{819} \approx -3.79\cdot10^{-9}$ (exact rational computation, from $w^7C_{\mathrm{PF}} = w^6(1+2\delta) - 2\delta w^4(5+4\delta)t + \delta w^2(1+23\delta+12\delta^2)t^2 - 6\delta^3(3+\delta)t^3$ with $\delta = 1-w$ and $t = -w-\log(1-w)$), so the positivity of the coefficient series fails and the sign of $C_{\mathrm{PF}}$ on $(0,1)$ has to be established by other means; this is done in Theorem~\ref{thm:pf3-strict}(ii).
+\end{numericalobservation}
+
+\begin{theorem}[$\varrho$ is strictly $\mathrm{PF}_3$ but not $\mathrm{PF}_4$; the latter is computer-assisted]\label{thm:pf3-strict}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Criterion for difference kernels.} Let $F = e^{\Lambda}$ be positive and $C^4$ on $\R$, with $\Lambda'' < 0$ on $\R$. If
+\begin{equation}\label{eq:pf3-criterion}
+  \mathcal{Q}_{\Lambda} := 2\Lambda''^3 + \Lambda''\Lambda'''' - \Lambda'''^2 \;\le\; 0 \qquad \text{on } \R,
+\end{equation}
+then every $3\times3$ minor of the difference kernel $F(x-y)$ is nonnegative, and it is strictly positive whenever $\mathcal{Q}_{\Lambda} < 0$ on $\R$; that is, $F(x-y)$ is strictly $\mathrm{TP}_3$. Conversely, if all $3\times3$ minors are nonnegative then $\mathcal{Q}_{\Lambda} \le 0$ on $\R$.
+\item \emph{Application to $\varrho$.} The function $\varrho$ of \eqref{eq:phi-pf3} satisfies both hypotheses, hence
+\begin{equation}\label{eq:pf3-global}
+  \det\bigl[\varrho(p_i - q_j)\bigr]_{i,j\le3} \;>\; 0 \qquad (p_1<p_2<p_3,\ q_1<q_2<q_3 \text{ in } \R),
+\end{equation}
+i.e.\ $\varrho$ is strictly $\mathrm{PF}_3$ in the sense of Karlin \cite{Karlin1968}. It is not $\mathrm{PF}_4$: the $4\times4$ minor with nodes $p_i = -12 + i/4$, $q_j = j/4$ ($0 \le i, j \le 3$) is negative. Hence $\mathrm{PF}_3$ is the largest of the orders $\mathrm{PF}_m$ satisfied by the difference kernel of $\varrho$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $x_1<x_2<x_3$ and $y_1<y_2<y_3$. Since $F(x-y)$ depends on $x-y$ only, we may translate and assume $y_1 = 0$; put $c := y_2$ and $d := y_3$, so $0<c<d$. For $a \ge 0$ put
+\[
+  m_a(x) := e^{\Lambda(x-a)-\Lambda(x)} \qquad (m_0 \equiv 1).
+\]
+Factoring $e^{\Lambda(x_i)}$ out of row $i$,
+\[
+  \det[F(x_i-y_j)]_{i,j\le3} = \prod_{i=1}^3 e^{\Lambda(x_i)}\, \det\bigl[1,\ m_c(x_i),\ m_d(x_i)\bigr]_{i\le3}.
+\]
+Since $\Lambda''<0$, for $a>0$ one has $\partial_x\bigl(\Lambda(x-a)-\Lambda(x)\bigr) = \Lambda'(x-a)-\Lambda'(x) > 0$, so $u := m_c$ and $v := m_d$ are strictly increasing. For increasing $u_i$,
+\[
+  \det[1,u_i,v_i] = (u_2-u_1)(v_3-v_1) - (u_3-u_1)(v_2-v_1),
+\]
+so the minor is positive iff $\frac{v_3-v_1}{u_3-u_1} > \frac{v_2-v_1}{u_2-u_1}$, i.e.\ iff the point $(u_2, v_2)$ lies strictly below the segment joining $(u_1,v_1)$ and $(u_3,v_3)$: strict convexity of the function $V(u) := v(x(u))$ (with $x(u)$ the inverse of $u$) on the range of $u$, which is an interval. As $u$ is $C^1$ with $u'>0$, $V$ is $C^1$, and $V$ is strictly convex whenever $V'$ is strictly increasing (mean value theorem). Now
+\[
+  V'(u(x)) = \frac{v'(x)}{u'(x)} = \frac{m_d(x)\bigl(\Lambda'(x-d)-\Lambda'(x)\bigr)}{m_c(x)\bigl(\Lambda'(x-c)-\Lambda'(x)\bigr)} = \exp\bigl(\Psi(d,x)-\Psi(c,x)\bigr),
+\]
+where, for $a>0$,
+\[
+  \Psi(a,x) := \Lambda(x-a)-\Lambda(x) + \log\bigl(\Lambda'(x-a)-\Lambda'(x)\bigr).
+\]
+So $V'$ is strictly increasing in $x$ iff $\Psi(d,x)-\Psi(c,x)$ is. Since $\Psi(d,x)-\Psi(c,x) = \int_c^d \partial_a\Psi(a,x)\,\dd a$, it suffices to show $\partial_a\partial_x\Psi(a,x) \ge 0$ for all $a>0$ and $x$, with strict inequality on a set of $a$ of positive measure in every interval $(c,d)$; conversely, if all minors are nonnegative then $\int_c^d \partial_a\partial_x\Psi(a,x)\,\dd a \ge 0$ for all $0<c<d$, which forces $\partial_a\partial_x\Psi \ge 0$ everywhere ($\partial_a\partial_x\Psi$ is continuous). Since $\partial_a\partial_x\Psi(a,x) = -A_2\bigl[P^2 + \frac{A_3}{A_2}P - (A_2-L_2)\bigr]/P^2$ with $P = -\Lambda''(x)\,a + O(a^2)$ and $P^2 + \frac{A_3}{A_2}P - (A_2-L_2) = \frac{a^2}{2\Lambda''(x)}\,\mathcal{Q}_{\Lambda}(x) + O(a^3)$ as $a \to 0^+$, one has $\partial_a\partial_x\Psi(a,x) \to -\mathcal{Q}_{\Lambda}(x)/\bigl(2\Lambda''(x)^2\bigr)$ as $a\to0^+$, so $\partial_a\partial_x\Psi \ge 0$ everywhere forces $\mathcal{Q}_{\Lambda} \le 0$ on $\R$. For the computation put $u_0 := x-a$ and $A_k := \Lambda^{(k)}(u_0)$, $L_k := \Lambda^{(k)}(x)$, $P := A_1 - L_1 > 0$. Then $\partial_x\Psi = P + (A_2-L_2)/P$ and
+\[
+  \partial_a\partial_x\Psi(a,x) = -A_2 + \frac{-A_3P + A_2(A_2-L_2)}{P^2} = \frac{-A_2\bigl[P^2 + \frac{A_3}{A_2}P - (A_2-L_2)\bigr]}{P^2}.
+\]
+Since $-A_2 > 0$, the sign is that of the bracket, and we claim
+\begin{equation}\label{eq:pf3-bracket}
+  L_2 \;\ge\; A_2 - \frac{A_3}{A_2}\,P - P^2 ,
+\end{equation}
+so that the bracket $P^2 + \frac{A_3}{A_2}P + L_2 - A_2$ is $\ge 0$, with strict inequality whenever \eqref{eq:pf3-bracket} is strict (see below). To prove \eqref{eq:pf3-bracket}, let $s := \Lambda'(u_0)-\Lambda'(\xi)$ for $\xi\in[u_0,x]$, so that $s$ increases from $0$ to $P$ and $\dd s = -\Lambda''(\xi)\,\dd\xi > 0$; write $r(\xi) := \Lambda'''(\xi)/\Lambda''(\xi)$. Then
+\[
+  \Lambda''(x)-\Lambda''(u_0) = \int_{u_0}^x \Lambda'''(\xi)\,\dd\xi = -\int_0^P r(\xi(s))\,\dd s .
+\]
+Now $\frac{\dd}{\dd s}r(\xi(s)) = \frac{r'(\xi)}{-\Lambda''(\xi)}$ with $r' = \frac{\Lambda''''}{\Lambda''} - \bigl(\frac{\Lambda'''}{\Lambda''}\bigr)^2 = \frac{\mathcal{Q}_{\Lambda}}{\Lambda''^2} - 2\Lambda''$, hence
+\[
+  \frac{\dd}{\dd s}r(\xi(s)) = \frac{\mathcal{Q}_{\Lambda}(\xi)}{-\Lambda''(\xi)^3} + 2 \;\le\; 2,
+\]
+because $\mathcal{Q}_{\Lambda}\le0$ and $-\Lambda''^3>0$. Therefore $r(\xi(s)) \le r(u_0) + 2s$, and
+\[
+  \Lambda''(x)-\Lambda''(u_0) \;\ge\; -P\,r(u_0) - P^2 = -\frac{A_3}{A_2}P - P^2,
+\]
+which is \eqref{eq:pf3-bracket}. If $\mathcal{Q}_{\Lambda}<0$ everywhere, then $\partial_a\partial_x\Psi(a,x)>0$ for all $a>0$ and $x$ (the integrand is continuous and positive), so $\Psi(d,x)-\Psi(c,x)$ is strictly increasing in $x$ for every $0<c<d$, hence $V'$ is strictly increasing and the minor is strictly positive.
+
+(ii) By Theorem~\ref{thm:pf3}(i), $\Lambda_\varrho''<0$ on $\R$. By the identity recorded in Observation~\ref{obs:pf3-Q}, $\mathcal{Q}(p) = \mathcal{Q}_{\Lambda_\varrho}(p) = -2t^3(1+\rho_{W_0})^5 C_{\mathrm{PF}}(w)$ with $t = e^p$, $w = 1+W_0(-e^{-1-t})\in(0,1)$, $\rho_{W_0} = (1-w)/w$ and $C_{\mathrm{PF}}(w) = N(w)/w^7$, where
+\[
+  N(w) = w^6(1+2\delta) - 2\delta w^4(5+4\delta)t + \delta w^2(1+23\delta+12\delta^2)t^2 - 6\delta^3(3+\delta)t^3,
+\]
+with $\delta = 1-w$ and $t = -w-\log(1-w)$ (this identity is also verified symbolically by the script cited below). Since $t>0$, $(1+\rho_{W_0})^5>0$ and $w^7>0$, it remains to show $N(w)>0$ on $(0,1)$; as $p\mapsto w(p)$ is an increasing bijection of $\R$ onto $(0,1)$, this gives $\mathcal{Q}(p)<0$ on $\R$. The positivity of $N$ is established as follows. The reduction to $N$, the derivation of the coefficient majorant, the Taylor--Bernstein certificate on $[\tfrac12,\tfrac{99}{100}]$ and the estimate on $[\tfrac{99}{100},1)$ are analytic, every numerical input being an exact rational identity (the expansion of $\mathcal{Q} = -2t^3(1+\rho_{W_0})^5N(w)/w^7$, the coefficients $c_k$ for $9\le k\le60$ and the Bernstein coefficients of Table~\ref{tab:pf3-bernstein}) involving no floating-point or interval arithmetic; the script \texttt{numerics/ch3\_pf3\_certificate.py} re-evaluates them, together with an independent interval-arithmetic check of $N$ on $[\tfrac12,\tfrac{99}{100}]$ (it prints \texttt{CERTIFICATE PASSED}). The remaining numbers displayed below are re-evaluated by the script, but they follow from the closed forms stated.
+\emph{$0<w\le\tfrac12$.} With $t = \sum_{k\ge2}\frac{w^k}{k}$, the Taylor series of $N$ at $0$ is $N(w) = w^9\bigl(\tfrac1{72} + \tfrac{13}{360}w + \tfrac1{20}w^2 + \cdots\bigr)$; its coefficients $c_k$ of degrees $9$ to $60$ are positive rationals (computed exactly), so the Taylor polynomial $P_{60}$ satisfies $P_{60}(w)\ge w^9/72$ for $w\ge0$. For the remainder we use the termwise majorant $t\le T:=\frac{w^2}{2(1-w)}$ (since $1/k\le1/2$ for $k\ge2$) in the three terms of $N$ containing $t$, replacing the polynomial factors by the polynomials with the absolute values of their coefficients; as $T^m = w^{2m}\bigl(2(1-w)\bigr)^{-m}$ and $[w^n]\bigl(F^{+}(1-w)^{-m}\bigr) = \sum_i F^{+}[i]\binom{n-i+m-1}{m-1}$, a polynomial in $n$ of degree $m-1$, the three polynomial factors $F_B := -2\delta(5+4\delta)$, $F_C := \delta(1+23\delta+12\delta^2)$ and $F_D := -6\delta^3(3+\delta)$ of $w^4t$, $w^2t^2$ and $t^3$, replaced by $F_B^{+} = 18+26w+8w^2$, $F_C^{+} = 36+83w+59w^2+12w^3$ and $F_D^{+} = 24+78w+90w^2+42w^3+6w^4$, give the termwise majorant $|c_k|\le\beta_k := 26 + \tfrac14\bigl(190(k-5)-237\bigr) + \tfrac1{16}\bigl(240(k-5)(k-4)-408(2k-9)+912\bigr) = 15k^2-\tfrac{277}{2}k+\tfrac{1263}{4}$ for all $k\ge10$ (the first term of $N$, of degree $7$, contributes nothing for $k\ge10$; the script additionally checks this closed form against the exact coefficients for $k\le60$). Since the sums $\sum_{k\ge61}k^j2^{-k}$, $j\le2$, have closed forms, $\sum_{k\ge61}|c_k|w^k \le w^9\sum_{k\ge61}\beta_k2^{-(k-9)} < 2.4\cdot10^{-11}\,w^9 < w^9/72$ for $0<w\le\tfrac12$, so $N(w)\ge w^9/72-\sum_{k\ge61}|c_k|w^k>0$ there.
+\emph{$\tfrac12\le w\le\tfrac{99}{100}$.} We use $\delta=1-w\in[\tfrac1{100},\tfrac12]$ and $t=\delta-1-\log\delta$. Two rational constants are needed:
+\[
+  \ell_2:=0.693147180559945309415,\qquad \ell_3:=1.098612288668109691395 .
+\]
+From $\log\frac{1+s}{1-s}=2\sum_{k\ge0}\frac{s^{2k+1}}{2k+1}$ ($|s|<1$), with the tail bound $\sum_{k\ge K}\frac{s^{2k+1}}{2k+1}\le\frac{s^{2K+1}}{(2K+1)(1-s^2)}$, applied to $s=\tfrac13$, $K=20$ and $s=\tfrac15$, $K=15$,
+\[
+\begin{gathered}
+  \log 2=2\sum_{k=0}^{19}\frac{1}{(2k+1)3^{2k+1}}+r_2,\quad 0<r_2<2\cdot10^{-21},\\
+  \log\tfrac32=2\sum_{k=0}^{14}\frac{1}{(2k+1)5^{2k+1}}+r_3,\quad 0<r_3<2\cdot10^{-23},
+\end{gathered}
+\]
+and the two rational sums are $0.6931471805599453094157\ldots$ and $0.4054651081081643819779\ldots$; since $\ell_3-\ell_2=0.405465108108164381980$, one has $|\log2-\ell_2|<5\cdot10^{-21}$ and $|\log3-\ell_3|<5\cdot10^{-21}+3\cdot10^{-21}+2\cdot10^{-23}<10^{-20}$.
+
+For $j=0,\dots,6$ let $(c_j,\alpha_j,\beta_j,n_j)$ be the entries of Table~\ref{tab:pf3-bernstein} and put, for $\frac23c_j\le\delta\le\frac43c_j$ and $z:=\delta/c_j-1\in[-\tfrac13,\tfrac13]$,
+\[
+  \tau_j(z):=c_j(1+z)-1+\alpha_j\ell_2+\beta_j\ell_3-\sum_{k=1}^{n_j}\frac{(-1)^{k+1}z^k}{k},
+  \qquad
+  \rho_j:=\frac{1}{2\cdot3^{n_j}(n_j+1)}+10^{-19},
+\]
+so that $-\log c_j=\alpha_j\log2+\beta_j\log3$ for each $j$ (namely $\log\frac83=3\log2-\log3$, $\log\frac{16}3=4\log2-\log3$, $\log9=2\log3$, $\log16=4\log2$, $\log32=5\log2$, $\log48=4\log2+\log3$, $\log72=3\log2+2\log3$). Since $\log(1+z)=\sum_{k=1}^{n}\frac{(-1)^{k+1}z^k}{k}+R_n$ with
+$|R_n|\le\sum_{k>n}\frac{|z|^k}{k}\le\frac{|z|^{n+1}}{(n+1)(1-|z|)}\le\frac1{2\cdot3^n(n+1)}$ for $|z|\le\tfrac13$,
+and since $|\alpha_j|(\log2-\ell_2)+\beta_j(\log3-\ell_3)$ has absolute value $<5\cdot5\cdot10^{-21}+2\cdot10^{-20}<10^{-19}$,
+\[
+  t=\delta-1-\log\delta=\tau_j(z)+\bigl(\alpha_j(\log2-\ell_2)+\beta_j(\log3-\ell_3)-R_{n_j}\bigr)
+  \in[\tau_j(z)-\rho_j,\ \tau_j(z)+\rho_j].
+\]
+Writing $N=A-Bt+Ct^2-Dt^3$ with $A=w^6(1+2\delta)$, $B=2\delta w^4(5+4\delta)$, $C=\delta w^2(1+23\delta+12\delta^2)$, $D=6\delta^3(3+\delta)$ (all positive for $0<\delta<1$, $w=1-\delta$), and noting that $\tau_j-\rho_j\ge t-2\rho_j\ge\log2-\tfrac12-2\bigl(\tfrac1{12}+10^{-19}\bigr)>0$ (as $t(\delta)$ is decreasing in $\delta$), we get, for $w=1-\delta$ with $\frac23c_j\le\delta\le\frac43c_j$,
+\[
+  N(w)\ \ge\ Q_j(z):=A-B(\tau_j+\rho_j)+C(\tau_j-\rho_j)^2-D(\tau_j+\rho_j)^3 ,
+\]
+a polynomial of degree $d_j=3n_j+4$ in $z$ with rational coefficients. With $v:=\tfrac{3z+1}2\in[0,1]$ write
+\[
+  Q_j\!\Bigl(\frac{2v-1}{3}\Bigr)=\sum_{k=0}^{d_j}b_{j,k}\binom{d_j}{k}v^k(1-v)^{d_j-k};
+\]
+if the coefficients in powers of $v$ are $a_0,\dots,a_{d_j}$, then $b_{j,k}=\sum_{i\le k}a_i\binom{k}{i}/\binom{d_j}{i}$. These rational numbers are listed in Table~\ref{tab:pf3-bernstein} (rounded down to four significant digits); they are positive, so $Q_j(z)\ge\min_kb_{j,k}>0$ on $|z|\le\tfrac13$, because the Bernstein polynomials are nonnegative on $[0,1]$ and sum to $1$. The intervals $\bigl[\frac23c_j,\frac43c_j\bigr]$, namely $[\tfrac14,\tfrac12]$, $[\tfrac18,\tfrac14]$, $[\tfrac2{27},\tfrac4{27}]$, $[\tfrac1{24},\tfrac1{12}]$, $[\tfrac1{48},\tfrac1{24}]$, $[\tfrac1{72},\tfrac1{36}]$ and $[\tfrac1{108},\tfrac1{54}]$, cover $[\tfrac1{100},\tfrac12]$. Hence
+\[
+  N(w)\ \ge\ \begin{cases}
+  7.1\cdot10^{-5},& \tfrac12\le w\le\tfrac34,\\
+  8.2\cdot10^{-3},& \tfrac34\le w\le\tfrac78,\\
+  0.021,& \tfrac78\le w\le\tfrac{11}{12},\\
+  7.5\cdot10^{-2},& \tfrac{11}{12}\le w\le\tfrac{23}{24},\\
+  0.33,& \tfrac{23}{24}\le w\le\tfrac{35}{36},\\
+  0.47,& \tfrac{35}{36}\le w\le\tfrac{47}{48},\\
+  0.60,& \tfrac{47}{48}\le w\le\tfrac{99}{100},
+  \end{cases}
+\]
+and in particular $N(w)\ge7.1\cdot10^{-5}>0$ on $[\tfrac12,\tfrac{99}{100}]$. Every number in this paragraph is an exact rational computable from the displayed formulae; the script \texttt{numerics/ch3\_pf3\_bernstein.py} re-evaluates them.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Bernstein certificate for $N>0$ on $[\tfrac12,\tfrac{99}{100}]$: for each $j$ the centre $c_j$, the exponents $(\alpha_j,\beta_j)$ with $-\log c_j=\alpha_j\log2+\beta_j\log3$, the order $n_j$, the degree $d_j=3n_j+4$, and the Bernstein coefficients $b_{j,0},\dots,b_{j,d_j}$ of $Q_j((2v-1)/3)$ on $v\in[0,1]$, rounded down to four significant digits (the exact rational values are larger). In each row the coefficients decrease with $k$; the minimum is the last entry.}
+\label{tab:pf3-bernstein}
+\begin{tabular}{r|r|r|c|c|l}
+$j$&$c_j$&$(\alpha_j,\beta_j)$&$n_j$&$d_j$&$b_{j,k}$, $k=0,\dots,d_j$\\ \hline
+0&$\tfrac38$&$(3,-1)$&$7$&$25$&
+$0.01142,\ 0.009513,\ 0.007923,\ 0.006599,\ 0.005495,\ 0.004575,\ 0.003807$\\
+&&&&&$0.003166,\ 0.002631,\ 0.002184,\ 0.001810,\ 0.001499,\ 0.001238,\ 0.001021$\\
+&&&&&$0.0008410,\ 0.0006904,\ 0.0005650,\ 0.0004608,\ 0.0003742,\ 0.0003025,\ 0.0002432$\\
+&&&&&$0.0001942,\ 0.0001539,\ 0.0001207,\ 0.00009346,\ 0.0000711$\\ \hline
+1&$\tfrac3{16}$&$(4,-1)$&$4$&$16$&
+$0.08793,\ 0.07603,\ 0.06586,\ 0.05711,\ 0.04956,\ 0.04302$\\
+&&&&&$0.03734,\ 0.03240,\ 0.02809,\ 0.02432,\ 0.02102,\ 0.01814$\\
+&&&&&$0.01561,\ 0.01338,\ 0.01143,\ 0.009728,\ 0.008231$\\ \hline
+2&$\tfrac19$&$(0,2)$&$2$&$10$&
+$0.1939,\ 0.1628,\ 0.1368,\ 0.1147,\ 0.09571,\ 0.07916$\\
+&&&&&$0.06468,\ 0.05191,\ 0.04060,\ 0.03052,\ 0.02155$\\ \hline
+3&$\tfrac1{16}$&$(4,0)$&$1$&$7$&
+$0.3370,\ 0.2810,\ 0.2334,\ 0.1924,\ 0.1567,\ 0.1256,\ 0.09842,\ 0.07508$\\ \hline
+4&$\tfrac1{32}$&$(5,0)$&$1$&$7$&
+$0.5708,\ 0.5266,\ 0.4867,\ 0.4505,\ 0.4176,\ 0.3875,\ 0.3601,\ 0.3352$\\ \hline
+5&$\tfrac1{48}$&$(4,1)$&$1$&$7$&
+$0.6803,\ 0.6446,\ 0.6116,\ 0.5809,\ 0.5525,\ 0.5260,\ 0.5015,\ 0.4787$\\ \hline
+6&$\tfrac1{72}$&$(3,2)$&$1$&$7$&
+$0.7676,\ 0.7400,\ 0.7139,\ 0.6894,\ 0.6661,\ 0.6442,\ 0.6235,\ 0.6040$
+\end{tabular}
+\end{table}
+\emph{$\tfrac{99}{100}\le w<1$.} With $\varepsilon := \tfrac1{100}$, $\delta\le\varepsilon$ and $\delta t = \delta\log\tfrac1\delta-\delta w \le \varepsilon\log\tfrac1\varepsilon < 0.0461 \le \varepsilon(1+4.95) =: E$ one finds $N(w) \ge (1-\varepsilon)^6 - 2(5+4\varepsilon)E > 0.34$, since the remaining terms are $\delta w^2t^2\bigl[1+23\delta+12\delta^2 - 6\delta^2(3+\delta)t/w^2\bigr]$ with a bracket of size at least $1 - 6\varepsilon(3+\varepsilon)E/(1-\varepsilon)^2 > 0.98$.
+Hence $\mathcal{Q}(p)<0$ on $\R$ analytically, and (i) gives \eqref{eq:pf3-global}. For the failure of $\mathrm{PF}_4$ --- the only computer-assisted step of this theorem --- the script evaluates, in interval arithmetic with $100$ digits (the entries are of size $\varrho(-12) \approx 1.1\cdot10^5$ and the minor is a difference of products of size $10^{20}$), the minor with rows $p_i = -12+i/4$ and columns $q_j = j/4$: it lies in $[-5.79\cdot10^{-7}, -5.78\cdot10^{-7}]$, while the $3\times3$ minor with the same kind of nodes is $\approx56.4 > 0$. A negative $4\times4$ minor violates $\mathrm{PF}_4$.
+\end{proof}
+
+\begin{remark}[Delimitation: $\mathrm{PF}_3$ does not imply the zero-spacing law]
+Even with strict $\mathrm{PF}_3$ for $\varrho$ (Theorem~\ref{thm:pf3-strict}), $\mathrm{PF}_3$ is not used in the proof of Theorem~\ref{thm:zst-realzeros}: the spacing enters there through the singularities $\pm2\pi i$ of $h(w)$, not through local sign-regularity of $\varrho$. Whether $\mathrm{PF}_3$ is necessary or sufficient for the spacing law is not settled here.
+\end{remark}
+
+\begin{remark}[$\varrho$ is not $\mathrm{PF}_\infty$]\label{rem:rho-not-PFinf}
+By Theorem~\ref{thm:bohr-zeros} (hence modulo the certificate of Proposition~\ref{prop:Flambda-zero}), the kernel $\varrho$ of \eqref{eq:phi-pf3} is not $\mathrm{PF}_\infty$ (in the sense of Karlin \cite{Karlin1968}), although its strict $\mathrm{PF}_2$ is proved (Theorem~\ref{thm:pf3}) and its strict $\mathrm{PF}_3$ is proved (Theorem~\ref{thm:pf3-strict}). Indeed, for $\sigma>1$ the tilted function $e^{\sigma p}\varrho(p)$ is integrable on $\R$ (as $p\to-\infty$, $\varrho(p)\sim\tfrac{1}{\sqrt2}e^{-p}$, and $\varrho(p)\to0$ super-exponentially as $p\to+\infty$), and the tilt preserves the sign of every minor of the difference kernel, being a product of positive row and column factors $e^{\sigma x_i}e^{-\sigma y_j}$. By Proposition~\ref{prop:zst-G}, the two-sided Laplace transform of $\varrho$ is $G(s)=\int_{\mathbb R}\varrho(p)e^{sp}\dd p=\Gamma(s-\tfrac12)\zst(s)/\sqrt{2\pi}$, so the transform of the tilted function is $G(\sigma+s)$, absolutely convergent in the strip $\ReE s>1-\sigma$. By Theorem~\ref{thm:bohr-zeros}, $\zst$ has zeros $\rho_k$ with $|\ReE\rho_k-\sigma_0|<r_0$, $|\ImE\rho_k|\to\infty$, where $\sigma_0-1=0.0326\ldots$ and $r_0<1.01\times10^{-7}$; hence $s_k:=\rho_k-\sigma$ satisfies $\ReE s_k>1-\sigma$ and $G(\sigma+s_k)=0$: the transform has zeros inside its strip of convergence. By Schoenberg's theorem \cite{Schoenberg1951}, the two-sided Laplace transform of a nonzero integrable $\mathrm{PF}_\infty$ function is, up to a zero-free factor $e^{\gamma s^{2}+\delta s}$ with $\gamma\ge0$, the reciprocal of an entire function of the Laguerre--P\'olya class having only real zeros, and is therefore zero-free in its strip of convergence. The contradiction shows $\varrho\notin\mathrm{PF}_\infty$. By Theorem~\ref{thm:pf3-strict}, $\mathrm{PF}_3$ is the largest of the orders $\mathrm{PF}_m$ satisfied by $\varrho$: a $4\times4$ minor is negative, so $\mathrm{PF}_4$ fails.
+\end{remark}
