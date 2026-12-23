@@ -60,14 +60,14 @@ part of an earlier version of the monograph; `scaled/` is a work in progress on 
 
 ## Build & Verify
 
-All scripts are deterministic (fixed precision, no random seeds) and self-contained — only `mpmath` and `sympy` beyond the Python standard library.
+All scripts are deterministic (fixed precision, no random seeds) and self-contained. Beyond the Python standard library they use `mpmath`, `sympy` and `numpy`; a few optional scripts additionally require `scipy`, `matplotlib` or `python-flint` (see `requirements.txt`).
 
 ```powershell
 # Compile the monograph (Tectonic / XeLaTeX; pdflatex also works)
 tectonic --keep-intermediates --keep-logs main.tex
 
 # Compile the supplementary notes (they read main.aux)
-tectonic --keep-logs supplementary/analogs/main_analogs.tex   # and likewise for padic/, defect/, hurwitz/, hyperU/
+tectonic --keep-logs supplementary/analogs/main_analogs.tex   # likewise prob/, padic/, defect/, hurwitz/, hyperU/, scaled/
 
 # Run all core algebraic, analytic, probabilistic, and p-adic checks (about 15 minutes)
 python verify/run_core_checks.py
@@ -77,7 +77,7 @@ python numerics/ch_YeY_productlog.py   # ~1 min: 51 checks
 python numerics/ch_p5_noaccel.py      # ~1 s: exhaustive 5-adic census
 
 # Requirements
-pip install -r requirements.txt        # mpmath, sympy
+pip install -r requirements.txt        # core: mpmath, sympy, numpy (see comments for optional packages)
 ```
 
 ## Open problems and research map
@@ -86,6 +86,6 @@ See `supplementary/OPEN_PROBLEMS.md`.
 
 ## License
 
-MIT License (see `LICENSE`). Citation metadata is in `CITATION.cff`.
+MIT License (see `LICENSE`). Citation metadata is in `CITATION.cff` (CFF) and `CITATION.bib` (BibTeX).
 
 *No statement about the Riemann Hypothesis is asserted anywhere in this work.*
