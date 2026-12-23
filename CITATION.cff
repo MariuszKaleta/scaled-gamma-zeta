@@ -22,4 +22,5 @@ abstract: >-
   single master saddle action, the parity split of Lambert W into its two real
   branches, the gamma-star weighted zeta function zeta-star, and the p-adic
   arithmetic of the Nemes/Stirling coefficient denominators.  Every stated
-  identity is verified by a deterministic mpmath/Fraction script in verify/.
+  identity is verified by deterministic mpmath/Fraction scripts in verify/ and
+  numerics/; companion supplementary notes are included in supplementary/.
