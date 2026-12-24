@@ -1,5 +1,7 @@
 # Extended Gamma Functions from Lambert W
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25584037.svg)](https://doi.org/10.5281/zenodo.25584037)
+
 Clean, self-contained arXiv/GitHub edition of the monograph:
 **Extended Gamma Functions from Lambert W: Master Action, Parity Split, and the Gamma-Star Zeta Function** (Mariusz Kaleta).
 
@@ -84,6 +86,12 @@ pip install -r requirements.txt        # core: mpmath, sympy, numpy (see comment
 ## Open problems and research map
 
 See `supplementary/OPEN_PROBLEMS.md`.
+
+## How to cite
+
+Kaleta, M. (2026). *Extended Gamma Functions from Lambert W: Master Action, Parity Split, and the Gamma-Star Zeta Function* (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25584037
+
+BibTeX entry: `CITATION.bib`; CFF metadata: `CITATION.cff`.
 
 ## License
 
