@@ -69,8 +69,9 @@ tectonic --keep-intermediates --keep-logs main.tex
 # Compile the supplementary notes (they read main.aux)
 tectonic --keep-logs supplementary/analogs/main_analogs.tex   # likewise prob/, padic/, defect/, hurwitz/, hyperU/, scaled/
 
-# Run all core algebraic, analytic, probabilistic, and p-adic checks (about 15 minutes)
-python verify/run_core_checks.py
+# Run all core algebraic, analytic, probabilistic, and p-adic checks
+# (about 30-35 minutes on one core; -u streams progress without buffering)
+python -u verify/run_core_checks.py
 
 # Per-chapter scripts cited in the text
 python numerics/ch_YeY_productlog.py   # ~1 min: 51 checks
