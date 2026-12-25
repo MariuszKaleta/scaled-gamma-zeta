@@ -85,9 +85,10 @@ $\ReE\rho > 1$ satisfies $\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ with $r_0 < 1.
 
 13. The family $\zst_\alpha(s)=\sum_{n\ge1}n^{-s}\Gamma^*(n)^{-\alpha}$ interpolates between $\zeta$ and $\zst$. The note
     proves the elementary properties and the pole ladder of the family and lists the directions of study in its
-    Section 3: Bohr zeros of $\zst_\alpha$ for $\alpha\ne1$ and the counterpart of the Liouville surrogate, the functions
+    subsection 1.3 (Programme): Bohr zeros of $\zst_\alpha$ for $\alpha\ne1$ and the counterpart of the Liouville surrogate, the functions
     $\sigma_0(\alpha)$ and $\Theta_{*,\alpha}$, the real zeros away from $\alpha=1$, and the bridges between $\zeta$ and
-    $\zst_\alpha$. None of these questions is answered there, and no numerical observation about the family is recorded.
+    $\zst_\alpha$. None of these questions is answered there; subsection 1.4 records numerical observations bearing on
+    items 1 and 6 of the programme (observations only, not proofs).
     Map: **P14**–**P21**, **P46**.
 
 ---
@@ -109,7 +110,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 **Types:** **T** theoretical, **M** methodological, **E** empirical, **A** applied, **Z** resource.
 **Maturity:** **G** greenfield, **AK** active, **DO** mature-but-open.
 
-**Internal references:** `[SC-k]` = item $k$ of the programme in Section 3 of
+**Internal references:** `[SC-k]` = item $k$ of the programme in subsection 1.3 of
 `supplementary/scaled/scaled_star.tex`; `[OP-n]` = item $n$ of Part I above;
 `ch1:`, `ch2:`, `prob:`, `analogs:`, `padic:` are LaTeX labels in the monograph or notes.
 

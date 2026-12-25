@@ -105,12 +105,12 @@ Let $d_j$ be the inverse Stirling coefficients of the monograph (Section~\ref{se
 so that $d_0=1$, $d_1=-\frac1{12}$, $d_2=\frac1{288}$ and $d_3=\frac{139}{51840}$.
 
 \begin{definition}[Coefficients of the $\alpha$-th power]\label{def:dj-alpha}
-For $\alpha\in\C$, the coefficients $d_j(\alpha)$ are defined by the formal identity in the ring $\Q[\alpha][[x]]$
-of formal power series
+For $\alpha\in\C$, the coefficients $d_j(\alpha)$ are defined by the formal identity in the ring of formal power
+series in $x^{-1}$ with coefficients in $\Q[\alpha]$
 \begin{equation}\label{eq:dj-alpha}
-  \Bigl(\sum_{j\ge0}d_jx^j\Bigr)^{\alpha} =:\sum_{j\ge0}d_j(\alpha)\,x^{j},
+  \Bigl(\sum_{j\ge0}d_jx^{-j}\Bigr)^{\alpha} =:\sum_{j\ge0}d_j(\alpha)\,x^{-j},
 \end{equation}
-the $\alpha$-th power being $\exp\bigl(\alpha\log(1+u)\bigr)$ with $u:=\sum_{j\ge1}d_jx^j$, i.e.
+the $\alpha$-th power being $\exp\bigl(\alpha\log(1+u)\bigr)$ with $u:=\sum_{j\ge1}d_jx^{-j}$, i.e.
 $(1+u)^{\alpha}=\sum_{k\ge0}\binom{\alpha}{k}u^{k}$ with the binomial series.
 \end{definition}
 
@@ -126,10 +126,10 @@ In particular $d_1(\alpha)=0$ only for $\alpha=0$, and $d_3(\alpha)=0$ exactly f
 \end{lemma}
 
 \begin{proof}
-Only the terms $k\le j$ contribute to the coefficient of $x^j$ in \eqref{eq:dj-alpha}, and each is a polynomial in
+Only the terms $k\le j$ contribute to the coefficient of $x^{-j}$ in \eqref{eq:dj-alpha}, and each is a polynomial in
 $\alpha$ of degree $k$; this gives the degree bound. At $\alpha=0$ only the term $k=0$ survives, at $\alpha=1$ the
-series is $1+u$. For $j\le3$ write $u=d_1x+d_2x^2+d_3x^3+O(x^4)$, so that $u^2=d_1^2x^2+2d_1d_2x^3+O(x^4)$ and
-$u^3=d_1^3x^3+O(x^4)$. Then
+series is $1+u$. For $j\le3$ write $u=d_1x^{-1}+d_2x^{-2}+d_3x^{-3}+O(x^{-4})$, so that
+$u^2=d_1^2x^{-2}+2d_1d_2x^{-3}+O(x^{-4})$ and $u^3=d_1^3x^{-3}+O(x^{-4})$. Then
 \[
   d_1(\alpha)=\alpha d_1=-\frac{\alpha}{12},\qquad
   d_2(\alpha)=\alpha d_2+\binom{\alpha}{2}d_1^2=\frac{\alpha}{288}+\frac{\alpha(\alpha-1)}{288}=\frac{\alpha^2}{288},
@@ -163,6 +163,8 @@ and the right-hand side of \eqref{eq:zst-alpha-J} is independent of $J$. Consequ
 \item $\zstalpha$ extends to a function of $(s,\alpha)$ holomorphic on $\C^2\setminus\bigl(\{1-j:j\ge0\}\times\C\bigr)$;
 for fixed $\alpha$ it is meromorphic in $s$, its only possible poles are the points $s=1-j$ ($j\ge0$), and the point
 $s=1-j$ is a simple pole of residue $d_j(\alpha)$ if $d_j(\alpha)\ne0$ and a removable singularity if $d_j(\alpha)=0$.
+(As a function of the two variables $(s,\alpha)$ the singular set is the full hyperplane $s=1-j$ for every $j\ge0$;
+for a fixed $\alpha$ with $d_j(\alpha)=0$ the point $s=1-j$ is nevertheless regular.)
 \item Near $s=0$, $\zstalpha(s)=-\dfrac{\alpha}{12s}+O_\alpha(1)$.
 \item For $\alpha\in\C$, $\zstalpha(s)-\zeta(s)=R_\alpha(s)$ is holomorphic on $\ReE s>0$, with the bound
 \eqref{eq:R-alpha-bound}.
@@ -180,13 +182,14 @@ and $|u(x)|\le\tfrac1{6x}$ for $x\ge x_0$. For $x\ge x_0$,
   \gstar(x)^{-\alpha}=(1+u(x))^{\alpha}=\sum_{k\ge0}\binom{\alpha}{k}u(x)^{k},
 \end{equation}
 the binomial series converging absolutely for $|u|<1$ (it terminates for $\alpha\in\N_0$). Since
-$\binom{\alpha}{k}=(-1)^k\alpha(1-\alpha)\cdots(k-1-\alpha)/k!$ grows at most polynomially in $k$, there are $C_\alpha>0$
-and $k_1(\alpha)$ with $|\binom{\alpha}{k}|\le C_\alpha$ for $k\ge k_1(\alpha)$. Choose $K\ge\max\{k_1(\alpha),J+1\}$
-with $C_\alpha\sum_{k\ge K}6^{-k}\le1$. For $x\ge\max\{x_0,1\}$ the tail of \eqref{eq:binomial-alpha} is then bounded by
+$\binom{\alpha}{k}=(-1)^k\alpha(1-\alpha)\cdots(k-1-\alpha)/k!$ grows at most polynomially in $k$, there are $C_\alpha>0$,
+$M=M(\alpha)\ge0$ and $k_1(\alpha)$ with $|\binom{\alpha}{k}|\le C_\alpha k^M$ for $k\ge k_1(\alpha)$. Choose
+$K\ge\max\{k_1(\alpha),J+1\}$ with $C_\alpha\sum_{k\ge K}k^M6^{-k}\le1$. For $x\ge\max\{x_0,1\}$ the tail of \eqref{eq:binomial-alpha} is then bounded by
 \[
   \sum_{k\ge K}\Bigl|\binom{\alpha}{k}\Bigr|\,|u(x)|^{k}
-  \le\sum_{k\ge K}C_\alpha\Bigl(\frac1{6x}\Bigr)^{k}\le x^{-K}\,C_\alpha\sum_{k\ge K}6^{-k}\le x^{-K}\le x^{-J-1}.
+  \le\sum_{k\ge K}C_\alpha k^M\Bigl(\frac1{6x}\Bigr)^{k}\le x^{-K}\,C_\alpha\sum_{k\ge K}k^M6^{-k}\le x^{-K}\le x^{-J-1}.
 \]
+(On a compact set of $\alpha$ the constants $M$ and $C_\alpha$ may be chosen uniform, which is used in Step 2.)
 For the terms $k\le K$, expanding $(P_J+r_J)^{k}$ and using $P_J(x)=O(x^{-1})$ and $r_J(x)=O(x^{-J-1})$, we get
 $u(x)^{k}=P_J(x)^{k}+O(x^{-J-1})$: the terms containing at least one factor $r_J$ are
 $O\bigl(x^{-(k-i)-i(J+1)}\bigr)$, and $(k-i)+i(J+1)\ge J+1$ for $k\ge i\ge1$ (if $J=0$ then $k\ge1$; if $J\ge1$ then
@@ -194,14 +197,14 @@ $i(J+1)\ge J+1$). Since $P_J$ is a polynomial in $x^{-1}$ without constant term,
 degree at most $J$ in $x^{-1}$ are the corresponding terms of $u_1^{k}$, where $u_1:=\sum_{j\ge1}d_jx^{-j}$; the terms of
 degree $>J$ are $O(x^{-J-1})$. Hence
 \[
-  u(x)^{k}=\sum_{j\le J}\bigl([x^{j}]\,u_1(x)^{k}\bigr)x^{-j}+O(x^{-J-1}),
+  u(x)^{k}=\sum_{j\le J}\bigl([x^{-j}]\,u_1(x)^{k}\bigr)x^{-j}+O(x^{-J-1}),
 \]
 with constants depending on $J$ and $\alpha$ only, and summing over $k\le K$,
 \[
-  \gstar(x)^{-\alpha}=\sum_{j\le J}\Bigl(\sum_{k\le K}\binom{\alpha}{k}[x^{j}]u_1^{k}\Bigr)x^{-j}+O_{J,\alpha}(x^{-J-1})
-  =\sum_{j\le J}\Bigl(\sum_{k\ge0}\binom{\alpha}{k}[x^{j}]u_1^{k}\Bigr)x^{-j}+O_{J,\alpha}(x^{-J-1}),
+  \gstar(x)^{-\alpha}=\sum_{j\le J}\Bigl(\sum_{k\le K}\binom{\alpha}{k}[x^{-j}]u_1^{k}\Bigr)x^{-j}+O_{J,\alpha}(x^{-J-1})
+  =\sum_{j\le J}\Bigl(\sum_{k\ge0}\binom{\alpha}{k}[x^{-j}]u_1^{k}\Bigr)x^{-j}+O_{J,\alpha}(x^{-J-1}),
 \]
-because $[x^{j}]u_1^{k}=0$ for $k>j$. By Definition~\ref{def:dj-alpha} the inner sum is $d_j(\alpha)$; this proves
+because $[x^{-j}]u_1^{k}=0$ for $k>j$. By Definition~\ref{def:dj-alpha} the inner sum is $d_j(\alpha)$; this proves
 \eqref{eq:eJ-alpha}.
 
 \emph{Step 2: the identity.} For $\ReE s>1$ the series \eqref{eq:zst-alpha-def} converges absolutely; inserting
@@ -312,9 +315,10 @@ $1$ & $-\tfrac12$ & $-0.074270467396474089\ldots$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-(tail bounds below $1.2\cdot10^{-27}$). As checks: the direct series with $N=3\cdot10^{4}$ and the finite-$J$
+(tail bounds below $1.2\cdot10^{-27}$ for the four rows with $s=2$, and $6.7\cdot10^{-23}$ and $1.6\cdot10^{-19}$ for
+the rows $s=\tfrac12$ and $s=-\tfrac12$, respectively). As checks: the direct series with $N=3\cdot10^{4}$ and the finite-$J$
 representation with $J=6$ agree at $s=4$ and at $s=4+2i$ for $\alpha\in\{\tfrac12,1,2,4\}$ to $1.23\cdot10^{-14}$ and
-$1.03\cdot10^{-14}$ respectively, within the tail bound $e^{|\alpha|/12}N^{-3}/3\le1.7\cdot10^{-14}$ of the direct series;
+$1.03\cdot10^{-14}$ respectively, within the tail bound $e^{|\alpha|/12}N^{-3}/3\le1.73\cdot10^{-14}$ of the direct series;
 at $s=\tfrac12$, $\alpha=1$, the values obtained for $J=1,\ldots,6$ agree within their tail bounds, the deviation from the
 $J=6$ value being $2.6\cdot10^{-8}$, $6.0\cdot10^{-12}$, $1.8\cdot10^{-16}$, $2.4\cdot10^{-19}$ and $8.9\cdot10^{-24}$
 for $J=1,\ldots,5$; at $\alpha=0$ the direct series at $s=4$ gives $1.082323233711125846454\ldots$ against
@@ -345,8 +349,9 @@ decreasing along the grid; the values at $\alpha=0.05$, $0.5$, $1$, $2$, $4$ are
   -0.09508821725588255504\ldots,\quad -0.17167278134882209027\ldots,
 \]
 and the value at $\alpha=1$ lies inside the certified enclosure $[-0.050069398299,\,-0.050069398297]$ of
-Proposition~\ref{prop:Flambda-zero}. For comparison, the leading term of the expansion is $-\alpha\pi^{2}/180$
-($-0.0548311355616\ldots$ at $\alpha=1$); at every grid point the computed value is larger than this leading term
+Proposition~\ref{prop:Flambda-zero}. For comparison, the $j=1$ term of the ladder in the formula above is
+$d_1(\alpha)\zeta(4)/\zeta(2)=-\alpha\pi^{2}/180$
+($-0.0548311355616\ldots$ at $\alpha=1$); at every grid point the computed value is larger than this term
 (at $\alpha=1$, by $0.004761737263\ldots$); no point of the grid with $F_{\mathrm L,\alpha}(1)\ge0$ was found.
 Whether $F_{\mathrm L,\alpha}(1)<0$ for every
 $\alpha>0$ is not decided by these computations, which are a grid scan and do not exclude a sign change between consecutive

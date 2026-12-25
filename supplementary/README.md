@@ -14,7 +14,7 @@ sources, a driver `main_<note>.tex`, the local bibliography `references.tex` and
 | `defect/` | `main_defect.pdf` | 11 | Two delimiting results for the Euler--Maclaurin defect $\F$: the proof of the solenoid non-invertibility of the tree measure and the proof outline of the trans-series purity conjecture | theorem proved; conjecture open |
 | `hurwitz/` | `main_hurwitz.pdf` | 11 | The Hurwitz-type star zeta function $\zst(s,a)$: series representation, meromorphic continuation, poles, star-Stieltjes constants $\gamma_n^*(a)$ | proved |
 | `hyperU/` | `main_hyperU.pdf` | 5 | Hypergeometric-$\mathcal U$ representations of $Y_{\mathrm e}$ and $Y_{\mathrm o}$ | proved |
-| `scaled/` | `main_scaled.pdf` | 9 | The scaled Gamma-star zeta family $\zst_\alpha(s)=\sum_{n\ge1}n^{-s}\Gamma^*(n)^{-\alpha}$ ($\alpha=0$: $\zeta$; $\alpha=1$: $\zst$): definition, elementary properties, zero-free half-plane, pole ladder; programme of study (work in progress) | Sections 1-2 proved; Section 4 records numerical observations (not proofs); programme open |
+| `scaled/` | `main_scaled.pdf` | 9 | The scaled Gamma-star zeta family $\zst_\alpha(s)=\sum_{n\ge1}n^{-s}\Gamma^*(n)^{-\alpha}$ ($\alpha=0$: $\zeta$; $\alpha=1$: $\zst$): definition, elementary properties, zero-free half-plane, pole ladder; programme of study; numerical observations (work in progress) | Sections 1.1-1.2 proved; Section 1.4 records numerical observations (not proofs); programme (Section 1.3) open |
 
 `work_preamble.tex` is the common preamble of the notes. The open problems and the research map are consolidated in `OPEN_PROBLEMS.md`.
 
@@ -42,4 +42,4 @@ tectonic --keep-logs supplementary/scaled/main_scaled.tex
 tectonic --keep-intermediates --keep-logs supplementary/prob/main_prob.tex
 ```
 
-The numerical checks of the notes are part of `../verify/run_core_checks.py`.
+The numerical checks of the notes are part of `../verify/run_core_checks.py`; the numerical observations of the note `scaled/` are produced separately by `../numerics/scaled_family.py` (report `../numerics/scaled_family.txt`).

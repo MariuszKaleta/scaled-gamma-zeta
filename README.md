@@ -31,7 +31,7 @@ part of an earlier version of the monograph; `scaled/` is a work in progress on 
 | `supplementary/defect/` | `main_defect.pdf` | The Euler--Maclaurin defect 𝓕: proof of the solenoid non-invertibility theorem, proof outline of the trans-series purity conjecture |
 | `supplementary/hurwitz/` | `main_hurwitz.pdf` | The Hurwitz-type star zeta function ζ_Γ*(s, a) |
 | `supplementary/hyperU/` | `main_hyperU.pdf` | Hypergeometric-𝒰 representations of Y_e and Y_o |
-| `supplementary/scaled/` | `main_scaled.pdf` | The scaled Gamma-star zeta family ζ_Γ*,α(s) = Σ n⁻ˢ/Γ*(n)ᵅ (α = 0: ζ; α = 1: ζ_Γ*): definition, elementary properties, pole ladder, programme of study (work in progress) |
+| `supplementary/scaled/` | `main_scaled.pdf` | The scaled Gamma-star zeta family ζ_Γ*,α(s) = Σ n⁻ˢ/Γ*(n)ᵅ (α = 0: ζ; α = 1: ζ_Γ*): definition, elementary properties, pole ladder, programme of study, numerical observations (work in progress) |
 
 - `supplementary/OPEN_PROBLEMS.md` — consolidated open problems and research map of the monograph and the notes
 - `supplementary/work_preamble.tex` — common preamble of the notes; the notes are compiled from the repository root after `main.tex`, cross-references to the monograph being read from `main.aux` (xr-hyper)
@@ -59,6 +59,7 @@ part of an earlier version of the monograph; `scaled/` is a work in progress on 
   - `ch4_four_families_census.py` — four-family irregularity census for the odd primes p ≤ 523 (Kummer and both Nemes predicates by exact recurrences mod p)
   - `ch4_choi_exact_run.py` — exact rational Gamma-median coefficients (written $\mathsf{c}_k$ in the text, `c_k` in the scripts) for the Choi predicate, run with checkpoints (`_choi_ckpt_*.pkl`, not tracked)
   - `plot_pi_a.py` — the plot `plots/pi_a.png` used in `supplementary/analogs/`
+  - `scaled_family.py` — the numerical observations of the note `supplementary/scaled/`: weights, coefficients d_j(α), reference values of ζ_{Γ*,α}, remainder decay, and the sign of F_{L,α}(1) on an α-grid (report `scaled_family.txt`)
 
 ## Build & Verify
 
@@ -78,6 +79,7 @@ python -u verify/run_core_checks.py
 # Per-chapter scripts cited in the text
 python numerics/ch_YeY_productlog.py   # ~1 min: 51 checks
 python numerics/ch_p5_noaccel.py      # ~1 s: exhaustive 5-adic census
+python numerics/scaled_family.py      # ~45 s: numerical observations of the note supplementary/scaled/
 
 # Requirements
 pip install -r requirements.txt        # core: mpmath, sympy, numpy (see comments for optional packages)
