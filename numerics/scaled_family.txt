@@ -1,9 +1,9 @@
 Numerical observations for the scaled Gamma-star zeta family zeta_{Gamma*,alpha}(s) (supplementary/scaled/scaled_star.tex)
-Python 3.10.2, mpmath 1.3.0, 50-digit floating point (no interval arithmetic), platform Windows-10-10.0.26300-SP0
-parameters: J = 6, K = 3 (remainder bound valid for J <= 2K), N_direct = 30000, N_series = 2000
+Python 3.13.5, mpmath 1.4.1, 50-digit floating point (no interval arithmetic), platform Linux-7.0.14-33-pve-x86_64-with-glibc2.41
+parameters: J = 6, K = 3 (remainder bound valid for J <= 2K), N_direct = 30000, N_series = 2000, N_big = 60000
 
-theta_n = log Gamma*(n), n <= 30000: 2.4 s;  theta_1 = 0.08106146679532725821967026  (1 - log(2 pi)/2 = 0.08106146679532725821967026)
-Robbins' bounds 1/(12n+1) < theta_n < 1/(12n) for all n <= 30000 (eq:theta-bounds): True
+theta_n = log Gamma*(n), n <= 60000: 5.8 s;  theta_1 = 0.08106146679532725821967026  (1 - log(2 pi)/2 = 0.08106146679532725821967026)
+Robbins' bounds 1/(12n+1) < theta_n < 1/(12n) for all n <= 60000 (eq:theta-bounds): True
 
 (i) weights w_n(alpha) = Gamma*(n)^(-alpha) = exp(-alpha theta_n)
   n | alpha = 1/2  | alpha = 1    | alpha = 2    | alpha = 4   
@@ -29,6 +29,18 @@ Robbins' bounds 1/(12n+1) < theta_n < 1/(12n) for all n <= 30000 (eq:theta-bound
   d_5(alpha) = -1/1260*alpha + 1/103680*alpha^3 - 1/29859840*alpha^5
   d_6(alpha) = 127/1814400*alpha^2 - 1/3732480*alpha^4 + 1/2149908480*alpha^6
   d_3(alpha) = 0 at alpha = 0 and at alpha = +-sqrt(144/5) = +-5.3665631459994954 (Lemma lem:dj-alpha):  d_3(sqrt(144/5)) = 0.0
+
+(ii-b) signs of the residues d_j(alpha), j = 1..14:
+  alpha = 0.1                 d_1..d_14: -++--++--++--+
+  alpha = 0.5                 d_1..d_14: -++--++--++--+
+  alpha = 1                   d_1..d_14: -++--++--++--+
+  alpha = 2                   d_1..d_14: -++--++--++--+
+  alpha = 4                   d_1..d_14: -++--++--++--+
+  alpha = 5                   d_1..d_14: -++--++--++--+
+  alpha = 5.3665631459994954  d_1..d_14: -+0--++--++--+
+  alpha = 6                   d_1..d_14: -+---++--++--+
+  alpha = 10                  d_1..d_14: -+---++--++--+
+  alpha = 20                  d_1..d_14: -+-+-+---++--+
 
 (ii) remainder e_{J,alpha}(n) of Theorem thm:zst-alpha-J (eq:eJ-alpha): n^{J+1} |e_{J,alpha}(n)|
   constants of the bound C_{J,alpha} = exp(|alpha| B_2) + |alpha| beta exp(|alpha|(B_1+beta)) with K = 3:
@@ -107,8 +119,25 @@ Robbins' bounds 1/(12n+1) < theta_n < 1/(12n) for all n <= 30000 (eq:theta-bound
   alpha = 1: F_L(1) = -0.05006939829833433567553, inside the certified enclosure [-0.050069398299, -0.050069398297] (Prop. prop:Flambda-zero): True
   alpha = 1.0: |F_J - F_6| for J = 1..5: ['4.9e-12', '1.4e-15', '5.0e-20', '6.9e-23', '2.5e-27']
   alpha = 4.0: |F_J - F_6| for J = 1..5: ['7.8e-11', '2.7e-15', '6.9e-19', '2.3e-22', '3.8e-26']
-  leading term -alpha pi^2/180 at alpha = 1: -0.0548311355616;  at alpha = 0.05: -0.00274155677808
-  F_{L,alpha}(1) + alpha pi^2/180 (excess over the leading term) at alpha = 0.05, 0.5, 1, 2, 4: 0.00011101536262, 0.0017209949387, 0.00476173726327, 0.0145740538673, 0.0476517608976
+  j=1 term d_1(alpha) zeta(4)/zeta(2) = -alpha pi^2/180 at alpha = 1: -0.0548311355616;  at alpha = 0.05: -0.00274155677808
+  F_{L,alpha}(1) + alpha pi^2/180 (excess over the j=1 term) at alpha = 0.05, 0.5, 1, 2, 4: 0.00011101536262, 0.0017209949387, 0.00476173726327, 0.0145740538673, 0.0476517608976
   F_{L,alpha}(1) > -alpha pi^2/180 at every grid point: True
 
-All computations done (27.1 s).  Floating-point evaluation; the tail estimates are rigorous bounds of the truncated series, the rounding is not enclosed.
+(iv-b) F_{L,alpha}(1) beyond the grid: J = 6, N = 60000 (tail bound C_{J,alpha} N^{-J-1}/(J+1))
+  alpha = 5      F_{L,alpha}(1) = -0.20400251628827537713   tail 1.5e-34   sign: -
+  alpha = 10     F_{L,alpha}(1) = -0.31869345706125158717   tail 4.4e-34   sign: -
+  alpha = 20     F_{L,alpha}(1) = -0.40121677989890456707   tail 3.7e-33   sign: -
+  alpha = 23     F_{L,alpha}(1) = -0.40499235440307673621   tail 7.1e-33   sign: -
+  alpha = 24     F_{L,alpha}(1) = -0.40498576110797381952   tail 8.7e-33   sign: -
+  alpha = 30     F_{L,alpha}(1) = -0.39582449551748273599   tail 3.2e-32   sign: -
+  alpha = 50     F_{L,alpha}(1) = -0.3263567184952044442   tail 2.3e-30   sign: -
+  alpha = 80     F_{L,alpha}(1) = -0.24446965102314366055   tail 1.4e-27   sign: -
+  alpha = 120    F_{L,alpha}(1) = -0.19193265066153849771   tail 7.5e-24   sign: -
+  alpha = 150    F_{L,alpha}(1) = -0.17079354947324557406   tail 4.6e-21   sign: -
+  alpha = 200    F_{L,alpha}(1) = -0.14823384903435677297   tail 2.1e-16   sign: -
+  alpha = 250    F_{L,alpha}(1) = -0.13288370698570745356   tail 9.4e-12   sign: -
+  alpha = 300    F_{L,alpha}(1) = -0.1213987987367123041   tail 4.2e-07   sign: -
+  negative at every point of the list: True
+  minimum -0.404992354403 at alpha = 23.0;  increasing after the minimum in the list: True
+
+All computations done (149.0 s).  Floating-point evaluation; the tail estimates are rigorous bounds of the truncated series, the rounding is not enclosed.

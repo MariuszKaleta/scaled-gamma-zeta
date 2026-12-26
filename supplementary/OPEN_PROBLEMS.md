@@ -87,8 +87,9 @@ $\ReE\rho > 1$ satisfies $\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ with $r_0 < 1.
     proves the elementary properties and the pole ladder of the family and lists the directions of study in its
     subsection 1.3 (Programme): Bohr zeros of $\zst_\alpha$ for $\alpha\ne1$ and the counterpart of the Liouville surrogate, the functions
     $\sigma_0(\alpha)$ and $\Theta_{*,\alpha}$, the real zeros away from $\alpha=1$, and the bridges between $\zeta$ and
-    $\zst_\alpha$. None of these questions is answered there; subsection 1.4 records numerical observations bearing on
-    items 1 and 6 of the programme (observations only, not proofs).
+    $\zst_\alpha$. Apart from Proposition 1.4 (`prop:FL-small-alpha`, the sign of $F_{\mathrm L,\alpha}(1)$ for
+    $0<\alpha<11.1369\ldots$), none of these questions is answered there; subsection 1.4 records numerical observations
+    bearing on items 1, 4 and 6 of the programme (observations only, not proofs).
     Map: **P14**–**P21**, **P46**.
 
 ---
@@ -181,10 +182,10 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 
 | ID | Problem | Type | Maturity | Why open / status | Source |
 |---|---|---|---|---|---|
-| P14 | Bohr zeros of $\zeta_{\Gamma^*,\alpha}$ for $\alpha\ne1$; sign of $F_{\mathrm L,\alpha}(1)$ for all $\alpha>0$ | E | G | $F_{\mathrm L,\alpha}(1)<0$ only on the grid $\alpha\in[0.05,4]$; no interval exclusion of sign changes between grid nodes | `[SC-1]`; `supplementary/scaled/scaled_star.tex` (numerical observation) |
+| P14 | Bohr zeros of $\zeta_{\Gamma^*,\alpha}$ for $\alpha\ne1$; sign of $F_{\mathrm L,\alpha}(1)$ for all $\alpha>0$ | E | G | `prop:FL-small-alpha`: $F_{\mathrm L,\alpha}(1)<0$ for $0<\alpha<11.1369\ldots$; numerical scan negative up to $\alpha=300$ (minimum $\approx-0.405$ at $\alpha\approx23$); the sign for all $\alpha>0$ and the interval exclusion between nodes are open | `[SC-1]`; `prop:FL-small-alpha`; `obs:scaled-family` |
 | P15 | Functions $\sigma_0(\alpha)$ and $\Theta_{*,\alpha}$: existence, continuity, monotonicity, asymptotics | T | G | "None of these questions is answered there" | `[SC-2]`; `[OP-13]` |
 | P16 | Sharpening the zero-free plane; comparison of $\sigma_{\mathrm{free}}(\alpha)$ with $\sigma_0(\alpha)$ | T | G | `prop:alpha-free` gives only a lower bound for $\lvert\zeta_{\Gamma^*,\alpha}\rvert$ | `[SC-3]`; `scaled_star.tex` |
-| P17 | Real zeros of $\zeta_{\Gamma^*,\alpha}$: law $3/2\,T+O(1)$ and spacing formula for $\alpha\ne1$ | E | G | proved for $\alpha=1$; nothing for $\alpha\ne1$ | `[SC-4]`; `ch2:thm:zst-realzeros` |
+| P17 | Real zeros of $\zeta_{\Gamma^*,\alpha}$: law $3/2\,T+O(1)$ and spacing formula for $\alpha\ne1$ | E | G | proved for $\alpha=1$; nothing for $\alpha\ne1$; `rem:residue-signs`: the signs of $d_j(\alpha)$ change at $\alpha=\sqrt{144/5}$ | `[SC-4]`; `ch2:thm:zst-realzeros`; `rem:residue-signs` |
 | P18 | Star-Stieltjes constants and first-order deformation $\partial_\alpha\zeta_{\Gamma^*,\alpha}$ at $\alpha=0$ | T | G | defined, unresolved | `[SC-5]` |
 | P19 | Does $\zeta_\Gamma^*$ or $\zeta_{\Gamma^*,\alpha}$ have any functional equation or partial symmetry? | T | DO | absence of a classical functional equation is proved; partial symmetries unknown | `ch2` §2.1 ("absence of a functional equation") |
 | P20 | Hurwitz variant $\zeta_\Gamma^*(s,a)$: zeros, residues, monotonicity in $a$ | T | G | the note defines the function; zero questions are not answered | `supplementary/hurwitz/` |
@@ -238,7 +239,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 
 | ID | Problem | Type | Maturity | Why open / status | Source |
 |---|---|---|---|---|---|
-| P46 | Reference implementation of $\zeta_{\Gamma^*,\alpha}$ and sign certificate for $F_{\mathrm L,\alpha}(1)$ on an $\alpha$-grid | Z | G | item 6 of the programme: script and interval certificate | `[SC-6]` |
+| P46 | Reference implementation of $\zeta_{\Gamma^*,\alpha}$ and sign certificate for $F_{\mathrm L,\alpha}(1)$ | Z | G | item 6 of the programme: script and grid/beyond-grid scan exist; `prop:FL-small-alpha` covers $0<\alpha<11.1369\ldots$; an interval certificate for $\alpha\ge11.1369\ldots$ is open | `[SC-6]`; `numerics/scaled_family.py` |
 | P47 | Independent reproduction of the PF$_3$ Taylor--Bernstein certificate and the PF$_4$ interval certificate | Z | DO | certificates exist in `numerics/`; no independent implementation in a separate system | `numerics/ch3_pf3_bernstein.py`; `numerics/ch3_pf3_certificate.py` |
 | P48 | Standard ("honesty audit") for computer-assisted proofs | M | DO | the policy is ad hoc in the monograph; no community standard | `supplementary/OPEN_PROBLEMS.md`; `numerics/` |
 | P49 | Certified value of $W_{-1}$ on the lower lip of the branch cut | Z | AK | standard libraries may return the distant branch $W_{-2}$ at the cut instead of the continuation of $W_{-1}$ | FLINT/SciPy documentation |

@@ -59,7 +59,7 @@ part of an earlier version of the monograph; `scaled/` is a work in progress on 
   - `ch4_four_families_census.py` — four-family irregularity census for the odd primes p ≤ 523 (Kummer and both Nemes predicates by exact recurrences mod p)
   - `ch4_choi_exact_run.py` — exact rational Gamma-median coefficients (written $\mathsf{c}_k$ in the text, `c_k` in the scripts) for the Choi predicate, run with checkpoints (`_choi_ckpt_*.pkl`, not tracked)
   - `plot_pi_a.py` — the plot `plots/pi_a.png` used in `supplementary/analogs/`
-  - `scaled_family.py` — the numerical observations of the note `supplementary/scaled/`: weights, coefficients d_j(α), reference values of ζ_{Γ*,α}, remainder decay, and the sign of F_{L,α}(1) on an α-grid (report `scaled_family.txt`)
+  - `scaled_family.py` — the numerical observations of the note `supplementary/scaled/`: weights, coefficients d_j(α), reference values of ζ_{Γ*,α}, remainder decay, the signs of the residues d_j(α), and the sign of F_{L,α}(1) on an α-grid and beyond (report `scaled_family.txt`)
 
 ## Build & Verify
 
@@ -79,7 +79,7 @@ python -u verify/run_core_checks.py
 # Per-chapter scripts cited in the text
 python numerics/ch_YeY_productlog.py   # ~1 min: 51 checks
 python numerics/ch_p5_noaccel.py      # ~1 s: exhaustive 5-adic census
-python numerics/scaled_family.py      # ~45 s: numerical observations of the note supplementary/scaled/
+python numerics/scaled_family.py      # ~2.5 min: numerical observations of the note supplementary/scaled/
 
 # Requirements
 pip install -r requirements.txt        # core: mpmath, sympy, numpy (see comments for optional packages)

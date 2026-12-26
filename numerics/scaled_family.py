@@ -12,7 +12,9 @@ Parts (Programme items 1 and 6 of the note):
   (iii) zeta_{Gamma*,alpha}(s) at several (alpha, s) through the direct series (Re s large) and through the finite-J
         representation eq:zst-alpha-J (J > -Re s), each with a documented tail estimate, and the independence of J;
   (iv)  F_{L,alpha}(1) = sum_n lambda_L(n) w_n(alpha) n^{-1} on a grid of alpha in (0, 4] (lambda_L = Liouville's function),
-        with the sign pattern (Programme item 1);
+        with the sign pattern (Programme item 1), and beyond the grid (alpha in {5, 10, 20, 23, 24, 30, 50, 80, 120,
+        150, 200, 250, 300}, J = 6, N = 60000);
+  (iv-b) the signs of the residues d_j(alpha), j <= 14, on a list of alpha (Programme item 4);
   (v)   the reductions alpha = 0 -> zeta and alpha = 1 -> zst, against the monograph (c_{zst,0} of Theorem thm:zst-J(ii)
         and the certified enclosure of F_L(1) of Proposition prop:Flambda-zero).
 
@@ -46,7 +48,7 @@ truncated series; the rounding is floating point (mpmath), not interval arithmet
       F_{L,alpha}(1) = sum_{j=1}^{J} d_j(alpha) zeta(2j+2)/zeta(j+1) + E_J,   |E_J - E_J^{(N)}| <= C_{J,alpha} N^{-J-1}/(J+1),
   the split of Proposition prop:Flambda-zero (there with alpha = 1, J = 1).
 
-Usage:  python scaled_family.py          (about 1-2 minutes; the report is written to numerics/scaled_family.txt)
+Usage:  python scaled_family.py          (about 3-4 minutes; the report is written to numerics/scaled_family.txt)
 """
 import sys, os, math, time, platform, builtins
 from fractions import Fraction
@@ -69,6 +71,7 @@ JMAX = 6                 # order of the finite-J representation (eq:zst-alpha-J)
 KSTIR = 3                # Stirling terms kept in Theta_K; the remainder bound below is valid for J <= 2 KSTIR
 N_DIRECT = 30000         # truncation of the direct series
 N_SERIES = 2000          # truncation of the remainder series (finite-J) and of the Liouville remainder
+N_BIG = 60000            # truncation of the beyond-the-grid scan of F_{L,alpha}(1) (alpha <= 300)
 
 mp.dps = DPS             # set before any constant is formed (LOG2PI, EULER enter theta_n)
 EULER = exp(mpf(1))
@@ -93,7 +96,8 @@ def fmt(x, n=20):
 # =============================================================================
 # Exact inverse Stirling coefficients and the polynomials d_j(alpha)
 # =============================================================================
-BERN = {2: Fraction(1, 6), 4: Fraction(-1, 30), 6: Fraction(1, 42), 8: Fraction(-1, 30)}
+BERN = {2: Fraction(1, 6), 4: Fraction(-1, 30), 6: Fraction(1, 42), 8: Fraction(-1, 30),
+        10: Fraction(5, 66), 12: Fraction(-691, 2730), 14: Fraction(7, 6)}
 
 
 def bstir(k):
@@ -299,18 +303,19 @@ if __name__ == "__main__":
     print("Numerical observations for the scaled Gamma-star zeta family zeta_{Gamma*,alpha}(s) (supplementary/scaled/scaled_star.tex)")
     print("Python %s, mpmath %s, %d-digit floating point (no interval arithmetic), platform %s"
           % (platform.python_version(), mpmath.__version__, DPS, platform.platform()))
-    print("parameters: J = %d, K = %d (remainder bound valid for J <= 2K), N_direct = %d, N_series = %d"
-          % (JMAX, KSTIR, N_DIRECT, N_SERIES))
+    print("parameters: J = %d, K = %d (remainder bound valid for J <= 2K), N_direct = %d, N_series = %d, N_big = %d"
+          % (JMAX, KSTIR, N_DIRECT, N_SERIES, N_BIG))
     mp.dps = DPS
 
     # ------------------------------------------------------------------ theta_n and Robbins' bounds
     t1 = time.time()
-    th = theta_table(N_DIRECT)
+    N_THETA = max(N_DIRECT, N_BIG)
+    th = theta_table(N_THETA)
     lnn = [log(mpf(n)) for n in range(1, N_DIRECT + 1)]
     print("\ntheta_n = log Gamma*(n), n <= %d: %.1f s;  theta_1 = %s  (1 - log(2 pi)/2 = %s)"
-          % (N_DIRECT, time.time() - t1, fmt(th[0], 25), fmt(1 - LOG2PI / 2, 25)))
-    ok = all(mpf(1) / (12 * n + 1) < th[n - 1] < mpf(1) / (12 * n) for n in range(1, N_DIRECT + 1))
-    print("Robbins' bounds 1/(12n+1) < theta_n < 1/(12n) for all n <= %d (eq:theta-bounds): %s" % (N_DIRECT, ok))
+          % (N_THETA, time.time() - t1, fmt(th[0], 25), fmt(1 - LOG2PI / 2, 25)))
+    ok = all(mpf(1) / (12 * n + 1) < th[n - 1] < mpf(1) / (12 * n) for n in range(1, N_THETA + 1))
+    print("Robbins' bounds 1/(12n+1) < theta_n < 1/(12n) for all n <= %d (eq:theta-bounds): %s" % (N_THETA, ok))
 
     # ------------------------------------------------------------------ (i) weights
     print("\n(i) weights w_n(alpha) = Gamma*(n)^(-alpha) = exp(-alpha theta_n)")
@@ -349,6 +354,15 @@ if __name__ == "__main__":
     r = sqrt(mpf(144) / 5)
     print("  d_3(alpha) = 0 at alpha = 0 and at alpha = +-sqrt(144/5) = +-%.16f (Lemma lem:dj-alpha):  d_3(sqrt(144/5)) = %s"
           % (float(r), mp.nstr(poly_eval(dpoly[3], r), 3)))
+
+    # ------------------------------------------------------------------ (ii-b) signs of the residues d_j(alpha)
+    print("\n(ii-b) signs of the residues d_j(alpha), j = 1..14:")
+    _, dpoly14 = d_alpha_polynomials(14)
+    for a in ("0.1", "0.5", "1", "2", "4", "5", "5.3665631459994954", "6", "10", "20"):
+        x = mpf(a)
+        vals = [poly_eval(dpoly14[j], x) for j in range(1, 15)]
+        signs = "".join("+" if v > mpf("1e-12") else ("-" if v < -mpf("1e-12") else "0") for v in vals)
+        print("  alpha = %-18s  d_1..d_14: %s" % (a, signs))
 
     # ------------------------------------------------------------------ (ii) remainder decay e_{J,alpha}(n)
     print("\n(ii) remainder e_{J,alpha}(n) of Theorem thm:zst-alpha-J (eq:eJ-alpha): n^{J+1} |e_{J,alpha}(n)|")
@@ -440,12 +454,29 @@ if __name__ == "__main__":
         devs = [float(abs(F_L1(a, J, N_SERIES, th, dpoly, lam)[0] - ref)) for J in (1, 2, 3, 4, 5)]
         print("  alpha = %s: |F_J - F_%d| for J = 1..5: %s" % (fmt(a, 1), JMAX, ["%.1e" % x for x in devs]))
     # leading term -alpha pi^2/180 for comparison
-    print("  leading term -alpha pi^2/180 at alpha = 1: %s;  at alpha = 0.05: %s"
+    print("  j=1 term d_1(alpha) zeta(4)/zeta(2) = -alpha pi^2/180 at alpha = 1: %s;  at alpha = 0.05: %s"
           % (fmt(-mp.pi ** 2 / 180, 12), fmt(-mpf("0.05") * mp.pi ** 2 / 180, 12)))
     above = [v + a * mp.pi ** 2 / 180 for a, v in vals]
-    print("  F_{L,alpha}(1) + alpha pi^2/180 (excess over the leading term) at alpha = 0.05, 0.5, 1, 2, 4: %s"
+    print("  F_{L,alpha}(1) + alpha pi^2/180 (excess over the j=1 term) at alpha = 0.05, 0.5, 1, 2, 4: %s"
           % ", ".join(fmt(above[grid.index(g)], 12) for g in ("0.05", "0.5", "1.0", "2.0", "4.0")))
     print("  F_{L,alpha}(1) > -alpha pi^2/180 at every grid point: %s" % all(x > 0 for x in above))
+
+    # ------------------------------------------------------------------ (iv-b) F_{L,alpha}(1) beyond the grid
+    print("\n(iv-b) F_{L,alpha}(1) beyond the grid: J = %d, N = %d (tail bound C_{J,alpha} N^{-J-1}/(J+1))" % (JMAX, N_BIG))
+    lam_big = liouville_upto(N_BIG)
+    big_grid = ["5", "10", "20", "23", "24", "30", "50", "80", "120", "150", "200", "250", "300"]
+    big_vals = []
+    for g in big_grid:
+        av = mpf(g)
+        v, t = F_L1(av, JMAX, N_BIG, th, dpoly, lam_big)
+        big_vals.append((av, v))
+        print("  alpha = %-5s  F_{L,alpha}(1) = %s   tail %.1e   sign: %s" % (g, fmt(v, 20), float(t), "-" if v < 0 else "+"))
+    print("  negative at every point of the list: %s" % all(v < 0 for a, v in big_vals))
+    bmin = min(big_vals, key=lambda p: p[1])
+    ibig = [k for k, (a, v) in enumerate(big_vals) if a == bmin[0]][0]
+    print("  minimum %s at alpha = %s;  increasing after the minimum in the list: %s"
+          % (fmt(bmin[1], 12), fmt(bmin[0], 3),
+             all(big_vals[k][1] < big_vals[k + 1][1] for k in range(ibig, len(big_vals) - 1))))
 
     print("\nAll computations done (%.1f s).  Floating-point evaluation; the tail estimates are rigorous bounds of the truncated series,"
           " the rounding is not enclosed." % (time.time() - t0))

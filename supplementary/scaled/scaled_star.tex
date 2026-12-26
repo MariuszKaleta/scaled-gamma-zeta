@@ -94,6 +94,49 @@ $\zeta(2\sigma)/\zeta(\sigma)>0$; hence $\sigma_{\mathrm{free}}(\alpha)\le\sigma
 $\sigma_{\mathrm{free}}(\alpha)\ge1$ by definition.
 \end{proof}
 
+For $\sigma>1$ and $\alpha\in\C$ let
+\begin{equation}\label{eq:FL-alpha}
+  F_{\mathrm L,\alpha}(\sigma):=\sum_{n\ge1}\lambda_{\mathrm L}(n)\,w_n(\alpha)\,n^{-\sigma}
+\end{equation}
+denote the Liouville twist of the family; it converges absolutely by Proposition~\ref{prop:alpha-basic}(i).
+
+\begin{proposition}[Sign of $F_{\mathrm L,\alpha}(1)$ for small $\alpha$]\label{prop:FL-small-alpha}
+For every $\alpha\in\C$ the limit $F_{\mathrm L,\alpha}(1):=\lim_{\sigma\to1^+}F_{\mathrm L,\alpha}(\sigma)$ exists, and
+\begin{equation}\label{eq:FL-alpha-1}
+  F_{\mathrm L,\alpha}(1)=\sum_{n\ge1}\frac{\lambda_{\mathrm L}(n)}{n}\bigl(e^{-\alpha\vartheta_n}-1\bigr)
+\end{equation}
+with absolute convergence; so $F_{\mathrm L,\alpha}(1)$ is an entire function of $\alpha$ with $F_{\mathrm L,0}(1)=0$. For real $\alpha$,
+\begin{equation}\label{eq:FL-small-alpha}
+  F_{\mathrm L,\alpha}(1)\;\le\;-\Bigl(\frac{\pi^{2}}{180}-\frac{\zeta(3)}{144}\Bigr)\alpha+\frac{\zeta(3)}{288}\,\alpha^{2},
+\end{equation}
+which is negative for $0<\alpha<2\bigl(\frac{\pi^{2}}{180}-\frac{\zeta(3)}{144}\bigr)\big/\frac{\zeta(3)}{144}=11.1369\ldots$;
+in particular $F_{\mathrm L,\alpha}(1)<0$ for all real $0<\alpha<11.1369\ldots$.
+\end{proposition}
+
+\begin{proof}
+For fixed $\alpha$ and $\sigma>1$, adding and subtracting $1$ and using
+$\sum_{n\ge1}\lambda_{\mathrm L}(n)n^{-\sigma}=\zeta(2\sigma)/\zeta(\sigma)$ gives
+\[
+  F_{\mathrm L,\alpha}(\sigma)=\sum_{n\ge1}\lambda_{\mathrm L}(n)n^{-\sigma}\bigl(e^{-\alpha\vartheta_n}-1\bigr)+\frac{\zeta(2\sigma)}{\zeta(\sigma)}.
+\]
+By \eqref{eq:theta-bounds}, $|e^{-\alpha\vartheta_n}-1|\le|\alpha|\vartheta_n e^{|\alpha|\vartheta_n}\le C_\alpha n^{-1}$ with
+$C_\alpha:=|\alpha|e^{|\alpha|/12}/12$. Hence the series converges absolutely and uniformly for $\sigma\ge1$ to the right-hand
+side of \eqref{eq:FL-alpha-1}, while $\zeta(2\sigma)/\zeta(\sigma)\to0$ as $\sigma\to1^+$ because $\zeta(\sigma)\to+\infty$.
+The majorant is uniform for $\alpha$ in compact sets, so \eqref{eq:FL-alpha-1} defines an entire function of $\alpha$; at $\alpha=0$ all terms vanish.
+The series may be differentiated termwise in real $\alpha\ge0$: the derivatives of the summands have modulus at most
+$\vartheta_n/n$ and $\vartheta_n^{2}/n$, and $\sum_n\vartheta_n/n\le\frac1{12}\zeta(2)$,
+$\sum_n\vartheta_n^{2}/n\le\frac1{144}\zeta(3)$ by \eqref{eq:theta-bounds}. Write
+$\vartheta_n=\frac1{12n}+\delta_n$; then $|\delta_n|<\frac1{12n}-\frac1{12n+1}<\frac1{144n^{2}}$ by \eqref{eq:theta-bounds}, and
+$\sum_{n\ge1}\lambda_{\mathrm L}(n)/n^{2}=\zeta(4)/\zeta(2)=\pi^{2}/15$, hence
+\[
+  \Bigl|\sum_{n\ge1}\frac{\lambda_{\mathrm L}(n)\vartheta_n}{n}-\frac{\pi^{2}}{180}\Bigr|
+  \le\sum_{n\ge1}\frac{|\delta_n|}{n}\le\frac{\zeta(3)}{144}.
+\]
+Therefore $\partial_\alpha F_{\mathrm L,\alpha}(1)|_{\alpha=0}\le-(\pi^{2}/180-\zeta(3)/144)=-0.04648\ldots$, and
+$\bigl|\partial_\alpha^{2}F_{\mathrm L,\alpha}(1)\bigr|\le\sum_n\vartheta_n^{2}/n\le\zeta(3)/144$ for $\alpha\ge0$.
+Taylor's formula with integral remainder gives \eqref{eq:FL-small-alpha}, whose right-hand side is negative on the stated range.
+\end{proof}
+
 \subsection{The pole ladder: the coefficients \texorpdfstring{$d_j(\alpha)$}{dj(alpha)}}\label{sec:scaled-ladder}
 
 Let $d_j$ be the inverse Stirling coefficients of the monograph (Section~\ref{sec:zst-def}), defined by
@@ -231,18 +274,16 @@ $d_1(\alpha)\zeta(s+1)=-\frac{\alpha}{12}\bigl(\tfrac1s+\gamma+O(s)\bigr)$.
 \subsection{Programme}\label{sec:scaled-programme}
 
 Nothing in this subsection is proved in this note; the items are the directions of study, in the notation of the
-monograph. The numerical observations concerning items 1 and 6 are recorded in Section~\ref{sec:scaled-numerics}; they
-settle none of the questions raised below.
+monograph. The numerical observations concerning items 1, 4 and 6 are recorded in Section~\ref{sec:scaled-numerics}; they
+settle none of the questions raised below. Apart from the sign result of Proposition~\ref{prop:FL-small-alpha} for
+$0<\alpha<11.1369\ldots$, none of these questions is answered in this note.
 
 \begin{enumerate}[label=\arabic*.]
 \item \emph{Bohr zeros of $\zstalpha$.} The Liouville surrogate of the monograph,
 $F_{\mathrm L}(\sigma)=\sum_{n\ge1}\lambda_{\mathrm L}(n)n^{-\sigma}/\gstar(n)$ (Proposition~\ref{prop:Flambda-zero}),
-is the member $\alpha=1$ of the family
-\[
-  F_{\mathrm L,\alpha}(\sigma):=\sum_{n\ge1}\lambda_{\mathrm L}(n)\,w_n(\alpha)\,n^{-\sigma}\qquad(\sigma>1),
-\]
-which is absolutely convergent by Proposition~\ref{prop:alpha-basic}(i). For which $\alpha$ does $F_{\mathrm L,\alpha}(1)$
-fall below $0$, and does the route of the monograph from Proposition~\ref{prop:Flambda-zero} through
+is the member $\alpha=1$ of the family $F_{\mathrm L,\alpha}$ of \eqref{eq:FL-alpha}. By
+Proposition~\ref{prop:FL-small-alpha} this question is settled for $0<\alpha<11.1369\ldots$. For which $\alpha$
+does $F_{\mathrm L,\alpha}(1)$ fall below $0$, and does the route of the monograph from Proposition~\ref{prop:Flambda-zero} through
 Proposition~\ref{prop:abscissae} to Theorem~\ref{thm:bohr-zeros} (zeros of $\zst$ with $\ReE s>1$) carry over to every
 such $\alpha$? Is it so for every $\alpha>0$? For those $\alpha$, what is the zero abscissa $\Theta_{*,\alpha}$ of
 $\zstalpha$, and does the counterpart of Theorem~\ref{thm:Theta-exact} hold?
@@ -260,17 +301,19 @@ normalization of the monograph); the counterpart of the first-order deformation
 $\partial_\alpha\zstalpha|_{\alpha=0}=-\sum_{n\ge1}\vartheta_n n^{-s}$.
 \item \emph{Numerics.} A script in \texttt{numerics/} computing the weights $w_n(\alpha)$, the coefficients $d_j(\alpha)$
 and $\zstalpha(s)$ through \eqref{eq:zst-alpha-J} (with $J>-\ReE s$), with reference values; an interval-arithmetic
-certificate of the sign of $F_{\mathrm L,\alpha}(1)$ on a grid of $\alpha$.
+certificate of the sign of $F_{\mathrm L,\alpha}(1)$ for $\alpha\ge11.1369\ldots$ (Proposition~\ref{prop:FL-small-alpha}
+covers $0<\alpha<11.1369\ldots$).
 \end{enumerate}
 
 \subsection{Numerical observations}\label{sec:scaled-numerics}
 
-The observations of this subsection concern items 1 and 6 of the Programme. They were produced by the script
+The observations of this subsection concern items 1, 4 and 6 of the Programme. They were produced by the script
 \texttt{numerics/scaled\_family.py} of this repository (\texttt{mpmath}, $50$-digit floating point, no interval arithmetic),
 whose report \texttt{numerics/scaled\_family.txt} is reproduced with it; every number below is copied from that report.
-They are numerical observations, not proofs, and no conjecture is asserted on their basis.
+They are numerical observations, not proofs, and no conjecture is asserted on their basis; Proposition~\ref{prop:FL-small-alpha}
+proves the sign of $F_{\mathrm L,\alpha}(1)$ for $0<\alpha<11.1369\ldots$, and the grid below illustrates it.
 
-\begin{numericalobservation}[Reference values, and the sign of $F_{\mathrm L,\alpha}(1)$ on a grid]\label{obs:scaled-family}
+\begin{numericalobservation}[Reference values, and the sign of $F_{\mathrm L,\alpha}(1)$ on a grid and beyond]\label{obs:scaled-family}
 \emph{(a) Weights and coefficients.} With $\vartheta_n=\log\gstar(n)$ computed from $\log\Gamma(n)$, Robbins' bounds
 \eqref{eq:theta-bounds} hold for all $n\le3\cdot10^{4}$, and $\vartheta_1=0.0810614667953272582196\ldots$. The weights satisfy
 $w_1(\alpha)=(\sqrt{2\pi}/e)^{\alpha}$ to all digits computed, and at $\alpha=1$ the non-multiplicativity example of the
@@ -288,7 +331,10 @@ below) at all the tested points.
 series truncated at $N=2000$, using the tail estimate $|e_{J,\alpha}(n)|\le C_{J,\alpha}\,n^{-J-1}$ with
 \[
   C_{J,\alpha} := e^{|\alpha|B_2}+|\alpha|\,\beta\,e^{|\alpha|(B_1+\beta)},\qquad
-  B_1=\sum_{k\le3}|b_k|=\frac{73}{840},\quad B_2=\sum_{k\le3}|b_k|\,2^{2k-1}=\frac3{14},\quad \beta=|b_4|=\frac1{1680},
+  B_1=\sum_{k\le3}|b_k|=\frac{73}{840},
+\]
+\[
+  B_2=\sum_{k\le3}|b_k|\,2^{2k-1}=\frac3{14},\qquad \beta=|b_4|=\frac1{1680},
 \]
 valid for $J\le6$, where $b_k=B_{2k}/(2k(2k-1))$ are the coefficients of the Stirling series
 $\vartheta(1/t)=\sum_{k\ge1}b_kt^{2k-1}$ of $\log\gstar(1/t)$; it follows from Binet's bound
@@ -345,15 +391,35 @@ $\alpha\in\{0.05,\,0.1,\,0.2,\,0.3,\ldots,\,0.9,\,1.0,\,1.1,\,1.25,\,1.5,\,1.75,
 ($21$ points, all values in the report), $F_{\mathrm L,\alpha}(1)$ is \emph{negative at every grid point} and strictly
 decreasing along the grid; the values at $\alpha=0.05$, $0.5$, $1$, $2$, $4$ are
 \[
-  -0.0026305414154608471186\ldots,\quad -0.025694572842101131667\ldots,\quad -0.050069398298334335676\ldots,\quad
-  -0.09508821725588255504\ldots,\quad -0.17167278134882209027\ldots,
+\begin{gathered}
+  -0.0026305414154608471186\ldots,\quad -0.025694572842101131667\ldots,\\
+  -0.050069398298334335676\ldots,\quad -0.09508821725588255504\ldots,\\
+  -0.17167278134882209027\ldots,
+\end{gathered}
 \]
 and the value at $\alpha=1$ lies inside the certified enclosure $[-0.050069398299,\,-0.050069398297]$ of
 Proposition~\ref{prop:Flambda-zero}. For comparison, the $j=1$ term of the ladder in the formula above is
 $d_1(\alpha)\zeta(4)/\zeta(2)=-\alpha\pi^{2}/180$
 ($-0.0548311355616\ldots$ at $\alpha=1$); at every grid point the computed value is larger than this term
 (at $\alpha=1$, by $0.004761737263\ldots$); no point of the grid with $F_{\mathrm L,\alpha}(1)\ge0$ was found.
-Whether $F_{\mathrm L,\alpha}(1)<0$ for every
-$\alpha>0$ is not decided by these computations, which are a grid scan and do not exclude a sign change between consecutive
-grid points.
+
+\emph{(d) Beyond the grid.} With $J=6$ and $N=6\cdot10^{4}$ (tail bound at most $4.2\cdot10^{-7}$ at $\alpha=300$), the
+script also evaluates $F_{\mathrm L,\alpha}(1)$ at $\alpha\in\{5,10,20,23,24,30,50,80,120,150,200,250,300\}$; the value
+is negative at every point of this list, the minimum is $-0.404992354403\ldots$ at $\alpha=23$, and the values increase
+after it (e.g.\ $-0.326356718495\ldots$ at $\alpha=50$, $-0.191932650661\ldots$ at $\alpha=120$,
+$-0.121398798737\ldots$ at $\alpha=300$; all values in the report). Thus the decrease seen on the grid does not continue
+indefinitely.
+
+Whether $F_{\mathrm L,\alpha}(1)<0$ for every $\alpha>0$ is not decided by these computations, which are a finite list
+of points and do not exclude a sign change between or beyond them.
 \end{numericalobservation}
+
+\begin{remark}[Signs of the residues]\label{rem:residue-signs}
+The script also evaluates the signs of $d_1(\alpha),\ldots,d_{14}(\alpha)$ (exact rational polynomials) at
+$\alpha=0.1,0.5,1,2,4,5$: in all these cases the sign pattern is $(-,+,+,-,-,+,+,-,\ldots)$, the period-4 pattern of
+$\alpha=1$. At $\alpha=\sqrt{144/5}=5.366563\ldots$, where $d_3(\alpha)=0$, and at $\alpha=6,10,20$ the pattern is
+different (report). Since the pole at $s=1-j$ disappears when $d_j(\alpha)=0$, and the real-zero count of
+Theorems~\ref{thm:gap-counts} and~\ref{thm:zst-realzeros} uses the signs of the residues at consecutive poles, this
+mechanism cannot be expected to persist unchanged for all $\alpha>0$; the sign pattern has to be determined first. This
+bears on item~4 of the Programme.
+\end{remark}
