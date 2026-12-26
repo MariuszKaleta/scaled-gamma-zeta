@@ -4,7 +4,7 @@
     zeta_{Gamma*,alpha}(s) = sum_{n>=1} n^{-s} Gamma*(n)^{-alpha},   Gamma*(x) = Gamma(x)/(sqrt(2 pi) x^{x-1/2} e^{-x}),
     weights w_n(alpha) = exp(-alpha theta_n),  theta_n = log Gamma*(n) = log Gamma(n) - log(2 pi)/2 - (n-1/2) log n + n.
 
-Parts (Programme items 1 and 6 of the note):
+Parts (Programme items 1, 4 and 6 of the note):
   (i)   the weights w_n(alpha) for a list of alpha;
   (ii)  the coefficients d_j(alpha) of Definition def:dj-alpha, exactly (polynomials in alpha with rational coefficients built
         from the exact inverse Stirling series), checked against Lemma lem:dj-alpha (j = 1, 2, 3) and, at alpha = 1, against the
@@ -453,7 +453,7 @@ if __name__ == "__main__":
         ref = F_L1(a, JMAX, N_SERIES, th, dpoly, lam)[0]
         devs = [float(abs(F_L1(a, J, N_SERIES, th, dpoly, lam)[0] - ref)) for J in (1, 2, 3, 4, 5)]
         print("  alpha = %s: |F_J - F_%d| for J = 1..5: %s" % (fmt(a, 1), JMAX, ["%.1e" % x for x in devs]))
-    # leading term -alpha pi^2/180 for comparison
+    # j=1 term -alpha pi^2/180 for comparison
     print("  j=1 term d_1(alpha) zeta(4)/zeta(2) = -alpha pi^2/180 at alpha = 1: %s;  at alpha = 0.05: %s"
           % (fmt(-mp.pi ** 2 / 180, 12), fmt(-mpf("0.05") * mp.pi ** 2 / 180, 12)))
     above = [v + a * mp.pi ** 2 / 180 for a, v in vals]

@@ -31,7 +31,7 @@ part of an earlier version of the monograph; `scaled/` is a work in progress on 
 | `supplementary/defect/` | `main_defect.pdf` | The Euler--Maclaurin defect 𝓕: proof of the solenoid non-invertibility theorem, proof outline of the trans-series purity conjecture |
 | `supplementary/hurwitz/` | `main_hurwitz.pdf` | The Hurwitz-type star zeta function ζ_Γ*(s, a) |
 | `supplementary/hyperU/` | `main_hyperU.pdf` | Hypergeometric-𝒰 representations of Y_e and Y_o |
-| `supplementary/scaled/` | `main_scaled.pdf` | The scaled Gamma-star zeta family ζ_Γ*,α(s) = Σ n⁻ˢ/Γ*(n)ᵅ (α = 0: ζ; α = 1: ζ_Γ*): definition, elementary properties, pole ladder, programme of study, numerical observations (work in progress) |
+| `supplementary/scaled/` | `main_scaled.pdf` | The scaled Gamma-star zeta family ζ_Γ*,α(s) = Σ n⁻ˢ/Γ*(n)ᵅ (α = 0: ζ; α = 1: ζ_Γ*): definition, elementary properties (including the sign of F_{L,α}(1) for 0 < α < 11.1369…), pole ladder, programme of study, numerical observations (work in progress) |
 
 - `supplementary/OPEN_PROBLEMS.md` — consolidated open problems and research map of the monograph and the notes
 - `supplementary/work_preamble.tex` — common preamble of the notes; the notes are compiled from the repository root after `main.tex`, cross-references to the monograph being read from `main.aux` (xr-hyper)
