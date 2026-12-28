@@ -816,6 +816,45 @@ The numerics in \texttt{numerics/\allowbreak ch\_\allowbreak pasted\_\allowbreak
 is not a numerical finding but a consequence of Theorem~\ref{thm:triple}(ii) and $E(m)=(-1)^m(m-1)!\,2^mC[2m-1]$ for $m\ge2$ (whence $E(m)/(m-1)!=(-1)^m2^mC[2m-1]$), with radius $4\pi$ in $z$ by the growth law $|E(m)|\sim\sqrt2\,(m-1)!\,(2\pi)^{-m}m^{-1/2}$ (obtained by the analysis in the proof of Theorem~\ref{thm:dj-asym} applied to the residue representation of $E(m)$ in Theorem~\ref{thm:triple}(ii); a numerical observation), while the outer $k$-ladder itself remains \emph{formal} (Gevrey-$1$, optimal truncation $K^\ast=6\approx2\pi$), consistently with Remark~\ref{rem:formal-halfzeta}.
 \end{remark}
 
+\begin{remark}[Convergent branch pair and its half-integer zeta form]\label{rem:branchpair-halfzeta}
+Combining \eqref{eq:branch-parity} with \eqref{eq:W-puiseux} gives the convergent form of the branch pair, valid for $|z|<2\pi$,
+\begin{align}
+  W_0(-e^{-1-z}) &= -1+\sum_{k\ge0}\frac{C[2k]}{2k+1}(2z)^{k+1/2}
+  -\sum_{k\ge0}\frac{C[2k+1]}{2(k+1)}(2z)^{k+1},\label{eq:branchpair-C}\\
+  W_{-1}(-e^{-1-z}) &= -1-\sum_{k\ge0}\frac{C[2k]}{2k+1}(2z)^{k+1/2}
+  -\sum_{k\ge0}\frac{C[2k+1]}{2(k+1)}(2z)^{k+1}.\notag
+\end{align}
+The common last sum is $G_{\mathrm o}^{-1}(z)=q(\X(z))$. Replacing it by the truncated double half-zeta ladder
+\begin{equation}\label{eq:branchpair-halfzeta}
+\begin{aligned}
+D_{K,I}(z) :={}& \sum_{k=0}^{K} C[2k]\,\Gamma\!\left(\tfrac12+k\right)(2z)^k
+\sum_{i=0}^{I}\frac{\zeta(\tfrac12-i)(-1)^{1+i}z^{1+i}}{\sqrt{2}\,\pi\,\Gamma(2+i+k)}\\
+&-\sum_{i=1}^{I}\frac{\zeta(\tfrac12+i)(-1)^i}{\pi\sqrt2}
+\sum_{k=i}^{K}\frac{\Gamma(\tfrac12+k)\,C[2k]\,2^k}{\Gamma(2+k-i)}\,z^{1+k-i}
+\end{aligned}
+\end{equation}
+(obtained from the formal half-zeta ladder of Remark~\ref{rem:formal-halfzeta}) gives an asymptotic form of both branches:
+$W_0(-e^{-1-z})=-1+\X(z)-D_{K,I}(z)$ and $W_{-1}(-e^{-1-z})=-1-\X(z)-D_{K,I}(z)$, up to the truncation error.
+This is not an exact identity at fixed truncation: the error is minimized near $K=I=8$ and then grows (Gevrey-1), see Numerical Observation~\ref{num:branchpair-halfzeta}. The exact convergent form is \eqref{eq:branchpair-C}; the exact Laplace-domain counterpart of the odd sector is \eqref{eq:F2-ILT}.
+\end{remark}
+
+\begin{numericalobservation}[Truncation of the half-zeta branch ladder]\label{num:branchpair-halfzeta}
+The script \texttt{numerics/\allowbreak ch\_\allowbreak pasted\_\allowbreak branchpair.py} (mpmath, 40 digits; $C[0..141]$ from the recurrence of Definition~\ref{def:Cn}) compares $D_{K,K}(z)$ with $G_{\mathrm o}^{-1}(z)$ at $z=\tfrac12,1,2$. The absolute differences are:
+\begin{center}
+\small
+\begin{tabular}{@{}c|cccc@{}}
+\toprule
+$z\backslash K=I$ & 4 & 8 & 12 & 16\\
+\midrule
+$1/2$ & $7.33\cdot10^{-5}$ & $4.40\cdot10^{-5}$ & $1.99\cdot10^{-4}$ & $3.52\cdot10^{-3}$\\
+$1$   & $1.19\cdot10^{-4}$ & $7.07\cdot10^{-5}$ & $3.19\cdot10^{-4}$ & $5.66\cdot10^{-3}$\\
+$2$   & $2.29\cdot10^{-4}$ & $9.70\cdot10^{-5}$ & $4.36\cdot10^{-4}$ & $7.74\cdot10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The optimum is $K=I=8$ at all three points; the failure of convergence for larger $K=I$ is the Gevrey-1 signature of the half-zeta ladder (Remark~\ref{rem:formal-halfzeta}). With the exact $C$-series \eqref{eq:branchpair-C} the same script reproduces both Lambert branches to $10^{-40}$ at these points.
+\end{numericalobservation}
+
 \subsubsection{The Bose integral for $\Yo$ and its inverse Laplace transform}\label{sss:Yo-bose}
 
 \begin{proposition}[{Bose integral for $\Yo$ and its explicit lower-gamma inverse Laplace transform}]\label{prop:Yo-bose-ILT}
