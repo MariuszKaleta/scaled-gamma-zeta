@@ -205,7 +205,15 @@ This is the first equality in \eqref{eq:triple}. For (iii), by the residue formu
 \end{proof}
 
 \begin{remark}[Formal half-zeta ladder]\label{rem:formal-halfzeta}
-Re-expanding $\zst(\tfrac32-m) = \sum_{j\ge0} d_j \zeta(\tfrac32-m+j)$ yields an asymptotic representation of $C[2m-1]$ in terms of raw half-integer Riemann zeta values $\zeta(\tfrac12 \pm k)$. Because $|d_j|$ grows factorially, this ladder is \emph{Gevrey-1 divergent} (formal only unless Borel-resummed back to $\zst$ via Theorem~\ref{thm:zst-J}); the convergent exact identity is \eqref{eq:triple}. The precise growth law, obtained by a formal singularity analysis of the Borel transform $\mathcal D(t)=\sum_j d_jt^j/j!$, which has logarithmic branch points at $t=\pm2\pi i n$ (the scale $2\pi$ being that of the Bose reflection identity \eqref{eq:bose-refl}), is
+Re-expanding $\zst(\tfrac32-m) = \sum_{j\ge0} d_j \zeta(\tfrac32-m+j)$ yields an asymptotic representation of $C[2m-1]$ in terms of raw half-integer Riemann zeta values. Explicitly, for $m\ge1$ and $K\ge0$,
+\begin{equation}\label{eq:Codd-halfzeta}
+  \frac{C[2m-1]}{2}\;\approx\;
+  \frac{1}{\pi\,\Gamma(m)}
+  \sum_{k=0}^{K} C[2k]\,\Gamma\!\left(\tfrac12+k\right)
+  (-1)^{k+m}\,2^{\,k-\frac12-m}\,
+  \zeta\!\left(\tfrac32+k-m\right),
+\end{equation}
+where the right-hand side is the optimally truncated asymptotic series (the integer $K=K^\ast(m)$ minimizes the first omitted term, and $\approx$ is not an identity at fixed $K$); the arguments of $\zeta$ are half-integers $\tfrac32+k-m\in\tfrac12+\mathbb Z$. Formula~\eqref{eq:Codd-halfzeta} is the Block A identity of \texttt{numerics/\allowbreak ch\_\allowbreak pasted\_\allowbreak chain2.py}, which locates $K^\ast(m)$ for $m=1,\dots,4$ and compares it with the exact $C[2m-1]$. Because $|d_j|$ grows factorially, this ladder is \emph{Gevrey-1 divergent} (formal only unless Borel-resummed back to $\zst$ via Theorem~\ref{thm:zst-J}); the convergent exact identity is \eqref{eq:triple}. The precise growth law, obtained by a formal singularity analysis of the Borel transform $\mathcal D(t)=\sum_j d_jt^j/j!$, which has logarithmic branch points at $t=\pm2\pi i n$ (the scale $2\pi$ being that of the Bose reflection identity \eqref{eq:bose-refl}), is
 \begin{equation}\label{eq:dj-asym}
   d_j = -\frac{j!}{(2\pi)^j}\left[\frac{\sin(\pi j/2)}{\pi j} + \frac{\cos(\pi j/2)}{6j(j-1)} + O(j^{-3})\right],
 \end{equation}
