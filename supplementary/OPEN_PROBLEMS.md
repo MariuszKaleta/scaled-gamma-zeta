@@ -2,13 +2,13 @@
 
 Consolidated document for the monograph *Extended Gamma Functions from Lambert W: Master Action,
 Parity Split, and the Gamma-Star Zeta Function* and its supplementary notes. It merges the curated
-list of open problems with the broader research map of 2026-12-22.
+list of open problems with the broader research map of 2026-12-27.
 
 The document has two parts:
 
 - **Part I** lists the curated open problems tied directly to results in the PDFs (`main.pdf` and
   `supplementary/<note>/main_<note>.pdf`). Numbers `1.`–`13.` are the canonical `OP` numbers.
-- **Part II** is the extended research map with identifiers `P01`–`P53`, taxonomy, priorities,
+- **Part II** is the extended research map with identifiers `P01`–`P56`, taxonomy, priorities,
   relations between problems, greenfield directions and closed items. The two identifications are
   cross-referenced where they overlap.
 
@@ -71,7 +71,7 @@ $\ReE\rho > 1$ satisfies $\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ with $r_0 < 1.
     of the ladder constants and the uniqueness of the zero per strip (`prop:yo-constants`, note `prob`) are proved only under the
     explicit uniform remainder bound (R) for the DLMF 8.12.8 expansion, which is not proved; the exhaustion of the zeros of $\Upsilon$
     by the located pairs $s_n,\overline{s_n}$ (`thm:yo-zeros`(ii)) is a hypothesis.
-    Map: **P31**, **P03**, **P06**, **P07**, **P33**.
+    Map: **P03**, **P06**, **P07**, **P33** (P31 is solved; see §8.7).
 
 ### 6. Results stated with a missing step
 
@@ -153,7 +153,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 - **H. Computations and certificates** — H1 interval-arithmetic certificates ($\sigma_0$, $E\ne0$, $\mathrm{PF}_3$, $\Theta_*$); H2 reference implementations and reference values for $\zeta_{\Gamma^*,\alpha}$; H3 standards for computer-assisted proofs ("honesty audit"); H4 arbitrary precision for $\Gamma^*$, $W$, $\Gamma(\cdot,\cdot)$.
 - **I. Applications and context** — I1 Beurling systems and Bohr's theorem for generalized Dirichlet series; I2 Barnes analogs (multiple zeta, Lindelöf, Laurent); I3 singularity/saddle-point analysis in combinatorics (tree function, Knuth); I4 $\zeta$ regularization and spectral zeta (physics).
 
-### 8.3 Problems P01–P53
+### 8.3 Problems P01–P56
 
 #### A. Scaled Gamma function $\Gamma^*$
 
@@ -183,14 +183,16 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 | ID | Problem | Type | Maturity | Why open / status | Source |
 |---|---|---|---|---|---|
 | P14 | Bohr zeros of $\zeta_{\Gamma^*,\alpha}$ for $\alpha\ne1$; sign of $F_{\mathrm L,\alpha}(1)$ for all $\alpha>0$ | E | G | `prop:FL-small-alpha`: $F_{\mathrm L,\alpha}(1)<0$ for $0<\alpha<11.1369\ldots$; numerical scan negative up to $\alpha=300$ (minimum $\approx-0.405$ at $\alpha\approx23$); the sign for all $\alpha>0$ and the interval exclusion between nodes are open | `[SC-1]`; `prop:FL-small-alpha`; `obs:scaled-family` |
-| P15 | Functions $\sigma_0(\alpha)$ and $\Theta_{*,\alpha}$: existence, continuity, monotonicity, asymptotics | T | G | "None of these questions is answered there" | `[SC-2]`; `[OP-13]` |
-| P16 | Sharpening the zero-free plane; comparison of $\sigma_{\mathrm{free}}(\alpha)$ with $\sigma_0(\alpha)$ | T | G | `prop:alpha-free` gives only a lower bound for $\lvert\zeta_{\Gamma^*,\alpha}\rvert$ | `[SC-3]`; `scaled_star.tex` |
+| P15 | Functions $\sigma_0(\alpha)$ and $\Theta_{*,\alpha}$: existence, continuity, monotonicity, asymptotics | T | G | item 2 of the programme; Proposition 1.4 (`prop:FL-small-alpha`) addresses only item 1; none of the questions here is answered | `[SC-2]`; `[OP-13]` |
+| P16 | Sharpening the zero-free plane; comparison of $\sigma_{\mathrm{free}}(\alpha)$ with $\sigma_0(\alpha)$ | T | G | `prop:alpha-free` gives only a lower bound for $\lvert\zeta_{\Gamma^*,\alpha}\rvert$; from (5), $\sigma_{\mathrm{free}}(\alpha)$ is nondecreasing and $\sigma_{\mathrm{free}}(\alpha)\le1+\alpha/12+O(\alpha^2)$ as $\alpha\to0^+$; the sharpening and comparison with $\sigma_0(\alpha)$ are open | `[SC-3]`; `scaled_star.tex` |
 | P17 | Real zeros of $\zeta_{\Gamma^*,\alpha}$: law $3/2\,T+O(1)$ and spacing formula for $\alpha\ne1$ | E | G | proved for $\alpha=1$; nothing for $\alpha\ne1$; `rem:residue-signs`: the signs of $d_j(\alpha)$ change at $\alpha=\sqrt{144/5}$ | `[SC-4]`; `ch2:thm:zst-realzeros`; `rem:residue-signs` |
 | P18 | Star-Stieltjes constants and first-order deformation $\partial_\alpha\zeta_{\Gamma^*,\alpha}$ at $\alpha=0$ | T | G | defined, unresolved | `[SC-5]` |
 | P19 | Does $\zeta_\Gamma^*$ or $\zeta_{\Gamma^*,\alpha}$ have any functional equation or partial symmetry? | T | DO | absence of a classical functional equation is proved; partial symmetries unknown | `ch2` §2.1 ("absence of a functional equation") |
-| P20 | Hurwitz variant $\zeta_\Gamma^*(s,a)$: zeros, residues, monotonicity in $a$ | T | G | the note defines the function; zero questions are not answered | `supplementary/hurwitz/` |
-| P21 | Vanishing poles when $d_j(\alpha)=0$ (e.g. $\alpha=\sqrt{144/5}$) — structure of the continuation | T | G | only polynomiality of $d_j(\alpha)$ is proved; consequences for $\zeta_{\Gamma^*,\alpha}$ unstudied | `scaled_star.tex` `lem:dj-alpha`, `thm:zst-alpha-J` |
+| P20 | Hurwitz variant $\zeta_\Gamma^*(s,a)$: zeros, residues, monotonicity in $a$, universality | T | G | the note defines the function; zero and universality questions are not answered | `supplementary/hurwitz/` |
+| P21 | Vanishing poles when $d_j(\alpha)=0$ (e.g. $\alpha=\sqrt{144/5}$) — structure of the continuation | T | G | `thm:zst-alpha-J`(i): the pole at $s=1-j$ is removable when $d_j(\alpha)=0$; `rem:residue-signs`: the sign pattern of the residues changes at $\alpha=\sqrt{144/5}$; what replaces the pole there (values, zeros, factorization) is open | `scaled_star.tex` `lem:dj-alpha`, `thm:zst-alpha-J`, `rem:residue-signs` |
 | P22 | Möbius/totient-star twists, star-eta, star-theta: zeros and values | T | AK | the Liouville twist has a certified zero $\sigma_0$; the other twists have no analogous theory | `ch2:prop:Flambda-zero`; `[OP-1]` |
+| P54 | Complex-$\alpha$ structure of $\zeta_{\Gamma^*,\alpha}$: zeros, poles and zero-free planes as functions of complex $\alpha$; zeros of the entire function $\alpha\mapsto F_{\mathrm L,\alpha}(1)$ | T | G | the note defines $\alpha\in\mathbb C$ but studies real $\alpha$; complex $\alpha$ is white spot 1 in §8.6 | `[SC-1]`; `scaled_star.tex` `prop:FL-small-alpha`; §8.6 |
+| P55 | Smoothly weighted Dirichlet series $\sum n^{-s}w_n$ with $w_n=1-c/n+O(n^{-2})$ and non-multiplicative $w_n$: axioms, zero density, universality | T | G | white spot 2 in §8.6; Beurling theory requires multiplicative weights; the Bohr theorem for generalized systems does not cover this case | §8.6; `[Bohr-Beurling]` |
 
 #### D. Zero theory and value distribution of $\zeta_\Gamma^*$
 
@@ -209,7 +211,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 
 | ID | Problem | Type | Maturity | Why open / status | Source |
 |---|---|---|---|---|---|
-| P31 | Unconditional proof that $\varrho\notin\mathrm{PF}_\infty$ | T | AK | follows from `thm:bohr-zeros`; the strict $\mathrm{PF}_3$ proof is analytic modulo the exact-rational Taylor--Bernstein certificate (`numerics/ch3_pf3_bernstein.py`), and the failure of $\mathrm{PF}_4$ is certified by interval arithmetic (`numerics/ch3_pf3_certificate.py`) | `[OP-10]`; `prob:rem:rho-not-PFinf` |
+| P31 | ~~Unconditional proof that $\varrho\notin\mathrm{PF}_\infty$~~ — **SOLVED** (by `thm:bohr-zeros`, modulo the certified `prop:Flambda-zero`) | T | — | follows from `thm:bohr-zeros`; the strict $\mathrm{PF}_3$ proof is analytic modulo the exact-rational Taylor--Bernstein certificate (`numerics/ch3_pf3_bernstein.py`), and the failure of $\mathrm{PF}_4$ is certified by interval arithmetic (`numerics/ch3_pf3_certificate.py`); independent reproduction is P47 | `[OP-10]`; `prob:rem:rho-not-PFinf` |
 | P32 | Is $\mathrm{PF}_3$ necessary and/or sufficient for the spacing law (Fuss--Catalan densities)? | T | G | "not settled here" | note `prob`, Delimitation remark |
 | P33 | erfc–Stokes balance for complex zeros of $\Upsilon$: from heuristic to proof | T | G | the DLMF 8.12.7 expansion is non-uniform near $\arg a\approx\pi$ | `prob:rem:erfc-stokes` |
 | P34 | Moment inequalities under partial total positivity $\mathrm{TP}_k$ | T | DO | "implications when we merely know $r_{s-t}$ is $\mathrm{TP}_k$ ($k<\infty$) remain unresolved" | `[KPB1961]` |
@@ -232,7 +234,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 | P41 | Greedy dominance: $p=5$ clean for all $m\ge2$ | T | AK | the no-beater inequality is checked exactly only up to $m=300$ | `[OP-7]` |
 | P42 | Non-$D$-finiteness of numerators $O_m$ | T | G | conjecture | `[OP-8]` |
 | P43 | Frobenius/Cartier no-acceleration for all odd $p$, $m\ge p+1$ | T | AK | conjecture with three parts | `[OP-9]` |
-| P44 | Extending the census to $p\le523$ and the Choi predicate to $K=360$ | Z | AK | census to $p\le523$; Choi to $K=300$; the rest of the table is not reproduced by the script | `[OP-12]` |
+| P44 | Choi predicate to $K=360$, and reproduction of the remaining census counts of the note `padic` | Z | AK | census through $p\le523$ is done; the Choi predicate is verified to $K=300$ only ($K=360$ incomplete); the remaining table counts are exact finite computations not reproduced by the verification script | `[OP-12]` |
 | P45 | Cumulant limit and sign structure of $c^{(a)}_n$ | T | AK | limit and signs unproved | `[OP-6]` |
 
 #### H. Computations and certificates
@@ -252,6 +254,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 | P51 | Lindelöf analog for Barnes $\zeta_r$, general order without a derivative-growth assumption | T | AK | general-order case under polynomial growth of $\zeta_r'$ | `[Barnes-Lind]` |
 | P52 | Pick-function conjecture for multiple gamma functions $G_n$ | T | DO | proved only for $n=3$ | `[Pick-MG]` |
 | P53 | Closed forms of $\Gamma_n$ at rational arguments | T | DO | the most general result concerns $z=1/2$ | `[Adamchik]` Prop. 2.2 |
+| P56 | "Master action" uniformization via Lambert $W$ for other special functions (Barnes $G$, Kummer $U$) | T | G | white spot 4 in §8.6; no literature found | §8.6 |
 
 ### 8.4 Relations between problems
 
@@ -261,11 +264,11 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 - P12 depends on P03 and P11; P13 is a subproblem of P09; P10 partially addresses P09 through the exact identity.
 - P15 depends on P14; P16 partially addresses P15; P22 is a subproblem of P14; P46 partially addresses P14.
 - P28 depended on P29; after P29 was solved, the obstruction to full universality is only the lack of an Euler product, not growth estimates.
-- P27 partially addresses P23; P25 depends on P23 and P24; P31 depends on P23; P32 depends on P31; P47 is a subproblem of P31.
+- P27 partially addresses P23; P25 depends on P23 and P24; P31 depended on P23 and is now solved (see §8.7); P32 remains open (it used P31); P47 is an independent-verification subproblem of P31.
 - P38 depends on P37; P44 partially addresses P43; P41 and P44 are parallel finite-verification extensions; P26 is a subproblem of P17.
 - P14 is a special case of P50; P49 is related numerically to P07 and P33.
 
-### 8.5 Priorities (top 15 research questions)
+### 8.5 Priorities (top 14 research questions)
 
 Scoring used in the map: $\text{score}=\text{impact}\cdot0.35+\text{feasibility}\cdot0.25+\text{novelty}\cdot0.25+(6-\text{risk})\cdot0.15$.
 
@@ -278,32 +281,34 @@ Scoring used in the map: $\text{score}=\text{impact}\cdot0.35+\text{feasibility}
 | 5 | P17 | Real zeros of $\zeta_{\Gamma^*,\alpha}$ for $\alpha\ne1$: law $3/2\,T+O(1)$ and spacing | C5 | G | 3.60 |
 | 6 | P24 | Ordinates of zeros in $\ReE s>1$; location of the first zero | D2 | AK | 3.60 |
 | 7 | P28 | Full Voronin universality for $\zeta_\Gamma^*$ (weak version is proved) | D6 | AK | 3.60 |
-| 8 | P31 | Unconditional proof that $\varrho\notin\mathrm{PF}_\infty$ | E3 | AK | 3.60 |
-| 9 | P23 | Do zeros near $\sigma_0$ lie on $\ReE s=\sigma_0$? | D2 | AK | 3.55 |
-| 10 | P36 | Subcritical Borel–Tanner $\lambda<1$: moments, log-convexity, $\mathrm{PF}_k$ | E4 | G | 3.25 |
-| 11 | P07 | Completeness of the zero set of $\Upsilon$ (C1–C3) | A5 | AK | 3.20 |
-| 12 | P41 | Greedy dominance: $p=5$ clean for all $m\ge2$ | G1 | AK | 3.15 |
-| 13 | P25 | Explicit formula for $\psi_a(x)$ in residue form: convergence hypotheses | D5 | AK | 2.95 |
-| 14 | P32 | Is $\mathrm{PF}_3$ necessary and/or sufficient for the spacing law? | E3 | G | 2.85 |
-| 15 | P37 | Trans-series purity of $\operatorname{Log}\F$: input H3 | F1 | AK | 2.85 |
+| 8 | P23 | Do zeros near $\sigma_0$ lie on $\ReE s=\sigma_0$? | D2 | AK | 3.55 |
+| 9 | P36 | Subcritical Borel–Tanner $\lambda<1$: moments, log-convexity, $\mathrm{PF}_k$ | E4 | G | 3.25 |
+| 10 | P07 | Completeness of the zero set of $\Upsilon$ (C1–C3) | A5 | AK | 3.20 |
+| 11 | P41 | Greedy dominance: $p=5$ clean for all $m\ge2$ | G1 | AK | 3.15 |
+| 12 | P25 | Explicit formula for $\psi_a(x)$ in residue form: convergence hypotheses | D5 | AK | 2.95 |
+| 13 | P32 | Is $\mathrm{PF}_3$ necessary and/or sufficient for the spacing law? | E3 | G | 2.85 |
+| 14 | P37 | Trans-series purity of $\operatorname{Log}\F$: input H3 | F1 | AK | 2.85 |
+
+(P31 has been removed from the list: it is solved; see §8.7.)
 
 The ordering reflects the map's assessment: positions 1–5 form the coherent greenfield block
 $\zeta_{\Gamma^*,\alpha}$ with ready infrastructure ($d_j(\alpha)$, pole ladder, `prop:alpha-free`);
-positions 6–9 are the core zero theory of $\zeta_\Gamma^*$ (empirical support exists, proofs do not);
-positions 10–15 expand the probabilistic bridge and arithmetic.
+positions 6–8 are the core zero theory of $\zeta_\Gamma^*$ (empirical support exists, proofs do not);
+positions 9–14 expand the probabilistic bridge and arithmetic.
 
 ### 8.6 White spots (potential greenfield directions)
 
-1. **Complex $\alpha$ in $\zeta_{\Gamma^*,\alpha}$.** The note defines $\alpha\in\mathbb C$, but the programme and numerics concern real $\alpha$. Zeros, poles and zero-free planes as functions of the complex variable $\alpha$ have no literature.
-2. **Smoothly weighted Dirichlet series** $\sum n^{-s}w_n$ with $w_n\to1$ polynomially (here $w_n=\Gamma^*(n)^{-\alpha}=1-\alpha/(12n)+\cdots$), intermediate between $\zeta$ and Beurling systems. Beurling theory requires multiplicative weights; the Bohr theorem for generalized systems `[Bohr-Beurling]` does not cover this case. Axioms, zero density and universality are missing.
-3. **Total positivity for subcritical Borel–Tanner distributions ($\lambda<1$).** The monograph treats only $\lambda=1$; the literature studies approximation and concentration (`[Borel-approx]`, `[Borel-comp]`) but not $\mathrm{PF}_k$/log-convexity.
-4. **"Master action" uniformization via Lambert $W$ for other special functions** (Barnes $G$, Kummer $U$): no literature found.
+1. **Complex $\alpha$ in $\zeta_{\Gamma^*,\alpha}$ (P54).** The note defines $\alpha\in\mathbb C$, but the programme and numerics concern real $\alpha$. Zeros, poles and zero-free planes as functions of the complex variable $\alpha$ have no literature; by `prop:FL-small-alpha` the function $\alpha\mapsto F_{\mathrm L,\alpha}(1)$ is entire, so its zeros in $\mathbb C$ are well defined and unstudied.
+2. **Smoothly weighted Dirichlet series (P55)** $\sum n^{-s}w_n$ with $w_n\to1$ polynomially (here $w_n=\Gamma^*(n)^{-\alpha}=1-\alpha/(12n)+\cdots$), intermediate between $\zeta$ and Beurling systems. Beurling theory requires multiplicative weights; the Bohr theorem for generalized systems `[Bohr-Beurling]` does not cover this case. Axioms, zero density and universality are missing.
+3. **Total positivity for subcritical Borel–Tanner distributions ($\lambda<1$)** (cf. P36). The monograph treats only $\lambda=1$; the literature studies approximation and concentration (`[Borel-approx]`, `[Borel-comp]`) but not $\mathrm{PF}_k$/log-convexity.
+4. **"Master action" uniformization via Lambert $W$ for other special functions (P56)** (Barnes $G$, Kummer $U$): no literature found.
 5. **Universality and zeros of the Hurwitz variant** $\zeta_\Gamma^*(s,a)$ (cf. P20).
 
 ### 8.7 Closed items and status notes
 
 - **P29** is solved: the Lindelöf exponent of $\zeta_\Gamma^*$ equals that of $\zeta$ ($\mu^*=\mu$ for all $\sigma$), see `supplementary/analogs/analogs_star.tex`, `prop:growth-lindelof-moments`.
 - **P02** is closed: the Howls conjecture was verified (J. Phys. A 2022) and Berry smoothing was rigorously justified (Howls et al. 2025); the remaining large-order question is P01.
+- **P31** is solved: $\varrho\notin\mathrm{PF}_\infty$ follows from `thm:bohr-zeros` (modulo the interval-arithmetic certificate of `prop:Flambda-zero`), see `ch3_prob.tex` and `prob:rem:rho-not-PFinf`; the independent reproduction of the certificate remains P47.
 - **P28** is open with a precise formulation and justification in `rem:growth-universality`; after P29 the obstruction is the absent Euler product.
 - **External verification caveat:** P11, P34, P35 and P50 rely on sources found in earlier searches rather than a dedicated verification; P52 was rechecked (Pick conjecture for $G_n$ proved only for $n=3$), P53 (Adamchik does not give general rational-argument forms), P36 (no literature found on $\mathrm{PF}_k$/log-convexity for subcritical Borel–Tanner).
 - **Scores** (impact/feasibility/novelty/risk) are analyst assessments, not literature measurements.
