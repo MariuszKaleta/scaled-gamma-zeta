@@ -362,9 +362,9 @@ Let $j\in\mathbb Z_{\ge0}$, $s\in\C$ with $\ReE s<1$, and
 \]
 \begin{enumerate}[label=(\roman*)]
 \item $\mathcal M_{L}$ extends to a meromorphic function on $\C$, with simple poles at $v=-m$ ($m\ge0$) of residue $\ell_{m}:=\dfrac{L^{(m)}(0)}{m!}$ and no other poles; on every vertical line $\ReE v=c>-h$ ($h\in\mathbb Z_{\ge0}$), $\mathcal M_{L}(c+it)=O\bigl(|t|^{-K}\bigr)$ for every $K$.
-\item For every $N\ge0$ and $0<\delta<1$, as $x\to0^{+}$,
+\item For every $N\ge0$, as $x\to0^{+}$,
 \begin{equation}\label{eq:L-expansion}
-  \mathcal L_{s,j}(x)=x^{s-1}P_{s,j}\bigl(\log\tfrac1x\bigr)+(-1)^{j}\sum_{m=0}^{N}\ell_{m}\,\zeta^{(j)}(s-m)\,x^{m}+O\bigl(x^{N+1+\delta}\bigr),
+  \mathcal L_{s,j}(x)=x^{s-1}P_{s,j}\bigl(\log\tfrac1x\bigr)+(-1)^{j}\sum_{m=0}^{N}\ell_{m}\,\zeta^{(j)}(s-m)\,x^{m}+O\bigl(x^{N+1}\bigr),
 \end{equation}
 where, with $X$ an indeterminate,
 \begin{equation}\label{eq:P-sj}
@@ -379,7 +379,7 @@ Then
 \begin{equation}\label{eq:zeta-deriv-extract}
   \zeta^{(j)}(s)=\frac{(-1)^{j}}{L(0)}\lim_{x\to0^{+}}E_{N,j}\mathcal L_{s,j}(x),
 \end{equation}
-and the convergence is $O\bigl(x^{N+1}\bigr)$: $E_{N,j}\mathcal L_{s,j}(x)-(-1)^{j}L(0)\zeta^{(j)}(s)=O\bigl(x^{N+1+\delta}\bigr)$ for every $\delta\in(0,1)$.
+and the convergence is $O\bigl(x^{N+1}\bigr)$: $E_{N,j}\mathcal L_{s,j}(x)-(-1)^{j}L(0)\zeta^{(j)}(s)=O\bigl(x^{N+1}\bigr)$.
 \end{enumerate}
 \end{theorem}
 
@@ -390,7 +390,7 @@ and the convergence is $O\bigl(x^{N+1}\bigr)$: $E_{N,j}\mathcal L_{s,j}(x)-(-1)^
 \]
 the right-hand side being holomorphic there. This proves the meromorphic continuation, and the residues: for $0\le m<h$, with $a:=h-m-1$,
 $\int_0^\infty x^{a}L^{(h)}(x)\dd x=(-1)^{a}a!\int_0^\infty L^{(m+1)}(x)\dd x=(-1)^{a+1}a!\,L^{(m)}(0)$,
-and $\prod_{k\ne m}(k-m)=(-1)^{m}m!\,a!$, whence $\Res_{v=-m}\mathcal M_{L}=\ell_{m}$. For the decay, put $u=\log x$ and $A_{h}(u):=e^{hu}L^{(h)}(e^{u})$, which is smooth on $\R$, exponentially small as $u\to+\infty$ and equal to $L^{(h)}(0)+O(e^{u})$ as $u\to-\infty$; then $\int_0^{\infty}x^{v+h-1}L^{(h)}(x)\dd x=\int_{\R}e^{(v+h)u}A_{h}(u)\dd u$, whose integrand is, for $\ReE v+h>0$, smooth and exponentially decaying at both ends, so that $h$ integrations by parts in $u$ give $O(|t|^{-h})$.
+and $\prod_{k\ne m}(k-m)=(-1)^{m}m!\,a!$, whence $\Res_{v=-m}\mathcal M_{L}=\ell_{m}$. For the decay, put $u=\log x$ and $A_{h}(u):=L^{(h)}(e^{u})$, which is smooth on $\R$, exponentially small as $u\to+\infty$ and equal to $L^{(h)}(0)+O(e^{u})$ as $u\to-\infty$; then $\int_0^{\infty}x^{v+h-1}L^{(h)}(x)\dd x=\int_{\R}e^{(v+h)u}A_{h}(u)\dd u$, whose integrand is, for $\ReE v+h>0$, smooth and exponentially decaying at both ends, so that $h$ integrations by parts in $u$ give $O(|t|^{-h})$.
 
 (ii) For $c>\max(0,1-\ReE s)$ and $v=c+it$ the series $\sum_{n\ge1}n^{-s-v}(\log n)^{j}$ converges absolutely, $\int_0^\infty x^{v-1}L(nx)\dd x=n^{-v}\mathcal M_{L}(v)$, and Fubini's theorem gives the Mellin representation
 \[
@@ -401,7 +401,7 @@ the factor $(-1)^{j}$ coming from $\zeta^{(j)}(w)=(-1)^{j}\sum n^{-w}(\log n)^{j
   \mathcal M_{L}(v)x^{-v}=x^{s-1}e^{wX}\sum_{r\ge0}\frac{\mathcal M_{L}^{(r)}(1-s)}{r!}w^{r},\qquad
   \zeta^{(j)}(s+v)=\zeta^{(j)}(1+w)=\frac{(-1)^{j}j!}{w^{j+1}}+\sum_{k\ge0}c_{k}w^{k},
 \]
-where the second expansion has no powers $w^{-1},\dots,w^{-j}$ (differentiating $\zeta(1+w)=\frac1w+\sum_{n\ge0}(-1)^{n}\gamma_{n}w^{n}$ $j$ times gives $w^{-j-1}$ and then powers $w^{n-j}$ with $n\ge j$). Hence the residue of the integrand at $v=1-s$ is $(-1)^{j}j!\,x^{s-1}\sum_{r=0}^{j}\binom jr\mathcal M_{L}^{(r)}(1-s)X^{j-r}$, and with the prefactor $(-1)^{j}$ this is $x^{s-1}P_{s,j}(X)$; in particular no Stieltjes constant occurs. The residues at $v=-m$ ($m\le N$) give $(-1)^{j}\sum_{m\le N}\ell_{m}\zeta^{(j)}(s-m)x^{m}$, and the integral over $\ReE v=-N-\delta$ is $O(x^{N+\delta})$ at this stage. Since $-N-\delta$ may be replaced by $-(N+1)-\delta$ for any $\delta\in(0,1)$, the pole at $v=-(N+1)$ may be included, which gives \eqref{eq:L-expansion}.
+where the second expansion has no powers $w^{-1},\dots,w^{-j}$ (differentiating $\zeta(1+w)=\frac1w+\sum_{n\ge0}(-1)^{n}\gamma_{n}w^{n}$ $j$ times gives $w^{-j-1}$ and then powers $w^{n-j}$ with $n\ge j$). Hence the residue of the integrand at $v=1-s$ is $(-1)^{j}j!\,x^{s-1}\sum_{r=0}^{j}\binom jr\mathcal M_{L}^{(r)}(1-s)X^{j-r}$, and with the prefactor $(-1)^{j}$ this is $x^{s-1}P_{s,j}(X)$; in particular no Stieltjes constant occurs. The residues at $v=-m$ ($m\le N$) give $(-1)^{j}\sum_{m\le N}\ell_{m}\zeta^{(j)}(s-m)x^{m}$, and the integral over $\ReE v=-N-1-\delta$ is $O(x^{N+1+\delta})$; hence with the displayed sum stopping at $m=N$ the remainder is $O(x^{N+1})$ (the pole at $v=-(N+1)$ is the first omitted term), which gives \eqref{eq:L-expansion}.
 
 (iii) On monomials, $S_{\lambda}x^{p}=\lambda^{p}x^{p}$, so $\prod_{m=1}^{N}\frac{\lambda^{m}I-S_{\lambda}}{\lambda^{m}-1}$ annihilates $x^{p}$ for $1\le p\le N$ and fixes $x^{0}$. Furthermore
 \[
@@ -416,9 +416,9 @@ Theorem~\ref{thm:L-expansion} is the exact analogue, for $L$ in place of the Bos
 
 \begin{numericalobservation}[Accuracy of the extraction]\label{num:zeta-deriv}
 (\texttt{numerics/inv\_L3\_zetaderiv.py}, $50$-digit arithmetic.) At $x=2^{-10}$, $\lambda=2$, $N=6$, the absolute errors of \eqref{eq:zeta-deriv-extract} against \texttt{mp.zeta} are $3.7\cdot10^{-19}$ ($s=\tfrac12$, $j=0$), $3.4\cdot10^{-16}$ ($j=1$), $7.4\cdot10^{-14}$ ($j=2$), $2.3\cdot10^{-10}$ ($j=3$), $3.8\cdot10^{-19}$ ($s=\tfrac13$, $j=0$); at $s=\tfrac34+2i$, $\lambda=4$, $N=4$ they are $4.5\cdot10^{-11}$ ($j=0$) and $2.6\cdot10^{-8}$ ($j=1$). Among $\lambda\in\{2,3,4\}$ the choice $\lambda=2$ is best in every case tested: at $x=2^{-12}$ the optimal $N$ ($7$ for $j=1$, $8$ for $j=2$) gives errors $1.1\cdot10^{-22}$ and $5.2\cdot10^{-20}$, and the optimal error decreases by about $8$ digits per decade of $x$; $N_{\mathrm{opt}}\approx0.7\log_{2}(1/x)$. The error is governed by the first omitted term amplified by $E_{N,j}$: numerically
-$E_{N,j}\mathcal L_{s,j}(x)-(-1)^{j}L(0)\zeta^{(j)}(s)=(-1)^{j}\ell_{N+1}\zeta^{(j)}(s-N-1)\,A_{N,j}(\lambda)\,x^{N+1}\,(1+O(x))$ with
+$E_{N,j}\mathcal L_{s,j}(x)-(-1)^{j}L(0)\zeta^{(j)}(s)=(-1)^{j+N}\ell_{N+1}\zeta^{(j)}(s-N-1)\,A_{N,j}(\lambda)\,x^{N+1}\,(1+O(x))$ with
 $A_{N,j}(\lambda)=\prod_{m=1}^{N}\frac{\lambda^{N+1}-\lambda^{m}}{\lambda^{m}-1}\bigl(\frac{\lambda^{N+1}-\lambda^{s-1}}{1-\lambda^{s-1}}\bigr)^{j+1}$,
-the measured and predicted errors agreeing to $0.1$--$3.4\%$ for $j=1$ ($N=0,2,4,6$; $x=2^{-6},\dots,2^{-12}$).
+the measured and predicted errors agreeing to $0.1$--$3.4\%$ for $j=1$ ($N=0,2,4,6$; $x=2^{-6},\dots,2^{-12}$); the tests quoted here use even $N$, for which $(-1)^{j+N}=(-1)^{j}$.
 \end{numericalobservation}
 
 \begin{lemma}[Spectral form of $L$]\label{lem:L-spectral}
@@ -442,13 +442,13 @@ Let $Q(x):=\sum_{n\ge1}\mu(n)n^{-1/2}L(nx)$ ($x>0$; the series converges absolut
   \int_0^{\infty}x^{v-1}Q(x)\dd x=\frac{\Gamma(v)}{\sqrt{2\pi}}\,\frac{\eta_{*}(v+\tfrac12)}{\zeta(v+\tfrac12)}=:\mathcal M_{Q}(v),
 \end{equation}
 and $Q(x)=\frac1{2\pi i}\int_{(c)}\mathcal M_{Q}(v)x^{-v}\dd v$ for every $c>\tfrac12$.
-\item $\mathcal M_{Q}$ is meromorphic on $\C$. Its poles are: $v=0$, simple, of residue $c^{Q}_{0}=\dfrac{\eta_{*}(1/2)}{\sqrt{2\pi}\,\zeta(1/2)}=\dfrac{L(0)}{\zeta(1/2)}=-0.1491498840903707\ldots$; $v=-j$ ($j\ge1$), simple, of residue $r^{Q}_{j}=\dfrac{(-1)^{j}\,\eta_{*}(1/2-j)}{j!\,\sqrt{2\pi}\,\zeta(1/2-j)}$; $v=-2m-\tfrac12$ ($m\ge1$), simple provided $\eta_{*}(-2m)\ne0$ (see the proof), of residue $t^{Q}_{m}=\dfrac{\Gamma(-2m-\tfrac12)\,\eta_{*}(-2m)}{\sqrt{2\pi}\,\zeta'(-2m)}$; and $v=\rho-\tfrac12$ for every zero $\rho$ of $\zeta$ with $\ReE\rho\ge\tfrac12$ (of order the multiplicity of $\rho$; for a simple zero, of residue $c^{Q}_{\rho}=\dfrac{\Gamma(\rho-\tfrac12)\,\eta_{*}(\rho)}{\sqrt{2\pi}\,\zeta'(\rho)}$). No zero of $\zeta$ with $\ReE\rho\ge\tfrac12$ is cancelled: $\eta_{*}(\rho)\ne0$ for all such $\rho$.
+\item $\mathcal M_{Q}$ is meromorphic on $\C$. Its poles are: $v=0$, simple, of residue $c^{Q}_{0}=\dfrac{\eta_{*}(1/2)}{\sqrt{2\pi}\,\zeta(1/2)}=\dfrac{L(0)}{\zeta(1/2)}=-0.1491498840903707\ldots$; $v=-j$ ($j\ge1$), simple provided $\eta_{*}(1/2-j)\ne0$ (otherwise the pole is cancelled), of residue $r^{Q}_{j}=\dfrac{(-1)^{j}\,\eta_{*}(1/2-j)}{j!\,\sqrt{2\pi}\,\zeta(1/2-j)}$; $v=-2m-\tfrac12$ ($m\ge1$), simple provided $\eta_{*}(-2m)\ne0$ (see the proof), of residue $t^{Q}_{m}=\dfrac{\Gamma(-2m-\tfrac12)\,\eta_{*}(-2m)}{\sqrt{2\pi}\,\zeta'(-2m)}$; and $v=\rho-\tfrac12$ for every nontrivial zero $\rho$ of $\zeta$ (of order the multiplicity of $\rho$; for a simple zero, of residue $c^{Q}_{\rho}=\dfrac{\Gamma(\rho-\tfrac12)\,\eta_{*}(\rho)}{\sqrt{2\pi}\,\zeta'(\rho)}$). For $\ReE\rho\ge\tfrac12$ no such zero is cancelled: $\eta_{*}(\rho)\ne0$ for all such $\rho$ (Lemma~\ref{lem:eta-star-nonvanishing}); for $\ReE\rho<\tfrac12$ the pole may be cancelled if $\eta_{*}(\rho)=0$.
 \item (Rectangle identity, unconditional.) Let $c>\tfrac12$, $J\ge1$, $\delta\in(0,1)$ with $-J-\delta\notin\{-2m-\tfrac12:m\ge1\}$, and $T>0$ with $\pm T\ne\ImE\rho$ for all zeros $\rho$. Then for $x>0$
 \begin{equation}\label{eq:Q-rectangle}
   Q(x)=c^{Q}_{0}+\sum_{j=1}^{J}r^{Q}_{j}x^{j}+\sum_{2m+\frac12\le J+\delta}t^{Q}_{m}x^{2m+1/2}
-  +\sum_{\substack{\rho:\,\ReE\rho\ge1/2\\|\ImE\rho|<T}}\Res_{v=\rho-1/2}\bigl(\mathcal M_{Q}(v)x^{-v}\bigr)+\mathcal R(x;c,J,\delta,T),
+  +\sum_{\substack{\rho:\,\rho\ \mathrm{nontrivial\ zero\ of}\ \zeta\\ \ReE\rho>\frac12-J-\delta\\|\ImE\rho|<T}}\Res_{v=\rho-1/2}\bigl(\mathcal M_{Q}(v)x^{-v}\bigr)+\mathcal R(x;c,J,\delta,T),
 \end{equation}
-where $\mathcal R$ is the integral $\frac1{2\pi i}\int\mathcal M_{Q}(v)x^{-v}\dd v$ over the three remaining sides of the rectangle with vertices $c\pm iT$, $-J-\delta\pm iT$. The integral over the left side converges absolutely as $T\to\infty$, and those over the horizontal sides tend to $0$ along sequences $T$ avoiding the ordinates of zeros.
+where the sum runs over all nontrivial zeros of $\zeta$ whose $v=\rho-\tfrac12$ lies in the rectangle (the trivial zeros are already accounted for by the $t^{Q}_{m}$ terms), and $\mathcal R$ is the integral $\frac1{2\pi i}\int\mathcal M_{Q}(v)x^{-v}\dd v$ over the three remaining sides of the rectangle with vertices $c\pm iT$, $-J-\delta\pm iT$. The integral over the left side converges absolutely as $T\to\infty$, and those over the horizontal sides tend to $0$ along sequences $T$ avoiding the ordinates of zeros.
 \end{enumerate}
 \end{theorem}
 
@@ -457,7 +457,7 @@ where $\mathcal R$ is the integral $\frac1{2\pi i}\int\mathcal M_{Q}(v)x^{-v}\dd
 
 (ii) $\eta_{*}$ is entire (Proposition~\ref{prop:star-eta}), $\Gamma$ has simple poles at $0,-1,-2,\dots$ with residues $(-1)^{j}/j!$, and $1/\zeta$ has poles exactly at the zeros of $\zeta$. The trivial zeros lie at negative even integers, so $\zeta(\tfrac12-j)\ne0$ for $j\ge1$ and the poles of $\Gamma$ at $-j$ are simple for $\mathcal M_{Q}$; the point $v=-2m-\tfrac12$ carries the simple pole of $1/\zeta$ at $-2m$, and the pole of $\mathcal M_{Q}$ there is simple whenever $\eta_{*}(-2m)\ne0$; this non-vanishing is verified numerically for $m=1,2,3$ ($\eta_{*}(-2),\eta_{*}(-4),\eta_{*}(-6)\ne0$) and conjectured for all $m$. At $v=\tfrac12$ the factor $1/\zeta(v+\tfrac12)$ vanishes, so $\mathcal M_{Q}$ is regular there ($\eta_{*}(1)=0.6296\ldots\ne0$). The non-vanishing of $\eta_{*}$ on $\ReE\rho\ge\tfrac12$ is Lemma~\ref{lem:eta-star-nonvanishing} below. The residues are read off the same way.
 
-(iii) The residue theorem on the rectangle, whose sides avoid all poles; no information on the zeros is used. The integrability on the left side follows from $|\Gamma(-J-\delta+it)|\ll e^{-\pi|t|/2}$ and $|1/\zeta(\sigma+it)|\ll|t|^{\sigma-1/2}$ for $\sigma<0$ (functional equation and Euler product for $\ReE s>1$).
+(iii) The residue theorem on the rectangle, whose sides avoid all poles; the sum collects every nontrivial zero of $\zeta$ whose $v=\rho-\tfrac12$ lies inside the rectangle (including those with $\ReE\rho<\tfrac12$), while the trivial zeros are already accounted for by the $t^{Q}_{m}$ terms; no zero-location hypothesis is used. The integrability on the left side follows from $|\Gamma(-J-\delta+it)|\ll e^{-\pi|t|/2}$ and $|1/\zeta(\sigma+it)|\ll|t|^{\sigma-1/2}$ for $\sigma<0$ (functional equation and Euler product for $\ReE s>1$).
 \end{proof}
 
 \begin{lemma}[Non-vanishing of $\eta_{*}$ on $\ReE s\ge\tfrac12$]\label{lem:eta-star-nonvanishing}
@@ -481,7 +481,7 @@ a series which converges for $\ReE s>-1$ because $w(n)-1=-\frac1{12n}+O(n^{-2})$
 \[
   \eta_{*}(s)-\eta(s)=-\frac1{12}\,\eta(s+1)+\sum_{n\ge1}(-1)^{n-1}\varepsilon_{n}n^{-s},
 \]
-the last series being absolutely convergent for $\ReE s>-2$.
+the last series being absolutely convergent for $\ReE s>-1$ (since $\varepsilon_n=O(n^{-2})$).
 
 \emph{Step 3 (Estimate).} For $\sigma=\ReE s\ge\tfrac12$, the triangle inequality and Step 2 give
 \[
@@ -491,11 +491,11 @@ the last series being absolutely convergent for $\ReE s>-2$.
 because $|\eta(s+1)|=|1-2^{-s}|\,|\zeta(s+1)|\ge(1-2^{-\sigma})|\zeta(s+1)|$. Finally
 $|\zeta(s+1)|\ge\prod_{p}(1+p^{-\sigma-1})^{-1}=\zeta(2\sigma+2)/\zeta(\sigma+1)$ by the Euler product and the triangle inequality, which gives \eqref{eq:eta-star-bound}.
 
-\emph{Step 4 (Positivity).} In $g(\sigma)$ the first term is increasing in $\sigma$ (product of the increasing positive factors $1-2^{-\sigma}$, $\zeta(2\sigma+2)$ and $1/\zeta(\sigma+1)$), while the magnitudes of the two negative terms are decreasing. Hence $g(\sigma)\ge g(\tfrac12)$, and $g(\tfrac12)=3.4432183\cdot10^{-3}>0$.
+\emph{Step 4 (Positivity).} In $g(\sigma)$ the first term $\frac{1-2^{-\sigma}}{12}\frac{\zeta(2\sigma+2)}{\zeta(\sigma+1)}$ is increasing in $\sigma$: $1-2^{-\sigma}$ is increasing, and for the ratio $\frac{d}{d\sigma}\log\frac{\zeta(2\sigma+2)}{\zeta(\sigma+1)}=2\frac{\zeta'}{\zeta}(2\sigma+2)-\frac{\zeta'}{\zeta}(\sigma+1)=\sum_{n\ge2}\Lambda(n)n^{-(\sigma+1)}\bigl(1-2n^{-(\sigma+1)}\bigr)>0$ for $\sigma\ge\tfrac12$ (the factor in parentheses is positive since $n\ge2$ gives $2n^{-3/2}\le2^{-1/2}<1$). The magnitudes of the two negative terms are decreasing, so $g(\sigma)\ge g(\tfrac12)$, and $g(\tfrac12)=3.4432183\cdot10^{-3}>0$.
 \end{proof}
 
 \begin{remark}[Logical status of the rectangle identity]\label{rem:Q-status}
-The identity \eqref{eq:Q-rectangle} is unconditional. To read it as an asymptotic expansion $Q(x)=c^{Q}_{0}+\sum_{j}r^{Q}_{j}x^{j}+\sum_{m}t^{Q}_{m}x^{2m+1/2}+\sum_{\rho}c^{Q}_{\rho}x^{-(\rho-1/2)}+O(x^{J+\delta})$ one would have to know that no zero with $\ReE\rho>\tfrac12$ has been left inside $\mathcal R$ and that the terms with $\ReE\rho=\tfrac12$ form a convergent series; the first condition is the Riemann hypothesis, and a statement of the form ``under the assumption that $\zeta$ has no zero off the critical line, \dots'' is therefore equivalent to the Riemann hypothesis and gives no information about it. Nothing in this subsection depends on any unproved assumption about the zeros.
+The identity \eqref{eq:Q-rectangle}, with the sum over all nontrivial zeros whose $\rho-\tfrac12$ lies in the rectangle, is unconditional. To read it as an asymptotic expansion $Q(x)=c^{Q}_{0}+\sum_{j}r^{Q}_{j}x^{j}+\sum_{m}t^{Q}_{m}x^{2m+1/2}+\sum_{\rho}c^{Q}_{\rho}x^{-(\rho-1/2)}+O(x^{J+\delta})$ one would have to control the zeros with $\rho-\tfrac12$ still in the remainder and the convergence of the series of terms with $\ReE\rho=\tfrac12$; under the Riemann hypothesis the remaining zeros have $\ReE\rho\le\tfrac12$ and the expansion becomes a statement about a convergent critical-line series. Nothing in this subsection depends on any unproved assumption about the zeros.
 \end{remark}
 
 \begin{numericalobservation}[The M\"obius variant]\label{num:Q-values}
@@ -503,7 +503,7 @@ The identity \eqref{eq:Q-rectangle} is unconditional. To read it as an asymptoti
 \end{numericalobservation}
 
 \begin{proposition}[Twisted Lambert identity]\label{prop:twist}
-Let $a,b\in\R$, $|\xi|=1$, $|\alpha|\le1$ and $x>0$; put $q:=e^{-x}$ and
+Let $a,b\ge0$, $|\xi|=1$, $|\alpha|\le1$ and $x>0$; put $q:=e^{-x}$ and
 \[
   G_{\xi,\alpha}(x):=\sum_{m\ge1}\frac{\xi^{m}}{m^{a}}\,F_{b}(\alpha q^{m}),\qquad
   F_{b}(z):=\sum_{n\ge1}\frac{w(n)}{n^{b}}z^{n}.
@@ -954,7 +954,7 @@ Let $x>1$ and
   +O_\delta\!\bigl(x^{-\delta}\bigr).
 \]
 The poles of $\zeta\zst$ at $s=-1$ and $s=-2$ (Proposition~\ref{prop:divisor-ladder}) are not crossed by the
-contour used in the proof; their residues, of order $x^{-1}\log x$, are absorbed by the error term.
+contour used in the proof; the only pole of $\zeta\zst$ in this region is at $s=-1$ (the point $s=-2$ is regular for $\zeta\zst$ by Proposition~\ref{prop:divisor-ladder}); the singularity of the Riesz integrand at $s=-1$ is a double pole, combining the simple pole of $\zeta\zst$ there with the pole of the factor $F_k$, and gives the $O(x^{-1}\log x)$ term absorbed by the error term (any contribution at $s=-2$ from $F_k$ is at most simple and $O(x^{-2})$).
 \item \emph{Residue form (formal).} Collecting the residues of $x^{s}\zeta(s)\zst(s)/s$ at all poles of $\zeta\zst$ (Proposition~\ref{prop:divisor-ladder}) would give
 \[
   S(x)=x\log x+c_*\,x+\frac{\log x}{24}+A+\sum_{\substack{j\ge2\\ j\ \mathrm{even}}}\frac{d_j\,\zeta(1-j)}{1-j}\,x^{1-j},
@@ -962,7 +962,7 @@ contour used in the proof; their residues, of order $x^{-1}\log x$, are absorbed
 whose first term is $\tfrac{x^{-1}}{3456}$ (Proposition~\ref{prop:divisor-ladder}(iv)). This is a formal asymptotic expansion, not a convergent series: by
 Theorem~\ref{thm:dj-asym}, $|d_j|\asymp j!\,(2\pi)^{-j}$ up to a factor $j^{-2}$ (even $j$) or $j^{-1}$ (odd $j$), and $|\zeta(1-j)|=|B_j|/j\asymp j!\,(2\pi)^{-j}$ for even $j$,
 so the terms are of order $(j!)^{2}(2\pi)^{-2j}x^{-j}$ up to factors polynomial in $j$ and do not tend to $0$ for any $x$.
-\item \emph{Status of the hypotheses.} No bound $o(\sqrt{x}\log x)$ for $S(x)-x\log x-c_*x$ is proved by the methods of this subsection; by Remark~\ref{rem:divisor-delta}, the bounds known for the classical remainder $\Delta_{\mathrm{cl}}$ transfer to $\Delta_*$, which gives $S(x)=x\log x+c_*x+\tfrac{\log x}{24}+A+O(x^{131/416+\varepsilon})$ for every $\varepsilon>0$, but no bound $O(x^{1/4+\varepsilon})$ is proved. No shift of the Perron contour across all poles of $\zeta\zst$ is proved that would give (iv) a meaning beyond the truncated forms (ii)--(iii): for $-1\le\sigma<0$ and large $|t|$, $|\zeta\zst(\sigma+it)|\gg_\sigma|t|^{1-2\sigma}$ by the functional equation of $\zeta$ and Theorem~\ref{thm:zst-J} with $J=1$ (as in the proof of (ii), (iii)), so $\int|\zeta\zst(\sigma+it)|\,\dd t/|t|=\infty$ and the integrals over the horizontal sides of such a rectangle are not known to tend to $0$; what is proved is the truncated form (ii)--(iii), in which the factor $F_k$ supplies the convergence. The classical Dirichlet divisor problem is governed by $\zeta(s)^2$; here it is
+\item \emph{Status of the hypotheses.} The elementary hyperbola proof of (i) gives only $O(\sqrt{x}\log x)$ for $S(x)-x\log x-c_*x$; by Remark~\ref{rem:divisor-delta}, the bounds known for the classical remainder $\Delta_{\mathrm{cl}}$ transfer to $\Delta_*$, which gives $S(x)=x\log x+c_*x+\tfrac{\log x}{24}+A+O(x^{131/416+\varepsilon})$ for every $\varepsilon>0$ (already $o(\sqrt{x}\log x)$), but no bound $O(x^{1/4+\varepsilon})$ is proved. No shift of the Perron contour across all poles of $\zeta\zst$ is proved that would give (iv) a meaning beyond the truncated forms (ii)--(iii): for $-1\le\sigma<0$ and large $|t|$, $|\zeta\zst(\sigma+it)|\gg_\sigma|t|^{1-2\sigma}$ by the functional equation of $\zeta$ and Theorem~\ref{thm:zst-J} with $J=1$ (as in the proof of (ii), (iii)), so $\int|\zeta\zst(\sigma+it)|\,\dd t/|t|=\infty$ and the integrals over the horizontal sides of such a rectangle are not known to tend to $0$; what is proved is the truncated form (ii)--(iii), in which the factor $F_k$ supplies the convergence. The classical Dirichlet divisor problem is governed by $\zeta(s)^2$; here it is
 governed by $\zeta(s)\zst(s)$, and the two tools that yield the classical improvement beyond the hyperbola method
 are absent: $\zst$ admits no Riemann-type functional equation (Theorem~\ref{thm:zst-J}(iii)) and no Euler product
 (Theorem~\ref{thm:zst-J}(iv)), so no Voronoi-type summation formula is available for $\sigma_*$.
@@ -1067,7 +1067,7 @@ The data are consistent with $\Delta_*(x)=O(x^{1/4+\varepsilon})$, which is equi
 The proximity of $\Delta_*$ and $\Delta_{\mathrm{cl}}$ follows from the size of $r_d:=w(d)-1$ alone, without any hypothesis on oscillations:
 \begin{equation}\label{eq:divisor-delta-diff}
   \Delta_*(x)-\Delta_{\mathrm{cl}}(x)
-  =-\sum_{d\le x}r_d\Bigl\{\frac{x}{d}\Bigr\}-\frac{\log x}{24}-A+\frac14+O\!\Bigl(\frac{\log x}{x}\Bigr)
+  =-\sum_{d\le x}r_d\Bigl\{\frac{x}{d}\Bigr\}-\frac{\log x}{24}-A+\frac14+O(\log x)
   =O(\log x)\qquad(x\ge2).
 \end{equation}
 Indeed, the first equality follows from
@@ -1075,10 +1075,10 @@ Indeed, the first equality follows from
   S(x)-\sum_{n\le x}d(n)=\sum_{d\le x}r_d\Bigl\lfloor\frac{x}{d}\Bigr\rfloor
   =x\sum_{d\le x}\frac{r_d}{d}-\sum_{d\le x}r_d\Bigl\{\frac{x}{d}\Bigr\},
 \]
-from \eqref{eq:divisor-Wsum}, which gives $x\sum_{d\le x}r_d/d=(\gamma_0^*-\gamma)x+O(x^{-1}\log x)$, and from $c_*-(2\gamma-1)=\gamma_0^*-\gamma$;
+from \eqref{eq:divisor-Wsum}, which gives $x\sum_{d\le x}r_d/d=(\gamma_0^*-\gamma)x+O(1)$, and from $c_*-(2\gamma-1)=\gamma_0^*-\gamma$;
 and the $O(\log x)$ in \eqref{eq:divisor-delta-diff} follows from $|r_d|<\tfrac1{12d}$ (proof of Theorem~\ref{thm:divisor-star}(i)), which gives
 $|\sum_{d\le x}r_d\{x/d\}|\le\tfrac1{12}\sum_{d\le x}d^{-1}=O(\log x)$. Consequently every bound $\Delta_{\mathrm{cl}}(x)=O(E(x))$ with
-$\log x=O(E(x))$ transfers to $\Delta_*$: by Dirichlet's hyperbola method, $S(x)=x\log x+c_*x+O(\sqrt x)$, and by the bound
+$\log x=O(E(x))$ transfers to $\Delta_*$: by Dirichlet's hyperbola method, $S(x)=x\log x+c_*x+O(\sqrt x\log x)$, and by the bound
 $\Delta_{\mathrm{cl}}(x)=O(x^{131/416+\varepsilon})$ of Huxley \cite{Huxley1993},
 \[
   S(x)=x\log x+c_*x+\frac{\log x}{24}+A+O\bigl(x^{131/416+\varepsilon}\bigr)
@@ -1412,7 +1412,7 @@ with $2\gamma_0^{*}-1+S_2=(2\gamma-1)+2R(1)+S_2=-0.0995744286\ldots$
 \end{proposition}
 
 \begin{proof}
-\emph{(i), the case $\sigma>0$.} By Robbins' bounds \cite{Robbins1955}, $0<1-w_n<\frac1{12n}$, so $R$ is bounded on every vertical line $\ReE s=\sigma>0$ by part (ii). Since $\zst=\zeta+R$, every exponent admissible for $\zeta$ is admissible for $\zst$, i.e.\ $\mu^*(\sigma)\le\mu(\sigma)$. For $\sigma\ge1$ both functions are bounded, so both exponents vanish. For $0<\sigma<1$, let $\xi<\mu(\sigma)$ be arbitrary; if $\zst(\sigma+it)\ll t^{\xi}$ then $\zeta(\sigma+it)=\zst(\sigma+it)-R(\sigma+it)\ll t^{\xi}+1\ll t^{\xi'}$ for every $\xi'>\xi$, which contradicts $\xi<\mu(\sigma)$ once $\xi'$ is chosen in $(\xi,\mu(\sigma))$. Hence $\mu^*(\sigma)\ge\mu(\sigma)$.
+\emph{(i), the case $\sigma>0$.} By Robbins' bounds \cite{Robbins1955}, $0<1-w_n<\frac1{12n}$, so $R$ is bounded on every vertical line $\ReE s=\sigma>0$ by part (ii). Since $\zst=\zeta+R$, every exponent admissible for $\zeta$ is admissible for $\zst$, i.e.\ $\mu^*(\sigma)\le\mu(\sigma)$. For $\sigma\ge1$ both functions are $O(\log t)$ at $\sigma=1$ (and bounded for $\sigma>1$), so both exponents vanish. For $0<\sigma<1$, let $\xi<\mu(\sigma)$ be arbitrary; if $\zst(\sigma+it)\ll t^{\xi}$ then $\zeta(\sigma+it)=\zst(\sigma+it)-R(\sigma+it)\ll t^{\xi}+1\ll t^{\xi'}$ for every $\xi'>\xi$, which contradicts $\xi<\mu(\sigma)$ once $\xi'$ is chosen in $(\xi,\mu(\sigma))$. Hence $\mu^*(\sigma)\ge\mu(\sigma)$.
 
 \emph{(i), the case $\sigma\le0$.} Let $J:=\lfloor-\sigma\rfloor+1$, so that $-J<\sigma\le0$. By Theorem~\ref{thm:zst-J}, formula \eqref{eq:zst-J}, for $\ReE s>-J$,
 \[
@@ -1537,7 +1537,7 @@ since $T\sum_{n>N}r_n^{2}/n\le\frac1{144}T\sum_{n>N}n^{-3}\ll TN^{-2}$. The clas
 \[
   |a^{4}-b^{4}|\le4\delta(a^{3}+b^{3})+6\delta^{2}(a^{2}+b^{2})+4\delta^{3}(a+b)+2\delta^{4},
 \]
-as follows from $a^{4}\le(b+\delta)^{4}$ and $b^{4}\le(a+\delta)^{4}$. Integrate over $[0,T]$ with $a=|\zst|$, $b=|\zeta|$ and use the classical bounds $\int_0^T|\zeta|^{2}\ll T\log T$ and $\int_0^T|\zeta|^{4}\ll T\log^{4}T$, together with Cauchy--Schwarz,
+as follows from $a^{4}\le(b+\delta)^{4}$ and $b^{4}\le(a+\delta)^{4}$. Integrate over $[0,T]$ with $a=|\zst|$, $b=|\zeta|$; since $|\zeta|\le|\zst|\le|\zeta|+\delta$, the same bounds hold for $\int_0^T|\zst|^{3}$ and $\int_0^T|\zst|$, so the powers of $a$ are controlled by the classical bounds $\int_0^T|\zeta|^{2}\ll T\log T$ and $\int_0^T|\zeta|^{4}\ll T\log^{4}T$, together with Cauchy--Schwarz,
 \[
   \int_0^T|\zeta|^{3}\le\Bigl(\int_0^T|\zeta|^{4}\Bigr)^{1/2}\Bigl(\int_0^T|\zeta|^{2}\Bigr)^{1/2}\ll T\log^{5/2}T,
   \qquad

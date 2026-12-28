@@ -653,7 +653,7 @@ where the minimum is interpreted as $1$ when $x = n$. The pole $s=1$ lies strict
 \subsection{Complex zeros: the Liouville surrogate, the Bohr-zero theorem, the explicit formula for $\psi_a(x)$, cluster-Rouch\'e, and $E(\tfrac14+it)\neq 0$}
 \label{sec:zst-zeros-complex}
 
-Write $\zst(s) = \zeta(s) + R(s)$, where $R(s) := \sum_{n=1}^\infty n^{-s}\bigl(\tfrac{1}{\gstar(n)} - 1\bigr)$ is holomorphic on $\ReE s > 0$. The proof status in this subsection is deliberately graded and is restated where each result is proved: Proposition~\ref{prop:R-floor} is proved; Theorem~\ref{thm:E-nonvanishing} is proved for all $t$, with every constant certified in interval arithmetic: analytically for $|t|\ge3$, and on $|t|\le3$ through the grid hypothesis (H) on $[0,3]$ stated in its proof, which is certified by the script \texttt{numerics/ch2\_E\_nonvanishing\_cert.py} of this repository (Remark~\ref{rem:E-status}); Proposition~\ref{prop:Flambda-zero} is certified in interval arithmetic by the scripts \texttt{numerics/ch2\_sigma0\_cert.py} and \texttt{numerics/ch2\_Fpos\_cert.py} of this repository (see its proof for what is certified and how); the existence of Bohr zeros of $\zst$ itself (zeros with $\ReE s>1$, the counterpart of Bohr's classical fact $\inf_{\ReE s>1}|\zeta(s)|=0$ \cite{Bohr1911}) is proved (Theorem~\ref{thm:bohr-zeros}) and their exact abscissa is $\sigma_0$ (Theorem~\ref{thm:Theta-exact}), while the cluster-Rouch\'e statement (Observation~\ref{obs:cluster-rouche}) is numerical.
+Write $\zst(s) = \zeta(s) + R(s)$, where $R(s) := \sum_{n=1}^\infty n^{-s}\bigl(\tfrac{1}{\gstar(n)} - 1\bigr)$ is holomorphic on $\ReE s > 0$. The proof status in this subsection is deliberately graded and is restated where each result is proved: Proposition~\ref{prop:R-floor} is proved; Theorem~\ref{thm:E-nonvanishing} is proved for all $t$, with every constant certified in interval arithmetic: analytically for $|t|\ge3$, and on $|t|\le3$ through the grid hypothesis (H) on $[0,3]$ stated in its proof, which is certified by the script \texttt{numerics/ch2\_E\_nonvanishing\_cert.py} of this repository (Remark~\ref{rem:E-status}); Proposition~\ref{prop:Flambda-zero} is certified in interval arithmetic by the scripts \texttt{numerics/ch2\_sigma0\_cert.py} and \texttt{numerics/ch2\_Fpos\_cert.py} of this repository (see its proof for what is certified and how); the existence of Bohr zeros of $\zst$ itself (zeros with $\ReE s>1$, the counterpart of Bohr's classical fact $\inf_{\ReE s>1}|\zeta(s)|=0$ \cite{Bohr1911}) is proved (Theorem~\ref{thm:bohr-zeros}) and their exact abscissa is $\sigma_0$ (Theorem~\ref{thm:Theta-exact}), while the cluster-Rouch\'e statement (Observation~\ref{obs:cluster-rouche}) is numerical. The finite inequalities $M_2(1)<0.0217$, $pM_p(1)<0.086$, $U_B<0.987$ and $T_B<0.066$ in the proof of Theorem~\ref{thm:Theta-exact} are floating-point checks (see there).
 
 \begin{proposition}[The Liouville surrogate has a simple real zero]\label{prop:Flambda-zero}
 Let $\lambda_{\mathrm L}(n)$ be Liouville's completely multiplicative function ($\lambda_{\mathrm L}(p) = -1$; the subscript distinguishes Liouville's function from the parameters $\lambda_\sigma$, $\lambda_{5/4}$ of Lemma~\ref{lem:bohr-apollonius}) and define the Liouville twist
@@ -741,7 +741,7 @@ Let $x>1$.
 \begin{equation}\label{eq:psia-zerosum}
   \lim_{k\to\infty}\ \sum_{\substack{\rho:\ \zst(\rho)=0\\ |\ImE\rho|<T_k,\ \ReE\rho>-J_k}}\frac{m_\rho\,x^{\rho}}{\rho} =: \sum_{\rho}\frac{x^{\rho}}{\rho},
 \end{equation}
-where $\rho$ runs over the zeros of $\zst$ and $m_\rho$ is the multiplicity of $\rho$. Under these hypotheses the limit \eqref{eq:psia-zerosum} does not depend on the sequences $(T_k)$, $(J_k)$: by the computation in the proof it equals $\psi_a(x)-x-12c_{\zst,0}-\log(x-1)$. Then for every $x>1$,
+where $\rho$ runs over the zeros of $\zst$ and $m_\rho$ is the multiplicity of $\rho$. Under these hypotheses the limit \eqref{eq:psia-zerosum} does not depend on the sequences $(T_k)$, $(J_k)$: by the computation in the proof it equals $x+12c_{\zst,0}+\log(x-1)-\psi_a(x)$ (equivalently, minus the right-hand side of \eqref{eq:psia} without its first term). Then for every $x>1$,
 \begin{equation}\label{eq:psia}
   \psi_a(x) = x - \sum_{\rho}\frac{x^{\rho}}{\rho} + 12 c_{\zst,0} + \log(x - 1),
 \end{equation}
@@ -761,7 +761,7 @@ The value $\Theta_*=\sigma_0$ is now a theorem (Theorem~\ref{thm:Theta-exact}); 
   \qquad\text{whence}\qquad
   \sigma_0 = 1.032619478355876\ldots \;\le\; \Theta_* < 1.032635,
 \end{equation}
-a window of width $1.6\times10^{-5}$ (the lower inequality is Theorem~\ref{thm:bohr-zeros}, the upper one is the numerical envelope); the crude triangle bound $\Theta_* < 1.0868070975$ is what the arithmetic alone gives. I emphasize the status: the envelope coefficients $u_0,u_1,u_2$ and the constants $\varsigma_k,\epsilon_k$ are certified in interval arithmetic by the script \texttt{numerics/ch2\_theta\_envelope\_interval.py}, at $\sigma=1.032$ and on intervals covering $[1.0326344,1.0869]$, together with the strict positivity of $B_4(\sigma)$ there (by a monotone decomposition, not a point grid); the per-prime inequalities themselves, however, are still verified by angle sampling on $p=2,3,5,7$ only, so the envelope bound, and with it \eqref{eq:Theta-envelope}, remains conditional on them, and a proof of the per-prime inequalities is the remaining formal step. Uncoupled benchmarks at $K=7,8$ give $1.0326202$, indicating a window $\lesssim10^{-6}$, but the $e_K$ sign for $K\ge5$ is not certified ($K=5$ even loses: $e_5(1)>0$ forces a double loss at the Liouville point $n=1$).
+a window of width $1.6\times10^{-5}$ (the lower inequality is Theorem~\ref{thm:Theta-exact}, the upper one is the numerical envelope); the crude triangle bound $\Theta_* < 1.0868070975$ is what the arithmetic alone gives. I emphasize the status: the envelope coefficients $u_0,u_1,u_2$ and the constants $\varsigma_k,\epsilon_k$ are certified in interval arithmetic by the script \texttt{numerics/ch2\_theta\_envelope\_interval.py}, at $\sigma=1.032$ and on intervals covering $[1.0326344,1.0869]$, together with the strict positivity of $B_4(\sigma)$ there (by a monotone decomposition, not a point grid); the per-prime inequalities themselves, however, are still verified by angle sampling on $p=2,3,5,7$ only, so the envelope bound, and with it \eqref{eq:Theta-envelope}, remains conditional on them, and a proof of the per-prime inequalities is the remaining formal step. Uncoupled benchmarks at $K=7,8$ give $1.0326202$, indicating a window $\lesssim10^{-6}$, but the $e_K$ sign for $K\ge5$ is not certified ($K=5$ even loses: $e_5(1)>0$ forces a double loss at the Liouville point $n=1$).
 \end{remark}
 
 \subsubsection{Abscissae of convergence of $-\zst'/\zst$}\label{sss:abscissae}
@@ -1027,6 +1027,7 @@ where $\Omega(2^km)=k+\Omega(m)$ and $v_2(2^km)=k$ were used. The terms with $k\
 \begin{equation}\label{eq:M2-value}
   M_2(1)<0.0217,\qquad\qquad pM_p(1)<0.086\ \text{for all }p\ge3 .
 \end{equation}
+(The numerical bounds in \eqref{eq:M2-value}, as well as the intermediate constants $U_B<0.987$ and $T_B<0.066$ above, are floating-point checks reported by \texttt{numerics/ch2\_theta\_step5.py}; they are not interval-certified.)
 
 \emph{Step 6: conclusion.} Let $\chi\ne\chi^{\mathrm L}$. Then $x_p>0$ for some $p$, and by \eqref{eq:gain-loss}, \eqref{eq:M2-value} and $M_p(\sigma)\le r_p\,pM_p(1)$,
 \[
@@ -1049,7 +1050,7 @@ If now $\rho$ is a zero of $\zst$ with $\ReE\rho>\sigma_0$, then $0=|\zst(\rho)|
 \end{proof}
 
 \begin{remark}[Consequences]\label{rem:Theta-consequences}
-By Theorem~\ref{thm:Theta-exact} the $\Omega_\pm$ oscillation of Theorem~\ref{thm:omega} holds at every exponent $b<\sigma_0$, and the entire reduction $f(s) = (1-s)\zst(s)/\Gamma(s)$ is \emph{not} in the Laguerre--P\'olya class (its Hadamard product splits into two factors, $f(s) = -\tfrac{1}{12}e^{(-12c_{\zst,0}-1+\gamma)s}\Pi_{\mathrm{real}}(s)\Pi_{\mathrm{complex}}(s)$). The theorem does not say that the zeros with real parts near $\sigma_0$ lie on the line $\ReE s=\sigma_0$; what is proved about their position is $\sigma_0-r_0<\ReE\rho\le\sigma_0$ for the Bohr zeros of Theorem~\ref{thm:bohr-zeros}, and nothing is proved about their ordinates beyond the counting law \eqref{eq:bohr-count}. The numerical envelope of Remark~\ref{rem:Theta-sharp} ($\Theta_*<1.0326343$) is consistent with $\Theta_*=\sigma_0=1.0326194784\ldots$.
+By Theorem~\ref{thm:Theta-exact} the $\Omega_\pm$ oscillation of Theorem~\ref{thm:omega} holds at every exponent $b<\sigma_0$, and the entire reduction $f(s) = (1-s)\zst(s)/\Gamma(s)$ is \emph{not} in the Laguerre--P\'olya class (its Hadamard product splits into two factors, $f(s) = -\tfrac{1}{12}e^{(-12c_{\zst,0}-1+\gamma)s}\Pi_{\mathrm{real}}(s)\Pi_{\mathrm{complex}}(s)$). The theorem does not say that the zeros with real parts near $\sigma_0$ lie on the line $\ReE s=\sigma_0$; what is proved about their position is $\sigma_0-r_0<\ReE\rho\le\sigma_0$ for the Bohr zeros of Theorem~\ref{thm:bohr-zeros}, and nothing is proved about their ordinates beyond the counting law \eqref{eq:bohr-count}. The numerical envelope of Remark~\ref{rem:Theta-sharp} ($\Theta_*<1.0326344$) is consistent with $\Theta_*=\sigma_0=1.0326194784\ldots$.
 \end{remark}
 
 \subsubsection{A Bose--Stirling floor on $R(\tfrac12\pm it)$}\label{sss:R-floor}
@@ -1208,7 +1209,7 @@ Let $\Phi_{\mathrm{S}}(t) := F_H(2\pi i t)/\pi^2 = \sum_{n=1}^{\infty} a_n e^{-2
 \begin{equation}\label{eq:solenoid-inf}
   \inf_{t\in\R}\bigl|\Phi_{\mathrm{S}}(t)\bigr| = 0,
 \end{equation}
-and more precisely, with the explicit rational $x_0 := 0.881072985637164 = 220268246409291/(2.5\cdot10^{14})$ and an explicit integer $k_0$,
+and more precisely, with the explicit rational $x_0 := 0.881072985637164 = 220268246409291/(2.5\cdot10^{14})$ and an explicit integer $k_0$ (defined in the proof of the supplementary note \texttt{supplementary/\allowbreak defect/}),
 \begin{equation}\label{eq:solenoid-disk}
   \overline{D(0,r_{\mathrm{cert}})} \subseteq \widehat{P}(S) = \overline{\Phi_{\mathrm{S}}(\R)}, \qquad r_{\mathrm{cert}} \ge \frac{0.00379626716}{\sqrt{2\pi}} > 0.0015144914 > 0 .
 \end{equation}
@@ -1223,8 +1224,9 @@ The classical representations of $\zeta(s)$ and their counterparts for $\zst(s)$
 \begin{theorem}[Oscillations of $\psi_a-x$ and of $Q_\Pi$ without an explicit formula]\label{thm:omega}
 Let $\Theta_*$ be the zero abscissa of $\zst$ (so $\Theta_*>1$ by Theorem~\ref{thm:bohr-zeros}). For every $1<b<\Theta_*$,
 \[
-  \psi_a(x)-x=\Omega_\pm(x^b) \qquad\text{and}\qquad Q_\Pi(x)=\Omega_\pm(x^b).
+  \psi_a(x)-x=\Omega_\pm(x^b) \qquad\text{and}\qquad Q_\Pi(x)=\Omega_\pm(x^b),
 \]
+where $Q_\Pi := \Pi_a-\Pi$, with $\Pi_a(x)=\sum_{2\le n\le x}\Lambda_a(n)/\log n$ and $\Pi(x)=\sum_{p^k\le x}1/k$.
 \end{theorem}
 The proof is given in the supplementary note \texttt{supplementary/analogs/} (\texttt{analogs\_star.tex}) and is not reproduced here.
 

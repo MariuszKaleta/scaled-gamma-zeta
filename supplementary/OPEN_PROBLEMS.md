@@ -75,8 +75,7 @@ $\ReE\rho > 1$ satisfies $\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ with $r_0 < 1.
 
 ### 6. Results stated with a missing step
 
-11. Lemma 2.14(iv), Proposition 1.28(51) and Theorem 2.53 of the monograph are stated with the status of their proofs
-    at the place where they occur; the missing steps are marked there and remain to be supplied.
+11. Where the monograph states a result with the status of its proof (certificate, conditional or numerical observation), the details are marked at the place where the result occurs and remain to be supplied where applicable; see in particular Lemma~\ref{lem:remainder}(iv), Theorem~\ref{thm:Cnbose} and the status remarks in Chapter~2.
 12. In the note `padic`, the four-family incidence census runs through $p \le 523$ with the Choi predicate verified
     through $K = 300$ only (the run to $K = 360$ is incomplete); the remaining census counts of its table are
     exact finite computations not reproduced by the verification script. Map: **P44**.
@@ -188,7 +187,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 | P17 | Real zeros of $\zeta_{\Gamma^*,\alpha}$: law $3/2\,T+O(1)$ and spacing formula for $\alpha\ne1$ | E | G | proved for $\alpha=1$; nothing for $\alpha\ne1$; `rem:residue-signs`: the signs of $d_j(\alpha)$ change at $\alpha=\sqrt{144/5}$ | `[SC-4]`; `ch2:thm:zst-realzeros`; `rem:residue-signs` |
 | P18 | Star-Stieltjes constants and first-order deformation $\partial_\alpha\zeta_{\Gamma^*,\alpha}$ at $\alpha=0$ | T | G | defined, unresolved | `[SC-5]` |
 | P19 | Does $\zeta_\Gamma^*$ or $\zeta_{\Gamma^*,\alpha}$ have any functional equation or partial symmetry? | T | DO | absence of a classical functional equation is proved; partial symmetries unknown | `ch2` §2.1 ("absence of a functional equation") |
-| P20 | Hurwitz variant $\zeta_\Gamma^*(s,a)$: zeros, residues, monotonicity in $a$, universality | T | G | the note defines the function; zero and universality questions are not answered | `supplementary/hurwitz/` |
+| P20 | Hurwitz variant $\zeta_\Gamma^*(s,a)$: zeros, monotonicity in $a$, universality | T | G | residues and the full Laurent pole ladder are proved (`thm:hurst-ladder(i)`, `cor:hurst-pole-ladder`); zero, monotonicity and universality questions are not answered | `supplementary/hurwitz/` |
 | P21 | Vanishing poles when $d_j(\alpha)=0$ (e.g. $\alpha=\sqrt{144/5}$) — structure of the continuation | T | G | `thm:zst-alpha-J`(i): the pole at $s=1-j$ is removable when $d_j(\alpha)=0$; `rem:residue-signs`: the sign pattern of the residues changes at $\alpha=\sqrt{144/5}$; what replaces the pole there (values, zeros, factorization) is open | `scaled_star.tex` `lem:dj-alpha`, `thm:zst-alpha-J`, `rem:residue-signs` |
 | P22 | Möbius/totient-star twists, star-eta, star-theta: zeros and values | T | AK | the Liouville twist has a certified zero $\sigma_0$; the other twists have no analogous theory | `ch2:prop:Flambda-zero`; `[OP-1]` |
 | P54 | Complex-$\alpha$ structure of $\zeta_{\Gamma^*,\alpha}$: zeros, poles and zero-free planes as functions of complex $\alpha$; zeros of the entire function $\alpha\mapsto F_{\mathrm L,\alpha}(1)$ | T | G | the note defines $\alpha\in\mathbb C$ but studies real $\alpha$; complex $\alpha$ is white spot 1 in §8.6 | `[SC-1]`; `scaled_star.tex` `prop:FL-small-alpha`; §8.6 |

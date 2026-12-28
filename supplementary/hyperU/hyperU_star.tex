@@ -24,12 +24,12 @@ the proof of Lemma~\ref{lem:ell-laplace}), it becomes the single convergent inte
 \end{equation}
 with integrand $\sim z^{3/2}(\log (1/u))^{-3/2}$ as $u\to0^+$ and $\sim z^{3/2}u^{-3/2}$ as
 $u\to\infty$. Sanity check: $\ReE J(1) = 0.750292313081\ldots$, so that \eqref{eq:hyperU-Ye-note}
-reproduces $\Ye(1) = e/\sqrt{2\pi}$ of \eqref{eq:gstar}.
+reproduces $\Ye(1) = e/\sqrt{2\pi}$ of \eqref{eq:Y-exact}.
 \end{theorem}
 
 \begin{proof}
 The derivation proceeds in five steps from the uncrossed Bose representation \eqref{eq:bose-Ye}
-evaluated at $s = 1/z$, where $\Ye(z) = \gstar(1/z)$ by \eqref{eq:gstar}.
+evaluated at $s = 1/z$, where $\Ye(z) = \gstar(1/z)$ by \eqref{eq:Y-exact} and the definition of $\Ye$.
 (1)~\emph{Resurgence starting point.} Splitting \eqref{eq:bose-Ye} into its two conjugate Bose
 integrals gives $\Ye(z) = 1 + I_+ + I_-$ with
 \[
@@ -66,7 +66,7 @@ $\varepsilon\in(0,\tfrac14]$, $|f_1^{(\varepsilon)}(t)| \le C\bigl(t^{-1}\mathbf
 with an absolute $C$ (the bound established in the proof of Theorem~\ref{thm:master-DF}), which is integrable
 against $\tfrac{t^{1/2}e^{-\pi t}}{|t-i/z|} \le z\,t^{1/2}e^{-\pi t}$ ($t\le1$) and $\le t^{-1/2}e^{-\pi t}$ ($t\ge1$);
 the pointwise limit is $f_1(t)$ of \eqref{eq:ell-abel} (Lemma~\ref{lem:ell-laplace}). Written as an iterated integral
-with the $x$-integral outside (a formal notation for this limit; by $\mathcal U(1,1,w) = e^{w}E_1(w) = w^{-1}(1-w^{-1}+O(w^{-2}))$ as $w\to\infty$ and $\tfrac{1}{\pi-ix} = \tfrac{i}{x+i\pi}$, the bracket equals $\tfrac{iz}{(x+i\pi)^2}+O_z(|x|^{-3})$, hence decays like $O_z(|x|^{-2})$, in particular $O_z(|x|^{-3/2})$, which makes $\ell$ times it integrable at $+\infty$),
+with the $x$-integral outside (a formal notation for this limit; here the inner bracket is a constant multiple of $\mathcal U(\tfrac32,\tfrac32,(x-i\pi)/z)=O_z(|x|^{-3/2})$ as $|x|\to\infty$, since $\mathcal U(\tfrac32,\tfrac32,w)\sim w^{-3/2}$; this makes $\ell$ times it integrable at $+\infty$),
 \[
   I_+ = -\,\frac{e^{-i\pi/4}}{2\pi i\sqrt{2\pi}}\int_{-\infty}^{\infty}\ell(x)
   \left[\int_0^\infty \frac{t^{1/2}\,e^{-(\pi+ix)t}}{t-i/z}\,\dd t\right]\dd x.
@@ -108,7 +108,7 @@ The derivation parallels the proof of Theorem~\ref{thm:hyperU-Ye}, using its ste
 \]
 For real $z>0$ one has $\gstar(-it) = \overline{\gstar(it)}$, hence $J_- = \overline{J_+}$ and $\Yo(z) - \tfrac23\sqrt{2z/\pi} = 2\,\ReE J_+$.
 (2)~\emph{Bose reflection and Lambert-$W$ injection.} By \eqref{eq:bose-refl}, $e^{-2\pi t}\gstar(it) = \gstar(-it)^{-1}/(e^{2\pi t}-1)$. Taking the complex conjugate of the identity of step (2) in the proof of Theorem~\ref{thm:hyperU-Ye} gives
-$\gstar(-it)^{-1} = -\tfrac{2}{\sqrt{2\pi}}\sinh(\pi t)\,t^{1/2}e^{i\pi/4}f_1(-t)$, where $f_1(-t) := \lim_{\varepsilon\to0^+}\int_{-\infty}^\infty\ell(x)e^{-(\varepsilon-it)x}\dd x = \overline{f_1(t)}$ is the Abel value \eqref{eq:ell-abel} at $-t$. Since $\sinh(\pi t)/(e^{2\pi t}-1) = \tfrac12e^{-\pi t}$, $(\mp i)e^{\pm i\pi/4}(-2)e^{i\pi/4}\cdot\tfrac12 = -1$, and $(1-itz)^{-1} = i/\bigl(z(t+i/z)\bigr)$,
+$\gstar(-it)^{-1} = -\tfrac{2}{\sqrt{2\pi}}\sinh(\pi t)\,t^{1/2}e^{i\pi/4}f_1(-t)$, where $f_1(-t) := \lim_{\varepsilon\to0^+}\int_{-\infty}^\infty\ell(x)e^{-(\varepsilon-it)x}\dd x = \overline{f_1(t)}$ is the Abel value \eqref{eq:ell-abel} at $-t$. Since $\sinh(\pi t)/(e^{2\pi t}-1) = \tfrac12e^{-\pi t}$, the factor in $J_+$ is $(-i)e^{i\pi/4}(-2)e^{i\pi/4}\cdot\tfrac12 = -1$ (and $J_-$ is its conjugate), and $(1-itz)^{-1} = i/\bigl(z(t+i/z)\bigr)$,
 \[
   J_+ = -\frac{\sqrt z}{2\pi\sqrt{2\pi}}\int_0^{\infty} \frac{t\,f_1(-t)\,e^{-\pi t}}{t + i/z}\,\dd t .
 \]
