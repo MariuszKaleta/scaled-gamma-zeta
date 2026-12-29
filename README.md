@@ -40,7 +40,7 @@ part of an earlier version of the monograph; `scaled/` is a work in progress on 
 
 - `verify/run_core_checks.py` — standalone deterministic verification suite (Python `Fraction` + `mpmath`)
 - `numerics/` — the per-chapter verification scripts cited in the text:
-  - `ch_YeY_productlog.py` — the x-variable ProductLog forms of Y_e and Y, the one-sided Laplace transforms, and the boxed x-variable identities (`eq:YeW`, `eq:YW`), 51 checks
+  - `ch_YeY_productlog.py` — the x-variable ProductLog forms of Y_e and Y, the one-sided Laplace transforms, and the boxed x-variable identities (`eq:YeW`, `eq:YW`), 60 checks
   - `ch_pasted_branchpair.py` — the convergent C-series for the Lambert branch pair and the truncated double half-zeta ladder `D_{K,I}` at z = 1/2, 1, 2 (numerics only; the ladder is Gevrey-1 asymptotic, not exact at fixed truncation)
   - `ch_p5_noaccel.py` — the closed-form 5-adic theorem G₅(m), singleton-cohort census, and the contrast with p = 7
   - `ch_p_adic_ext.py` — the p-adic extension census: greedy form v_p(den E(m)) = q − P_g for p ∈ {7, 11, 13, 17, 19}, fresh drops at p = 23, 29, 31, the carry bound (†) to m = 300, and Channel-B residue classes
@@ -78,7 +78,7 @@ tectonic --keep-logs supplementary/analogs/main_analogs.tex   # likewise prob/, 
 python -u verify/run_core_checks.py
 
 # Per-chapter scripts cited in the text
-python numerics/ch_YeY_productlog.py   # ~1 min: 51 checks
+python numerics/ch_YeY_productlog.py   # ~1 min: 60 checks
 python numerics/ch_p5_noaccel.py      # ~1 s: exhaustive 5-adic census
 python numerics/scaled_family.py      # ~2.5 min: numerical observations of the note supplementary/scaled/
 

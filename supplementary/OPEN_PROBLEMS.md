@@ -20,7 +20,8 @@ The document has two parts:
 
 Let $\sigma_0 = 1.0326194784\ldots$ be the simple real zero of the Liouville surrogate $F_{\mathrm L}$ and
 $\Theta_*$ the zero abscissa of $\zst$; by `thm:Theta-exact`, $\Theta_* = \sigma_0$, and every zero $\rho$ with
-$\ReE\rho > 1$ satisfies $\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ with $r_0 < 1.01\times10^{-7}$.
+$\ReE\rho > 1$ satisfies $\ReE\rho \le \sigma_0$. The Bohr zeros of `thm:bohr-zeros` lie in
+$\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ and accumulate at $\sigma_0$, with $r_0 < 1.01\times10^{-7}$.
 
 1. **Zeros on the line.** Is $m(\sigma) = \min_{\boldsymbol\theta}|\Theta_\sigma(\boldsymbol\theta)| > 0$ exactly for
    $\sigma > \sigma_0$? Equivalently, do the zeros with real parts near $\sigma_0$ lie on $\ReE s = \sigma_0$?
@@ -33,9 +34,9 @@ $\ReE\rho > 1$ satisfies $\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ with $r_0 < 1.
    `thm:psia-residue` hold as an identity with a convergent sum? Neither of the two hypotheses stated there is proved.
    Map: **P25**.
 4. **Certificates for the remaining numerical inputs.** Can (a) the census of the first four gaps
-   (`obs:gap-census`) be replaced by an interval-arithmetic certificate? [(b) the grid check on $|t| \le 3$ in the
-   proof of $E(\tfrac14 + it) \ne 0$ (`thm:E-nonvanishing`) is now certified by
-   `numerics/ch2_E_nonvanishing_cert.py`. Map: **P26**.
+   (`obs:gap-census`) and (b) the four floating-point inequalities $M_2(1)<0.0217$, $pM_p(1)<0.086$, $U_B<0.987$, $T_B<0.066$ in the proof of `thm:Theta-exact` (`numerics/ch2_theta_step5.py`) be replaced by interval-arithmetic certificates? (The grid check on $|t| \le 3$ in the
+   proof of $E(\tfrac14 + it) \ne 0$ (`thm:E-nonvanishing`) is already certified by
+   `numerics/ch2_E_nonvanishing_cert.py`.) Map: **P26**.
 
 ### 2. The Euler--Maclaurin defect $\F$ (monograph, Section 2.5; note `defect`)
 
@@ -75,7 +76,7 @@ $\ReE\rho > 1$ satisfies $\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ with $r_0 < 1.
 
 ### 6. Results stated with a missing step
 
-11. Where the monograph states a result with the status of its proof (certificate, conditional or numerical observation), the details are marked at the place where the result occurs and remain to be supplied where applicable; see in particular Lemma~\ref{lem:remainder}(iv), Theorem~\ref{thm:Cnbose} and the status remarks in Chapter~2.
+11. Where the monograph states a result with the status of its proof (certificate, conditional or numerical observation), the details are marked at the place where the result occurs; the graded inputs are the four floating-point inequalities in `thm:Theta-exact` (`numerics/ch2_theta_step5.py`, not interval-certified), the grid hypothesis (H) in `thm:E-nonvanishing` (interval-certified by `numerics/ch2_E_nonvanishing_cert.py`), and the interval-arithmetic certificates in `prop:Flambda-zero` (`numerics/ch2_sigma0_cert.py`, `numerics/ch2_Fpos_cert.py`); see also the status remarks in Chapter 2.
 12. In the note `padic`, the four-family incidence census runs through $p \le 523$ with the Choi predicate verified
     through $K = 300$ only (the run to $K = 360$ is incomplete); the remaining census counts of its table are
     exact finite computations not reproduced by the verification script. Map: **P44**.
@@ -162,9 +163,9 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 | P02 | ~~Resurgence of $\Gamma^*$: Dingle rule, Berry transition, Howls conjecture~~ — **CLOSED** (folded into P01) | T | — | Howls conjecture verified (J. Phys. A 2022); Berry smoothing rigorously justified (Howls et al. 2025, Thm. 9.1); Stokes phenomenon of $\Gamma^*$ described in alien calculus (Sauzin 2021). Only the full large-order trans-series remains, as P01 | `[Dingle]`; `[Howls2025]`; `[Sauzin]` |
 | P03 | Uniform remainder with explicit constants for Temme's transition expansion | T | DO | the expansion is asymptotic and "does not give an explicit constant"; without it there is no explicit $N_0$ | `[JCAM2002]`; `[DLMF 8.12]`; `prob:prop:yo-constants`, assumption (R) |
 | P04 | Arbitrary-precision numerics for $\Gamma^*$ and $W$ at branch cuts; certified rational approximations | M | DO | AAA approximations reach machine precision without rigorous remainders; SciPy reports possible failures near $-1/e$ | `[Gamma-interp]`; `[Gamma-mp]`; SciPy docs |
-| P05 | Identity `eq:Yo-refix`: contour rotation for $Y_o(-1/s)$ | T | AK | rotation diverges on the connecting arc; explicitly an unproved identity in `ch1:rem:Y-int-Yo` | `ch1:rem:Y-int-Yo` |
-| P06 | Explicit $N_0$ for the zero ladder of $\Upsilon$ in strips $-n-1<\ReE s<-n$ | T | AK | requires the constant in the DLMF 8.12.8 remainder; same gap as P03/P05 | `prob:prop:yo-constants` |
-| P07 | Completeness of the zero set of $\Upsilon$ (C1: $n\ge N_0$; C2: $n<N_0$; C3: $\ReE s\ge-1$) | E | AK | numerically one winding per strip for $n\le100$; no proof; DLMF 8.13 does not cover $Q(a,a-1)$, $a<0$ | `prob:thm:yo-zeros` |
+| P05 | ~~Identity `eq:Yo-refix`: contour rotation for $Y_o(-1/s)$~~ — **SOLVED** (proved by `prop:Yo-refix`; rotation explicitly ruled out) | T | — | `ch1:prop:Yo-refix` proves `eq:Yo-refix` for every $s>0$ by identifying the two lips; `ch1:rem:Y-int-Yo` records explicitly that no contour rotation or closing arc exists | `ch1:prop:Yo-refix`; `ch1:rem:Y-int-Yo` |
+| P06 | Explicit $N_0$ for the zero ladder of $\Upsilon$ in strips $-n-1<\ReE s<-n$ | T | AK | requires the constant in the DLMF 8.12.8 remainder; same gap as P03 | `prob:prop:yo-constants` |
+| P07 | Completeness of the zero set of $\Upsilon$ (C1: $n\ge N_0$; C2: $n<N_0$; C3: $\ReE s\ge-1$) | E | AK | numerically one winding per strip for $n\le3000$; no proof; under (R), `prob:prop:yo-constants` settles C1 for $n\ge N_0$, leaving C2 and C3; DLMF 8.13 does not cover $Q(a,a-1)$, $a<0$ | `prob:thm:yo-zeros`; `prob:prop:yo-constants` |
 | P08 | Higher-order Robbins-type inequalities for $\Gamma^*$ and complex arguments | T | DO | sharp constants for successive orders are not established; extension to $z\in\mathbb C$ has no consensus | `[DLMF 5.11]`; `ch2:prop:R-floor` |
 
 #### B. Gamma spacing ladder
@@ -222,7 +223,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 | ID | Problem | Type | Maturity | Why open / status | Source |
 |---|---|---|---|---|---|
 | P37 | Trans-series purity of $\operatorname{Log}\F$: input H3 | T | AK | proof sketch with H1–H5; H3 not carried out | `[OP-5]`; `ch2:conj:purity-F` |
-| P38 | Zero law of the defect $z_n$ on the real axis | T | AK | numerical proof only for $n\le12$ | `ch2:conj:purity-F` |
+| P38 | Zero law of the defect $z_n$ on the real axis | T | AK | numerical evidence only for $n\le12$ | `ch2:conj:purity-F` |
 | P39 | Role and optimality of the hypothesis $\sum_k\lvert c_k\rvert/k<\infty$ in the operator $D[F]$ | T | AK | the hypothesis is imposed in `ch1:thm:master-DF`; weakening it is open | `ch1:thm:master-DF` |
 | P40 | Extensions of the solenoid theorem to other tree measures | T | G | the theorem concerns one specific measure | `ch2:thm:solenoid` |
 
@@ -258,7 +259,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 ### 8.4 Relations between problems
 
 - P06 is a subproblem of P07; P06 depends on P03 (explicit $N_0$ needs the explicit uniform remainder constant).
-- P05, P03, P06 and P33 share the same barrier: uniform remainders / contour rotation.
+- P03, P06 and P33 share the same barrier: uniform remainders for the incomplete-gamma expansions.
 - P02 was to depend on P01; after P02 was closed, the only remaining part is P01.
 - P12 depends on P03 and P11; P13 is a subproblem of P09; P10 partially addresses P09 through the exact identity.
 - P15 depends on P14; P16 partially addresses P15; P22 is a subproblem of P14; P46 partially addresses P14.
@@ -293,7 +294,7 @@ Scoring used in the map: $\text{score}=\text{impact}\cdot0.35+\text{feasibility}
 The ordering reflects the map's assessment: positions 1–5 form the coherent greenfield block
 $\zeta_{\Gamma^*,\alpha}$ with ready infrastructure ($d_j(\alpha)$, pole ladder, `prop:alpha-free`);
 positions 6–8 are the core zero theory of $\zeta_\Gamma^*$ (empirical support exists, proofs do not);
-positions 9–14 expand the probabilistic bridge and arithmetic.
+positions 9–14 cover the probabilistic bridge (P36, P07, P32), arithmetic (P41), the convergence hypotheses of the residue form for $\psi_a$ (P25), and trans-series purity of the defect (P37).
 
 ### 8.6 White spots (potential greenfield directions)
 
@@ -306,6 +307,7 @@ positions 9–14 expand the probabilistic bridge and arithmetic.
 ### 8.7 Closed items and status notes
 
 - **P29** is solved: the Lindelöf exponent of $\zeta_\Gamma^*$ equals that of $\zeta$ ($\mu^*=\mu$ for all $\sigma$), see `supplementary/analogs/analogs_star.tex`, `prop:growth-lindelof-moments`.
+- **P05** is solved: the identity `eq:Yo-refix` is proved for every $s>0$ in `ch1:prop:Yo-refix` by identifying the two lips of the branch cut; the contour rotation is explicitly ruled out in `ch1:rem:Y-int-Yo` (the two half-plane integrals diverge and no closing arc exists).
 - **P02** is closed: the Howls conjecture was verified (J. Phys. A 2022) and Berry smoothing was rigorously justified (Howls et al. 2025); the remaining large-order question is P01.
 - **P31** is solved: $\varrho\notin\mathrm{PF}_\infty$ follows from `thm:bohr-zeros` (modulo the interval-arithmetic certificate of `prop:Flambda-zero`), see `ch3_prob.tex` and `prob:rem:rho-not-PFinf`; the independent reproduction of the certificate remains P47.
 - **P28** is open with a precise formulation and justification in `rem:growth-universality`; after P29 the obstruction is the absent Euler product.

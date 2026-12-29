@@ -2,7 +2,7 @@
 \section{Hypergeometric-$\mathcal{U}$ representations of $\Ye$ and $\Yo$}
 \label{sec:hyperU}
 
-The last representations of the family express both components through Tricomi's function $\mathcal{U}$. They are placed after the double-integral operator because their proofs use the Abel--Fubini scheme and the uniform bound on $f_1^{(\varepsilon)}$ established in the proof of Theorem~\ref{thm:master-DF} (Lemma~\ref{lem:ell-laplace}), in addition to the uncrossed Bose representation \eqref{eq:bose-Ye}, the branch-sum kernel \eqref{eq:Yo-branchsum}, and the Stieltjes representation of Theorem~\ref{thm:bernstein}.
+The last representations of the family express both components through Tricomi's function $\mathcal{U}$. They are placed after the double-integral operator because their proofs use the Abel--Fubini scheme with damping and the uniform bound on $f_1^{(\varepsilon)}$ established in the proof of Theorem~\ref{thm:master-DF} (Lemma~\ref{lem:ell-laplace}), in addition to the uncrossed Bose representation \eqref{eq:bose-Ye}, the crossed Bose representation \eqref{eq:Yo-bose} (whose proof uses the Stieltjes representation of Theorem~\ref{thm:bernstein}), and the Bose reflection \eqref{eq:bose-refl}.
 \begin{theorem}[Hypergeometric-$\mathcal{U}$ representation of $\Ye$]\label{thm:hyperU-Ye}
 For real $z>0$,
 \begin{equation}\label{eq:hyperU-Ye-note}
@@ -22,7 +22,7 @@ the proof of Lemma~\ref{lem:ell-laplace}), it becomes the single convergent inte
 \begin{equation}\label{eq:hyperU-Ye-uform}
   J(z) = \int_0^\infty \mathcal{U}\!\left(\tfrac32,\tfrac32,\frac{1+u+\log u-i\pi}{z}\right)\dd u,
 \end{equation}
-with integrand $\sim z^{3/2}(\log (1/u))^{-3/2}$ as $u\to0^+$ and $\sim z^{3/2}u^{-3/2}$ as
+with integrand $\sim -i\,z^{3/2}(\log (1/u))^{-3/2}$ as $u\to0^+$ and $\sim z^{3/2}u^{-3/2}$ as
 $u\to\infty$. Sanity check: $\ReE J(1) = 0.750292313081\ldots$, so that \eqref{eq:hyperU-Ye-note}
 reproduces $\Ye(1) = e/\sqrt{2\pi}$ of \eqref{eq:Y-exact}.
 \end{theorem}

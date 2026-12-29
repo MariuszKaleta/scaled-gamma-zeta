@@ -165,10 +165,16 @@ and
 \end{equation}
 so that, using $\psi(a)=-\frac1a-\gamma+O(a)$,
 \[
-  \gamma_0^*(a)=-\psi(a)-\frac1a+\sqrt{2\pi}\,a^{a-1/2}\bigl(1+O(a)\bigr)+O(1)
-  =\sqrt{2\pi}\,a^{-1/2}\bigl(1+O(a\log a)\bigr)+O(1)\to+\infty\qquad(a\to0^+),
+\begin{aligned}
+  \gamma_0^*(a)&=-\psi(a)-\frac1a+\sqrt{2\pi}\,a^{a-1/2}\bigl(1+O(a)\bigr)+O(1)\\
+  &=\sqrt{2\pi}\,a^{-1/2}\bigl(1+O(a\log a)\bigr)+O(1)\to+\infty\qquad(a\to0^+),
+\end{aligned}
 \]
-and $\gamma_1^*(a)=\gamma_1(a)-\frac{\log a}{a}+\sqrt{2\pi}\,a^{a-1/2}\log a\,\bigl(1+O(a)\bigr)+O(1)$; numerically $\gamma_0^*(10^{-2})=24.2671\ldots$ and $\gamma_0^*(10^{-3})=79.1326\ldots$, so $\gamma_0^*$ grows without bound. In particular $F(a)$ contains $-1/a$, cancelling the $+1/a$ of $-\psi(a)$; hence $\gamma_0^*(a)\sim\sqrt{2\pi}\,a^{-1/2}$.
+and
+\[
+\gamma_1^*(a)=\gamma_1(a)-\frac{\log a}{a}+\sqrt{2\pi}\,a^{a-1/2}\log a\,\bigl(1+O(a)\bigr)+O(1);
+\]
+numerically $\gamma_0^*(10^{-2})=24.2671\ldots$ and $\gamma_0^*(10^{-3})=79.1326\ldots$, so $\gamma_0^*$ grows without bound. In particular $F(a)$ contains $-1/a$, cancelling the $+1/a$ of $-\psi(a)$; hence $\gamma_0^*(a)\sim\sqrt{2\pi}\,a^{-1/2}$.
 \item (Large $a$.) With $L:=\log a$,
 \begin{equation}\label{eq:hurst-delta-asym}
   \Delta(a)=-\frac{L^2}{24}+\frac{11L-1}{288a}+O\!\Bigl(\frac{L^2}{a^2}\Bigr)\qquad(a\to\infty).
@@ -193,7 +199,7 @@ where $(s)_m$ is the Pochhammer symbol,
 \[
   R_N(s,a)=-\frac{(s)_{2N+1}}{(2N+1)!}\int_0^{\infty}\widetilde B_{2N+1}(x)\,(x+a)^{-s-2N-1}\,\dd x,
 \]
-and $\widetilde B_m(x)=B_m(x-\lfloor x\rfloor)$ is the periodic Bernoulli function. Indeed, for $\ReE s>1$ this is the Euler--Maclaurin formula of order $N$ applied to $f(x)=(x+a)^{-s}$ on $[0,\infty)$, using $f^{(2k-1)}(0)=-(s)_{2k-1}a^{-s-2k+1}$ \cite[25.11.43]{DLMF}; since $\widetilde B_{2N+1}$ is bounded and has zero mean on every interval $[n,n+1]$, the integral converges for $\ReE s>-2N$ and defines a holomorphic function of $s$ there (integration by parts), so both sides of \eqref{eq:hurst-EM} are meromorphic on $\ReE s>-2N$ and the identity extends by the identity theorem. Moreover, for $|s-1|\le1$ and $\ReE s>-2N$,
+and $\widetilde B_m(x)=B_m(x-\lfloor x\rfloor)$ is the periodic Bernoulli function. Indeed, for $\ReE s>1$ this is the Euler--Maclaurin formula of order $N$ applied to $f(x)=(x+a)^{-s}$ on $[0,\infty)$, using $f^{(2k-1)}(0)=-(s)_{2k-1}a^{-s-2k+1}$ \cite[25.11.43]{DLMF}; since $\widetilde B_{2N+1}$ is bounded and has zero mean on every interval $[n,n+1]$, the integral converges for $\ReE s>-2N$ and defines a holomorphic function of $s$ there (integration by parts), so both sides of \eqref{eq:hurst-EM} are meromorphic on $\ReE s>-2N$ and the identity extends by the identity theorem. Moreover, for $|s-1|\le2$ and $\ReE s>-2N$,
 \begin{equation}\label{eq:hurst-EM-rem}
   |R_N(s,a)|\le C_N\,(1+|s|)^{2N+1}a^{-\ReE s-2N},
 \end{equation}
@@ -212,7 +218,7 @@ By \eqref{eq:hurst-EM-rem} with $N=2$, $|R_2(s,a)|\le C(1+|s|)^5a^{-\ReE s-4}\le
   \frac{\gamma_1(a)}{12}=-\frac{L^2}{24}+\frac{L}{24a}+\frac{L-1}{144a^2}+O\!\Bigl(\frac{L}{a^4}\Bigr).
 \end{equation}
 
-\emph{The remainder sum.} By the Stirling expansion of $w$ with remainder \cite[\S5.11]{DLMF}, $e_1(x)=\frac1{288x^2}+O(x^{-3})$ for $x\ge1$. Hence, by \eqref{eq:hurst-EM} at $s=2$ and $s=3$ ($\ReE s>0>-2$ for $N=2$, and $|s-1|\le2$),
+\emph{The remainder sum.} By the Stirling expansion of $w$ with remainder \cite[\S5.11]{DLMF}, $e_1(x)=\frac1{288x^2}+O(x^{-3})$ for $x\ge1$. Hence, by \eqref{eq:hurst-EM} at $s=2$ and $s=3$ ($\ReE s>0>-4$ for $N=2$, and $|s-1|\le2$),
 \[
   \zeta(2,a)=\frac1{2a^2}+\frac1a+\frac1{6a^3}+O(a^{-5}),\qquad
   \zeta(3,a)=\frac1{2a^3}+\frac1{2a^2}+\frac1{4a^4}+O(a^{-6}),
@@ -267,7 +273,7 @@ where $\eta(s,a)$ is entire (the residues $1$ of the two Hurwitz zeta functions 
 \end{proposition}
 
 \begin{proof}
-The first step of the proof of Proposition~\ref{prop:star-eta} applies verbatim: the remainder series in \eqref{eq:hurst-eta-J} has terms $O(k^{-\ReE s-J-1})$ and converges absolutely for $\ReE s>-J$, while $\eta(s,a)$ is entire, so \eqref{eq:hurst-eta-J} holds on $\ReE s>0$ by rearrangement and defines the continuation on $\ReE s>-J$, $J$ being arbitrary. For \eqref{eq:hurst-eta-hasse}, Euler's transformation of alternating series at $z=1$, $\sum_{m\ge1}(-1)^{m-1}f(m)=\sum_{n\ge0}2^{-n-1}\Delta^nf(1)$ with $\Delta^nf(1)=\sum_{k\le n}(-1)^k\binom nk f(k+1)$, is applied to $f(x)=(x-1+a)^{-s}w(x-1+a)$ (so that $\sum_{m\ge1}(-1)^{m-1}f(m)=\sum_{m\ge1}(-1)^{m-1}(m-1+a)^{-s}w(m-1+a)=\eta_*(s,a)$ on $\ReE s>0$, and $\Delta^nf(1)=\sum_{k\le n}(-1)^k\binom nk f(k+1)=g_n(s,a)$); this function is holomorphic on $\C\setminus(-\infty,1-a]$; fix $c\in(0,1)$ with $c>1-a$ (possible since $a>\tfrac12$), and set $\varepsilon:=c-1+a>0$; then $1-a<c<1$. By Stirling's formula, $w(x-1+a)$ is bounded on $\ReE x\ge c$ (where $\ReE(x-1+a)\ge\varepsilon>0$), and $|f(x)|\le C_S(1+|x|)^{2S}$ for $|s|\le S$ and $\ReE x\ge c$. The N\"orlund--Rice estimate of the proof of Proposition~\ref{prop:star-eta} then goes through unchanged, with the left side of the rectangle moved to $\ReE x=c$ (on which $\ReE(x-1+a)\ge\varepsilon>0$, so that $w(x-1+a)$ is bounded, while $c<1$, so that $1,\dots,n+1$ are still enclosed; the product estimate applies with $0<c<1$); it yields $|g_n(s,a)|=|\Delta^nf(1)|\le C_Sn^{C_S}$, so the series \eqref{eq:hurst-eta-hasse} converges absolutely and locally uniformly on $\C$ and agrees with $\eta_*(s,a)$ on $\ReE s>0$ by Abel's theorem, hence everywhere.
+The first step of the proof of Proposition~\ref{prop:star-eta} applies verbatim: the remainder series in \eqref{eq:hurst-eta-J} has terms $O(k^{-\ReE s-J-1})$ and converges absolutely for $\ReE s>-J$, while $\eta(s,a)$ is entire, so \eqref{eq:hurst-eta-J} holds on $\ReE s>0$ by rearrangement and defines the continuation on $\ReE s>-J$, $J$ being arbitrary. For \eqref{eq:hurst-eta-hasse}, Euler's transformation of alternating series at $z=1$, $\sum_{m\ge1}(-1)^{m-1}f(m)=\sum_{n\ge0}2^{-n-1}\Delta^nf(1)$ with $\Delta^nf(1)=\sum_{k\le n}(-1)^k\binom nk f(k+1)$, is applied to $f(x)=(x-1+a)^{-s}w(x-1+a)$ (so that $\sum_{m\ge1}(-1)^{m-1}f(m)=\sum_{m\ge1}(-1)^{m-1}(m-1+a)^{-s}w(m-1+a)=\eta_*(s,a)$ on $\ReE s>0$, and $\Delta^nf(1)=\sum_{k\le n}(-1)^k\binom nk f(k+1)=g_n(s,a)$); this function is holomorphic on $\C\setminus(-\infty,1-a]$; fix $c\in(0,1)$ with $c>1-a$ (possible for every $a>0$, since $\max\{0,1-a\}<1$), and set $\varepsilon:=c-1+a>0$; then $1-a<c<1$. By Stirling's formula, $w(x-1+a)$ is bounded on $\ReE x\ge c$ (where $\ReE(x-1+a)\ge\varepsilon>0$), and $|f(x)|\le C_S(1+|x|)^{2S}$ for $|s|\le S$ and $\ReE x\ge c$. The N\"orlund--Rice estimate of the proof of Proposition~\ref{prop:star-eta} then goes through unchanged, with the left side of the rectangle moved to $\ReE x=c$ (on which $\ReE(x-1+a)\ge\varepsilon>0$, so that $w(x-1+a)$ is bounded, while $c<1$, so that $1,\dots,n+1$ are still enclosed; the product estimate applies with $0<c<1$); it yields $|g_n(s,a)|=|\Delta^nf(1)|\le C_Sn^{C_S}$, so the series \eqref{eq:hurst-eta-hasse} converges absolutely and locally uniformly on $\C$ and agrees with $\eta_*(s,a)$ on $\ReE s>0$ by Abel's theorem, hence everywhere.
 \end{proof}
 
 \begin{remark}[No duplication formula]\label{rem:hurst-duplication}

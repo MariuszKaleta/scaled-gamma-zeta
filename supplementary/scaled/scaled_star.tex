@@ -105,7 +105,7 @@ For every $\alpha\in\C$ the limit $F_{\mathrm L,\alpha}(1):=\lim_{\sigma\to1^+}F
 \begin{equation}\label{eq:FL-alpha-1}
   F_{\mathrm L,\alpha}(1)=\sum_{n\ge1}\frac{\lambda_{\mathrm L}(n)}{n}\bigl(e^{-\alpha\vartheta_n}-1\bigr)
 \end{equation}
-with absolute convergence; so $F_{\mathrm L,\alpha}(1)$ is an entire function of $\alpha$ with $F_{\mathrm L,0}(1)=0$. For real $\alpha$,
+with absolute convergence; so $F_{\mathrm L,\alpha}(1)$ is an entire function of $\alpha$ with $F_{\mathrm L,0}(1)=0$. For real $\alpha\ge0$,
 \begin{equation}\label{eq:FL-small-alpha}
   F_{\mathrm L,\alpha}(1)\;\le\;-\Bigl(\frac{\pi^{2}}{180}-\frac{\zeta(3)}{144}\Bigr)\alpha+\frac{\zeta(3)}{288}\,\alpha^{2},
 \end{equation}
@@ -134,7 +134,7 @@ $\sum_{n\ge1}\lambda_{\mathrm L}(n)/n^{2}=\zeta(4)/\zeta(2)=\pi^{2}/15$, hence
 \]
 Therefore $\partial_\alpha F_{\mathrm L,\alpha}(1)|_{\alpha=0}\le-(\pi^{2}/180-\zeta(3)/144)=-0.04648\ldots$, and
 $\bigl|\partial_\alpha^{2}F_{\mathrm L,\alpha}(1)\bigr|\le\sum_n\vartheta_n^{2}/n\le\zeta(3)/144$ for $\alpha\ge0$.
-Taylor's formula with integral remainder gives \eqref{eq:FL-small-alpha}, whose right-hand side is negative on the stated range.
+Taylor's formula with integral remainder on $[0,\alpha]$ (for $\alpha\ge0$) gives \eqref{eq:FL-small-alpha}, whose right-hand side is negative on the stated range.
 \end{proof}
 
 \subsection{The pole ladder: the coefficients \texorpdfstring{$d_j(\alpha)$}{dj(alpha)}}\label{sec:scaled-ladder}
@@ -225,7 +225,7 @@ and $|u(x)|\le\tfrac1{6x}$ for $x\ge x_0$. For $x\ge x_0$,
   \gstar(x)^{-\alpha}=(1+u(x))^{\alpha}=\sum_{k\ge0}\binom{\alpha}{k}u(x)^{k},
 \end{equation}
 the binomial series converging absolutely for $|u|<1$ (it terminates for $\alpha\in\N_0$). Since
-$\binom{\alpha}{k}=(-1)^k\alpha(1-\alpha)\cdots(k-1-\alpha)/k!$ grows at most polynomially in $k$, there are $C_\alpha>0$,
+$\binom{\alpha}{k}=\alpha(\alpha-1)\cdots(\alpha-k+1)/k!$ grows at most polynomially in $k$, there are $C_\alpha>0$,
 $M=M(\alpha)\ge0$ and $k_1(\alpha)$ with $|\binom{\alpha}{k}|\le C_\alpha k^M$ for $k\ge k_1(\alpha)$. Choose
 $K\ge\max\{k_1(\alpha),J+1\}$ with $C_\alpha\sum_{k\ge K}k^M6^{-k}\le1$. For $x\ge\max\{x_0,1\}$ the tail of \eqref{eq:binomial-alpha} is then bounded by
 \[
@@ -281,12 +281,10 @@ $0<\alpha<11.1369\ldots$, none of these questions is answered in this note.
 \begin{enumerate}[label=\arabic*.]
 \item \emph{Bohr zeros of $\zstalpha$.} The Liouville surrogate
 $F_{\mathrm L}(\sigma)=\sum_{n\ge1}\lambda_{\mathrm L}(n)n^{-\sigma}/\gstar(n)$ of the monograph
-(Proposition~\ref{prop:Flambda-zero}) is the member $\alpha=1$ of the family $F_{\mathrm L,\alpha}$ of \eqref{eq:FL-alpha}. By
-Proposition~\ref{prop:FL-small-alpha} this question is settled for $0<\alpha<11.1369\ldots$. For which $\alpha$ is
+(Proposition~\ref{prop:Flambda-zero}) is the member $\alpha=1$ of the family $F_{\mathrm L,\alpha}$ of \eqref{eq:FL-alpha}. Proposition~\ref{prop:FL-small-alpha} settles only the Liouville sign input $F_{\mathrm L,\alpha}(1)<0$ on $0<\alpha<11.1369\ldots$; the Bohr zeros and the zero abscissa of $\zstalpha$ remain open. For which $\alpha$ is
 $F_{\mathrm L,\alpha}(1)<0$, and does the route of the monograph from Proposition~\ref{prop:Flambda-zero} through
-Proposition~\ref{prop:abscissae} to Theorem~\ref{thm:bohr-zeros} (zeros of $\zst$ with $\ReE s>1$) carry over to every
-such $\alpha$? Is it so for every $\alpha>0$? For those $\alpha$, what is the zero abscissa $\Theta_{*,\alpha}$ of
-$\zstalpha$, and does the counterpart of Theorem~\ref{thm:Theta-exact} hold?
+Theorem~\ref{thm:bohr-zeros} (zeros of $\zst$ with $\ReE s>1$) to Theorem~\ref{thm:Theta-exact}, with
+Proposition~\ref{prop:abscissae} as companion statement, carry over to every such $\alpha$? Is it so for every $\alpha>0$? For those $\alpha$, what is the zero abscissa $\Theta_{*,\alpha}$ of $\zstalpha$?
 \item \emph{The functions $\sigma_0(\alpha)$ and $\Theta_{*,\alpha}$.} Where they are defined: continuity, monotonicity
 and analyticity in $\alpha$; the asymptotics as $\alpha\to0^+$ (do the zeros with $\ReE s>1$ escape to infinity as
 $\alpha\to0^+$, as Proposition~\ref{prop:alpha-free} suggests?) and as $\alpha\to\infty$.
@@ -299,10 +297,7 @@ $\alpha\ne1$, and does the density $3/2$ depend on $\alpha$?
 Abel--Plana-type remainder; the Stieltjes constants of $\zstalpha$ (the Laurent coefficients at $s=1$, in the
 normalization of the monograph); the counterpart of the first-order deformation
 $\partial_\alpha\zstalpha|_{\alpha=0}=-\sum_{n\ge1}\vartheta_n n^{-s}$.
-\item \emph{Numerics.} A script in \texttt{numerics/} computing the weights $w_n(\alpha)$, the coefficients $d_j(\alpha)$
-and $\zstalpha(s)$ through \eqref{eq:zst-alpha-J} (with $J>-\ReE s$), with reference values; an interval-arithmetic
-certificate of the sign of $F_{\mathrm L,\alpha}(1)$ for $\alpha\ge11.1369\ldots$ (Proposition~\ref{prop:FL-small-alpha}
-covers $0<\alpha<11.1369\ldots$).
+\item \emph{Numerics.} The script \texttt{numerics/scaled\_family.py} and its report in Section~\ref{sec:scaled-numerics} already provide the weights $w_n(\alpha)$, the coefficients $d_j(\alpha)$ and reference values of $\zstalpha(s)$; what remains open is an interval-arithmetic certificate of the sign of $F_{\mathrm L,\alpha}(1)$ for $\alpha\ge11.1369\ldots$ (Proposition~\ref{prop:FL-small-alpha} covers $0<\alpha<11.1369\ldots$).
 \end{enumerate}
 
 \subsection{Numerical observations}\label{sec:scaled-numerics}
