@@ -1,0 +1,125 @@
+% Short guide to the monograph. Compile from the repository root after main.tex:
+%     tectonic --keep-logs overview.tex
+\documentclass[11pt]{article}
+\input{supplementary/work_preamble.tex}
+\graphicspath{{./}{./supplementary/analogs/}}
+\usepackage{xr-hyper}
+\externaldocument{main}
+\hypersetup{
+  pdftitle={A Short Guide to Extended Gamma Functions from Lambert W},
+  pdfauthor={Mariusz Kaleta}
+}
+\title{\bfseries A Short Guide to\\[0.3em]
+\large Extended Gamma Functions from Lambert $W$: Master Action, Parity Split, and the Gamma-Star Zeta Function}
+\author{Mariusz Kaleta}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\noindent
+This is a short, self-contained guide to the monograph and its seven companion notes. It states the central objects, the main results with their logical status, and the shortest route through the full text. The full statements and proofs are in \texttt{main.pdf} (102 pages) and in the notes under \texttt{supplementary/}; references such as Theorem~\ref{thm:branch-parity} point to the monograph.
+
+\section*{1. The objects in one page}
+
+The starting point is the normalized Gamma function (DLMF 5.11.3)
+\[
+  \gstar(x)=\frac{\Gamma(x)}{\sqrt{2\pi}\,x^{x-1/2}e^{-x}},
+  \qquad \gstar(1)=\frac{e}{\sqrt{2\pi}},\qquad \gstar(n)\sim 1+\frac1{12n}+\cdots .
+\]
+Two classical asymptotic expansions are usually treated separately: the Stirling expansion of $\log\Gamma$ (governed by Bernoulli numbers) and Ramanujan's approximation to $e^n/2$ (governed by the sequence $\theta_n\to\tfrac13$ and its rational expansion coefficients). The monograph formulates their link at the level of functions, on both sheets of the Lambert $W$ function, through the \emph{master action}
+\[
+  \G(p)=p\coth p-1+\log\frac{\sinh p}{p}.
+\]
+Its inverse uniformizes the two real branches of $W$; in particular
+\[
+  \X(z)=\frac{W_0(-e^{-1-z})-W_{-1}(-e^{-1-z})}{2}
+\]
+is the branch-parity split behind the even and odd extended Gamma functions $\Ye,\Yo$ and the full-sector function $Y$ (Theorem~\ref{thm:branch-parity} and \eqref{eq:W-puiseux}). The coefficients $C[2k]$ are Nemes' Laplace coefficients; the odd and even parts give two different but coherent asymptotic problems.
+
+The second central object is the Gamma-star zeta function
+\[
+  \zst(s)=\sum_{n\ge1}\frac{n^{-s}}{\gstar(n)},\qquad \ReE s>1,
+\]
+with its finite-$J$ continuation and its meromorphic spectral lift $E(s)$ (Theorem~\ref{thm:zst-J}). The triple unification (Theorem~\ref{thm:triple}) connects $E(m)$, $\zst(\tfrac32-m)$ and the odd Nemes coefficient $C[2m-1]$. The function is not a Dirichlet series with an Euler product; its arithmetic is nevertheless accessible through the finite-$J$ representation and through the zeros of the associated Liouville surrogate.
+
+The third thread is probabilistic: the odd sector is the Gamma median,
+\[
+  1-\frac{\Yo(1/s)}{\Ye(1/s)}=2P(1+s,s)\qquad(s>0),
+\]
+and the Dirichlet coefficients of $\zst$ are the $\mathrm{Borel}(1)$ total-progeny probabilities up to the factor $\sqrt{2\pi}\,n^{3/2}$:
+\[
+  \frac{1}{\gstar(n)}=\sqrt{2\pi}\,n^{3/2}\,\Prob(N=n),\qquad
+  \zst(s)=\sqrt{2\pi}\,\E[N^{3/2-s}]\quad(\ReE s>1).
+\]
+The density $g=-6H''$, where $H=G_{\mathrm o}^{-1}$, is the median-defect density; its positivity is classical, while its analytic properties and the total positivity of the associated kernel $\varrho$ are developed in the companion note \texttt{supplementary/prob/}.
+
+\section*{2. Main results and their status}
+
+\paragraph{Master action, parity split and the $Y$-family.}
+The master action gives the branch parity split (Theorem~\ref{thm:branch-parity}), the Puiseux expansion at the branch point \eqref{eq:W-puiseux}, and the saddle-point representations of the even and odd extended Gamma functions (Theorems~\ref{thm:saddle-ye} and~\ref{thm:saddle-yo}). A single Bose integral represents every $C[n]$ and yields its sign law (Theorem~\ref{thm:Cnbose}). The bilinear Bernoulli formula and the quadratic $C[2m]^2$ identity are proved in Theorem~\ref{thm:bilinear-B}. The master double-integral operator $D[F]$ (Theorem~\ref{thm:master-DF}) unifies the ProductLog--$\Li_{1/2}$ identities and the $\zst-\zeta$ relation (Corollary~\ref{cor:DF-apps}); a $W_{-1}$ counterpart is excluded (Remark~\ref{rem:W-1-obstruction}). These results are proved in full.
+
+\paragraph{Zeros and value distribution of $\zst$.}
+The real zeros satisfy the counting law $N_{\R}(T)=\tfrac32T+O(1)$ and the short-spacing statement of Theorem~\ref{thm:zst-realzeros}; the counting law is analytic and unconditional, while the explicit threshold $n\ge5$ and the short-spacing part rest on interval-arithmetic enclosures of the finite constants $A_2$, $A_{2,\log}$, $C_{\log}$ (Lemma~\ref{lem:remainder}, Remark~\ref{rem:realzeros-status}, \texttt{numerics/ch2\_remainder\_cert.py}). The truncated Perron formula for $\psi_a$ is unconditional (Theorem~\ref{thm:psia}); its residue form is conditional on a contour shift and on convergence of the zero sum (Theorem~\ref{thm:psia-residue}).
+
+The Bohr zeros of $\zst$ in $\ReE s>1$ are proved modulo the interval-arithmetic certificate of the Liouville surrogate (Theorem~\ref{thm:bohr-zeros}); they lie in
+\[
+  \sigma_0-r_0<\ReE\rho\le\sigma_0,\qquad r_0<1.01\cdot10^{-7},
+\]
+and accumulate at $\sigma_0=1.0326194784\ldots$. The exact zero abscissa is $\Theta_*=\sigma_0$ (Theorem~\ref{thm:Theta-exact}), modulo the two certificates of Proposition~\ref{prop:Flambda-zero} and the four floating-point inequalities
+\[
+  M_2(1)<0.0217,\quad pM_p(1)<0.086,\quad U_B<0.987,\quad T_B<0.066
+\]
+(reported by \texttt{numerics/ch2\_theta\_step5.py}; not interval-certified). Every zero with $\ReE s>1$ satisfies $\ReE\rho\le\sigma_0$; the lower bound is proved only for the constructed Bohr zeros, not for all zeros. The non-vanishing $E(\tfrac14+it)\ne0$ is proved modulo the grid certificate for $|t|\le3$ (Theorem~\ref{thm:E-nonvanishing}, \texttt{numerics/ch2\_E\_nonvanishing\_cert.py}). The Lehmer cluster--Rouch\'e transport is a numerical observation; the trans-series purity of the Euler--Maclaurin defect $\F$ is a conjecture with a proof outline (Conjecture~\ref{conj:purity-F} and the note \texttt{supplementary/defect/}).
+
+\paragraph{Probability.}
+The closure identity and the Borel$(1)$/Galton--Watson reading are exact (Section~\ref{sec:borel-gw}); the continuous parameter $\theta_s$ and the density $g=-6H''$ satisfy the identities and analytic properties of Theorems~\ref{thm:median-density} and~\ref{thm:g-positive}. The zeros of $\Upsilon=\Yo/\Ye$, the Hadamard obstruction, the Borel--Tanner hierarchy, Choi's expansion and the strict $\mathrm{PF}_2$/$\mathrm{PF}_3$ properties of $\varrho$ (with failure of $\mathrm{PF}_4$) are developed in the companion note \texttt{supplementary/prob/} and summarized in Chapter~3. The zero ladder of $\Upsilon$ is numerical; the closed forms of its constants are conditional on the uniform remainder bound (R), and the exhaustion of the zeros by the located pairs is a hypothesis.
+
+\paragraph{Companion notes.}
+The seven notes are independent entries into the same circle of ideas:
+\texttt{supplementary/analogs/} develops classical analogs of $\zeta$, star-Stieltjes constants, lambda/prime-counting counterparts, the star divisor problem, growth and universality;
+\texttt{supplementary/prob/} gives the probabilistic bridge, the zero ladder of $\Upsilon$, the Borel--Tanner hierarchy and total positivity;
+\texttt{supplementary/padic/} analyses the $p$-adic arithmetic of the Nemes, Choi and Fuss--Catalan sequences;
+\texttt{supplementary/defect/} proves the solenoid non-invertibility theorem and outlines the purity conjecture;
+\texttt{supplementary/hurwitz/} studies the Hurwitz-type star zeta function $\zst(s,a)$;
+\texttt{supplementary/hyperU/} gives Hypergeometric-$\mathcal U$ representations of $\Ye$ and $\Yo$;
+\texttt{supplementary/scaled/} introduces the scaled family $\zeta_{\Gamma^*,\alpha}(s)=\sum_{n\ge1}n^{-s}\gstar(n)^{-\alpha}$ and its programme.
+
+\section*{3. What is proved, what is conditional, what is numerical}
+
+The monograph keeps four status levels strictly apart: \emph{Theorem} (proved in the text or in a cited companion note), \emph{Certificate} (proof modulo finite computations enclosed in interval arithmetic), \emph{Conditional} (proof under a stated hypothesis) and \emph{Numerical observation/Conjecture}. The status of every item is listed in the contribution table of the Introduction of \texttt{main.pdf}. In particular:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.15em]
+  \item fully proved: Theorems~\ref{thm:branch-parity}, \ref{thm:saddle-ye}, \ref{thm:saddle-yo}, \ref{thm:bilinear-B}, \ref{thm:Cnbose}, \ref{thm:master-DF}, \ref{thm:zst-J}, \ref{thm:triple}, \ref{thm:psia}, \ref{thm:g-positive};
+  \item modulo interval-arithmetic certificates or finite checks: Proposition~\ref{prop:Flambda-zero}, Theorems~\ref{thm:bohr-zeros}, \ref{thm:Theta-exact}, \ref{thm:E-nonvanishing}, \ref{thm:zst-realzeros}(ii), and Theorem \texttt{thm:pf3-strict} of the note \texttt{supplementary/prob/};
+  \item conditional or numerical/conjectural: Theorem~\ref{thm:psia-residue}, the closed forms of the zero-ladder constants, the exhaustive zero ladder, the trans-series purity Conjecture~\ref{conj:purity-F}, and the numerical observations of the notes.
+\end{itemize}
+The repository contains deterministic verification scripts (\texttt{verify/run\_core\_checks.py} and the per-chapter scripts in \texttt{numerics/}); the interval certificates are separate scripts with their reports. All PDFs are compiled with Tectonic/XeLaTeX. The list of open problems is in \texttt{supplementary/OPEN\_PROBLEMS.md} (canonical problems 1--13 and research map P01--P56).
+
+\section*{4. A short route through the full text}
+
+For a first reading, the following order is recommended:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.15em]
+  \item Introduction of \texttt{main.pdf} (the prior art/new contributions split and the status table), then \S1.1--\S1.2 (definitions, $W$-branches, $C[2k]$).
+  \item \S1.4--\S1.6 (bilinear identities, Bose integral, the operator $D[F]$ and its applications).
+  \item \S2.1--\S2.4 (the Gamma-star zeta function, its lift $E$, real zeros, Bohr zeros, $\Theta_*=\sigma_0$); then the short \S2.5--\S2.6 and Chapter~3.
+  \item The companion note \path{supplementary/analogs/} for the classical analogies, and \path{supplementary/OPEN_PROBLEMS.md} for the boundary of current knowledge.
+\end{enumerate}
+The three chapters are modular. A reader interested mainly in the Lambert $W$/Gamma side can read Chapter~1 and the notes \texttt{hyperU} and \texttt{scaled}; a reader interested in the zeta side can start with Chapter~2 and the notes \texttt{analogs}, \texttt{hurwitz} and \texttt{defect}; a reader interested in the probabilistic/positivity side can read Chapter~3 and the note \texttt{prob}.
+
+\section*{5. Where to find the details}
+
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+Monograph (102 pages) & \path{main.pdf}\\
+Short guide (this file) & \path{overview.pdf}\\
+Open problems and research map & \path{supplementary/OPEN_PROBLEMS.md}\\
+Verification suite & \path{verify/run_core_checks.py}\\
+Reference implementations & \path{numerics/}\\
+Companion notes & \path{supplementary/analogs/}, \path{prob/}, \path{padic/}, \path{defect/}, \path{hurwitz/}, \path{hyperU/}, \path{scaled/}\\
+Repository & \url{https://github.com/MariuszKaleta/scaled-gamma-zeta}
+\end{tabular}
+
+\vspace{1em}
+\noindent
+No statement about the Riemann Hypothesis is asserted anywhere in this work.
+
+\end{document}

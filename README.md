@@ -5,7 +5,7 @@
 Clean, self-contained arXiv/GitHub edition of the monograph:
 **Extended Gamma Functions from Lambert W: Master Action, Parity Split, and the Gamma-Star Zeta Function** (Mariusz Kaleta).
 
-The compiled monograph is [`main.pdf`](main.pdf) (102 pages).
+The compiled monograph is [`main.pdf`](main.pdf) (102 pages). A short 4-page guide to the main objects, results and their statuses is [`overview.pdf`](overview.pdf) (source `overview.tex`).
 
 ## Structure
 
