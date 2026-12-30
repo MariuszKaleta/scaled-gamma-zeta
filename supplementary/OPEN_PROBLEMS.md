@@ -126,10 +126,10 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 - `[Howls2025]` Howls et al., Smoothing of the Higher-Order Stokes Phenomenon, Stud. Appl. Math. 2025, doi:10.1111/sapm.70008 — rigorous proof of Berry smoothing
 - `[Paris-U]` arXiv:1611.00548, `[Paris-zeta]` arXiv:2203.07863 — uniform expansions of $\Gamma(a,z)$; $\zeta$ on the critical line via normalized $\Gamma(a,z)$
 - `[JCAM2002]` *Error bounds for the uniform asymptotic expansion of the incomplete gamma function*, J. Comput. Appl. Math. (2002)
-- `[Choi1994]` K. C. Choi, *On Ramanujan's Q-function*, 1994/1995 — Knuth's question
+- `[Choi1994]` K. P. Choi, *On the medians of gamma distributions and an equation of Ramanujan*, Proc. Amer. Math. Soc. 121 (1994) — Knuth's question
 - `[Alm2003]` S. E. Alm, Bernoulli 9 (2003) — Gamma median and the Ramanujan sequence, Chen–Rubin conjecture
-- `[AdellJodra2008]` Ramanujan J. 16 (2008) — complete monotonicity of $\theta_n$; `[Adell2005]` Stat. Probab. Lett. — sharp median bounds
-- `[RamanSeq]` arXiv:1605.05479 — further properties of $\theta_n$ (Koumandos 2013)
+- `[AdellJodra2008]` Trans. Amer. Math. Soc. 360 (2008) — complete monotonicity of $\theta_n$; `[Adell2005]` Stat. Probab. Lett. — sharp median bounds
+- `[RamanSeq]` arXiv:1605.05479 — further properties of $\theta_n$ (Bakan–Ruscheweyh–Salinas 2016); `[Koumandos2013]` Ramanujan J. 30 (2013) — Bernstein function related to Ramanujan's $\theta_n$
 - `[Lyon2026]` arXiv:2611.14429 — Gamma median without closed form; Berg–Pedersen 2006/2008
 - `[PLOS2021]` PLOS One (2021) — conjectured sharp median bounds
 - `[Borel-comp]` arXiv:1409.3113; `[Borel-approx]` arXiv:1912.03219 — Borel and Borel–Tanner distributions
@@ -173,10 +173,10 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 | ID | Problem | Type | Maturity | Why open / status | Source |
 |---|---|---|---|---|---|
 | P09 | Gamma median without a closed form: sharp bounds and approximations | T | DO | "no known representation in terms of elementary functions"; the bounds $2^{-1/k}(A+Bk)$ are conjectural | `[Lyon2026]`; `[PLOS2021]` |
-| P10 | Ramanujan $\theta_n$: full characterization through complete monotonicity and Koumandos transfers | T | DO | CM of $\theta_n$ and of $4/135-n(\theta_n-1/3)$ is proved; classification of monotonicity-preserving transfers is unknown | `[RamanSeq]`; `[AdellJodra2008]`; `prob:thm:g-positive` |
+| P10 | Ramanujan $\theta_n$: full characterization through complete monotonicity and Koumandos transfers | T | DO | CM of $\theta_n$ and of $4/135-n(\theta_n-1/3)$ is proved; classification of monotonicity-preserving transfers is unknown | `[RamanSeq]`; `[AdellJodra2008]`; `thm:g-positive` |
 | P11 | Resurgence of $\Gamma(a,z)$ beyond the Stokes lines | T | AK | author: "estimations ... beyond the lines $\arg a=\mp\omega\pm\pi$ may be obtained ... We do not pursue the details here" | `[Nemes-II]` §3 |
 | P12 | $\zeta_\Gamma^*$ on the critical line via normalized $\Gamma(a,z)$ — the Paris analog for $\zeta$ | A | G | for $\zeta$ a uniform expansion exists on $s=1/2+it$; the counterpart for $\zeta_\Gamma^*$ is undeveloped | `[Paris-zeta]` |
-| P13 | The $n^{-4}$ coefficient of the Gamma median with a proved remainder | T | AK | value $-20182528/15345358875$ checked numerically up to $n=400$, without remainder bound | `prob:eq:choi-asym` |
+| P13 | The $n^{-4}$ coefficient of the Gamma median with a proved remainder | T | AK | value $-20182528/15345358875$ checked numerically up to $n=400$, without remainder bound | `eq:choi-asym` |
 
 #### C. Dirichlet series with $\Gamma^*$-weights
 
