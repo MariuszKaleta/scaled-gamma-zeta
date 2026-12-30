@@ -25,7 +25,7 @@ so that $\gamma_n^*\sim -n!/12$.
 
 \begin{proof}
 $R(s) := \zst(s)-\zeta(s) = \sum_{k\ge1}k^{-s}(1/\gstar(k)-1)$ is holomorphic on $\ReE s>0$ (Robbins' bounds \cite{Robbins1955} give $1/\gstar(k)-1=O(k^{-1})$) and may be differentiated termwise there; hence \eqref{eq:stieltjes-star} holds in $|s-1|<1$, the poles of $\zst$ with $\ReE s\le1$ lying at $s=0,-1,\dots$, and expanding $R^{(n)}(1)$ gives \eqref{eq:gamstar-series}. Combining with $\sum_{k\le N}\frac{(\log k)^n}{k} = \frac{(\log N)^{n+1}}{n+1}+\gamma_n+o(1)$ gives \eqref{eq:gamstar-limit}. Inserting $1/\gstar(k)-1=\sum_{j\le J}d_jk^{-j}+e_J(k)$ into \eqref{eq:gamstar-series} and using $\sum_k\frac{(\log k)^n}{k^{j+1}}=(-1)^n\zeta^{(n)}(j+1)$, i.e. $\sum_k\frac{(-\log k)^n}{k^{j+1}}=\zeta^{(n)}(j+1)$, and $\frac{(\log k)^n}{k}e_J(k)=(-1)^n\frac{(-\log k)^n}{k}e_J(k)$ gives \eqref{eq:gamstar-ladder}. For \eqref{eq:gamstar-gevrey}, put $w=s-1$ in Theorem~\ref{thm:zst-J} with $J$ replaced by $J+1$:
-$\zst(1+w) = \frac1w+\sum_{i\le J+1}\frac{d_i}{w+i}+H_{J+1}(w)$, where $H_{J+1}(w) := \sum_{i\le J+1}d_i\,g(w+i) + \sum_{k\ge1}k^{-1-w}e_{J+1}(k)$ and $g(u) := \zeta(1+u)-1/u$ is entire; hence $H_{J+1}$ is holomorphic in $|w|<J+2$ and Cauchy's estimate on $|w|=r$, for any fixed $J+1<r<J+2$, gives $|[w^n]H_{J+1}|\le M_{J+1}(r)r^{-n} = O_J((J+1)^{-n})$ (the radius $J+2$ itself is not admissible, $M_{J+1}(r)$ blowing up as $r\to J+2$; the extra pole $-(J+1)$ must be subtracted for this reason). Since $[w^n]\frac1{w+i}=(-1)^ni^{-n-1}$ and $\gamma_n^*=(-1)^nn!\,[w^n](\zst(1+w)-1/w)$, the first assertion follows; $J=1$ gives $\gamma_n^*/n!\to d_1=-1/12$, so the coefficients of \eqref{eq:stieltjes-star} do not decay geometrically and the radius is at most $1$. The displayed expansion is $J=2$.
+$\zst(1+w) = \frac1w+\sum_{1\le i\le J+1}\frac{d_i}{w+i}+H_{J+1}(w)$, where $H_{J+1}(w) := \sum_{i\le J+1}d_i\,g(w+i) + \sum_{k\ge1}k^{-1-w}e_{J+1}(k)$ and $g(u) := \zeta(1+u)-1/u$ is entire; hence $H_{J+1}$ is holomorphic in $|w|<J+2$ and Cauchy's estimate on $|w|=r$, for any fixed $J+1<r<J+2$, gives $|[w^n]H_{J+1}|\le M_{J+1}(r)r^{-n} = O_J((J+1)^{-n})$ (the radius $J+2$ itself is not admissible, $M_{J+1}(r)$ blowing up as $r\to J+2$; the extra pole $-(J+1)$ must be subtracted for this reason). Since $[w^n]\frac1{w+i}=(-1)^ni^{-n-1}$ and $\gamma_n^*=(-1)^nn!\,[w^n](\zst(1+w)-1/w)$, the first assertion follows; $J=1$ gives $\gamma_n^*/n!\to d_1=-1/12$, so the coefficients of \eqref{eq:stieltjes-star} do not decay geometrically and the radius is at most $1$. The displayed expansion is $J=2$.
 \end{proof}
 
 \begin{remark}[Contrast with $\zeta$]
@@ -114,7 +114,7 @@ The function $\xi_*(s) := \zst(s)/\Gamma(s-1)$ is entire (the simple zeros of $1
 \begin{equation}\label{eq:xi-star}
   \xi_*(1-j) = \lim_{s\to1-j}\frac{\zst(s)}{\Gamma(s-1)} = (-1)^j\,j!\,d_j\qquad(j\ge0),
 \end{equation}
-because $1/\Gamma(s-1)\sim(-1)^j j!\,(s-1+j)$ near $s=1-j$. Two classical constructions behave as follows. First, the plain sum of principal parts of $\zst$ over its poles, $\sum_{j\ge0}\frac{d_j}{s-1+j}$, diverges: $|d_j|$ grows factorially, $\log|d_j|=\log\bigl(j!\,(2\pi)^{-j}\bigr)+O(\log j)$ (Theorem~\ref{thm:dj-asym}; numerically $|d_j|(2\pi)^j/j!=1.9\cdot10^{-3},\,1.9\cdot10^{-4}$ for $j=10,30$, see Example~\ref{ex:analogs-values}), so the terms $d_j/(s-1+j)$ do not even tend to zero, and the same is true of every sum $\sum_{j\ge1}d_j\bigl[\frac{1}{s-1+j}-\sum_{k=0}^{N}\frac{(-1)^ks^k}{(j-1)^{k+1}}\bigr]$ with a compensating polynomial of \emph{fixed} degree $N\ge0$ (its $j$-th term is $d_j\,\frac{(-1)^{N+1}s^{N+1}}{(j-1)^{N+1}(s-1+j)}$, which does not tend to zero for $s\ne0$); hence $\zst$ admits no Mittag--Leffler expansion of any fixed genus over its poles. (A Mittag--Leffler expansion does exist by the general theorem, because the poles are isolated and tend to infinity, but only with compensating polynomials whose degrees tend to infinity; this is not an expansion of classical type and we do not use it.) The lattice $\{1-j\}$ is a Gevrey-$1$ object: the Taylor coefficients of $\zst$ at $s=1$ combine the $d_i$ with the weights $i^{-n-1}$ only as an asymptotic series in $J$ (the first assertion of \eqref{eq:gamstar-gevrey}), and the remainders $e_J$ of the finite-$J$ ladder of Theorem~\ref{thm:zst-J} are not summable in $J$. Second, $\xi_*$ is entire of order $1$ and therefore does admit a genus-$1$ Hadamard product over the zeros of $\zst$, with an explicit prefactor (Proposition~\ref{prop:xi-hadamard} below); however, that product is not an Euler product and there is no symmetry to pair its factors: for $\zeta$ the functional equation pairs the zeros $\rho$ with $1-\rho$ and the Euler product factors $\zeta(s)$ over the primes in its half-plane $\ReE s>1$ of absolute convergence, whereas $\zst$ has neither (Theorem~\ref{thm:zst-J}(iii)--(iv)), and the individual zeros of $\zst$ are not known (Theorem~\ref{thm:bohr-zeros} produces them only at enormous ordinates).
+because $1/\Gamma(s-1)\sim(-1)^j j!\,(s-1+j)$ near $s=1-j$. Two classical constructions behave as follows. First, the plain sum of principal parts of $\zst$ over its poles, $\sum_{j\ge0}\frac{d_j}{s-1+j}$, diverges: $|d_j|$ grows factorially, $\log|d_j|=\log\bigl(j!\,(2\pi)^{-j}\bigr)+O(\log j)$ (Theorem~\ref{thm:dj-asym}; numerically $|d_j|(2\pi)^j/j!=1.9\cdot10^{-3},\,1.9\cdot10^{-4}$ for $j=10,30$), so the terms $d_j/(s-1+j)$ do not even tend to zero, and the same is true of every sum $\sum_{j\ge1}d_j\bigl[\frac{1}{s-1+j}-\sum_{k=0}^{N}\frac{(-1)^ks^k}{(j-1)^{k+1}}\bigr]$ with a compensating polynomial of \emph{fixed} degree $N\ge0$ (its $j$-th term is $d_j\,\frac{(-1)^{N+1}s^{N+1}}{(j-1)^{N+1}(s-1+j)}$, which does not tend to zero for $s\ne0$); hence $\zst$ admits no Mittag--Leffler expansion of any fixed genus over its poles. (A Mittag--Leffler expansion does exist by the general theorem, because the poles are isolated and tend to infinity, but only with compensating polynomials whose degrees tend to infinity; this is not an expansion of classical type and we do not use it.) The lattice $\{1-j\}$ is a Gevrey-$1$ object: the Taylor coefficients of $\zst$ at $s=1$ combine the $d_i$ with the weights $i^{-n-1}$ only as an asymptotic series in $J$ (the first assertion of \eqref{eq:gamstar-gevrey}), and the remainders $e_J$ of the finite-$J$ ladder of Theorem~\ref{thm:zst-J} are not summable in $J$. Second, $\xi_*$ is entire of order $1$ and therefore does admit a genus-$1$ Hadamard product over the zeros of $\zst$, with an explicit prefactor (Proposition~\ref{prop:xi-hadamard} below); however, that product is not an Euler product and there is no symmetry to pair its factors: for $\zeta$ the functional equation pairs the zeros $\rho$ with $1-\rho$ and the Euler product factors $\zeta(s)$ over the primes in its half-plane $\ReE s>1$ of absolute convergence, whereas $\zst$ has neither (Theorem~\ref{thm:zst-J}(iii)--(iv)), and the individual zeros of $\zst$ are not known (Theorem~\ref{thm:bohr-zeros} produces them only at enormous ordinates).
 \end{remark}
 
 \begin{proposition}[Order and Hadamard product of $\xi_*$]\label{prop:xi-hadamard}
@@ -342,7 +342,7 @@ i.e.\ $A_\Gamma$ for $r=1$ ($=A_\Gamma^r$-term alone), $A_\Gamma-A_\Gamma^2=-0.0
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.85\textwidth]{numerics/plots/pi_a.png}
-\caption{The star prime-power counting function $\Pi_a(x)=\sum_{n\le x}\Lambda_a(n)/\log n$ against Riemann's $\Pi(x)=\sum_{p^k\le x}1/k$ (\texttt{numerics/plot\_pi\_a.py}). (a) The jumps $c^{(a)}_n=\Lambda_a(n)/\log n$ for $n\le60$: at primes $c^{(a)}_p=\gstar(1)/\gstar(p)\to\gstar(1)=1.0844\ldots$ (Proposition~\ref{prop:pi-a}(ii)); at prime powers $c^{(a)}_{p^k}\approx\frac{1-(1-\gstar(1))^k}{k}$, i.e.\ $1/k$ up to $\frac{(-1)^{k+1}}{k}\bigl(\gstar(1)-1\bigr)^k+O_k(p^{-1})$ for fixed $k$ (Proposition~\ref{prop:pi-a}(ii)); at all other $n$ the jumps are small and mostly negative (with exceptions such as $n=30,\,42,\,60$). (b) $\Pi_a$ against $\Pi$ and $\mathrm{li}(x)$ for $x\le200$. (c) The defect $Q_\Pi(x)=\Pi_a(x)-\Pi(x)$ on logarithmic scales up to $10^6$, with the guides $0.03\,x^{1/2}$ (classical zero scale) and $0.5\,x^{1.0326}$ (the growth that dominates since $\Theta_*=\sigma_0=1.0326\ldots$, Theorem~\ref{thm:Theta-exact}).}
+\caption{The star prime-power counting function $\Pi_a(x)=\sum_{n\le x}\Lambda_a(n)/\log n$ against Riemann's $\Pi(x)=\sum_{p^k\le x}1/k$ (\texttt{numerics/plot\_pi\_a.py}). (a) The jumps $c^{(a)}_n=\Lambda_a(n)/\log n$ for $n\le60$: at primes $c^{(a)}_p=\gstar(1)/\gstar(p)\to\gstar(1)=1.0844\ldots$ (Proposition~\ref{prop:pi-a}(ii)); at prime powers $c^{(a)}_{p^k}\approx\frac{1-(1-\gstar(1))^k}{k}$, i.e.\ $1/k$ up to $\frac{(-1)^{k+1}}{k}\bigl(\gstar(1)-1\bigr)^k+O_k(p^{-1})$ for fixed $k$ (Proposition~\ref{prop:pi-a}(ii)); at all other $n$ the jumps are small and mostly negative (with exceptions such as $n=30,\,42,\,60$). (b) $\Pi_a$ against $\Pi$ and $\mathrm{li}(x)$ for $x\le200$. (c) The defect $Q_\Pi(x)=\Pi_a(x)-\Pi(x)$ on logarithmic scales up to $10^6$, with the guides $0.03\,x^{1/2}$ (classical zero scale) and $0.5\,x^{1.0326}$ (an upper guide at the largest permitted scale $\Theta_*=\sigma_0=1.0326\ldots$, Theorem~\ref{thm:Theta-exact}; only $\Omega_\pm(x^b)$ for every $b<\Theta_*$ is proved, not a term of size $x^{\Theta_*}$).}
 \label{fig:pi-a}
 \end{figure}
 
@@ -401,7 +401,7 @@ the factor $(-1)^{j}$ coming from $\zeta^{(j)}(w)=(-1)^{j}\sum n^{-w}(\log n)^{j
   \mathcal M_{L}(v)x^{-v}=x^{s-1}e^{wX}\sum_{r\ge0}\frac{\mathcal M_{L}^{(r)}(1-s)}{r!}w^{r},\qquad
   \zeta^{(j)}(s+v)=\zeta^{(j)}(1+w)=\frac{(-1)^{j}j!}{w^{j+1}}+\sum_{k\ge0}c_{k}w^{k},
 \]
-where the second expansion has no powers $w^{-1},\dots,w^{-j}$ (differentiating $\zeta(1+w)=\frac1w+\sum_{n\ge0}(-1)^{n}\gamma_{n}w^{n}$ $j$ times gives $w^{-j-1}$ and then powers $w^{n-j}$ with $n\ge j$). Hence the residue of the integrand at $v=1-s$ is $(-1)^{j}j!\,x^{s-1}\sum_{r=0}^{j}\binom jr\mathcal M_{L}^{(r)}(1-s)X^{j-r}$, and with the prefactor $(-1)^{j}$ this is $x^{s-1}P_{s,j}(X)$; in particular no Stieltjes constant occurs. The residues at $v=-m$ ($m\le N$) give $(-1)^{j}\sum_{m\le N}\ell_{m}\zeta^{(j)}(s-m)x^{m}$, and the integral over $\ReE v=-N-1-\delta$ is $O(x^{N+1+\delta})$; hence with the displayed sum stopping at $m=N$ the remainder is $O(x^{N+1})$ (the pole at $v=-(N+1)$ is the first omitted term), which gives \eqref{eq:L-expansion}.
+where the second expansion has no powers $w^{-1},\dots,w^{-j}$ (differentiating $\zeta(1+w)=\frac1w+\sum_{n\ge0}(-1)^{n}\gamma_{n}w^{n}$ $j$ times gives $w^{-j-1}$ and then powers $w^{n-j}$ with $n\ge j$). Hence the residue of the integrand at $v=1-s$ is $(-1)^{j}x^{s-1}\sum_{r=0}^{j}\binom jr\mathcal M_{L}^{(r)}(1-s)X^{j-r}$, and with the prefactor $(-1)^{j}$ this is $x^{s-1}P_{s,j}(X)$; in particular no Stieltjes constant occurs. The residues at $v=-m$ ($m\le N$) give $(-1)^{j}\sum_{m\le N}\ell_{m}\zeta^{(j)}(s-m)x^{m}$, and the integral over $\ReE v=-N-1-\delta$ is $O(x^{N+1+\delta})$; hence with the displayed sum stopping at $m=N$ the remainder is $O(x^{N+1})$ (the pole at $v=-(N+1)$ is the first omitted term), which gives \eqref{eq:L-expansion}.
 
 (iii) On monomials, $S_{\lambda}x^{p}=\lambda^{p}x^{p}$, so $\prod_{m=1}^{N}\frac{\lambda^{m}I-S_{\lambda}}{\lambda^{m}-1}$ annihilates $x^{p}$ for $1\le p\le N$ and fixes $x^{0}$. Furthermore
 \[
@@ -619,7 +619,7 @@ the integral being absolutely convergent.
 
 \emph{(d) Application of Lemma~\ref{lem:log-sing}.} We take $C=c_{\Lambda}=G(\tfrac12)$ and any $\delta\in(0,1)$. For $|t|\ge\delta$, $g$ is continuously differentiable and $g'$ is integrable: $G(\tfrac12+it)$ and $G'(\tfrac12+it)$ are $O((1+|t|)^{j}e^{-\pi|t|/2})$ by Stirling's formula, while on $\ReE s\ge1$, $|t|\ge3$, the classical bounds $\bigl|\frac{\zeta'}{\zeta}(s)\bigr|\le C\log^{2}|t|$ and $|\log\zeta(1+it)|\le C\log^{2}|t|$ hold (\cite[Ch.~XII]{Titchmarsh1986}; the second follows from the first by integration in $\sigma$ from $2$ to $1$ and \eqref{eq:logzeta-bound}). Near $t=0$, the function $z\mapsto\log\zeta(1+z)+\Log z=\Log\bigl(z\,\zeta(1+z)\bigr)$ is analytic at $z=0$ and vanishes there, so
 \[
-  h(t)=g(t)+c_{\Lambda}\Log(it)=G(\tfrac12+it)\,\Log\bigl(it\,\zeta(1+it)\bigr)+\bigl(G(\tfrac12+it)-G(\tfrac12)\bigr)\Log(it)=O(t)+O\bigl(t\log|t|\bigr)
+  h(t)=g(t)+c_{\Lambda}\Log(it)=G(\tfrac12+it)\,\Log\bigl(it\,\zeta(1+it)\bigr)-\bigl(G(\tfrac12+it)-G(\tfrac12)\bigr)\Log(it)=O(t)+O\bigl(t\log|t|\bigr)
 \]
 extends continuously to $t=0$ with $h(0)=0$, and $h'(t)=O(\log|t|)$ on $0<|t|<\delta$. The lemma gives $\int_{\R}g(t)e^{iLt}\dd t=\frac{2\pi c_{\Lambda}}{L}+o(L^{-1})$, and \eqref{eq:Qlog-asym} follows from \eqref{eq:Qlog-fourier}.
 \end{proof}
@@ -880,7 +880,7 @@ Then
 \[
   \frac1{\zst(s)}=\frac{m!}{\zst^{(m)}(\rho^*)}\,(s-\rho^*)^{-m}\bigl(1+O(s-\rho^*)\bigr),
 \]
-a pole of order $m$ (of residue $1/\zst'(\rho^*)$ if $m=1$; for $m\ge2$ the residue is $0$, but the pole remains). Hence $F_1$ is not holomorphic at $\rho^*$. Moreover $\zst(2\rho^*)\ne0$, because $\ReE(2\rho^*)>2$ and $\zst$ is zero-free on $\ReE s\ge\tfrac32$ (Theorem~\ref{thm:psia}(i)); therefore
+a pole of order $m$ (of residue $1/\zst'(\rho^*)$ if $m=1$). Hence $F_1$ is not holomorphic at $\rho^*$. Moreover $\zst(2\rho^*)\ne0$, because $\ReE(2\rho^*)>2$ and $\zst$ is zero-free on $\ReE s\ge\tfrac32$ (Theorem~\ref{thm:psia}(i)); therefore
 \[
   \frac{\zst(2s)}{\zst(s)}=\frac{m!\,\zst(2\rho^*)}{\zst^{(m)}(\rho^*)}\,(s-\rho^*)^{-m}\bigl(1+O(s-\rho^*)\bigr),
 \]
@@ -949,7 +949,7 @@ Let $x>1$ and
   \sum_{n\le x}\sigma_*(n)\Bigl(1-\frac{n}{x}\Bigr)
   =\frac{x}{2}\Bigl(\log x+b-\frac32\Bigr)+\frac{\log x}{24}+A-\frac1{24}+O_\varepsilon\!\bigl(x^{\varepsilon}\bigr).
 \]
-\item \emph{Second Riesz mean.} For every $\delta<1$,
+\item \emph{Second Riesz mean.} For every $0<\delta<\tfrac12$,
 \[
   \sum_{n\le x}\sigma_*(n)\Bigl(1-\frac{n}{x}\Bigr)^{2}
   =\frac{x}{3}\Bigl(\log x+b-\frac{11}{6}\Bigr)+\frac{\log x}{24}+A-\frac1{16}
@@ -999,25 +999,41 @@ so that, by absolute convergence for $c>1$ and Fubini's theorem,
   \sum_{n\le x}\sigma_*(n)\Bigl(1-\frac{n}{x}\Bigr)^k
   =\frac1{2\pi i}\int_{(c)}\zeta(s)\zst(s)\,F_k(s)\,x^s\dd s .
 \end{equation}
-For $k=2$ the contour is shifted to $\ReE s=\sigma_1:=-\delta\in(-1,0)$, where the infinite integral over the shifted line converges absolutely.
-For $k=1$ the bound \eqref{eq:divisor-product-bound} does not make the integral over a line $\ReE s=\sigma<0$ converge ($|t|^{-1-\sigma}\log^{2}|t|$ is not integrable), while a line $\ReE s>0$ would not cross the pole at $s=0$;
-the \emph{truncated} Perron contour of height $T$ is therefore shifted to $\ReE s=\sigma_1=-\delta$ ($0<\delta<1$) instead. The classical convexity input is the bound
+For $k=2$ the contour is shifted to $\ReE s=\sigma_1:=-\delta\in(-1,0)$ with $0<\delta<\tfrac12$, where the infinite integral over the shifted line converges absolutely.
+For $k=1$ the bound \eqref{eq:divisor-product-bound} does not make the integral over a line $\ReE s=\sigma<0$ converge ($|t|^{-2\sigma}\log^{2}|t|$ is not integrable), while a line $\ReE s>0$ would not cross the pole at $s=0$;
+the \emph{truncated} Perron contour of height $T$ is therefore shifted to $\ReE s=\sigma_1=-\delta$ ($0<\delta<1$ in case (ii), $0<\delta<\tfrac12$ in case (iii)) instead. The classical convexity input is the bound
 \begin{equation}\label{eq:divisor-convexity}
-  \zeta(\sigma+it)=O\!\bigl(|t|^{(1-\sigma)/2}\log|t|\bigr)\qquad(-1\le\sigma\le2,\ |t|\ge1),
+  \zeta(\sigma+it)=
+  \begin{cases}
+    O\!\bigl(|t|^{(1-\sigma)/2}\log|t|\bigr), & 0\le\sigma\le1,\\
+    O\!\bigl(|t|^{1/2-\sigma}\log|t|\bigr), & -1\le\sigma\le0,\\
+    O(\log|t|), & 1\le\sigma\le2,
+  \end{cases}
+  \qquad(|t|\ge1),
 \end{equation}
-which follows from the functional equation of $\zeta$, the estimate $\zeta(1-\sigma-it)=O(\log|t|)$ for
-$\sigma\le0$, and the Phragm\'en--Lindel\"of principle in the strip $0\le\sigma\le1$. By Theorem~\ref{thm:zst-J}
+which follows from the functional equation of $\zeta$ and the estimate $\zeta(1-\sigma-it)=O(\log|t|)$ for
+$\sigma\le0$ (giving the bound $O(|t|^{1/2-\sigma}\log|t|)$ on $-1\le\sigma\le0$), the Phragm\'en--Lindel\"of
+principle in the strip $0\le\sigma\le1$, and the boundedness of $\zeta$ on $1\le\sigma\le2$. By Theorem~\ref{thm:zst-J}
 with $J=1$, $\zst(s)=\zeta(s)-\tfrac1{12}\zeta(s+1)+\mathcal E_1(s)$ with
 $\mathcal E_1(s)=\sum_{n\ge1}n^{-s}e_1(n)$, $e_1(n)=O(n^{-2})$; hence $\mathcal E_1$ is bounded on
 $\ReE s\ge-1+\eta$ for each fixed $\eta>0$ (as $\sum_n n^{\eta}e_1(n)<\infty$), and \eqref{eq:divisor-convexity}
 (applied to $\zeta(s)$ and to $\zeta(s+1)$) gives
 \begin{equation}\label{eq:divisor-product-bound}
-  \zeta(s)\zst(s)=O_\eta\!\bigl(|t|^{1-\sigma}\log^{2}|t|\bigr)\qquad(-1+\eta\le\sigma\le2,\ |t|\ge1).
+  \zeta(s)\zst(s)=
+  \begin{cases}
+    O_\eta\!\bigl(|t|^{1-2\sigma}\log^{2}|t|\bigr), & -1+\eta\le\sigma\le0,\\
+    O_\eta\!\bigl(|t|^{1-\sigma}\log^{2}|t|\bigr), & 0\le\sigma\le1,\\
+    O(1), & 1\le\sigma\le2,
+  \end{cases}
+  \qquad(|t|\ge1).
 \end{equation}
-For $k=2$ on the horizontal sides of the rectangle with vertices $\sigma_1\pm iT$ and $c\pm iT$ ($T\ge x$) the integrand of
+Indeed, on $-1+\eta\le\sigma<0$ one has $|\zeta(s+1)|=O(|t|^{-\sigma/2}\log|t|)=o(|\zeta(s)|)$ and $\mathcal E_1=O(1)$,
+so $\zst$ obeys the functional-equation bound of $\zeta$ and the product gives $|t|^{1-2\sigma}\log^2|t|$; on
+$0\le\sigma\le1$ both factors are bounded by \eqref{eq:divisor-convexity}; and on $\sigma>1$ both $\zeta$ and $\zst$ are bounded.
+For $k=2$, with $0<\delta<\tfrac12$ and $\sigma_1=-\delta$, choose the fixed contour $c\in(1,1+\delta)$. On the horizontal sides of the rectangle with vertices $\sigma_1\pm iT$ and $c\pm iT$ ($T\ge x$) the integrand of
 \eqref{eq:divisor-riesz-perron} is, by \eqref{eq:divisor-product-bound} and \eqref{eq:divisor-Fk},
-$O\bigl(x^{\delta}T^{-2-\delta}\log^{2}T\bigr)$ uniformly in $\sigma_1\le\sigma\le c$, so these integrals tend to $0$ as $T\to\infty$; the integral over the left side equals $x^{\sigma_1}$ times
-$\int_{-\infty}^{\infty}|t|^{\delta-2}\log^{2}|t|\dd t$ up to a constant, and this integral converges because $\delta-2<-1$. Hence the remainder is
+$O\bigl(x^{-\delta}T^{-2+2\delta}\log^{2}T\bigr)$ uniformly in $\sigma_1\le\sigma\le c$: for $-\delta\le\sigma\le0$ this is the bound at $\sigma=-\delta$, for $0\le\sigma\le1$ it is dominated by $O(T^{-2}\log^2T)$, and for $1\le\sigma\le c$ the estimate $O(x^cT^{-3})=O(x^{-\delta}T^{-2+2\delta})$ uses $c\le1+\delta$ and $T\ge x$. Hence these integrals tend to $0$ as $T\to\infty$; the integral over the left side equals $x^{\sigma_1}$ times
+$\int_{-\infty}^{\infty}|t|^{-2+2\delta}\log^{2}|t|\dd t$ up to a constant, and this integral converges because $-2+2\delta<-1$, i.e.\ $\delta<\tfrac12$. Hence the remainder is
 $O_\delta(x^{-\delta})$.
 For $k=1$ we first truncate the Perron integral at height $T\ge1$. For $y>0$, $y\ne1$, $c>0$ and $a\ge0$, shifting the truncated contour to
 $\ReE s=A\to\infty$ when $y<1$ and integrating by parts in $y^{s}/(s\log y)$ when $y>1$ (the computation behind \eqref{eq:psia-perron}) gives
@@ -1036,11 +1052,11 @@ $O\bigl(\frac{x^{1+\varepsilon}}T\log x+x^{\varepsilon}\bigr)$: the terms with $
 contribute $O\bigl(\frac{x^{c}}T\sum_{n<x/2}d(n)n^{-c}\bigr)$ and $O\bigl(\frac{x^{c}}T\sum_{n>2x}d(n)n^{-c}\bigr)$, hence $O\bigl(\frac{x\log x}T\bigr)$ by partial summation
 ($\sum_{n\le y}d(n)n^{-c}\ll y^{1-c}\log y$ and $\sum_{n>y}d(n)n^{-c}\ll y^{1-c}\log y$), and those with $x/2\le n\le2x$, $n\ne x$, contribute
 $O\bigl(\frac{x}T\sum_{x/2\le n\le2x}d(n)\,|x-n|^{-1}\bigr)=O\bigl(\frac{x^{1+\varepsilon}}T\log x\bigr)$, since $|\log(x/n)|\ge|x-n|/(2x)$ there.
-The truncated contour is now shifted to the rectangle with vertices $\sigma_1\pm iT$ and $c\pm iT$, where $\sigma_1=-\delta$. On the horizontal sides
-($\sigma\in[\sigma_1,c]$, $|t|=T$) the integrand is $O\bigl(T^{-1}(x/T)^{\sigma}\log^{2}T\bigr)$ and hence $O\bigl(x^{-1}\log^{2}x\bigr)$ for $T=x$; on the left side ($1\le|t|\le T$) it is
-$O\bigl(x^{-\delta}t^{\delta-1}\log^{2}t\bigr)$, and over $|t|\le1$ it is $O(x^{-\delta})$; with $T=x$ these integrals are $O\bigl(x^{-1}\log^{2}x\bigr)$,
-$O\bigl(\log^{2}x\bigr)$ and $O(x^{-\delta})$, and the truncation error is $O\bigl(x^{\varepsilon}\log x\bigr)$. Hence the remainder is $O_\varepsilon(x^{\varepsilon})$.
-In both cases (with any $\eta<1-\delta$) the contour $\ReE s=\sigma_1$ lies in the half-plane where \eqref{eq:divisor-product-bound} holds and to the right of $s=-1$;
+The truncated contour is now shifted to the rectangle with vertices $\sigma_1\pm iT$ and $c\pm iT$, where $\sigma_1=-\delta$ (with $c\in(1,1+\delta)$). On the horizontal sides
+($\sigma\in[\sigma_1,c]$, $|t|=T$) the integrand is $O\bigl(x^{-\delta}T^{-1+2\delta}\log^{2}T\bigr)$ for $-\delta\le\sigma\le1$ (the maximum occurring at $\sigma=-\delta$) and $O(x^{c}T^{-2})$ for $1\le\sigma\le c$, hence $O\bigl(x^{-1+\delta}\log^{2}x\bigr)$ for $T=x$; on the left side ($1\le|t|\le T$) it is
+$O\bigl(x^{-\delta}t^{2\delta-1}\log^{2}t\bigr)$, and over $|t|\le1$ it is $O(x^{-\delta})$; with $T=x$ these integrals are $O\bigl(x^{\delta}\log^{2}x\bigr)$,
+$O(x^{-\delta})$ and $O\bigl(x^{-1+\delta}\log^{2}x\bigr)$, and the truncation error is $O\bigl(x^{\varepsilon}\log x\bigr)$. Choosing $\delta\le\varepsilon/2$ absorbs the logarithmic factors into $O_\varepsilon(x^\varepsilon)$; hence the remainder is $O_\varepsilon(x^{\varepsilon})$.
+In both cases (with any $\eta<1-\delta$, and with $0<\delta<\tfrac12$ in case (iii)) the contour $\ReE s=\sigma_1$ lies in the half-plane where \eqref{eq:divisor-product-bound} holds and to the right of $s=-1$;
 the residues crossed are the double poles of the integrand at $s=1$ and $s=0$. With $L:=\log x$, $u:=s-1$ and
 $\zeta\zst=u^{-2}+bu^{-1}+O(1)$ (Proposition~\ref{prop:divisor-ladder}), one has
 $x^sF_k(1+u)=x\bigl(F_k(1)+u(LF_k(1)+F_k'(1))+O(u^2)\bigr)$ with $F_k(1)=\tfrac1{k+1}$ and
@@ -1141,7 +1157,7 @@ $\sum_{n\ge1}w^{*k}(n)n^{-s}=\zst(s)^{k}$ for $\ReE s>1$, and let $T_k(x):=\sum_
 $L:=\log x$ and $\gamma_1^*$ the first star-Stieltjes constant,
 \begin{align}
   T_2(x)&=x\bigl(L+2\gamma_0^*-1\bigr)+O\bigl(\sqrt{x}\,\log x\bigr),\label{eq:divisor-T2}\\
-  T_3(x)&=x\,P(L)+O_\varepsilon\bigl(x^{1/2+\varepsilon}\bigr),\label{eq:divisor-T3}
+  T_3(x)&=x\,P(L)+O_\varepsilon\bigl(x^{7/11+\varepsilon}\bigr),\label{eq:divisor-T3}
 \end{align}
 where
 \begin{equation}\label{eq:divisor-P}
@@ -1176,14 +1192,16 @@ a total of $O\bigl(\tfrac{x^{1+\varepsilon}}{T}\log^{2}x+x^{\varepsilon}\bigr)$.
 For the integrand we need a bound on $\zst$ itself: by Theorem~\ref{thm:zst-J} with $J=1$,
 $\zst(s)=\zeta(s)-\tfrac1{12}\zeta(s+1)+\mathcal E_1(s)$ with $\mathcal E_1$ bounded on $\ReE s\ge-1+\eta$ for each fixed $\eta>0$
 (as in the proof of Theorem~\ref{thm:divisor-star}), and \eqref{eq:divisor-convexity} applied to $\zeta(s)$ and $\zeta(s+1)$ gives
-$|\zst(\sigma+it)|\ll_\eta|t|^{(1-\sigma)/2}\log|t|$ for $-1+\eta\le\sigma\le1$, $|t|\ge1$, while $|\zst(\sigma+it)|\ll\log|t|$ for
-$1\le\sigma\le c$. Fix $0<\eta<\tfrac14$, put $\beta:=-1+\eta$, and set $T:=x^{1/2}\ge2$; shift the truncated contour to the rectangle with vertices
+$|\zst(\sigma+it)|\ll_\eta|t|^{1/2-\sigma}\log|t|$ for $-1+\eta\le\sigma\le0$,
+$|\zst(\sigma+it)|\ll_\eta|t|^{(1-\sigma)/2}\log|t|$ for $0\le\sigma\le1$, and $|\zst(\sigma+it)|\ll\log|t|$ for
+$1\le\sigma\le c$ (all $|t|\ge1$). Fix $0<\eta<\tfrac14$, put $\beta:=-1+\eta$, and set $T:=x^{4/11}\ge2$; shift the truncated contour to the rectangle with vertices
 $\beta\pm iT$ and $c\pm iT$. On the left side the integral over $1\le|t|\le T$ is
-$O\bigl(x^{\beta}\int_{1}^{T}t^{3(1-\beta)/2-1}\log^{3}t\,\dd t\bigr)=O\bigl(x^{\beta}T^{3(1-\beta)/2}\log^{3}T\bigr)=O\bigl(x^{1/2+\eta/4}\log^{3}x\bigr)$, and the part $|t|\le1$ is $O(x^{\beta})$.
-On the horizontal sides ($\sigma\in[\beta,c]$, $|t|=T$) we split at $\sigma=1$: for $\beta\le\sigma\le1$ we use $|\zst(\sigma+iT)|^{3}\ll T^{3(1-\sigma)/2}\log^{3}T$ and
-$x^{\sigma}T^{3(1-\sigma)/2-1}=x^{(1+\sigma)/4}\le x^{1/2}$ (with $T=x^{1/2}$), while for $1\le\sigma\le c$ we use $|\zst(\sigma+iT)|^{3}\ll\log^{3}T$ and $x^{\sigma}\le x^{c}$, so both pieces contribute $O\bigl(x^{1/2+\varepsilon}\log^{3}x\bigr)$.
-The truncation error is $O\bigl(x^{1/2+\varepsilon}\log^{2}x\bigr)$;
-all terms are $O_{\varepsilon'}\bigl(x^{1/2+\varepsilon'}\bigr)$ once $\eta$ and $\varepsilon$ are chosen small enough in terms of $\varepsilon'$. By the residue theorem the
+$O\bigl(x^{\beta}\int_{1}^{T}t^{3(1/2-\beta)-1}\log^{3}t\,\dd t\bigr)=O\bigl(x^{\beta}T^{3(1/2-\beta)}\log^{3}T\bigr)=O\bigl(x^{7/11-\eta/11}\log^{3}x\bigr)$, and the part $|t|\le1$ is $O(x^{\beta})$.
+On the horizontal sides ($\sigma\in[\beta,c]$, $|t|=T$) we split at $\sigma=0$ and $\sigma=1$: for $\beta\le\sigma\le0$ we use $|\zst(\sigma+iT)|^{3}\ll T^{3(1/2-\sigma)}\log^{3}T$ and
+$x^{\sigma}T^{3(1/2-\sigma)-1}$, whose exponent is maximized at $\sigma=\beta$ and gives $O\bigl(x^{3/11-\eta/11}\log^{3}x\bigr)$ since $1-3\cdot\tfrac{4}{11}<0$; for $0\le\sigma\le1$ we use $|\zst(\sigma+iT)|^{3}\ll T^{3(1-\sigma)/2}\log^{3}T$ and
+$x^{\sigma}T^{3(1-\sigma)/2-1}$, maximized at $\sigma=1$ and $O\bigl(x^{7/11}\log^{3}x\bigr)$ since $1-\tfrac32\cdot\tfrac{4}{11}>0$; while for $1\le\sigma\le c$ we use $|\zst(\sigma+iT)|^{3}\ll\log^{3}T$ and $x^{\sigma}\le x^{c}$, with $c=1+\varepsilon$, giving $O\bigl(x^{7/11+\varepsilon}\log^{3}x\bigr)$. Thus all horizontal pieces contribute $O\bigl(x^{7/11+\varepsilon}\log^{3}x\bigr)$.
+The truncation error is $O\bigl(x^{7/11+\varepsilon}\log^{2}x\bigr)$;
+all terms are $O_{\varepsilon'}\bigl(x^{7/11+\varepsilon'}\bigr)$ once $\eta$ and $\varepsilon$ are chosen small enough in terms of $\varepsilon'$. By the residue theorem the
 contour integral equals the sum of the residues at the poles crossed, $s=1$ and $s=0$ (Theorem~\ref{thm:zst-J}(i); the poles of $\zst$ at $s=1-j$, $j\ge2$, lie to the left of $\sigma=\beta$).
 The residue at $s=0$ is $O(\log^{3}x)$, since $\zst^{3}=d_1^{3}s^{-3}+O(s^{-2})$ there. Expanding $x^{s}/s=x\bigl(1+u(L-1)+u^{2}(\tfrac{L^{2}}2-L+1)+\cdots\bigr)$ in $u=s-1$ and multiplying by
 $\zst(1+u)^{3}=u^{-3}+3\gamma_0^{*}u^{-2}+\tfrac{3(\gamma_0^{*2}-\gamma_1^{*})}{u}+O(1)$ (coefficients of
@@ -1286,9 +1304,8 @@ Put $M(s):=\frac{\Gamma(s)\Gamma(s-\frac12)}{\sqrt{2\pi}}\,\zeta(s)\zst(s)$, so 
 by \eqref{eq:divisor-mellin}. Fix $c>1$. By the proof of Theorem~\ref{thm:divisor-mellin}, $\int_0^\infty v^{c-1}\mathcal W(v)\dd v<\infty$, and
 $M(c+it)$ is integrable in $t$: by Stirling's formula $|\Gamma(c+it)\Gamma(c-\tfrac12+it)|\le A_c|t|^{2c-1}e^{-\pi|t|}$ for $|t|\ge1$, while
 $\zeta(c+it)\zst(c+it)$ is bounded. Mellin inversion, applicable to the continuous function $\mathcal W$, therefore gives
-$\mathcal W(v)=\frac1{2\pi i}\int_{(c)}M(s)v^{-s}\dd s$ for $v>0$. Let $0<\delta<\tfrac12$. In the strip $-\delta\le\sigma\le c$,
-$\zeta(s)\zst(s)=O_\delta(|t|^{1+\delta}\log^{2}|t|)$ for $|t|\ge1$ by \eqref{eq:divisor-product-bound} (with $\eta=1-\delta$, so that
-$\sigma\ge-1+\eta$), and $\Gamma(s)\Gamma(s-\tfrac12)=O_c\bigl(|t|^{2c}\,e^{-\pi|t|}\bigr)$ for $|t|\ge1$; hence the integrals of $M(s)v^{-s}$ over the
+$\mathcal W(v)=\frac1{2\pi i}\int_{(c)}M(s)v^{-s}\dd s$ for $v>0$. Let $0<\delta<\tfrac12$. In the strip $-\delta\le\sigma\le c$ one has $\zeta(s)\zst(s)=O_\delta(|t|^{1+2\delta}\log^{2}|t|)$ for $-\delta\le\sigma\le0$,
+$\zeta(s)\zst(s)=O(|t|^{1-\sigma}\log^{2}|t|)$ for $0\le\sigma\le1$, and $\zeta(s)\zst(s)=O(1)$ for $1\le\sigma\le c$, by \eqref{eq:divisor-product-bound} with $\eta=1-\delta$ (so that $\sigma\ge-1+\eta$ on $-\delta\le\sigma\le0$), while $\Gamma(s)\Gamma(s-\tfrac12)=O_c\bigl(|t|^{2c}\,e^{-\pi|t|}\bigr)$ for $|t|\ge1$; the Gamma factors therefore supply the decay $e^{-\pi|t|}$, and hence the integrals of $M(s)v^{-s}$ over the
 horizontal segments $s=\sigma\pm iT$, $-\delta\le\sigma\le c$, tend to $0$ as $T\to\infty$. Shifting the contour to $\ReE s=-\delta$ crosses only the
 poles of $M$ in $-\delta<\ReE s\le c$, which by Theorem~\ref{thm:zst-J}(i) and Proposition~\ref{prop:divisor-ladder} are $s=1$, $s=\tfrac12$ (a pole of
 $\Gamma(s-\tfrac12)$) and $s=0$. Since $\int_{\mathbb R}|M(-\delta+it)|\dd t<\infty$, the integral over the line $\ReE s=-\delta$ is $O_\delta(v^{\delta})$,

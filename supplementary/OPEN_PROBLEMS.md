@@ -86,11 +86,11 @@ $\sigma_0 - r_0 < \ReE\rho \le \sigma_0$ and accumulate at $\sigma_0$, with $r_0
 13. The family $\zst_\alpha(s)=\sum_{n\ge1}n^{-s}\Gamma^*(n)^{-\alpha}$ interpolates between $\zeta$ and $\zst$. The note
     proves the elementary properties and the pole ladder of the family and lists the directions of study in its
     subsection 1.3 (Programme): Bohr zeros of $\zst_\alpha$ for $\alpha\ne1$ and the counterpart of the Liouville surrogate, the functions
-    $\sigma_0(\alpha)$ and $\Theta_{*,\alpha}$, the real zeros away from $\alpha=1$, and the bridges between $\zeta$ and
-    $\zst_\alpha$. Apart from Proposition 1.4 (`prop:FL-small-alpha`, the sign of $F_{\mathrm L,\alpha}(1)$ for
+    $\sigma_0(\alpha)$ and $\Theta_{*,\alpha}$, the zero-free half-plane, the real zeros away from $\alpha=1$, the bridges between $\zeta$ and
+    $\zst_\alpha$, and the numerics. Apart from Proposition 1.4 (`prop:FL-small-alpha`, the sign of $F_{\mathrm L,\alpha}(1)$ for
     $0<\alpha<11.1369\ldots$), none of these questions is answered there; subsection 1.4 records numerical observations
     bearing on items 1, 4 and 6 of the programme (observations only, not proofs).
-    Map: **P14**–**P21**, **P46**.
+    Map: **P14**–**P21**, **P54**, **P55**, **P46**.
 
 ---
 
@@ -201,7 +201,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 | P23 | Do zeros with $\ReE\rho$ near $\sigma_0$ lie on $\ReE s=\sigma_0$? | T | AK | `thm:Theta-exact` gives only $\ReE\rho\le\sigma_0$; positivity $m(\sigma)>0$ exactly for $\sigma>\sigma_0$ is unproved | `[OP-1]`; `ch2:prop:abscissae` |
 | P24 | Ordinates of zeros in $\ReE s>1$; location of the first zero | E | AK | "no single zero with $\ReE s>1$ has been located numerically" | `[OP-2]`; `ch2:thm:bohr-zeros` |
 | P25 | Explicit formula for $\psi_a(x)$ in residue form: convergence hypotheses | T | AK | neither of the two hypotheses is proved | `[OP-3]`; `ch2:thm:psia-residue` |
-| P26 | Interval certificate for the census of the first four gaps | Z | AK | the census is numerical; no certificate exists yet | `[OP-4a]`; `ch2:obs:gap-census` |
+| P26 | Interval certificate for the census of the first four gaps and for the four floating-point inequalities of `thm:Theta-exact` | Z | AK | both are numerical; neither is certified yet — the census (`obs:gap-census`) has no certificate, and the inequalities $M_2(1)<0.0217$, $pM_p(1)<0.086$, $U_B<0.987$, $T_B<0.066$ are checked in floating point only (`numerics/ch2_theta_step5.py`) | `[OP-4a]`; `[OP-4b]`; `ch2:obs:gap-census`; `ch2:thm:Theta-exact` |
 | P27 | Cluster Rouché/Lehmer for $\zeta_\Gamma^*$: proof | T | AK | numerical observation only | `ch2:obs:cluster-rouche` |
 | P28 | Full Voronin universality for $\zeta_\Gamma^*$ (and $\zeta_{\Gamma^*,\alpha}$) | T | AK | weak universality (fixed tolerance $\delta_K$) is proved; full universality (arbitrary $\varepsilon$, positive lower density) is open — the proof for $\zeta$ uses the Euler product, which $\zeta_\Gamma^*$ lacks; the weights are not multiplicative and $R_\omega(s)$ cannot be regularized independently of $\zeta_\omega(s)$ | `supplementary/analogs/analogs_star.tex` `rem:growth-universality` |
 | P29 | ~~Lindelöf hypothesis analog for $\zeta_\Gamma^*$~~ — **SOLVED** in the supplementary note | T | — | the Lindelöf exponent of $\zeta_\Gamma^*$ equals that of $\zeta$: $\mu^*(\sigma)=\mu(\sigma)$ for all $\sigma\in\mathbb R$ (including the pole lines $\sigma=1-j$); the Lindelöf hypothesis for $\zeta_\Gamma^*$ holds iff it holds for $\zeta$ | `supplementary/analogs/analogs_star.tex` `prop:growth-lindelof-moments` |
@@ -265,7 +265,7 @@ beyond $\Gamma^*$, $\Gamma(\cdot,\cdot)$ and $W$.
 - P15 depends on P14; P16 partially addresses P15; P22 is a subproblem of P14; P46 partially addresses P14.
 - P28 depended on P29; after P29 was solved, the obstruction to full universality is only the lack of an Euler product, not growth estimates.
 - P27 partially addresses P23; P25 depends on P23 and P24; P31 depended on P23 and is now solved (see §8.7); P32 remains open (it used P31); P47 is an independent-verification subproblem of P31.
-- P38 depends on P37; P44 partially addresses P43; P41 and P44 are parallel finite-verification extensions; P26 is a subproblem of P17.
+- P38 depends on P37; P44 partially addresses P43; P41 and P44 are parallel finite-verification extensions.
 - P14 is a special case of P50; P49 is related numerically to P07 and P33.
 
 ### 8.5 Priorities (top 14 research questions)

@@ -39,7 +39,7 @@ part of an earlier version of the monograph; `scaled/` is a work in progress on 
 ### Verification
 
 - `verify/run_core_checks.py` — standalone deterministic verification suite (Python `Fraction` + `mpmath`)
-- `numerics/` — the per-chapter verification scripts cited in the text:
+- `numerics/` — a selection of the per-chapter verification scripts (most cited in the text; one exploratory script is marked as not referenced):
   - `ch_YeY_productlog.py` — the x-variable ProductLog forms of Y_e and Y, the one-sided Laplace transforms, and the boxed x-variable identities (`eq:YeW`, `eq:YW`), 60 checks
   - `ch_pasted_branchpair.py` — the convergent C-series for the Lambert branch pair and the truncated double half-zeta ladder `D_{K,I}` at z = 1/2, 1, 2 (numerics only; the ladder is Gevrey-1 asymptotic, not exact at fixed truncation)
   - `ch_p5_noaccel.py` — the closed-form 5-adic theorem G₅(m), singleton-cohort census, and the contrast with p = 7
@@ -52,6 +52,8 @@ part of an earlier version of the monograph; `scaled/` is a work in progress on 
   - `ch2_theta_envelope_interval.py` - interval-arithmetic certificate of that envelope (coefficients u0,u1,u2, constants varsigma_k, epsilon_k, and B4(sigma) > 0 on [1.0326344, 1.0869]) and exact proof of the Binet--Stieltjes remainder sign e3, e4 < 0 for all n; certified bound Theta* < 1.0326344, still conditional on the per-prime inequalities (prints `CERTIFICATE PASSED`)
   - `ch2_remainder_cert.py` — interval-arithmetic certificate of the constants A₂, A₂,log, C_log of Lemma `lem:remainder` (mpmath `iv`, 40 digits)
   - `ch2_solenoid_certificate.py` — interval-arithmetic certificate of the two finite computations behind Theorem `thm:solenoid` (witness in `solenoid_witness.json`, output in `solenoid_certificate.out`)
+  - `ch2_sigma0_cert.py` — interval-arithmetic certificate for Proposition `prop:Flambda-zero`: the Liouville surrogate F_L has a simple real zero σ₀ in [C − 2⁻²⁸, C + 2⁻²⁸], C = 277191681/2²⁸, and F_L(1) < 0 (e-split identity, Euler–Maclaurin enclosures of ζ, ζ′, ζ″; report `ch2_sigma0_cert.txt`)
+  - `ch2_Fpos_cert.py` — interval-arithmetic certificate for Proposition `prop:Flambda-zero`(iii): F_L(σ) > 0 for every σ > σ₀ (analytic on σ ≥ 3/2, monotonicity on a 469-point grid of [U, 3/2]; report `ch2_Fpos_cert.txt`)
   - `ch2_theta_step5.py` — independent check of Step 5 of the proof of Θ* = σ₀ (Theorem `thm:Theta-exact`)
   - `ch2_prod_mellin_constant.py` — the constant C_W of the small-v asymptotics of the kernel W (note `supplementary/analogs/`)
   - `ch3_pf3_certificate.py` — certificate that the kernel ϱ is strictly PF₃ but not PF₄ (Theorem `thm:pf3-strict`; prints `CERTIFICATE PASSED`)
@@ -59,6 +61,7 @@ part of an earlier version of the monograph; `scaled/` is a work in progress on 
   - `denPm_exact.py` - exact denominators of the Fuss--Catalan polynomials P_m(d): den P_m = 1 for m <= 18, den P_19 = 29, den P_22 = 31, den P_27 = 23 (no further exceptions for m <= 36)
   - `ch4_four_families_census.py` — four-family irregularity census for the odd primes p ≤ 523 (Kummer and both Nemes predicates by exact recurrences mod p)
   - `ch4_choi_exact_run.py` — exact rational Gamma-median coefficients (written $\mathsf{c}_k$ in the text, `c_k` in the scripts) for the Choi predicate, run with checkpoints (`_choi_ckpt_*.pkl`, not tracked)
+  - `inv_L5_alpha.py` — exploratory numerics from §5 of the separate research plan `RESEARCH_PLAN_LAMBERT_POLYLOG` (not referenced in the monograph text): complete monotonicity of 1 − w(s)^α up to n = 6, the behavior of w(s)^α/s as s → 0, and the kernel comparison 2k − k∗k
   - `plot_pi_a.py` — the plot `plots/pi_a.png` used in `supplementary/analogs/`
   - `scaled_family.py` — the numerical observations of the note `supplementary/scaled/`: weights, coefficients d_j(α), reference values of ζ_{Γ*,α}, remainder decay, the signs of the residues d_j(α), and the sign of F_{L,α}(1) on an α-grid and beyond (report `scaled_family.txt`)
 

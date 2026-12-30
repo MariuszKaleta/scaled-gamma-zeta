@@ -253,10 +253,13 @@ where $L=\log a$, $\Delta_0:=-L^2/24$ and $\Delta_1:=(11L-1)/(288a)$. The table 
 \begin{proposition}[Shifted star eta $\eta_*(s,a)$]\label{prop:hurst-eta-shift}
 For $a>0$ and $\ReE s>0$ define
 \begin{equation}\label{eq:hurst-eta-def}
-  \eta_*(s,a) := \sum_{k=0}^{\infty}\frac{(-1)^k\,w(k+a)}{(k+a)^s}
-  = \zst(s,a)-2\sum_{m\ge0}\frac{w(2m+a+1)}{(2m+a+1)^s},
+  \eta_*(s,a) := \sum_{k=0}^{\infty}\frac{(-1)^k\,w(k+a)}{(k+a)^s}.
 \end{equation}
-so that $\eta_*(s,1)=\eta_*(s)$, the star eta of Proposition~\ref{prop:star-eta}. Then $\eta_*(s,a)$ extends to an entire function; for every $J\ge0$ and $\ReE s>-J$,
+For $\ReE s>1$, where both series converge absolutely, splitting into even and odd $k$ gives
+\begin{equation}\label{eq:hurst-eta-split}
+  \eta_*(s,a) = \zst(s,a)-2\sum_{m\ge0}\frac{w(2m+a+1)}{(2m+a+1)^s},
+\end{equation}
+and this identity extends to all $s$ by meromorphic continuation; in particular $\eta_*(s,1)=\eta_*(s)$, the star eta of Proposition~\ref{prop:star-eta}. Then $\eta_*(s,a)$ extends to an entire function; for every $J\ge0$ and $\ReE s>-J$,
 \begin{equation}\label{eq:hurst-eta-J}
 \begin{gathered}
   \eta_*(s,a) = \sum_{i=0}^{J}d_i\,\eta(s+i,a) + \sum_{k=0}^{\infty}\frac{(-1)^k}{(k+a)^s}\,e_J(k+a),\\
@@ -289,7 +292,7 @@ which is asymptotic to $a^{-s}/(12s)$ as $a\to\infty$ and so does not vanish. Th
   \qquad
   \frac{\sqrt x\,\Gamma(x)}{\Gamma(x+\frac12)}=1+\frac1{8x}+O(x^{-2})\quad(x\to\infty),
 \end{equation}
-so that $w(x)-w(x/2)=\frac1{12x}+O(x^{-2})$ by the inverse-Stirling expansion $1/\gstar(x)\sim\sum_j d_jx^{-j}$. Since \eqref{eq:hurst-w2x} is quadratic in $w$, the weights at doubled arguments are not linear in the weights at the original argument; this is the reason why \eqref{eq:hurst-nodup} has a non-zero right-hand side, and no duplication formula in terms of $\zst(s,\cdot)$ alone holds.
+so that $w(x)-w(x/2)=\frac1{12x}+O(x^{-2})$ by the inverse-Stirling expansion $1/\gstar(x)\sim\sum_j d_jx^{-j}$. Since \eqref{eq:hurst-w2x} is quadratic in $w$, the weights at doubled arguments are not linear in the weights at the original argument; this is the reason why \eqref{eq:hurst-nodup} has a non-zero right-hand side, and the classical duplication formula fails for the star weights.
 
 \begin{proof}
 The first equality in \eqref{eq:hurst-nodup} is the identity $2^{-s}\bigl[\zst(s,\tfrac a2)+\zst(s,\tfrac{a+1}2)\bigr]=\sum_{k\ge0}(k+a)^{-s}w\bigl(\frac{k+a}2\bigr)$, obtained by pairing the terms of the two shifted series as in the classical case. The second follows from $w(x)-w(x/2)=\frac1{12x}+O(x^{-2})$ and $\sum_{k\ge0}(k+a)^{-s-1}=\zeta(s+1,a)$; the asymptotics follow from $\zeta(s+1,a)\sim a^{-s}/s$ \cite[25.11.43]{DLMF}. For \eqref{eq:hurst-w2x}, by the duplication formula $\Gamma(2x)=2^{2x-1}\pi^{-1/2}\Gamma(x)\Gamma(x+\frac12)$,
